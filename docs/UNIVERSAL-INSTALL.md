@@ -60,7 +60,7 @@ Clients sharing an instruction file see the same rules. Check your particular ve
 
 **Check a real session.** Reopen the target project in a fresh agent session and ask “What is the StarLotus guidance check and which rules are active?” Compare its answer with `guidance_check` and `guidance` from `--status`. Try a matching request as well. A matching code shows the instructions were accessible. It cannot prove every rule was followed.
 
-The core path installs and verifies the SDK and reference adapters. The project instructions immediately supply guidance to readers. Rules about memory, guards, automation and other tools do not create services or enforce commands. See `separate_runtime` for packs needing additional integration and `other_components` for the other 15 catalog entries. These include core functions, external dependencies and designs. For example, MARM is a paper exercise. The installer cannot make it a live retrieval service. See the [catalog](parts/README.md) for each part's actual capability.
+The core path installs and verifies the SDK and reference adapters. The project instructions immediately supply guidance to readers. Rules about memory, guards, automation and other tools do not create services or enforce commands. See `separate_runtime` for packs needing additional integration and `other_components` for the other 15 catalog entries. These include core functions, external dependencies and designs. The optional MARM pack includes a local Python tool and example records. To use it from an agent, follow the [connection guide](parts/marm/README.md#configure). See the [catalog](parts/README.md) for each part's actual capability.
 
 ## Change your mind
 

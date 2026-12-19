@@ -19,7 +19,7 @@ import uuid
 ROOT = Path(__file__).resolve().parents[1]
 sys.path.insert(0, str(ROOT))
 from installer import parts
-from starlotus_adapter.packs import MODES, PackControls, RULES
+from starlotus_adapter.packs import MODES, PackControls
 
 # Detection is advisory. Never run discovered applications or read their secrets.
 HOSTS = {
@@ -134,7 +134,7 @@ def block(rows, hosts, modes):
              "Do not start services, send messages or change permissions based on these rules."]
     for key, mode in effective.items():
         if mode != "off":
-            lines.append(f"- {key} [{mode}] {RULES[key]}")
+            lines.append(f"- {key} [{mode}] {parts.pack_rule(key)}")
     code = digest(encoded(effective))[:12]
     lines.append(f"If asked for the StarLotus guidance check, report {code} and the active rule IDs.")
     return "\n".join([*lines, END]), effective

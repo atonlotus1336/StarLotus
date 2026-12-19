@@ -315,29 +315,32 @@
       "id": "marm",
       "name": "MARM Retrieval",
       "category": "Memory and knowledge",
-      "kind": "Design",
-      "benefit": "Choose exact, semantic, document, relationship or multi-hop retrieval. Preserve source ranking and explain where results came from.",
+      "kind": "Tool",
+      "benefit": "Search scoped records, find documents and follow up to three explicit links with a citation for each step.",
       "exchange": "Question and scope → selected route, ranked evidence and citations.",
-      "requires": [
+      "requires": [],
+      "host": "Python 3.11 or later. Use authorized project records. A host can supply a semantic ranker.",
+      "reference": "modules/marm/README.md",
+      "reference_in_zip": true,
+      "acceptance": "Check all five queries in docs/parts/examples/marm.md. Removing G2 must leave the ownership question unanswered.",
+      "detach": "Remove the MARM rule and any binding. Keep your own data outside the installed folder.",
+      "optional": [
         "memoryweaver",
         "rag-orchestrator",
         "ontology"
       ],
-      "host": "The proposed complete StarLotus profile also needs a document source and a relationship index.",
-      "reference": "docs/superpowers/specs/2026-09-20-marm-v3-kit-design.md",
-      "reference_in_zip": true,
-      "acceptance": "Test five question types with known sources. Missing graph support must produce an explicit limitation.",
-      "detach": "Return queries to the earlier gateway configuration. Keep source records.",
-      "optional": [],
       "origin": "StarLotus retrieval design inspired by Lyellr88/marm-memory. No upstream server dependency.",
       "example": "examples/marm.md",
-      "availability": "proposal",
-      "delivery": "Paper exercise",
+      "availability": "zip",
+      "delivery": "Pack",
       "pack_files": [
-        "docs/parts/examples/marm.md"
+        "docs/parts/examples/marm.md",
+        "modules/marm/README.md",
+        "modules/marm/marm.py",
+        "modules/marm/example.json"
       ],
       "pack_requires": [],
-      "setup": "Try five questions in the paper exercise. A runtime needs the retrieval and graph services below.",
+      "setup": "From the pack root, run `python -B modules/marm/marm.py modules/marm/example.json \"What is decision D-17?\" --project Fern`. Read modules/marm/README.md to use your own evidence.",
       "card": "docs/parts/marm/README.md"
     },
     {
@@ -1177,7 +1180,7 @@
     "docs/parts/examples/icm-demo/01-review/draft.md": "cc848bb57d80c54d80c348dbee431263a8ac3145c7d795efbc81385e4f1adce1",
     "docs/parts/examples/icm-demo/START.md": "58745c9d6b057b494809fd5cb870a4964f9d85bb613b7a4110e5ad8e2a29f1e5",
     "docs/parts/examples/icm.md": "efee1b25e992a424b6ef2cc0d381d84a20237def534bf45ad010a7a0f14002f5",
-    "docs/parts/examples/marm.md": "ec9e0e0c8bd7ff84aff425b9e7e6d4e271494b7ff2240d02e2c39e7ff966f93c",
+    "docs/parts/examples/marm.md": "0026bd85ba4f7e505b15a065816b8d55de31646b676b0bcb07f83e00e9444bb6",
     "docs/parts/examples/master-index.md": "a9bea1925a9e79ee5ad8fd8a03d01e40687bf2754cb0c2df5b23378afeede86b",
     "hooks/memory-digest-write.sh": "83f8aaa8dc952db070bb64fd7487085b8e4eb47c7a5180b7a25d655127452962",
     "hooks/memory-digest.py": "b527ad3f7a1476aa43e2cfd90d58f295111b1e54e00dad2ef7f9a33da16cea4e",
@@ -1288,7 +1291,7 @@
     "docs/parts/retrieval-playbook/README.md": "cf2f653726529c0e013627661e1c771ecbe43e7852081fac35fe231fa1b49a3b",
     "docs/parts/memoryweaver/README.md": "3780e2435e25e935cc8fbc51a3a8594c8d5fa7f6c759f1e42c055d45178c82a5",
     "docs/parts/memory-digest/README.md": "8d4c592859661c8f933c0f4839b93eed8969a095af3f2512b9130d675ac9b15b",
-    "docs/parts/marm/README.md": "6b9e0ac30c2891d371c6623234adb1a4713d2d42c2e4b43297b2fcc601fe264d",
+    "docs/parts/marm/README.md": "6ce9c37fe2aee85ffac9d05366cc4cbc538860c6be63bc5f991a5481cb0b8933",
     "docs/parts/reasoning-effort/README.md": "c3ed5887bc9f90aff1a8ce616d5cd16897c9d2e6ae5f7db0416acf91a95c5478",
     "docs/parts/reasoning-shapes/README.md": "42647a9900f332a9b3d373ef6b265503e400b7e14ae93cef3b9db3454b9c2c24",
     "docs/parts/recipe-miner/README.md": "e7b6e9bee84da9d50ad4726f9f00fb6a1f071797cad84225df23c110a48a12cb",
@@ -1304,6 +1307,9 @@
     "docs/parts/adaptive-communication/README.md": "38fe44f4568b06b507d9a93845aa89a6f438ab9a259e1acb781601d19ece15d6",
     "docs/parts/reply-register/README.md": "5332d07abdd37ad127b83c0f472d729bcdea6914a5dcde3c494a589ea5cf5c5f",
     "docs/parts/caveman/README.md": "c371ad3c713658d44b2f6dd3468dba8b45a5e685ab176ab8f051aff5fbb8ffca",
-    "docs/parts/humanizer/README.md": "b13b6ad5d542cdf4328679add2640decdf60d16395c99ef013484b0dba53620b"
+    "docs/parts/humanizer/README.md": "b13b6ad5d542cdf4328679add2640decdf60d16395c99ef013484b0dba53620b",
+    "modules/marm/README.md": "9c15a6e5abcfc5ca561f6ea5aae3271b18a140101c11ecc0a463e1cd1ce9140b",
+    "modules/marm/marm.py": "8b63efaad03e6ecb56ae6f81c7f6f2467c7ef916e5c09d9f19edb1d3de2cf65d",
+    "modules/marm/example.json": "811f80d7ee28f3ca67e14de31a034caefbc578ecb2fba3880d0f41f779f7706b"
   }
 }

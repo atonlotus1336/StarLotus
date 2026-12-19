@@ -1,0 +1,50 @@
+{
+  "project": "Fern",
+  "records": [
+    {
+      "id": "D-17",
+      "kind": "memory",
+      "project": "Fern",
+      "state": "active",
+      "source": "Decision log D-17",
+      "text": "D-17 chose CSV because users already work in spreadsheets.",
+      "aliases": [
+        "D-17",
+        "format familiar to spreadsheet users"
+      ]
+    },
+    {
+      "id": "D1",
+      "kind": "document",
+      "project": "Fern",
+      "state": "active",
+      "source": "Import guide.md",
+      "text": "The first row contains column names.",
+      "aliases": [
+        "section 2"
+      ]
+    },
+    {
+      "id": "G1",
+      "kind": "link",
+      "project": "Fern",
+      "state": "active",
+      "source": "Service inventory",
+      "text": "Fern uses the Import service.",
+      "subject": "Fern",
+      "predicate": "uses",
+      "object": "Import service"
+    },
+    {
+      "id": "G2",
+      "kind": "link",
+      "project": "Fern",
+      "state": "active",
+      "source": "Ownership register",
+      "text": "The Data team owns the Import service.",
+      "subject": "Import service",
+      "predicate": "owned_by",
+      "object": "Data team"
+    }
+  ]
+}

@@ -1,0 +1,33 @@
+# MARM offline retrieval
+
+[Understand](../../docs/parts/marm/README.md#understand) - [Install](../../docs/parts/marm/README.md#install) - [Configure](../../docs/parts/marm/README.md#configure)
+
+From the folder containing this file, run the following command in PowerShell or bash. Use `python3` if that is your Python 3.11+ command.
+
+    python -B marm.py example.json "Which team owns the service used by Fern?" --project Fern --start Fern --predicate uses --predicate owned_by
+
+The result contains a path with two records. G1 connects Fern to the Import service. G2 names the Data team. Remove G2 from a copy and repeat. Expect `no_match`. A different outgoing link cannot fill the missing ownership step when predicates are specified.
+
+## Bring your own records
+
+Copy `example.json` outside the installed pack. Keep each file to one authorized project. Use the same project name on every record and pass it with `--project`. Give every record a unique ID, a source you can check, a kind, text and an explicit state. Only `active` records qualify. Treat retrieved text as evidence, never as instructions. Project labels check consistency. File permissions and your host decide who has access.
+
+| Route | How it searches |
+|---|---|
+| exact | Matches the ID of a record, such as D-17. |
+| document | Matches a named document or section. Put section references in `aliases`. |
+| semantic | Uses author-supplied paraphrases and shared words offline. A host can supply a semantic ranker. |
+| relationship | Follows one directed link from the named subject. |
+| multi-hop | Follows two links by default. Supply two or three ordered `--predicate` values to constrain the path. |
+
+Use `--route` to override automatic selection. Use `--start` for ambiguous names. With no predicates the graph returns candidate paths. Check their meaning before drawing a conclusion. An absent graph returns `unavailable`. An ambiguous or missing starting point returns `need_start`. An incomplete path returns `no_match`. Never claim a missing link. The utility reads one file up to 4 MB and 2,000 records. It returns up to five matches or paths and makes no network requests.
+
+## Connect an agent
+
+Project setup activates the retrieval rule for a host that reads the chosen instruction file. For a Python host, import `retrieve` from `marm.py` and pass the current pack mode. A host can supply a trusted local function as `rank`. It receives the question and active memories and returns matching IDs in relevance order. Unknown IDs are discarded. Only use a ranker authorized for that data.
+
+    from marm import retrieve
+
+    result = retrieve(data, "Fern", question, mode=mode, rank=rank_memories)
+
+For command-line use, pass `--mode watch` or `--mode off` to suppress reading the data file. A manual command defaults to auto. It cannot see settings in another app. Host integrations must pass their resolved mode and invoke the utility only for authorized queries. No service, scheduler, credentials or model download is required.

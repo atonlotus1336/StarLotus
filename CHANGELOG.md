@@ -4,6 +4,10 @@
 
 - Licensed original StarLotus materials in this version under GNU GPL version 3. See the [license](LICENSE), [distribution guide](PRIVATE-DISTRIBUTION.md) and [third-party notices](THIRD-PARTY-NOTICES.md).
 
+## Local MARM retrieval
+
+- The optional [MARM pack](docs/parts/marm/README.md) now includes a Python utility, an example project and a missing-link check. Existing projects keep their settings until they choose to integrate the update.
+
 ## Read a guide before you install
 
 - Each of the [39 parts](docs/parts/README.md) opens with its own use case. Smaller archives include the same explanations and examples.

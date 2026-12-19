@@ -1,6 +1,6 @@
 # MARM Retrieval
 
-[All parts](../README.md) · Memory and knowledge · **Paper exercise**
+[All parts](../README.md) · Memory and knowledge · **Pack**
 
 [Understand](#understand) · [Install](#install) · [Configure](#configure)
 
@@ -15,7 +15,7 @@ Fern ──uses──▶ Import service ──owned by──▶ Data team
        G1                         G2
 ```
 
-**MARM** is a retrieval design you can explore on paper. The interesting choice is how to search. The exercise gives you five questions about the same project.
+**MARM** chooses where to look for evidence. Try these questions on the same four records.
 
 | What you have | How to look it up |
 |---|---|
@@ -25,17 +25,11 @@ Fern ──uses──▶ Import service ──owned by──▶ Data team
 | The project name | Follow one relationship to its service. |
 | A question about the service owner | Follow both relationships and keep both sources. |
 
-Cover G2 with your hand. You can still name the service. You can no longer establish its owner. That is the failure a good retrieval system should expose.
-
-The [five-question exercise](../examples/marm.md) includes the evidence and answers. No database or running search engine comes with it.
+Run the [five questions](../examples/marm.md) locally. The included tool reads a project file and returns the records supporting each answer. Remove G2 from a copy and the ownership path disappears. That tells you exactly which fact needs checking.
 
 ## Install
 
-Start with the supplied paper exercise. No database or model is required. The links below describe dependencies for the proposed live version. This pack does not install a retrieval engine.
-
-### Add the paper exercise to your project
-
-This adds the exercise and a reminder about choosing sources. It cannot start a search service. Preview from the [kit folder](../../UNIVERSAL-INSTALL.md) with your project path. Append `--apply --yes` after reviewing the changes.
+Choose just MARM from the StarLotus checkout. Preview in PowerShell or bash and append `--apply --yes` to install. Use `python3` on systems where that is your Python command.
 
 [PowerShell or bash]
 
@@ -49,27 +43,21 @@ From the [extracted kit folder](../../../GETTING-STARTED.md), preview the select
 
 ## Configure
 
-Replace the sample questions with one question per retrieval route. Record the expected source and compare the evidence returned. This exercise has no live search settings.
+From the folder reported as `pack_folder`, run `python -B modules/marm/marm.py modules/marm/example.json "Which team owns the service used by Fern?" --project Fern --start Fern --predicate uses --predicate owned_by`. The extracted ZIP has the same layout. Keep your own JSON file outside the installed pack.
 
-Optional project setting — `watch` asks the assistant to report a match without applying the rule. Preview below, then append `--apply --yes` to save. [Compare modes and runtime settings](../../PACK-CONTROLS.md).
-
-[PowerShell or bash]
-
-    python -B installer/integrate.py --project "../my-project" --part marm --mode watch
+Project instructions start in `auto`. Change the rule from the checkout with `python -B installer/integrate.py --project "../my-project" --part marm --mode watch`. Review the preview and append `--apply --yes`. Use `off` to disable or `reset` to inherit defaults.
 
 ## What connects
 
-- **Data flow** — Question and scope → selected route, ranked evidence and citations.
-- **Host requirements** — The exercise needs only the example text. A live system needs a document source and an index of links between records.
-- **Proposed live system** — [MemoryWeaver](../memoryweaver/README.md), [RAG Orchestrator](../rag-orchestrator/README.md), [Ontology Sidecar](../ontology/README.md)
+Hosts that read the project instructions get the rule immediately. Hosts with tool access can use the [Python utility and input format](../../../modules/marm/README.md). Local matching uses keywords and curated paraphrases. An optional ranker can supply semantic results. A host needs to pass its mode to the tool. The pack starts no servers and reads no existing memory store on its own.
 
 ## Check the result
 
-On paper, compare each answer with the exercise table. With G2 covered, you should be able to name the service but leave its owner unknown.
+The example returns G1 and G2 in order, with a source for each. Delete G2 in a test copy. The same query should report `no_match`.
 
 ## Remove it
 
-The exercise changes no settings. Close the example or remove your copy. If you separately connected a live search service, restore your earlier search settings.
+Preview `python -B installer/integrate.py --project "../my-project" --remove --part marm`. Add `--apply --yes` after review. Remove any separate host binding and preserve your own evidence files.
 
 ## Origin
 

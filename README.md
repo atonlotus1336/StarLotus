@@ -17,7 +17,7 @@ Choose **Understand** for a plain-language explanation and a worked example. **I
 | Resolve conflicting instructions | [Constitution](docs/parts/constitution/README.md) | A written policy and a test case  | [Understand](docs/parts/constitution/README.md#understand) · [Install](docs/parts/constitution/README.md#install) · [Configure](docs/parts/constitution/README.md#configure) |
 | Find the right skill | [Master Index](docs/parts/master-index/README.md) | An editable lookup table  | [Understand](docs/parts/master-index/README.md#understand) · [Install](docs/parts/master-index/README.md#install) · [Configure](docs/parts/master-index/README.md#configure) |
 | Focus on one project stage | [ICM Workspace](docs/parts/icm/README.md) | A sample folder-based workflow  | [Understand](docs/parts/icm/README.md#understand) · [Install](docs/parts/icm/README.md#install) · [Configure](docs/parts/icm/README.md#configure) |
-| Find evidence for different questions | [MARM Retrieval](docs/parts/marm/README.md) | A five-route paper exercise  | [Understand](docs/parts/marm/README.md#understand) · [Install](docs/parts/marm/README.md#install) · [Configure](docs/parts/marm/README.md#configure) |
+| Find evidence for different questions | [MARM Retrieval](docs/parts/marm/README.md) | Search local records and follow cited links | [Understand](docs/parts/marm/README.md#understand) · [Install](docs/parts/marm/README.md#install) · [Configure](docs/parts/marm/README.md#configure) |
 | Remember decisions across sessions | [MemoryWeaver](docs/parts/memoryweaver/README.md) | Python software for a local memory store  | [Understand](docs/parts/memoryweaver/README.md#understand) · [Install](docs/parts/memoryweaver/README.md#install) · [Configure](docs/parts/memoryweaver/README.md#configure) |
 | Check a command before it runs | [Command Guards](docs/parts/guards/README.md) | A Python gate for compatible clients  | [Understand](docs/parts/guards/README.md#understand) · [Install](docs/parts/guards/README.md#install) · [Configure](docs/parts/guards/README.md#configure) |
 | Compare several possible answers | [Reasoning Shapes](docs/parts/reasoning-shapes/README.md) | Four written methods  | [Understand](docs/parts/reasoning-shapes/README.md#understand) · [Install](docs/parts/reasoning-shapes/README.md#install) · [Configure](docs/parts/reasoning-shapes/README.md#configure) |
@@ -100,7 +100,7 @@ python -B modules/guards/test-dry-run-gate.py
 
 - The maintainer snapshot stays in the private source repository. The public distribution and recipient ZIP exclude it. Install your own runtimes and configure access locally.
 - The portable [Prime + OMP contract](docs/parts/prime-omp/README.md) requires a separate live bridge. Parallel workers and reviewer processes require host qualification.
-- [MARM](docs/parts/marm/README.md) is a proposed retrieval upgrade. The selector includes a demonstration only.
+- [MARM](docs/parts/marm/README.md) includes a standalone local search tool. Connect your own ranker for semantic search beyond aliases and keywords.
 - Review the [release sequence](docs/parts/ROADMAP.md) to see how the next packages fit together.
 
 Maintainers should read [AGENTS.md](AGENTS.md) and the Git-only file `KIT-MAINTENANCE.md` before changing the distribution.

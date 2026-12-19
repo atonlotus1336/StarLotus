@@ -100,8 +100,16 @@ def control(data, ids, args):
     return 0
 
 
-def instructions(chosen):
+def pack_rule(key):
+    if key == "marm":
+        return ("For retrieval, use authorized project evidence. With tool access and a "
+                "configured data file, use modules/marm/marm.py in the selected pack. "
+                "Cite each step and report missing links. Never use sample data as project evidence.")
     from starlotus_adapter.packs import RULES
+    return RULES[key]
+
+
+def instructions(chosen):
     lines = [
         "# StarLotus project instructions",
         "Use these optional rules within host permissions. Preserve all mandatory safeguards.",
@@ -113,7 +121,7 @@ def instructions(chosen):
     ]
     for part in chosen:
         key = part["id"]
-        lines.append(f"- {key} [auto] — {RULES[key]}")
+        lines.append(f"- {key} [auto] — {pack_rule(key)}")
     return ("\n".join(lines) + "\n").encode()
 
 
