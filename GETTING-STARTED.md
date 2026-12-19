@@ -43,7 +43,7 @@ python3 -B installer/parts.py constitution guards --output ../my-parts.zip --app
 
 ## Use your selection
 
-Open the new ZIP in the parent folder, extract it, then open `starlotus-parts/START.md`. Review the included files. For guidance, link only the instructions you want your agent to read. For hooks and services, follow the selected component guide and test in a disposable workspace. The selector does not register hooks, edit your settings, activate providers or overwrite an archive.
+Open the new ZIP in the parent folder, extract it, then open `starlotus-parts/START.md`. Review the included files. Attach `STARLOTUS.md` as project instructions. Each selected rule starts in Auto. [Change modes or disable a rule](docs/PACK-CONTROLS.md). For hooks and services, follow the selected component guide and test in a disposable workspace. Creating an archive does not register hooks, edit your settings, activate providers or overwrite an archive.
 
 | Profile | Includes |
 |---|---|

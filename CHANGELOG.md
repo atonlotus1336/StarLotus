@@ -4,6 +4,11 @@
 
 - Licensed original StarLotus materials in this version under GNU GPL version 3. See the [license](LICENSE), [distribution guide](PRIVATE-DISTRIBUTION.md) and [third-party notices](THIRD-PARTY-NOTICES.md).
 
+## Pack controls
+
+- Added [per-part and per-host controls](docs/PACK-CONTROLS.md), automatic guidance on accepted turns and editable instructions in selected archives.
+- Public tests now identify missing maintainer dependencies. A portable verification checks the bundled execution settings independently.
+
 ## StarLotus
 
 - StarLotus uses its own package names, settings directories, environment variables, archive folders and schema identifiers. Start with a [fresh installation](GETTING-STARTED.md#installing-alongside-an-earlier-kit).

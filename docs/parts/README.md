@@ -4,6 +4,8 @@ Start with one problem. Open the card for the smallest part that solves it. The 
 
 [Get started](../../GETTING-STARTED.md) · [Compatibility](../../COMPATIBILITY.md) · [Machine-readable inventory](parts.json) · [Attribution](../../ATTRIBUTION.md)
 
+[Set modes for one part, a profile or a harness](../PACK-CONTROLS.md). Connected optional integrations start in Auto.
+
 ## How to choose
 
 Each guide starts with a problem and a small example. Try the example before deciding whether to install anything. If a name is unfamiliar, see [the glossary](../ARCHITECTURE.md#terms-you-will-see).

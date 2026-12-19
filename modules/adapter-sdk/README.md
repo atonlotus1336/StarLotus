@@ -32,3 +32,7 @@ core, checks portability mutations, and asserts zero provider calls.
 ## Adaptive replies
 
 Install [Adaptive Communication](../adaptive-communication/README.md) alongside this SDK to start in Auto. On an accepted user message, use the nonempty `BridgeResult.reply_hint` once as style guidance for the current response. A dictionary response also includes that hint under `reply_hint`. No extra activation step is required. Omitted modules and explicit Off produce no hint. Existing user choices take precedence.
+
+## Optional integrations
+
+[Connect pack controls](../../docs/PACK-CONTROLS.md) to apply guidance on accepted user turns or run a registered action at its host event. Use Auto, On, Watch or Off without changing the core envelope.

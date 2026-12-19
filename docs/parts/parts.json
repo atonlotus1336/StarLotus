@@ -1101,7 +1101,8 @@
         "modules/adaptive-communication/communication.py",
         "modules/adaptive-communication/adapter.py",
         "modules/adaptive-communication/verify.py",
-        "modules/adaptive-communication/README.md"
+        "modules/adaptive-communication/README.md",
+        "modules/adapter-sdk/starlotus_adapter/packs.py"
       ],
       "pack_requires": [],
       "setup": "Pass user turns to the router and attach the hint only for that turn. Read modules/adaptive-communication/README.md.",
@@ -1274,10 +1275,11 @@
     "system/tests/test_revocation.py": "7ddf7f235eb1a5ac4dc0ba56696ffa49c08bec05bddfd9ecfb506b70c697f914",
     "system/tests/test_stub_tier.py": "9f0dc9ce0234f990ce313bf358cb431e88e6f1c19a7d128da98654170fcb94fe",
     "modules/adaptive-communication/README.md": "36a51c85bbc2bbb41591a07d9c9758ef2f151eb6c073e776328df2bf32c9f73f",
-    "modules/adaptive-communication/communication.py": "9fdcd715b9e517f18bf6ce8c1012ac58c297426381b45502ccb0d00517e6b021",
+    "modules/adaptive-communication/communication.py": "ff259d94e778fc1814cde27618edec9b2b10475a004a573d34cd26604b4247ce",
     "modules/adaptive-communication/adapter.py": "c0e8d196e935326c27ca45797eb6aa52580dc210f7357478ab7e104491c5392b",
     "modules/adaptive-communication/verify.py": "8eb92af1a9473c5e7f05288ad301b08a5c2343136ab086379a85787b90c3259f",
     "modules/adaptive-communication/caveman/SKILL.md": "9803f292aa1805a1c04a8f2a2cc1869a69e8b26a2bb66c20ca5eaf79fca6a5da",
-    "modules/adaptive-communication/humanizer/SKILL.md": "6468886a40fe3a61419950c471487b7ecbbd00be9eaf062099fae79b2180df28"
+    "modules/adaptive-communication/humanizer/SKILL.md": "6468886a40fe3a61419950c471487b7ecbbd00be9eaf062099fae79b2180df28",
+    "modules/adapter-sdk/starlotus_adapter/packs.py": "0201f779f6ce6c7862f96f848956856a6bad3df507a1089d0da0e364e6426d2f"
   }
 }

@@ -29,10 +29,10 @@
     "state": "HISTORICAL_IMMUTABLE"
   },
   "source_hashes": {
-    "CHANGELOG.md": "8a5df719d630c94f75080e856d4de3435fa314331bcac6da21a7e6aeadec012c",
+    "CHANGELOG.md": "2ce4e1385ec400edc77719dde5ff24359c28b6f2f9719487188d38fc6d7c6378",
     "LICENSE": "3972dc9744f6499f0f9b2dbf76696f2ae7ad8af9b23dde66d6af86c9dfb36986",
     "PRIVATE-DISTRIBUTION.md": "d1a3b418ab5c24ec9a212bee33ce52e02f1ce5f5f7fa42854a3a938da9febd98",
-    "README.md": "1cb9694bace9954ef990ed7b3645a907ca3e84fe2883d800173a735b365050a8",
+    "README.md": "757eee0ec0ede83c34a41ee7b9aa0ed742ec8d87d858f560684f74220bda35be",
     "THIRD-PARTY-NOTICES.md": "1d0d39d2176154c3b729d4806f98c3b8e97c95faa61ff35edac736f3d07d2a18",
     "docs/v2/ACTIVATION.md": "83d22d125d0ea2f288f8b8411cfbce57861c581833a31d21621deba07bfc0535",
     "docs/v2/ADAPTER-AUTHORING.md": "cdfcf8c3adadc678c82a8e1195b5a072ace633d5a48b7c9ccc325fc6baf1097e",
@@ -48,7 +48,7 @@
     "installer/contracts/version-policy.json": "d878761cfab9fa355d14592d89cf65e09941a0a8c06ce9362ac7c53180937e2a",
     "installer/kit.py": "ee4afa9b70101797e564d123263a789de928b1386e16ae70f05635f53b8624a1",
     "installer/modules/module-manifest.json": "5a8dbfa6ff375e7f0ef6e051a9f85756c0e6e5e0c70601b766a691649d6f8e1f",
-    "installer/tests/test_additive_parallel.py": "8832cabe384121d6e3e8da1d6dcda286830f43fc601ffb71a863b44325c29491",
+    "installer/tests/test_additive_parallel.py": "d706eeb57d5216a9453733ca310a28d61b19a4d0c59c5c2890566c2a405428c7",
     "installer/tests/test_cursor_adapter.py": "c6fa70c047fd042202c1363d76f84ed17f64efcba81b6ca9ee2235c1f1da3305",
     "installer/tests/test_token_compute_activation.py": "e02fc8c7d754e4b95a1e709163f64ef6f39b667c0dc1e10dd6de95ff09a78dbe",
     "installer/verify-lifecycle.py": "35944f4111d63ac23457e5cfb8b14afd995e53f9824f3edb4e911aa28d0cade0",

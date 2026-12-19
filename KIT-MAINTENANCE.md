@@ -26,3 +26,9 @@ Use a work branch. Configure a GitHub noreply address and a public name in repos
 Keep local configuration, host permissions, runtime credentials and maintainer history private. Do not merge the private source repository into this distribution. Export only a freshly tested allowlist. Compare client bytes and both platform receipts against the approved build. Check the staged changes and all reachable Git objects for sensitive information before publication. Review release attachments separately.
 
 Tests that compare the canonical repositories, restore the maintainer snapshot or require private tooling run in the source workspace. Use the installed doctor and verification commands for client checks.
+
+## Test prerequisites
+
+Run `python -B -m pytest -q -rs installer/tests` from the repository with pytest installed. Missing private snapshot tools, the external retrieval server, the broker snapshot and separate canonical sources produce explicit skips in a client checkout. The scanner tests need Git, POSIX Bash and the repository tools. The portable execution verification runs without the source workspace.
+
+For a maintainer qualification, set `STARLOTUS_REQUIRE_MAINTAINER_TESTS=1` in the test process. Missing maintainer inputs then fail the checks. Setting `STARLOTUS_SOURCE_WORKSPACE` also requires the requested source comparisons. A skip cannot qualify an external integration. Never bundle private sources to satisfy public tests.

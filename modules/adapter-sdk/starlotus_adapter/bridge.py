@@ -8,6 +8,7 @@ from importlib.util import module_from_spec, spec_from_file_location
 from pathlib import Path
 from typing import Any, Protocol
 
+from .packs import GUIDES, PackControls
 from .adapter import AdapterRequest, HarnessAdapter
 from .manifest import HarnessManifest, ManifestError
 from .negotiation import NegotiatedHarness, negotiate_harness
@@ -27,16 +28,25 @@ def _load_router(path: Path):
     return module.route
 
 
-def _reply_hint(name: str, request: AdapterRequest, response: dict[str, Any]) -> str:
+def _turn(name, request, response, guides, communication):
     if (request.operation != "message.submit" or request.payload.get("role") != "user"
             or response.get("kind") != "response" or response.get("payload", {}).get("accepted") is not True):
-        return ""
+        return "", (), ()
+    text = request.payload.get("content")
+    if not isinstance(text, str) or not text.strip():
+        return "", (), ()
     try:
-        if not _ROUTER.is_file() or _ROUTER.is_symlink() or _ROUTER.parent.is_symlink():
-            return ""
-        return _load_router(_ROUTER)(request.payload.get("content"), name)["hint"]
+        controls = PackControls(name)
+    except (OSError, ValueError, RuntimeError):
+        return "", (), ()
+    context = controls.guidance(guides, text)
+    hint = ""
+    try:
+        if communication and _ROUTER.is_file() and not _ROUTER.is_symlink() and not _ROUTER.parent.is_symlink():
+            hint = _load_router(_ROUTER)(text, name, controls=controls)["hint"]
     except (ImportError, OSError, SyntaxError, ValueError):
-        return ""  # Optional style guidance must not block an accepted message.
+        pass  # An unavailable style guide must not block accepted work.
+    return hint, context, tuple(controls.watching)
 
 
 class CorePort(Protocol):
@@ -53,6 +63,8 @@ class BridgeResult:
     provider_accounting: dict[str, Any]
     context_attribution: dict[str, Any] | None
     reply_hint: str = ""
+    pack_context: tuple[str, ...] = ()
+    watching: tuple[str, ...] = ()
 
 
 class UniversalHarnessBridge:
@@ -60,7 +72,8 @@ class UniversalHarnessBridge:
 
     CORE_CAPABILITIES = {"streaming", "tools", "skills", "mcp", "memory", "retrieval"}
 
-    def __init__(self, *, manifest: HarnessManifest, adapter: HarnessAdapter, core: CorePort):
+    def __init__(self, *, manifest: HarnessManifest, adapter: HarnessAdapter, core: CorePort,
+                 guides=GUIDES, communication=True, add_context=None):
         if adapter.manifest.fingerprint != manifest.fingerprint:
             raise ManifestError("MANIFEST_MISMATCH", "adapter and bridge manifests differ")
         self.manifest = manifest
@@ -72,6 +85,11 @@ class UniversalHarnessBridge:
             core_operations=set(core.handlers),
             core_capabilities=self.CORE_CAPABILITIES,
         )
+        self.guides = frozenset(guides)
+        if not self.guides.issubset(GUIDES):
+            raise ValueError("Unknown SDK guide")
+        self.communication = communication
+        self.add_context = add_context
         self._sequence = 0
 
     def dispatch(self, local_event: Any) -> BridgeResult:
@@ -126,11 +144,19 @@ class UniversalHarnessBridge:
         if not isinstance(accounting, dict):
             raise RuntimeError("shared core omitted provider accounting")
         local_response = self.adapter.translate_response(response)
-        hint = _reply_hint(self.manifest.name, translated, response)
+        hint, context, watching = _turn(
+            self.manifest.name, translated, response, self.guides, self.communication
+        )
+        if self.add_context is not None and (context or hint):
+            self.add_context("\n".join((*context, hint)).rstrip())
+        if context and isinstance(local_response, dict):
+            local_response = {**local_response, "pack_context": context}
         if hint and isinstance(local_response, dict):
             local_response = {**local_response, "reply_hint": hint}
         return BridgeResult(
             reply_hint=hint,
+            pack_context=context,
+            watching=watching,
             local_response=local_response,
             envelope=response,
             provider_accounting=dict(accounting),

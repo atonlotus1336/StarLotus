@@ -5,6 +5,7 @@ from pathlib import Path
 import time
 
 import pytest
+from maintainer_inputs import require_input
 from test_review_controller import server, setup_controller
 from starlotus_core.review import budget_exception as be
 from starlotus_core.review.controller import atomic, digest
@@ -196,7 +197,9 @@ def test_runner_rechecks_exact_packets_after_owner_claim(tmp_path, server, monke
 
 def test_bundled_broker_projects_existing_operator_decision(tmp_path, server):
     import asyncio, sys
-    sys.path.insert(0, str(Path(__file__).resolve().parents[2] / 'system-snapshot/hermes-agent-self-evolution'))
+    broker = Path(__file__).resolve().parents[2] / "system-snapshot/hermes-agent-self-evolution"
+    require_input(broker)
+    sys.path.insert(0, str(broker))
     from prime_bridge.capability_broker import CapabilityBroker
     from prime_bridge.capability_policy import CapabilityPolicy
     from prime_bridge.capability_ledger import CapabilityLedger

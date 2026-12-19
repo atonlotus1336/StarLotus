@@ -1,4 +1,4 @@
-"""Preview or assemble explicit, offline StarLotus file packs. Never activates a host."""
+"""Build offline StarLotus packs or control optional integrations."""
 from __future__ import annotations
 
 import argparse
@@ -10,6 +10,7 @@ import sys
 from zipfile import ZipFile, ZipInfo, ZIP_STORED
 
 ROOT = Path(__file__).resolve().parents[1]
+sys.path[:0] = [str(ROOT), str(ROOT / "modules/adapter-sdk")]
 REGISTRY = "docs/parts/parts.json"
 NOTICES = ["LICENSE", "THIRD-PARTY-NOTICES.md", "PRIVATE-DISTRIBUTION.md"]
 
@@ -63,6 +64,59 @@ def select(data, ids):
     return [parts[key] for key in ordered]
 
 
+def control(data, ids, args):
+    from starlotus_adapter.packs import PackControls, save_settings, settings_path
+    catalog_by_id = {p["id"]: p for p in data["parts"]}
+    if args.output or args.list or (args.status and (args.apply or args.yes)):
+        raise ValueError("Use status, mode or export separately")
+    if args.mode and not ids:
+        raise ValueError("Choose a part or profile to change")
+    if args.profile:
+        ids = [p["id"] for p in select(data, data["profiles"][args.profile])] + args.parts
+    keys = list(dict.fromkeys(ids or catalog_by_id))
+    for key in keys:
+        if key not in catalog_by_id:
+            raise ValueError(f"Unknown part: {key}")
+    state = PackControls(args.harness or "all")
+    print("Optional integration settings for", state.host, "at", settings_path())
+    print("Part | mode | source | delivery (connection required)")
+    if args.mode:
+        row = state.settings.setdefault(state.host, {})
+        for key in keys:
+            if args.mode == "reset":
+                row.pop(key, None)
+            else:
+                row[key] = args.mode
+        if not row:
+            del state.settings[state.host]
+    for key in keys:
+        print(key, *state.effective(key), catalog_by_id[key]["delivery"], sep=" | ")
+    if args.mode:
+        if args.apply and args.yes:
+            save_settings(state.settings)
+            print("Saved. Connected hosts read the settings on the next event.")
+        else:
+            print("PREVIEW only. Add --apply --yes to save.")
+    return 0
+
+
+def instructions(chosen):
+    from starlotus_adapter.packs import RULES
+    lines = [
+        "# StarLotus project instructions",
+        "Use these optional rules within host permissions. Preserve all mandatory safeguards.",
+        "Apply auto rules when relevant, on rules on every eligible turn and off rules never.",
+        "For watch, report a matching rule ID without applying the rule.",
+        "Use only connected services and approved data. Never start a service, send messages,",
+        "or change permissions from this file. Examples and templates are guidance only.",
+        "",
+    ]
+    for part in chosen:
+        key = part["id"]
+        lines.append(f"- {key} [auto] — {RULES[key]}")
+    return ("\n".join(lines) + "\n").encode()
+
+
 def assemble(root, data, chosen):
     if data["common"] != NOTICES:
         raise ValueError("Missing distribution notices")
@@ -81,6 +135,10 @@ def assemble(root, data, chosen):
         else:
             intro.extend(["Host requirements — " + p["host"], "Check — " + p["acceptance"], "Detach — " + p["detach"]])
         intro.append("Included files\n\n" + "\n".join("- " + f for f in p["pack_files"]))
+    files["STARLOTUS.md"] = instructions(chosen)
+    intro.insert(2, "Link STARLOTUS.md as project instructions in your host. Each rule starts in auto. "
+                 "Edit its bracketed mode to on, watch or off. This file supplies guidance only. "
+                 "Connect tools separately using the setup steps below.")
     files["START.md"] = ("\n\n".join(intro) + "\n").encode()
     index = {"parts": [p["id"] for p in chosen],
              "sha256": {k: hashlib.sha256(v).hexdigest() for k, v in files.items()}}
@@ -105,12 +163,20 @@ def main(argv=None):
     parser.add_argument("parts", nargs="*")
     parser.add_argument("--list", action="store_true")
     parser.add_argument("--profile")
+    modes = parser.add_mutually_exclusive_group()
+    modes.add_argument("--status", action="store_true", help="Show configured modes and delivery types")
+    modes.add_argument("--mode", choices=("auto", "on", "watch", "off", "reset"))
+    parser.add_argument("--harness", help="Limit settings to one harness ID")
     parser.add_argument("--output", type=Path)
     parser.add_argument("--apply", action="store_true")
     parser.add_argument("--yes", action="store_true")
     args = parser.parse_args(argv)
     try:
         data = catalog()
+        if args.harness and not (args.mode or args.status):
+            raise ValueError("--harness requires --status or --mode")
+        if args.list and (args.mode or args.status):
+            raise ValueError("Use --list separately")
         if args.list:
             for p in data["parts"]:
                 print(p["id"], "|", p["delivery"], "|", p["name"])
@@ -119,6 +185,8 @@ def main(argv=None):
         if args.profile is not None and args.profile not in data["profiles"]:
             raise ValueError("Unknown profile")
         ids = data["profiles"].get(args.profile, []) + args.parts
+        if args.mode or args.status:
+            return control(data, ids, args)
         chosen = select(data, ids)
         files = assemble(ROOT, data, chosen)
         for p in chosen:

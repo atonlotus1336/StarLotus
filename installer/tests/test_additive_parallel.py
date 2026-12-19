@@ -10,6 +10,7 @@ import sys
 from pathlib import Path
 
 import pytest
+from maintainer_inputs import require_input
 
 
 ROOT = Path(__file__).resolve().parents[2]
@@ -64,9 +65,20 @@ def test_module_manifest_registers_optional_inactive_feature():
 
 
 def test_adaptive_v2_is_inactive_and_matches_canonical_source():
+    root = Path(os.environ.get("STARLOTUS_SOURCE_WORKSPACE", ROOT.parent))
+    for name in ("hermes-agent-self-evolution", "governed-executor-runtime"):
+        require_input(root / name, workspace=True)
+    check_adaptive("--source-workspace", str(root))
+
+
+def test_portable_adaptive_v2_is_inactive():
+    check_adaptive()
+
+
+def check_adaptive(*options):
     verifier = MODULE / "verify-adaptive-v2.py"
     result = subprocess.run(
-        [sys.executable, str(verifier), "--source-workspace", os.environ.get("STARLOTUS_SOURCE_WORKSPACE", str(ROOT.parent)), "--json"],
+        [sys.executable, str(verifier), *options, "--json"],
         cwd=ROOT, text=True, capture_output=True, check=False,
     )
     assert result.returncode == 0, result.stdout + result.stderr
@@ -589,6 +601,7 @@ def test_projection_rejects_changed_adapter_authority(tmp_path):
     verifier = importlib.util.module_from_spec(spec)
     spec.loader.exec_module(verifier)
     root = Path(os.environ.get("STARLOTUS_SOURCE_WORKSPACE", ROOT.parent))
+    require_input(root / "hermes-agent-self-evolution", workspace=True)
     package = tmp_path / "projection"
     shutil.copytree(MODULE, package)
     config = package / "config/orca-harness-adapters.json"

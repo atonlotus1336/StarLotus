@@ -8,6 +8,8 @@ StarLotus is a collection of parts for AI assistants. Use a single guide in a ch
 
 **First StarLotus installation?** Choose new program and data directories. StarLotus uses its own package names, settings and connection records. See [the setup guide](GETTING-STARTED.md#installing-alongside-an-earlier-kit) before bringing over an existing project.
 
+**Packs start in Auto when connected.** [Control each pack](docs/PACK-CONTROLS.md) across hosts or for one harness. Choose **Auto**, **On**, **Watch** or **Off**. For a standalone ZIP, attach the included `STARLOTUS.md` as project instructions. Services and enforcement hooks need their own connections.
+
 ## What do you want to improve?
 
 | I want my agent to… | Start here | What you get | Setup |

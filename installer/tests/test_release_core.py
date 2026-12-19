@@ -7,6 +7,7 @@ import sys
 from pathlib import Path
 
 import pytest
+from maintainer_inputs import require_input
 
 ROOT = Path(__file__).resolve().parents[2]
 sys.path.insert(0, str(ROOT))
@@ -252,6 +253,7 @@ def test_release_has_no_active_retired_document_backend():
 
 
 def test_rag_server_has_no_machine_specific_user_fallback():
+    require_input(ROOT / "system" / "rag-orchestrator")
     server = (ROOT / "system" / "rag-orchestrator" / "server.py").read_text(
         encoding="utf-8-sig"
     )

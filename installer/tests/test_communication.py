@@ -27,6 +27,7 @@ def load(path):
 @pytest.mark.parametrize("name", ["hermes", "codex", "claude-code", "moa",
                                   "opencode", "pi", "antigravity", "cursor"])
 def test_reference_adapter(tmp_path, name, monkeypatch):
+    monkeypatch.setenv("STARLOTUS_PACK_SETTINGS", str(tmp_path / "packs.json"))
     folder = MODULES / "adapters" / name
     manifest = HarnessManifest.load(
         folder / "harness-manifest.json",
@@ -54,6 +55,32 @@ def test_reference_adapter(tmp_path, name, monkeypatch):
     assert "reply_hint" not in first.envelope and "reply_hint" not in first.envelope["payload"]
     assert first.provider_accounting["provider_calls"] == 0
     assert msg == before and not state.exists()
+    from installer import parts
+    add = []
+    bridge.add_context = add.append
+    guided = event("message.submit", {"role": "user", "content": "Compare options"}, "demo", "active")
+    result = bridge.dispatch(guided)
+    assert result.pack_context and result.reply_hint in add[-1]
+    assert result.pack_context[0] in add[-1] and "pack_context" not in result.envelope
+    def mode(key, value):
+        assert parts.main([key, "--mode", value, "--harness", name, "--apply", "--yes"]) == 0
+    mode("reasoning-shapes", "watch")
+    mode("adaptive-communication", "off")
+    result = bridge.dispatch(guided)
+    assert not result.pack_context and not result.reply_hint and len(add) == 1
+    assert result.watching == ("reasoning-shapes",)
+    prepare_reply(host, msg, add.append, registry=state)
+    assert len(add) == 1
+    mode("adaptive-communication", "reset")
+    mode("writing-standard", "off")
+    assert not bridge.dispatch(msg).reply_hint
+    assert bridge.dispatch(guided).reply_hint
+    mode("writing-standard", "reset")
+    mode("reasoning-shapes", "on")
+    assert bridge.dispatch(msg).pack_context
+    mode("reasoning-shapes", "off")
+    assert not bridge.dispatch(guided).pack_context
+    bridge.add_context = None
     request = prepare_reply(host, msg, hints.append, registry=state)
     assert len(hints) == 1 and "STRICT" in hints[0]
     assert msg == before and request == host.translate_request(before)

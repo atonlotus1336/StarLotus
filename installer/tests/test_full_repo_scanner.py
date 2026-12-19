@@ -4,11 +4,14 @@ import subprocess
 from pathlib import Path
 
 import pytest
+from maintainer_inputs import require_input
 
 
 @pytest.mark.skipif(os.name == "nt" or not shutil.which("bash"), reason="POSIX bash scanner")
 def test_crlf_denylist_detects_tracked_leak_and_clean_file(tmp_path):
     root = Path(__file__).resolve().parents[2]
+    if not (root / ".git").exists():
+        require_input(root / "tools/scan-full-repo.sh")
     (tmp_path / "tools").mkdir()
     shutil.copy2(root / "tools/scan-full-repo.sh", tmp_path / "tools/scan-full-repo.sh")
     (tmp_path / ".private-denylist").write_bytes(b"synthetic-private\r\n")
@@ -29,6 +32,8 @@ def test_crlf_denylist_detects_tracked_leak_and_clean_file(tmp_path):
 @pytest.mark.parametrize("policy,content", [(b"DEVICE[-_]TEST42\r\n", "device-test42"), (b"DEVICE[-_]TEST42", "Device_Test42"), (b"[\n", "safe"), (b"# empty\n", "safe"), (None, "safe")])
 def test_untracked_variants_and_invalid_policy_fail_closed(tmp_path, policy, content):
     root = Path(__file__).resolve().parents[2]
+    if not (root / ".git").exists():
+        require_input(root / "tools/scan-full-repo.sh")
     (tmp_path / "tools").mkdir()
     shutil.copy2(root / "tools/scan-full-repo.sh", tmp_path / "tools/scan-full-repo.sh")
     if policy is not None: (tmp_path / ".private-denylist").write_bytes(policy)
@@ -42,6 +47,8 @@ def test_untracked_variants_and_invalid_policy_fail_closed(tmp_path, policy, con
 @pytest.mark.skipif(os.name == "nt" or not shutil.which("bash"), reason="POSIX bash scanner")
 def test_staged_gate_reads_crlf_policy_and_index_bytes(tmp_path):
     root = Path(__file__).resolve().parents[2]
+    if not (root / ".git").exists():
+        require_input(root / ".githooks/pre-commit")
     (tmp_path / ".githooks").mkdir()
     shutil.copy2(root / ".githooks/pre-commit", tmp_path / ".githooks/pre-commit")
     (tmp_path / ".private-denylist").write_bytes(b"DEVICE[-_]TEST42\r\n")
@@ -59,6 +66,7 @@ def test_staged_gate_reads_crlf_policy_and_index_bytes(tmp_path):
 def snapshot_exporter():
     import importlib.util
     root = Path(__file__).resolve().parents[2]
+    require_input(root / "tools/sync-private-system-snapshot.py")
     spec = importlib.util.spec_from_file_location("snapshot_exporter", root / "tools/sync-private-system-snapshot.py")
     module = importlib.util.module_from_spec(spec); spec.loader.exec_module(module)
     return module
@@ -67,6 +75,7 @@ def snapshot_exporter():
 def snapshot_restorer():
     import importlib.util
     root = Path(__file__).resolve().parents[2]
+    require_input(root / "tools/restore-private-system-snapshot.py")
     spec = importlib.util.spec_from_file_location("snapshot_restorer", root / "tools/restore-private-system-snapshot.py")
     module = importlib.util.module_from_spec(spec); spec.loader.exec_module(module)
     return module

@@ -2,6 +2,8 @@
 from __future__ import annotations
 
 import argparse
+from functools import lru_cache
+from importlib.util import module_from_spec, spec_from_file_location
 import json
 import os
 from pathlib import Path
@@ -124,7 +126,20 @@ def choose(text, judge=None):
     return "tight"
 
 
-def route(prompt, harness, registry=None, *, role="user", judge=None):
+@lru_cache(maxsize=1)
+def _pack_module():
+    path = Path(__file__).resolve().parents[1] / "adapter-sdk/starlotus_adapter/packs.py"
+    if any(p.is_symlink() for p in (path, path.parent, path.parent.parent)):
+        raise ImportError("Linked pack controls")
+    spec = spec_from_file_location("_starlotus_packs", path)
+    if spec is None or spec.loader is None:
+        raise ImportError("Pack controls unavailable")
+    module = module_from_spec(spec)
+    spec.loader.exec_module(module)
+    return module
+
+
+def route(prompt, harness, registry=None, *, role="user", judge=None, controls=None):
     """Start in Auto without writes. Explicit Off and corrupt preferences stay silent."""
     silent = {"register": None, "hint": ""}
     if role != "user" or not isinstance(prompt, str):
@@ -134,8 +149,12 @@ def route(prompt, harness, registry=None, *, role="user", judge=None):
         return silent
     try:
         name = harness_id(harness)
+        if controls is None:
+            controls = _pack_module().PackControls(name)
+        if not controls.allows("adaptive-communication") or not controls.allows("reply-register"):
+            return silent
         mode = read_state(registry).get(name, DEFAULT_MODE)
-    except (OSError, ValueError, TypeError, RuntimeError):
+    except (OSError, ValueError, TypeError, RuntimeError, ImportError, SyntaxError):
         return silent
     if mode == "off":
         return silent
@@ -164,6 +183,8 @@ def route(prompt, harness, registry=None, *, role="user", judge=None):
             mode = "tight"
         else:
             mode = pick
+    if not controls.allows_style(mode):
+        return silent
     result.update(register=mode, hint=f"[register: {mode}] {HINTS[mode]} {GUARD}")
     return result
 

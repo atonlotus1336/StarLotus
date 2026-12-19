@@ -1,0 +1,141 @@
+"""Local controls for optional host integrations. No plugin discovery or service startup."""
+from __future__ import annotations
+
+import json
+import os
+from pathlib import Path
+import re
+import tempfile
+
+MODES = ("auto", "on", "watch", "off")
+ALIASES = {"hermes-os-reference": "hermes", "pi-coding-agent": "pi",
+           "claude": "claude-code", "deepseek-harness": "dsh"}
+STYLE = {"tight": "caveman", "terse": "caveman", "ultra": "caveman",
+         "procedure": "writing-standard", "document": "writing-standard",
+         "humanize": "humanizer"}
+
+# Only the built-in guides have message triggers. Other packs need their own host event.
+GUIDES = {
+    "constitution": (r"conflict|override|permission|authority|which rule",
+                     "Resolve conflicts by instruction priority. Check claims against evidence."),
+    "methodology": (r"implement|build|plan|fix|migrat|deploy",
+                    "Define success, verify the result and report unresolved gaps."),
+    "master-index": (r"find|locate|where|look up|search",
+                     "Use the project's configured index first when locating a resource."),
+    "icm": (r"stage|pipeline|workflow|phase",
+            "Identify the active stage and load only its required context."),
+    "marm": (r"retriev|sources?|research|evidence",
+             "Choose exact, semantic or relationship lookup and preserve source references."),
+    "retrieval-playbook": (r"research|look up|search|retriev|recall",
+                           "Use the narrowest relevant authorized source and verify the match."),
+    "reasoning-effort": (r"risk|complex|debug|diagnos|uncertain",
+                         "Scale checks to uncertainty, impact and reversibility."),
+    "reasoning-shapes": (r"compar|evaluate|alternatives?|trade.?off",
+                         "Compare options against the same criteria and test the strongest objection."),
+    "guards": (r"delet|overwrit|remove|purge|destructive|reset",
+               "Verify the exact target, authorization and recovery path before destructive changes."),
+}
+
+# A concise fallback for instruction-only hosts. It never claims to run a tool.
+RULES = {
+    "memoryweaver": "Recall relevant decisions from the connected store with their sources.",
+    "memory-digest": "At session start use a short authorized digest if available.",
+    "recipe-miner": "Suggest a draft recipe for repeated successful work. Wait for review.",
+    "practice-loop": "Offer a relevant practice task and let the learner decline.",
+    "writing-standard": "Use numbered actions for procedures and clear technical prose for manuals.",
+    "prime-omp": "Keep proposals separate from host approval and execution.",
+    "worker-transport": "Track existing job IDs on reconnect. Avoid duplicate dispatch.",
+    "messaging": "Check destination and permission before any outbound message.",
+    "n8n": "Treat workflow templates as drafts. Check credentials and triggers before activation.",
+    "topology": "Identify the machine responsible for each service before changing it.",
+    "maintenance": "Require a verified backup and review before maintenance.",
+    "adaptive-communication": "Match tone and detail to the current request and available styles.",
+    "reply-register": "Honor explicit turn style preferences and preserve warnings and exact commands.",
+    "caveman": "Keep routine replies concise. Preserve instructions and important detail.",
+    "humanizer": "When editing prose, preserve facts, attribution, uncertainty and voice.",
+    **{key: rule for key, (_, rule) in GUIDES.items()},
+}
+
+
+def identifier(value):
+    if not isinstance(value, str) or not re.fullmatch(r"[a-z0-9][a-z0-9._-]{0,95}", value):
+        raise ValueError("Invalid pack or harness ID")
+    return value
+
+
+def settings_path():
+    raw = os.getenv("STARLOTUS_PACK_SETTINGS")
+    path = Path(raw) if raw is not None else Path.home() / ".starlotus" / "packs.json"
+    if not path.is_absolute() or path.is_symlink():
+        raise ValueError("Use an absolute, non-linked pack settings file")
+    return path
+
+
+def read_settings():
+    path = settings_path()
+    try:
+        data = json.loads(path.read_text(encoding="utf-8"))
+    except FileNotFoundError:
+        return {}
+    if not isinstance(data, dict) or set(data) != {"version", "modes"} or data["version"] != 1:
+        raise ValueError("Invalid pack settings format")
+    modes = data["modes"]
+    if not isinstance(modes, dict):
+        raise ValueError("Expected pack settings by harness")
+    for host, entries in modes.items():
+        if identifier(host) in ALIASES or not isinstance(entries, dict):
+            raise ValueError("Invalid harness settings")
+        for key, mode in entries.items():
+            identifier(key)
+            if mode not in MODES:
+                raise ValueError("Invalid pack mode")
+    return modes
+
+
+def save_settings(modes):
+    path = settings_path()
+    path.parent.mkdir(parents=True, exist_ok=True)
+    fd, tmp = tempfile.mkstemp(dir=path.parent, prefix=".packs-")
+    try:
+        with os.fdopen(fd, "w", encoding="utf-8") as stream:
+            json.dump({"version": 1, "modes": modes}, stream, indent=2, sort_keys=True)
+            stream.write("\n")
+        os.replace(tmp, path)
+    finally:
+        Path(tmp).unlink(missing_ok=True)
+
+
+class PackControls:
+    """One consistent snapshot per event. Re-read for the next event."""
+
+    def __init__(self, harness):
+        self.host = ALIASES.get(identifier(harness), harness)
+        self.settings = read_settings()
+        self.watching = []
+
+    def effective(self, key):
+        identifier(key)
+        for scope in (self.host, "all"):
+            if key in self.settings.get(scope, {}):
+                return self.settings[scope][key], scope
+        return "auto", "default"
+
+    def allows(self, key, *, relevant=True):
+        mode, _ = self.effective(key)
+        if mode == "watch" and relevant and key not in self.watching:
+            self.watching.append(key)
+        return mode == "on" or (mode == "auto" and relevant)
+
+    def run(self, key, callback, *, relevant=True):
+        """Call only a host-supplied optional action, never a safety or authorization gate."""
+        if self.allows(key, relevant=relevant):
+            return callback()
+        return None
+
+    def allows_style(self, register):
+        return register not in STYLE or self.allows(STYLE[register])
+
+    def guidance(self, selected, prompt):
+        text = prompt[:2048].lower()
+        return tuple(rule for key, (pattern, rule) in GUIDES.items()
+                     if key in selected and self.allows(key, relevant=bool(re.search(pattern, text))))
