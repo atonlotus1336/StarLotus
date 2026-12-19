@@ -1,0 +1,201 @@
+{
+  "algorithm": "sha256",
+  "excluded_runtime_behavior": [
+    "live provider activation",
+    "model calls during installation or verification",
+    "reviewer invocation",
+    "Council teams",
+    "Council voting",
+    "completion authority",
+    "production authorization material"
+  ],
+  "projection": [
+    {
+      "portable_contract": "adaptive_v2.py#validate_policy,decide_admission,validate_work_packet,packets_conflict",
+      "source_path": "src/starlotus_executor/adaptive_parallel.py",
+      "source_repository": "governed-executor-runtime",
+      "source_sha256": "580bb33043125494f59a8e311c02735b0c485dd8e6b472d00e85c28456f2b4ad"
+    },
+    {
+      "portable_contract": "adaptive_v2.py#plan_review_stage",
+      "source_path": "prime_bridge/adaptive_review/review_scheduler.py",
+      "source_repository": "hermes-agent-self-evolution",
+      "source_sha256": "206a526e27453444994af5c88a1ecee3a958150e5d4ad692f3b17c67a7f6e06e"
+    },
+    {
+      "portable_contract": "adaptive_v2.py#assign_careers",
+      "source_path": "prime_bridge/adaptive_review/careers.py",
+      "source_repository": "hermes-agent-self-evolution",
+      "source_sha256": "ba7e3fef071849a12b1894a5ff0e9d0028854bee7835d122e336c5961dd28254"
+    },
+    {
+      "portable_contract": "adaptive-v2.catalog.json",
+      "source_path": "prime_bridge/adaptive_review/catalog.py",
+      "source_repository": "hermes-agent-self-evolution",
+      "source_sha256": "ceac6d493c4ad0d89a9f5e47f5f25370247737b58b020818c60bdc3768474c9a"
+    },
+    {
+      "portable_contract": "adaptive-v2.policy.json",
+      "source_path": "config/adaptive-parallel-policy.json",
+      "source_repository": "hermes-agent-self-evolution",
+      "source_sha256": "8b8fb84138d8e4588e4e264755c827476d4cca1e2b202323e8e09582151fc57c"
+    },
+    {
+      "portable_contract": "adaptive-v2-policy.schema.json",
+      "source_path": "schemas/adaptive-parallel-policy.schema.json",
+      "source_repository": "hermes-agent-self-evolution",
+      "source_sha256": "82c32a05f3db1f73af1bd0b7152b0c4804ffd6738b80395eb7c947aeaa97001c"
+    },
+    {
+      "portable_contract": "adaptive-v2.catalog.json",
+      "source_path": "config/adaptive-reviewer-catalog.json",
+      "source_repository": "hermes-agent-self-evolution",
+      "source_sha256": "9b20fb8b3a746277ec505aa8f599d37188ab8e7ac367ec7bce085ac3668ac4f2"
+    },
+    {
+      "portable_contract": "adaptive_switch.py#resolve_targets,transition,global_state,PortableSwitch",
+      "source_path": "prime_bridge/adaptive_switch.py",
+      "source_repository": "hermes-agent-self-evolution",
+      "source_sha256": "17a1894f04a071b0fc20f5e4b31748d187054510a8b1baa2042902b145e1a221"
+    },
+    {
+      "portable_contract": "adaptive_switch.py#adapter-protocol",
+      "source_path": "prime_bridge/adaptive_runtime_refresh.py",
+      "source_repository": "hermes-agent-self-evolution",
+      "source_sha256": "71f49da87923a995ad63619991f5d568b1f6b0256892b2f528d0acb53eacdd8a"
+    },
+    {
+      "portable_contract": "recipient readiness and qualification checks",
+      "source_path": "prime_bridge/orca_readiness.py",
+      "source_repository": "hermes-agent-self-evolution",
+      "source_sha256": "098f3969d7a88c38ab9d1a421a0710dafc76e44edd6deded82bcc869d95de400"
+    },
+    {
+      "portable_contract": "orchestration_switch.py#PortableOrchestrationSwitch,mode_for,orca_observer_switch.py#PortableOrcaObserverSwitch,enabled_harnesses",
+      "source_path": "prime_bridge/orchestration_switch.py",
+      "source_repository": "hermes-agent-self-evolution",
+      "source_sha256": "3ea28515d6a83824fe3dec802d032fad2803e81ca4fed5c512d3ca7ebdc97b18"
+    },
+    {
+      "portable_contract": "prime_bridge/harness_registry.py#UNIVERSAL_HARNESS_REGISTRY",
+      "source_path": "prime_bridge/harness_registry.py",
+      "source_repository": "hermes-agent-self-evolution",
+      "source_sha256": "3e7d1f2361bc4e51d98588c1fe26e8816bef81f001ce7f17180743f575180477"
+    },
+    {
+      "portable_contract": "prime_bridge/orca_execution.py#OrcaExecutionProvider,OrcaExecutionService",
+      "source_path": "prime_bridge/orca_execution.py",
+      "source_repository": "hermes-agent-self-evolution",
+      "source_sha256": "97d7f05f6edd97e3d72d47bd9c814075aa221ebff12c58913a5aca9ad3cb0b88"
+    },
+    {
+      "portable_contract": "prime_bridge/orca_operator.py#governed executable discovery",
+      "source_path": "prime_bridge/orca_operator.py",
+      "source_repository": "hermes-agent-self-evolution",
+      "source_sha256": "31c24b99daa1f558320dfb49b85a50569278b80bcda1ddf9e05e487b21163eeb"
+    },
+    {
+      "portable_contract": "prime_bridge/git_interop.py#git_argv",
+      "source_path": "prime_bridge/git_interop.py",
+      "source_repository": "hermes-agent-self-evolution",
+      "source_sha256": "84c31ebf969bfc361b3d6bee85bf1cd247e021a24fd6eff273ee99f1b9a5744f"
+    },
+    {
+      "portable_contract": "config/orca-harness-adapters.json",
+      "source_path": "config/orca-harness-adapters.json",
+      "source_repository": "hermes-agent-self-evolution",
+      "source_sha256": "48755c71443fc5d8c689a0721a228e07b3390edab5241864958640593a747eea"
+    },
+    {
+      "portable_contract": "prime_bridge/parallel_provider.py#ParallelWorkerProvider,ParallelProviderCatalog",
+      "source_path": "prime_bridge/parallel_provider.py",
+      "source_repository": "hermes-agent-self-evolution",
+      "source_sha256": "2f5f69f01644f6c99e5feb7bdff763ac36abf83849e33edc41420ef9d11012c9"
+    },
+    {
+      "portable_contract": "prime_bridge/orca_control.py#OrcaControl",
+      "source_path": "prime_bridge/orca_control.py",
+      "source_repository": "hermes-agent-self-evolution",
+      "source_sha256": "d006914915bb25e9293f89aed86c15918ef3fa6d99e0cd5ce6e48efd84868d1c"
+    },
+    {
+      "portable_contract": "prime_bridge/parallel_provider_manager.py#ParallelProviderManager",
+      "source_path": "prime_bridge/parallel_provider_manager.py",
+      "source_repository": "hermes-agent-self-evolution",
+      "source_sha256": "f16944ccd58ff59498a4fd5171ff054339599248ce11fae2e7dd0853b86eeaa8"
+    },
+    {
+      "portable_contract": "config/parallel-worker-providers.json",
+      "source_path": "config/parallel-worker-providers.json",
+      "source_repository": "hermes-agent-self-evolution",
+      "source_sha256": "1a8bfa772f766bce182fe04212ece39b4d18ca596234d8cda583468544eceebc"
+    },
+    {
+      "portable_contract": "config/orca-provider.manifest.json",
+      "source_path": "config/orca-provider.manifest.json",
+      "source_repository": "hermes-agent-self-evolution",
+      "source_sha256": "831c452bdb0172b567c5b10031049713e26cefc6c3c4aa6ce0c25c69a514414e"
+    },
+    {
+      "portable_contract": "scripts/manage-parallel-provider.py",
+      "source_path": "scripts/manage-parallel-provider.py",
+      "source_repository": "hermes-agent-self-evolution",
+      "source_sha256": "ff03e94832d8709d8ee0df34a8acea41f39c888c9c9f18cf268d233579840b27"
+    },
+    {
+      "portable_contract": "recipient Prime adaptive-provider and automatic-batch integration seam",
+      "source_path": "prime_bridge/mcp_server.py",
+      "source_repository": "hermes-agent-self-evolution",
+      "source_sha256": "6cea66678dc06c0b0e4b339b167e4001cc5556abd04820a02e1d160325b2827b"
+    },
+    {
+      "portable_contract": "recipient dynamic provider guard seam",
+      "source_path": "prime_bridge/capability_broker.py",
+      "source_repository": "hermes-agent-self-evolution",
+      "source_sha256": "75b0bc7352992259909d7c0b478d74f61ba9599c208d7ade5176699fed7b6a2f"
+    },
+    {
+      "portable_contract": "prime_bridge/adaptive_execution_provider.py#select_execution_provider",
+      "source_path": "prime_bridge/adaptive_execution_provider.py",
+      "source_repository": "hermes-agent-self-evolution",
+      "source_sha256": "1901973a9fa8d9b172c35eaaf8ad5a6732c7aa861fc5c6d16de175ba221a9200"
+    },
+    {
+      "portable_contract": "prime_bridge/orca_adaptive_batch.py#execute_orca_adaptive_batch",
+      "source_path": "prime_bridge/orca_adaptive_batch.py",
+      "source_repository": "hermes-agent-self-evolution",
+      "source_sha256": "4caf1a1c38215358dcdbd248eb44254cd7e46cdb92a9155a9c6cce659f5d3d8d"
+    },
+    {
+      "portable_contract": "recipient CapabilityLedger.preauthorize_qualified seam",
+      "source_path": "prime_bridge/capability_ledger.py",
+      "source_repository": "hermes-agent-self-evolution",
+      "source_sha256": "aa5335bca9cd2b383125229e88867e8b7e119321018b165051733e105cbe63c4"
+    },
+    {
+      "portable_contract": "scripts/qualify-orca-coding.py",
+      "source_path": "scripts/qualify-orca-coding.py",
+      "source_repository": "hermes-agent-self-evolution",
+      "source_sha256": "d50217ec998a16adf98437ffaa6017275e185fc9bc7900b61dd8e34f74966e2b"
+    },
+    {
+      "portable_contract": "scripts/orca-control.py#status,on,off,doctor",
+      "source_path": "scripts/orca-control.py",
+      "source_repository": "hermes-agent-self-evolution",
+      "source_sha256": "92409f2b066fe0dda9119b30ae417c3f8ab263b584c3ae1632faca0798a8f4ee"
+    },
+    {
+      "portable_contract": "docs/ORCA-EXECUTION-PROVIDER.md",
+      "source_path": "docs/ORCA-EXECUTION-PROVIDER.md",
+      "source_repository": "hermes-agent-self-evolution",
+      "source_sha256": "3dfde1622be539fd0b49d86f84446eca7a4f2e16d25f0b56ff19fce18cc93567"
+    },
+    {
+      "portable_contract": "recipient execution_capacity context manager",
+      "source_path": "prime_bridge/orchestration_capacity.py",
+      "source_repository": "hermes-agent-self-evolution",
+      "source_sha256": "a08d610d53106d4aee8c8c79d9a7d54beb72db2c8ce561d1d1b766cda8f95fa4"
+    }
+  ],
+  "schema": "starlotus.adaptive-v2-source-projection.v1"
+}

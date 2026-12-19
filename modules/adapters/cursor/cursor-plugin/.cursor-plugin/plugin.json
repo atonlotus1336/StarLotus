@@ -1,0 +1,20 @@
+{
+  "name": "starlotus-orchestration",
+  "version": "2.0.0-dev",
+  "description": "Connect Cursor to the portable StarLotus orchestration core and MemoryWeaver without embedding policy or credentials.",
+  "author": {"name": "StarLotus"},
+  "license": "MIT",
+  "keywords": ["orchestration", "memory", "mcp", "safety"],
+  "hooks": "hooks/hooks.json",
+  "mcpServers": "mcp.json",
+  "variables": {
+    "type": "object",
+    "properties": {
+      "STARLOTUS_PYTHON": {"type": "string", "title": "Python executable"},
+      "STARLOTUS_KIT_ROOT": {"type": "string", "title": "Installed SDK root"},
+      "STARLOTUS_DATA_ROOT": {"type": "string", "title": "Recipient data root"},
+      "STARLOTUS_TOKEN_COMPUTE_ACTIVATION": {"type": "string", "title": "Token-compute activation registry"}
+    },
+    "required": ["STARLOTUS_PYTHON", "STARLOTUS_KIT_ROOT", "STARLOTUS_DATA_ROOT", "STARLOTUS_TOKEN_COMPUTE_ACTIVATION"]
+  }
+}

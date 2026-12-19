@@ -1,0 +1,11 @@
+{
+  "schema": "starlotus.adapter-module-source-hashes.v1",
+  "algorithm": "sha256",
+  "files": {
+    "modules/adapters/opencode/README.md": "ff9fd85314a8544f0ec09d49f8126f8d6613505e7d2fdfc54800842ea2637dc0",
+    "modules/adapters/opencode/conformance_driver.py": "d230b52603abdcc4b1cefb52b662dd9810b4f5610b8b604cfb5457ad3a0e92fb",
+    "modules/adapters/opencode/harness-manifest.json": "f2b274ab554082029e818aff849f4441e416981d733192eb356c1ef4147945bb",
+    "modules/adapters/opencode/opencode_adapter.py": "a227b426f43c27fc53f987ecd527622f6c417ae50ad265524f8410fa3f9897f6",
+    "modules/adapters/opencode/source-map.json": "2f5c9f0603a0184ff550c39e494c6ac568a9694452164c6c98d0409db4049676"
+  }
+}

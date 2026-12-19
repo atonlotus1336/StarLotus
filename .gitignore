@@ -1,0 +1,46 @@
+# Shareable orchestration layer — never track data, secrets, caches, or generated indices.
+
+# source-machine-only tooling + secrets (carry real identity tokens → never shared)
+config.env
+*.env
+.private-denylist
+sync-shareable.sh
+.m10-quarantine/
+.shareable-preview/
+.sanitize-rules.local.json
+approved-public-tokens.txt
+topology-local.json
+prime-omp-local.json
+.telegram-offset
+maintenance-evidence/
+
+# data / stores (the system installs with an EMPTY store; data never travels)
+*.db
+*.sqlite3
+*.done
+*.error
+*.lance
+/store/
+/installer-staging/
+/release/
+config.local.yaml
+managed-files.json
+
+# generated-on-target (regenerate with build-skills-manifest.py against local skills)
+system/SKILLS.json
+docs/MASTER-INDEX.md
+docs/AGENT-INDEX.md
+
+# python / OS caches
+__pycache__/
+*.pyc
+.DS_Store
+Thumbs.db
+
+# offline bundles produced by make-bundle.sh (rebuild on demand, don't track)
+/orchestration-layer-bundle.*
+generated/
+
+# Recipient goal state and evidence
+.goalposts/
+.planning/review-evidence/

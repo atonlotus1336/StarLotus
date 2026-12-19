@@ -1,0 +1,16 @@
+* text=auto eol=lf
+*.py text eol=lf
+*.sh text eol=lf
+.githooks/* text eol=lf
+*.json text eol=lf
+*.yaml text eol=lf
+*.yml text eol=lf
+*.md text eol=lf
+*.ps1 text eol=crlf
+*.bat text eol=crlf
+*.cmd text eol=crlf
+*.png binary
+*.zip binary
+# Match the exact bytes recorded in the maintainer snapshot manifest.
+system-snapshot/hermes-agent-self-evolution/config/adaptive-reviewer-catalog.json text eol=crlf
+system-snapshot/hermes-agent-self-evolution/docs/HERDR-EVALUATOR-PROVIDER.md text eol=crlf

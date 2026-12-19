@@ -1,0 +1,18 @@
+{
+  "schema": "starlotus.adapter-module-source-hashes.v1",
+  "algorithm": "sha256",
+  "files": {
+    "modules/adapters/cursor/README.md": "506e2dcb8cea118894ebc7838ae01dbe0333f74062765f54ef04e7191d16709f",
+    "modules/adapters/cursor/conformance_driver.py": "4bc1495d6d545b078101c50452ae302fc9cf948ff2c8e9a4c5fd004532833380",
+    "modules/adapters/cursor/cursor-plugin/.cursor-plugin/plugin.json": "f2ebc3ed18b75f0c3bba5f34c6a6be763b4afb6382b7757226758120cfaea80b",
+    "modules/adapters/cursor/cursor-plugin/hooks/hooks.json": "10835e718c69324387fb35dff763c185393784fa24ffa82c13bc427b43eec8da",
+    "modules/adapters/cursor/cursor-plugin/mcp.json": "e571cd56a3bf3bed36157869264f7f537c2c0c189470e6f8317ee39f766d3ca4",
+    "modules/adapters/cursor/cursor-plugin/scripts/_bridge.py": "aa438795a4bab69fb21340f9da371925d081dd6f0708ed9430017a07f48f96d1",
+    "modules/adapters/cursor/cursor-plugin/scripts/before_shell.py": "43c671db64daa5843c3905b235d8521198c638234f35208784bced4547cb2373",
+    "modules/adapters/cursor/cursor-plugin/scripts/before_submit_prompt.py": "2e961dda7e076b0ec3fe2aafe3465eded1300c5d7d526389b120a89cd3a8d97a",
+    "modules/adapters/cursor/cursor-plugin/scripts/session_start.py": "b5e51fe2a1394d95c259f0a279f14c610712c13103827b554ebd0f756aed7971",
+    "modules/adapters/cursor/cursor_adapter.py": "c9cebb42d40a4513c8c049a30f169003d8a081afba0f037a1a5d216a27030973",
+    "modules/adapters/cursor/harness-manifest.json": "3bf217861a1661c0c02b2af7035052a9046fca099a5532fa8bfd7a043e63e041",
+    "modules/adapters/cursor/source-map.json": "5b220b7ecbb64b7487bdb71d073decbfa54925cf7232d46d27cae62e834b813e"
+  }
+}

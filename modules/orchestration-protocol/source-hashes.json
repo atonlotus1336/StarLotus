@@ -1,0 +1,12 @@
+{
+  "schema": "starlotus.protocol-source-hashes.v1",
+  "algorithm": "sha256",
+  "files": {
+    "installer/modules/module-manifest.json": "5a8dbfa6ff375e7f0ef6e051a9f85756c0e6e5e0c70601b766a691649d6f8e1f",
+    "modules/orchestration-protocol/SPEC.md": "771b239d35c308be7578e01aa634af799f59c43fe14be510fb7fb6cb41cfd551",
+    "modules/orchestration-protocol/envelope.schema.json": "38cc530ffb39f0ae7664a6c2366a414b8b34a1d951fdb6197327025859a6b27d",
+    "modules/orchestration-protocol/fixtures.json": "491abd1f6a82578cfdc305ba654ee03ef09d728f074babf112d19e1143c32a1a",
+    "modules/orchestration-protocol/operation-catalog.json": "e11b58a2193b3b964859edeaf6c2a032973e410c6c11d75807b1d80874b7689c",
+    "modules/orchestration-protocol/verify-protocol.py": "4f084dfa67624160536e82794e750796e84941c4af5435a93cb940c8e0ae3bf7"
+  }
+}

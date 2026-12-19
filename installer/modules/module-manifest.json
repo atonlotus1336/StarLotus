@@ -1,0 +1,213 @@
+{
+  "version": "modules-v20-transactional-adaptive-switches",
+  "default_path": [
+    "orchestration-protocol",
+    "orchestration-core",
+    "adapter-sdk",
+    "conformance-kit",
+    "token-compute-optimization",
+    "memory",
+    "harness",
+    "topology"
+  ],
+  "modules": [
+    {
+      "id": "orchestration-protocol",
+      "stage": 0,
+      "required": true,
+      "source": "modules/orchestration-protocol",
+      "description": "Install the versioned shared-core protocol, operation catalog, and provider-free verifier used by every harness adapter."
+    },
+    {
+      "id": "orchestration-core",
+      "stage": 1,
+      "required": true,
+      "source": "modules/orchestration-core",
+      "description": "Install the shared processor, finite goalpost evaluator, independent execution/review routing, provider policy, accounting, activation, rollback, and protocol operations."
+    },
+    {
+      "id": "token-compute-optimization",
+      "stage": 3,
+      "required": true,
+      "source": "modules/token-compute-optimization",
+      "description": "Install provider-free task budgets, evidence-gated full-depth fallback, context reuse, bounded rendering, usage accounting, shadow stopping, and rollback-backed per-harness activation."
+    },
+    {
+      "id": "adapter-sdk",
+      "stage": 2,
+      "required": true,
+      "source": "modules/adapter-sdk",
+      "description": "Install the closed harness manifest, translation-only adapter interface, universal bridge, and reference templates."
+    },
+    {
+      "id": "conformance-kit",
+      "stage": 3,
+      "required": true,
+      "source": "modules/conformance-kit",
+      "description": "Install the provider-free conformance runner, deterministic operation suite, and representative fake harness."
+    },
+    {
+      "id": "adaptive-communication",
+      "stage": 4,
+      "required": false,
+      "source": "modules/adaptive-communication",
+      "description": "Optional reply routing and editing guides. Auto starts on the first accepted user message in the SDK. Hosts must use the returned hint."
+    },
+    {
+      "id": "additive-parallel-observation",
+      "stage": 4,
+      "required": false,
+      "source": "modules/additive-parallel",
+      "description": "OPTIONAL provider-free additive module: immutable v1 max-two read-only semantics plus inactive adaptive v2 execution, transactional global and harness-scoped switches, staged reviewer concurrency, and catalog-bound career facts."
+    },
+    {
+      "id": "adapter-hermes",
+      "stage": 4,
+      "required": false,
+      "source": "modules/adapters/hermes",
+      "description": "OPTIONAL canonical Hermes OS translation adapter and source-only profile contract; installation does not alter live profiles."
+    },
+    {
+      "id": "adapter-opencode",
+      "stage": 4,
+      "required": false,
+      "source": "modules/adapters/opencode",
+      "description": "OPTIONAL OpenCode plugin-event adapter; shared-core routing and optimization remain centralized."
+    },
+    {
+      "id": "adapter-pi",
+      "stage": 4,
+      "required": false,
+      "source": "modules/adapters/pi",
+      "description": "OPTIONAL Pi extension-event adapter; shared-core routing and optimization remain centralized."
+    },
+    {
+      "id": "adapter-antigravity",
+      "stage": 4,
+      "required": false,
+      "source": "modules/adapters/antigravity",
+      "description": "OPTIONAL Antigravity CLI-event adapter; shared-core policy remains centralized and installation does not activate a live runtime."
+    },
+    {
+      "id": "adapter-codex",
+      "stage": 4,
+      "required": false,
+      "source": "modules/adapters/codex",
+      "description": "OPTIONAL Codex notification adapter; native events remain transport signals and shared-core policy stays centralized."
+    },
+    {
+      "id": "adapter-claude-code",
+      "stage": 4,
+      "required": false,
+      "source": "modules/adapters/claude-code",
+      "description": "OPTIONAL Claude Code hook adapter; installation does not edit recipient settings or activate hooks."
+    },
+    {
+      "id": "adapter-moa",
+      "stage": 4,
+      "required": false,
+      "source": "modules/adapters/moa",
+      "description": "OPTIONAL MOA phase-event adapter; the Hermes MOA loop and provider/model policy are not copied."
+    },
+    {
+      "id": "adapter-cursor",
+      "stage": 4,
+      "required": false,
+      "source": "modules/adapters/cursor",
+      "description": "OPTIONAL Cursor hook adapter and reviewable plugin template; installation does not edit Cursor settings or activate the plugin."
+    },
+    {
+      "id": "memory",
+      "stage": 5,
+      "required": true,
+      "source": "installer/modules/memory/bootstrap.py",
+      "description": "Install empty MemoryWeaver runtime and MCP memory bridge."
+    },
+    {
+      "id": "rag",
+      "stage": 6,
+      "required": false,
+      "source": "system/rag-orchestrator",
+      "description": "Install RAG front-door MCP using recipient-owned corpus paths."
+    },
+    {
+      "id": "harness",
+      "stage": 7,
+      "required": true,
+      "source": "installer/modules/harness/bindings.local.template.yaml",
+      "description": "Create local capability bindings; concrete providers and endpoints stay local."
+    },
+    {
+      "id": "hermes-snapshot",
+      "stage": 8,
+      "required": false,
+      "source": "installer/modules/hermes-snapshot",
+      "description": "Versioned snapshot of profile template, routing policy, and parity plugin metadata."
+    },
+    {
+      "id": "private-system-snapshot",
+      "stage": 9,
+      "required": false,
+      "source": "system-snapshot",
+      "description": "Credential-free snapshot of the actual Prime/OMP, Hermes Telegram, auto-learning, maintenance, autoexperiment, backup, and restore implementation."
+    },
+    {
+      "id": "topology",
+      "stage": 10,
+      "required": true,
+      "source": "modules/topology",
+      "description": "Render the solo-PC default role; VPS and second-PC roles remain disabled optional expansions."
+    },
+    {
+      "id": "clone-eval",
+      "stage": 11,
+      "required": false,
+      "source": "installer/clone-eval",
+      "description": "Public eval subset proving clone parity for code-fix and agentic-file-op only."
+    },
+    {
+      "id": "image-video",
+      "stage": 12,
+      "required": false,
+      "gpu_required": true,
+      "source": "installer/modules/image-video",
+      "description": "OPTIONAL GPU-gated ComfyUI image/video tier (M14). Installs only when preflight finds an NVIDIA GPU; skips-with-note otherwise. Ships reference workflows only - never private models/workflows."
+    },
+    {
+      "id": "prime-omp",
+      "stage": 13,
+      "required": false,
+      "source": "modules/prime-omp",
+      "description": "OPTIONAL Hermes-governed Prime Agent and oh-my-pi coding-worker contract. Workers use disposable worktrees and return patches for Hermes to verify and apply."
+    },
+    {
+      "id": "verified-maintenance",
+      "stage": 14,
+      "required": false,
+      "source": "modules/verified-maintenance",
+      "description": "OPTIONAL daily, weekly, and monthly backup-gated maintenance policy. Analysis is sandbox-only and production changes require human confirmation."
+    },
+    {
+      "id": "telegram",
+      "stage": 15,
+      "required": false,
+      "source": "modules/messaging/TELEGRAM.md",
+      "description": "OPTIONAL deny-by-default Telegram connection to the authenticated Hermes gateway."
+    },
+    {
+      "id": "domain",
+      "title": "Domain module (mission portfolio)",
+      "capability_slot": "missions",
+      "opt_in": true,
+      "contains": [
+        "MISSION.md (portable: statement, horizons, metric DEFINITIONS, backlog)",
+        "domain eval pack",
+        "domain routing/council rows",
+        "M15 seed pack"
+      ],
+      "care_exclusion": "community-mission ships structure/templates ONLY - never the consent register or any community-linked row (I2 enforced)",
+      "clone_parity": "mission-restore is added to the M11 clone-parity eval",
+      "note": "Plan 01 Task 8.3a. Exported only when the user toggles the 'missions' slot per build."
+    }
+  ]
+}

@@ -1,0 +1,24 @@
+# Compatibility by host capability
+
+Start from the interface your application exposes. A client can adopt part of the kit even when no named adapter exists.
+
+| Host capability | Useful parts | Proof to look for |
+|---|---|---|
+| Reads instructions | Constitution, Master Index, ICM, reasoning guides | The sample produces the expected decision. |
+| Runs local Python | MemoryWeaver, Recipe Miner, Practice Loop | A disposable store or draft works offline. |
+| Can block an action before execution | Command Guards | A simulated denied action never reaches the executor. |
+| Emits a session-start event | Memory Digest | A test entry appears once and a missing digest is harmless. |
+| Calls MCP tools | MemoryWeaver with its MCP extra | A scoped query returns the sample record. |
+| Connects to a workflow or API | n8n templates, Messaging Bridge | A local test succeeds with external delivery disabled. |
+| Implements the shared protocol | Adapter SDK, orchestration core, token controls | Provider-free conformance passes before live integration. |
+| Owns workers and review permissions | Prime + OMP, Orca, Herdr | Host-specific execution and review each pass independent checks. |
+
+[Reference adapters](modules/adapters/README.md) exist for Hermes, Codex, Claude Code, Cursor, Pi, OpenCode, MOA and Antigravity. A generic connection describes a client. It does not prove any native hook works. Start a new integration with the [SDK](modules/adapter-sdk/README.md) and [conformance kit](modules/conformance-kit/README.md).
+
+## Removal
+
+Unlink selected documents and unregister only the hooks or services you enabled. Keep user data outside the package. Check for other consumers before retiring a shared dependency. For a managed installation, use [upgrade and removal](docs/UPDATE-AND-REMOVE.md).
+
+## Adaptive Communication
+
+The [communication profile](modules/adaptive-communication/README.md) defaults to Auto. All eight kit SDK adapters return a reply hint on the first accepted user message. The host must use the hint for that reply. DSH and other clients can use standard input with a per-turn context slot. The kit does not register native hooks or enable a network judge. Saved choices including Off take priority.

@@ -1,0 +1,40 @@
+{
+  "version": 1,
+  "default_groups": ["core", "memory", "docs", "installer"],
+  "groups": {
+    "core": [
+      ".gitattributes", ".gitignore", "LICENSE", "PRIVATE-DISTRIBUTION.md",
+      "THIRD-PARTY-NOTICES.md", "README.md", "CHANGELOG.md",
+      "AGENTS.md", "CLAUDE.md", "REMOTE-ACCESS.md", "modules/**", "hooks/**",
+      "GETTING-STARTED.md", "ATTRIBUTION.md", "COMPATIBILITY.md",
+      "assets/harness-fusion-hierarchy.png",
+      "tools/init-maintainer-policy.py", "tools/verify-prime-omp-client-path.py",
+      "tools/verify-v2-provenance.py", "tools/verify-v1-compatibility.py"
+    ],
+    "memory": ["system/memoryweaver/**", "system/memoryweaver-mcp/**", "system/tests/**", "system/README.md", "system/pyproject.toml"],
+    "docs": ["docs/**", "n8n-integration/**", "practice-loop/**"],
+    "installer": [
+      "installer/contracts/**", "installer/coverage/**", "installer/lib/**",
+      "installer/modules/**", "installer/preflight/**", "installer/templates/**",
+      "installer/tests/**", "installer/clone-eval/install-guidance-*.txt",
+      "installer/clone-eval/install-guidance-reference.json",
+      "installer/clone-eval/validate-install-guidance.py",
+      "installer/README.md", "installer/kit.py", "installer/parts.py", "installer/verify-lifecycle.py",
+      "installer/lifecycle-qualification.json", "installer/lifecycle-qualification-phase80.json",
+      "installer/lifecycle-qualification-phase80-r2.json", "installer/lifecycle-qualification-phase81.json",
+      "installer/cursor-extension-qualification.json",
+      "installer/token-compute-activation-qualification.json",
+      "installer/gate.ps1", "installer/gate.sh",
+      "installer/configure.ps1", "installer/configure.sh", "installer/doctor.ps1",
+      "installer/doctor.sh", "install.ps1", "install.sh", "make-bundle.ps1", "make-bundle.sh"
+    ]
+  },
+  "forbidden_roots": [
+    ".git", "Projects", "system-snapshot", "release", "installer-staging",
+    ".reasoning-runs", ".m10-quarantine"
+  ],
+  "forbidden_names": [
+    ".env", ".private-denylist", "approved-public-tokens.txt",
+    ".sanitize-rules.local.json", "config.local.yaml", "managed-files.json"
+  ]
+}

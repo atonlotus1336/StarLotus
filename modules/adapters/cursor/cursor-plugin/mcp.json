@@ -1,0 +1,13 @@
+{
+  "mcpServers": {
+    "memoryweaver": {
+      "command": "${STARLOTUS_PYTHON}",
+      "args": ["${STARLOTUS_KIT_ROOT}/system/memoryweaver-mcp/server.py"],
+      "env": {
+        "MEMORYWEAVER_SOURCE_DIR": "${STARLOTUS_KIT_ROOT}/system",
+        "MEMORYWEAVER_DATA_DIR": "${STARLOTUS_DATA_ROOT}",
+        "MEMORYWEAVER_FTS_DB_PATH": "${STARLOTUS_DATA_ROOT}/fts.db"
+      }
+    }
+  }
+}
