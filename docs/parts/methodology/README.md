@@ -4,35 +4,35 @@
 
 [Understand](#understand) · [Install](#install) · [Configure](#configure)
 
-## Understand
+<a name="understand"></a>
 
-Set a repeatable process for planning, checking work and reporting gaps.
+## What counts as proof that a bug is fixed?
 
-Use this charter when someone else must be able to pick up a task. It turns a broad intention into a bounded change with an observable finish. The Constitution settles authority. This guide tells the person doing the work how to describe the plan and account for the outcome.
+A customer called Zoë opens a spreadsheet and sees “ZoÃ«”. You ask your agent to fix the export. It replies, “I updated the exporter.” You still don't know what Zoë will see.
 
-## Try it on a small example
+The **Methodology Charter** gives you a way to agree on the work before the first edit. For this bug, a useful agreement fits in a few lines.
 
-**Before** — “Fix export” ends with a report that says the patch looks good. Nobody knows which file format the author checked.
+1. Reproduce the problem with one fictional row containing `Zoë`.
+2. Save the row as CSV, read the saved file back and compare the name character by character.
+3. Open the file in the same spreadsheet application the customer uses.
 
-**Try this** — Ask for a plan to preserve accented names in a CSV export. Give the agent one sample row and tell it that the spreadsheet app is unavailable.
+If the agent can only do the first two, its report should say “The saved file reads back as Zoë. I could not check the spreadsheet application.” That last sentence tells the next person exactly what remains.
 
-**Expected result** — A useful plan names the sample, the character encoding and a round-trip comparison. Its report distinguishes a successful text comparison from the spreadsheet check that remains open.
-
-**Watch for this** — Ask what would disprove success. If the answer is only “the command returned zero”, add a check of the exported name itself.
+Use the Charter to plan the checks. Use Goalposts when those checks must survive retries or a change of agent.
 
 ## Install
 
-For project guidance, preview this part from the [kit folder](../../UNIVERSAL-INSTALL.md). Replace the sample path with your project folder.
+Link the charter beside your task instructions. For the first task, agree on the smallest output, one acceptance check and the reason to stop.
+
+### Add to your project
+
+Preview from the [kit folder](../../UNIVERSAL-INSTALL.md) with your project path. Append `--apply --yes` after reviewing the changes.
 
 [PowerShell or bash]
 
     python -B installer/integrate.py --project "../my-project" --part methodology
 
-Review the preview and add `--apply --yes` to apply it. This adds project instructions and stages the files. Follow the steps below for the actual component. You can also download just the files using the ZIP instructions below.
-
-### How to use it
-
-Link the charter beside your task instructions. For the first task, agree on the smallest output, one acceptance check and the reason to stop.
+### Get the files separately
 
 From the [extracted kit folder](../../../GETTING-STARTED.md), preview the selection in PowerShell with `python -B installer/parts.py methodology`. On Linux or macOS, use `python3`. To create the ZIP, append `--output ../methodology.zip --apply --yes`. Extract it and open `starlotus-parts/START.md`.
 
@@ -42,7 +42,7 @@ From the [extracted kit folder](../../../GETTING-STARTED.md), preview the select
 
 Choose a deliverable and a check that proves it works. State who accepts the result and which failures should stop the task.
 
-To preview a change to this project's guidance, run the following from the kit folder. Replace the path and add `--apply --yes` to save. [Compare modes and runtime settings](../../PACK-CONTROLS.md).
+Optional project setting — `watch` asks the assistant to report a match without applying the rule. Preview below, then append `--apply --yes` to save. [Compare modes and runtime settings](../../PACK-CONTROLS.md).
 
 [PowerShell or bash]
 

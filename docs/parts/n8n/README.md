@@ -4,35 +4,41 @@
 
 [Understand](#understand) · [Install](#install) · [Configure](#configure)
 
-## Understand
+<a name="understand"></a>
 
-Attach workflow automation to a selected agent or service.
+## How does an idea become a blog draft at 8 a.m.?
 
-Use n8n when a schedule or event should move data between services. A trigger starts a workflow. Each step receives fields from the previous one. The kit gives you integration templates and checks. You supply the running workflow service and choose what can be delivered.
+At 8 a.m. you want a blog draft ready for review. You could open a chat, ask for a draft, copy it into your editor and send yourself a reminder. **n8n can do those handoffs on a schedule.** The agent writes the article. You still decide whether to publish it.
 
-## Try it on a small example
+Here is a workflow you could build in n8n. Each box is a step, called a *node*.
 
-**Before** — A scheduled draft job is marked successful even though the article body never reached the next step.
+```
+8 a.m. timer → Ask the agent for a draft → Is the article body present?
+                                           ├─ Yes → Save as draft → Notify the editor
+                                           └─ No  → Flag the missing text and stop
+```
 
-**Try this** — Make a test workflow with a manual trigger, a sample title and an empty article body. Send the result to a local inspection step. Keep schedules and publishing disabled. Repeat with a complete draft.
+Suppose the editor gets a title and an empty page. Open the run and inspect the output of the writing step. If that step produced text, check which field the save step reads. If it produced nothing, investigate the writing step. Either way, inspect the body check too. Which field did it test, and which branch ran? An empty article should never have reached Save.
 
-**Expected result** — The incomplete draft stops before delivery. The complete one reaches the inspection step with the expected title and body. You can inspect the fields without publishing anything.
+### What you get from StarLotus
 
-**Watch for this** — A successful connection test only proves the binding responded. Check the content and intended destination separately before enabling a real delivery step.
+The pack contains a **connection template** and two scripts that check access to the n8n API. A `LIVE` result means the API answered. It says nothing about today's draft. You supply the n8n instance and build the workflow.
+
+To try it without publishing, replace the timer with a manual trigger and the last steps with a local preview. Run once with a title alone and once with a full article. Only the second draft should reach the preview.
 
 ## Install
 
-For project guidance, preview this part from the [kit folder](../../UNIVERSAL-INSTALL.md). Replace the sample path with your project folder.
+Start with the [connection template](../../../n8n-integration/N8N-INTEGRATION-TEMPLATE.md). You need a running n8n instance. The kit supplies no workflow to import. Keep your real addresses and keys in private local settings.
+
+### Add to your project
+
+Preview from the [kit folder](../../UNIVERSAL-INSTALL.md) with your project path. Append `--apply --yes` after reviewing the changes.
 
 [PowerShell or bash]
 
     python -B installer/integrate.py --project "../my-project" --part n8n
 
-Review the preview and add `--apply --yes` to apply it. This adds project instructions and stages the files. Follow the steps below for the actual component. You can also download just the files using the ZIP instructions below.
-
-### How to use it
-
-Read the integration template and choose a test instance. Connect credentials through your own instance. The supplied files do not contain your workflows, platform accounts or a publishing schedule.
+### Get the files separately
 
 From the [extracted kit folder](../../../GETTING-STARTED.md), preview the selection in PowerShell with `python -B installer/parts.py n8n`. On Linux or macOS, use `python3`. To create the ZIP, append `--output ../n8n.zip --apply --yes`. Extract it and open `starlotus-parts/START.md`.
 
@@ -40,9 +46,9 @@ From the [extracted kit folder](../../../GETTING-STARTED.md), preview the select
 
 ## Configure
 
-Import into a disabled test workflow. Replace placeholder endpoints, select local credential references and run a manual test before enabling triggers.
+Set the address of your test instance and the path to its API key file. Run `verify-n8n-binding.ps1` in PowerShell or `verify-n8n-binding.sh` in Bash. Build your draft example separately in n8n with publishing disabled.
 
-To preview a change to this project's guidance, run the following from the kit folder. Replace the path and add `--apply --yes` to save. [Compare modes and runtime settings](../../PACK-CONTROLS.md).
+Optional project setting — `watch` asks the assistant to report a match without applying the rule. Preview below, then append `--apply --yes` to save. [Compare modes and runtime settings](../../PACK-CONTROLS.md).
 
 [PowerShell or bash]
 
@@ -50,12 +56,12 @@ To preview a change to this project's guidance, run the following from the kit f
 
 ## What connects
 
-- **Data flow** — Approved workflow event → validated endpoint request.
+- **Data flow** — The verification script asks your instance for its workflow list. Your own workflow controls where the draft goes.
 - **Host requirements** — An n8n instance and locally configured credentials.
 
 ## Check the result
 
-Verify a test binding with publishing disabled.
+Check API access first. Then inspect both paths through the example workflow. An empty article must stop before the save step.
 
 ## Remove it
 

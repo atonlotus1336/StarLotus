@@ -1,33 +1,29 @@
-# n8n-integration — wire an n8n automation server to the stack
+# Connecting StarLotus to an n8n instance
 
 **n8n Workflows** · [Understand](../docs/parts/n8n/README.md#understand) · [Install](../docs/parts/n8n/README.md#install) · [Configure](../docs/parts/n8n/README.md#configure)
 
-**What it is:** templates and verification scripts for connecting
-[n8n](https://n8n.io) (a self-hostable workflow-automation server) to this kit's
-agent stack.
+**Can StarLotus reach your n8n server?** This pack answers that question. To see how a scheduled job could produce a blog draft, open the [illustrated workflow](../docs/parts/n8n/README.md#understand).
 
-**Why you'd want it:** n8n is the easiest bridge between your agent and the
-outside world — webhooks, schedules, and hundreds of ready-made integrations
-(Telegram, Discord, Slack, email, Google services…). In this kit it plays two
-roles:
+## Files in the pack
 
-1. **Messenger hub** — the fastest way to get the
-   [`modules/messaging/`](../modules/messaging/) contract working with a real
-   platform: one webhook workflow, swap in the trigger node for your messenger.
-2. **Automation lane** — scheduled jobs and event-driven workflows that call your
-   agent (or that your agent triggers) without custom glue code.
+| File | Purpose |
+|---|---|
+| [Connection template](N8N-INTEGRATION-TEMPLATE.md) | Shows where to put the server address and a path to your own key file. |
+| [PowerShell check](verify-n8n-binding.ps1) | Requests a one-item workflow listing from the configured API. |
+| [Bash check](verify-n8n-binding.sh) | Performs the corresponding check in a Bash shell. |
 
-## What's inside
+## Read the result
 
-- `N8N-INTEGRATION-TEMPLATE.md` — the binding template: how an n8n instance
-  declares its connection to the stack (URL, credential slots, webhook names).
-  Credentials are *slots you fill*, never shipped values.
-- `verify-n8n-binding.ps1` / `.sh` — read-only checks that the binding you
-  configured actually reaches your n8n instance and its webhooks answer.
+Use a trusted test instance. Keep the key and local settings outside the kit and source control. From the folder containing these scripts, pass the path to your local settings file.
 
-## Use
+[PowerShell]
 
-You need an n8n instance (self-hosted container or n8n cloud). Fill the template
-with your instance's values, run the verify script, then build workflows against
-the messaging contract. If you don't use n8n, skip this directory entirely —
-nothing else depends on it.
+    .\verify-n8n-binding.ps1 -BindingsPath "..\..\private\bindings.local.yaml"
+
+[bash]
+
+    bash verify-n8n-binding.sh "/path/to/bindings.local.yaml"
+
+A `LIVE` result confirms that the API request succeeded. The scripts do not run the workflow, inspect the latest article, verify a webhook or confirm delivery. To check a particular run, inspect the workflow history in your own n8n instance.
+
+There is no workflow export in this pack. You build the steps and supply the credentials for each connected service.

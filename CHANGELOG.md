@@ -4,6 +4,12 @@
 
 - Licensed original StarLotus materials in this version under GNU GPL version 3. See the [license](LICENSE), [distribution guide](PRIVATE-DISTRIBUTION.md) and [third-party notices](THIRD-PARTY-NOTICES.md).
 
+## Read a guide before you install
+
+- Each of the [39 parts](docs/parts/README.md) opens with its own use case. Smaller archives include the same explanations and examples.
+- The n8n guide separates checking API access from building a workflow and verifying a draft.
+
+
 ## Module guides
 
 - [Browse the 39 explanations](docs/parts/README.md), jump to installation or configuration, and read the selected examples offline from a pack ZIP.

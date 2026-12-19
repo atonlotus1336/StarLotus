@@ -4,35 +4,44 @@
 
 [Understand](#understand) · [Install](#install) · [Configure](#configure)
 
-## Understand
+<a name="understand"></a>
 
-Choose exact, semantic, document, relationship or multi-hop retrieval. Preserve source ranking and explain where results came from.
+## Who owns the service that Fern depends on?
 
-MARM is the name of the retrieval design used in this exercise. A multi-hop lookup follows two or more recorded links. Use this exercise to understand why a single similarity search can miss an answer. Match a question to one of five routes. An identifier calls for an exact lookup. A paraphrase calls for meaning. A passage calls for a document. Ownership may require one relationship or a chain of relationships.
+No single note answers the question. One record says the Fern project uses the Import service. Another says the Data team owns Import. You have to follow both links.
 
-## Try it on a small example
+```
+Fern ──uses──▶ Import service ──owned by──▶ Data team
+       G1                         G2
+```
 
-**Before** — Searching for “Who owns Fern?” returns the project overview. The owner is recorded against a service with a different name.
+**MARM** is a retrieval design you can explore on paper. The interesting choice is how to search. The exercise gives you five questions about the same project.
 
-**Try this** — Open the [five-question exercise](../examples/marm.md). Follow Fern to its Import service, then follow that service to its owner. Write down the evidence identifier for each step.
+| What you have | How to look it up |
+|---|---|
+| A decision ID such as D-17 | Find the exact record. |
+| A paraphrase of the decision | Search by meaning. |
+| A reference to section 2 | Read that section of the document. |
+| The project name | Follow one relationship to its service. |
+| A question about the service owner | Follow both relationships and keep both sources. |
 
-**Expected result** — The answer names the Data team and cites both G1 and G2. The separate question about a CSV header uses the import guide instead.
+Cover G2 with your hand. You can still name the service. You can no longer establish its owner. That is the failure a good retrieval system should expose.
 
-**Watch for this** — Cover G2. You can still identify the service. You can no longer identify its owner from this evidence. A plausible team name is insufficient.
+The [five-question exercise](../examples/marm.md) includes the evidence and answers. No database or running search engine comes with it.
 
 ## Install
 
-For project guidance, preview this part from the [kit folder](../../UNIVERSAL-INSTALL.md). Replace the sample path with your project folder.
+Start with the supplied paper exercise. No database or model is required. The links below describe dependencies for the proposed live version. This pack does not install a retrieval engine.
+
+### Add the paper exercise to your project
+
+This adds the exercise and a reminder about choosing sources. It cannot start a search service. Preview from the [kit folder](../../UNIVERSAL-INSTALL.md) with your project path. Append `--apply --yes` after reviewing the changes.
 
 [PowerShell or bash]
 
     python -B installer/integrate.py --project "../my-project" --part marm
 
-Review the preview and add `--apply --yes` to apply it. This adds project instructions and stages the files. Follow the steps below for the actual example. You can also download just the files using the ZIP instructions below.
-
-### How to use it
-
-Start with the supplied paper exercise. No database or model is required. The links below describe dependencies for the proposed live version. This pack does not install a retrieval engine.
+### Get the files separately
 
 From the [extracted kit folder](../../../GETTING-STARTED.md), preview the selection in PowerShell with `python -B installer/parts.py marm`. On Linux or macOS, use `python3`. To create the ZIP, append `--output ../marm.zip --apply --yes`. Extract it and open `starlotus-parts/START.md`.
 
@@ -42,7 +51,7 @@ From the [extracted kit folder](../../../GETTING-STARTED.md), preview the select
 
 Replace the sample questions with one question per retrieval route. Record the expected source and compare the evidence returned. This exercise has no live search settings.
 
-To preview a change to this project's guidance, run the following from the kit folder. Replace the path and add `--apply --yes` to save. [Compare modes and runtime settings](../../PACK-CONTROLS.md).
+Optional project setting — `watch` asks the assistant to report a match without applying the rule. Preview below, then append `--apply --yes` to save. [Compare modes and runtime settings](../../PACK-CONTROLS.md).
 
 [PowerShell or bash]
 

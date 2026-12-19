@@ -4,37 +4,43 @@
 
 [Understand](#understand) · [Install](#install) · [Configure](#configure)
 
-## Understand
+<a name="understand"></a>
 
-Give a new session a short summary of recent memory.
+## What should be waiting when a new chat opens?
 
-Use this if every session begins with the same broad memory search. The writer prepares a snapshot of recent records. The startup reader opens that small file and emits up to eight short entries. A stub is a pointer that helps the agent decide which record deserves a full lookup.
+A project may have hundreds of saved notes. Reading them all at the start of every conversation would use space you need for the task itself.
 
-## Try it on a small example
+A **Memory Digest** gives a new session a short list of recent leads. For example, the first thing the assistant receives might be a single reminder.
 
-**Before** — A new session loads long notes about several projects before it knows what you are working on.
+> **Fern-17** — Order exports must open in the partner's spreadsheet. Reopen the partner acceptance notes for details.
 
-**Try this** — Use a test store with a recent Fern-17 record. Prepare the snapshot, start a new test session and ask which decision is worth reopening. Then try a test session with no snapshot.
+If the next question concerns an order export, the assistant can look up Fern-17 in MemoryWeaver. If you're working on a logo, the order history can stay in storage.
 
-**Expected result** — The first session gets a short reference and can fetch the details when needed. The second starts quietly without a digest.
+### Why an empty session can be correct
 
-**Watch for this** — Compare the snapshot time with the last decision. If the digest is stale, check the writer and the store path before changing the retrieval query.
+The startup hook reads up to eight short entries from `recent-digest.json`. It needs access to that file. Only a later lookup of a full record needs the store. If no snapshot exists, the session starts without a digest. If the same entry appears twice, check whether two startup hooks are reading the same file. Removing the hook leaves your stored records in place.
 
 ## Install
 
-For project guidance, preview this part from the [kit folder](../../UNIVERSAL-INSTALL.md). Replace the sample path with your project folder.
+Select the digest pack to include MemoryWeaver. With MemoryWeaver installed, set `MEMORYWEAVER_DATA_DIR` to your test store and refresh the snapshot.
+
+[PowerShell or bash]
+
+    python -m memoryweaver digest --n 8
+
+Check that `recent-digest.json` appears in that folder. Set the same directory for `hooks/memory-digest.py` and connect it to session start. For automatic refresh at session end, configure the placeholder paths in a private copy of `hooks/memory-digest-write.sh`. Check the file timestamp after the session closes.
+
+Included dependencies — [MemoryWeaver](../memoryweaver/README.md).
+
+### Add to your project
+
+Preview from the [kit folder](../../UNIVERSAL-INSTALL.md) with your project path. Append `--apply --yes` after reviewing the changes.
 
 [PowerShell or bash]
 
     python -B installer/integrate.py --project "../my-project" --part memory-digest
 
-Review the preview and add `--apply --yes` to apply it. This adds project instructions and stages the files. Follow the steps below for the actual component. You can also download just the files using the ZIP instructions below.
-
-Included dependencies — [MemoryWeaver](../memoryweaver/README.md).
-
-### How to use it
-
-Select the digest pack to include MemoryWeaver. Point the writer and reader at the same test store. Connect the reader to a session-start event once and inspect the injected context.
+### Get the files separately
 
 From the [extracted kit folder](../../../GETTING-STARTED.md), preview the selection in PowerShell with `python -B installer/parts.py memory-digest`. On Linux or macOS, use `python3`. To create the ZIP, append `--output ../memory-digest.zip --apply --yes`. Extract it and open `starlotus-parts/START.md`.
 
@@ -44,7 +50,7 @@ From the [extracted kit folder](../../../GETTING-STARTED.md), preview the select
 
 Choose which recent records belong in the startup summary. Connect the reader at session start only after the store is available. Check for duplicate entries.
 
-To preview a change to this project's guidance, run the following from the kit folder. Replace the path and add `--apply --yes` to save. [Compare modes and runtime settings](../../PACK-CONTROLS.md).
+Optional project setting — `watch` asks the assistant to report a match without applying the rule. Preview below, then append `--apply --yes` to save. [Compare modes and runtime settings](../../PACK-CONTROLS.md).
 
 [PowerShell or bash]
 

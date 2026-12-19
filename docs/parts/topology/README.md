@@ -4,35 +4,36 @@
 
 [Understand](#understand) · [Install](#install) · [Configure](#configure)
 
-## Understand
+<a name="understand"></a>
 
-Choose which machine owns data, which runs jobs and which serves as a gateway.
+## Can I close my laptop and leave the job running?
 
-Start here when you are deciding where an agent, its data and optional workers should live. A machine role describes what that machine is responsible for. A service address tells a client how to reach the role. Keeping these separate lets you move work without accidentally creating two authoritative stores.
+Yes, if another machine already runs the job and can reach everything it needs. Moving just the chat window leaves the work on the laptop.
 
-## Try it on a small example
+**Machine Roles** helps you draw that boundary before installing anything. Consider a designer who starts a long export from a laptop and checks the result on a phone.
 
-**Before** — A laptop and a server each save decisions to their own copy. Both look current until the next session opens on another machine.
+```
+Phone or laptop      →      Always-on computer      →      Project storage
+Starts a request            Runs the export                Holds inputs and results
+```
 
-**Try this** — Draw a single-PC installation. Label the machine that owns the data. Add a second machine for worker tasks and draw the path back to the original data owner.
+Walk the path with the laptop asleep. Can the always-on computer still open the source file? Can it save the result somewhere the phone can reach? If the only copy sits on the sleeping laptop, you have found the dependency to fix.
 
-**Expected result** — There is still one authoritative store. The worker has a defined job and service address. You can name which machine must be available for each operation.
-
-**Watch for this** — A test on the server proves only local access. Check connectivity from the intended client before depending on a remote service. Keep administration interfaces private.
+For one computer, all three roles can live together. Split them only when you need a practical benefit such as overnight work. These templates help assign responsibilities. You arrange the storage and network access.
 
 ## Install
 
-For project guidance, preview this part from the [kit folder](../../UNIVERSAL-INSTALL.md). Replace the sample path with your project folder.
+Generate the disabled solo profile first. Compare the proposed roles with your diagram. Add a second machine only when you can verify access, ownership and a return to the original setup.
+
+### Add to your project
+
+Preview from the [kit folder](../../UNIVERSAL-INSTALL.md) with your project path. Append `--apply --yes` after reviewing the changes.
 
 [PowerShell or bash]
 
     python -B installer/integrate.py --project "../my-project" --part topology
 
-Review the preview and add `--apply --yes` to apply it. This adds project instructions and stages the files. Follow the steps below for the actual component. You can also download just the files using the ZIP instructions below.
-
-### How to use it
-
-Generate the disabled solo profile first. Compare the proposed roles with your diagram. Add a second machine only when you can verify access, ownership and a return to the original setup.
+### Get the files separately
 
 From the [extracted kit folder](../../../GETTING-STARTED.md), preview the selection in PowerShell with `python -B installer/parts.py topology`. On Linux or macOS, use `python3`. To create the ZIP, append `--output ../topology.zip --apply --yes`. Extract it and open `starlotus-parts/START.md`.
 
@@ -42,7 +43,7 @@ From the [extracted kit folder](../../../GETTING-STARTED.md), preview the select
 
 Choose which machine owns the data, which runs jobs and which receives requests. Start with one machine and verify each new connection separately.
 
-To preview a change to this project's guidance, run the following from the kit folder. Replace the path and add `--apply --yes` to save. [Compare modes and runtime settings](../../PACK-CONTROLS.md).
+Optional project setting — `watch` asks the assistant to report a match without applying the rule. Preview below, then append `--apply --yes` to save. [Compare modes and runtime settings](../../PACK-CONTROLS.md).
 
 [PowerShell or bash]
 

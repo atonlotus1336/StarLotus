@@ -4,21 +4,21 @@
 
 [Understand](#understand) · [Install](#install) · [Configure](#configure)
 
-## Understand
+<a name="understand"></a>
 
-Connect one supported client to shared services using its own event format.
+## My app is on the list. Why isn't it connected yet?
 
-Pick an existing translator when your host is already represented. The eight reference clients are Hermes, Claude Code, Codex, OpenCode, Pi, Antigravity, MOA and Cursor. They have different event formats and capabilities. A reference adapter shows how that client can talk to the core.
+An **adapter** translates events from one application into requests StarLotus understands. For example, pressing Enter in a terminal and tapping Send in a chat app can both mean “submit this message.”
 
-## Try it on a small example
+The kit includes reference adapters for **Hermes, Claude Code, Codex, OpenCode, Pi, Antigravity, MOA and Cursor**. A reference adapter demonstrates the translation for a client. The running client still has to use it.
 
-**Before** — You select a client in the installer and expect every native message to use the kit immediately.
+### Three signs of progress
 
-**Try this** — Choose one client. Inspect its manifest and use the supplied test driver to observe a harmless event. Then check whether the real application actually emits that event to the installed adapter.
+- A connection record means the kit knows which adapter you selected.
+- A passing adapter test means sample events survived the round trip.
+- A real message in a fresh client session lets you check whether that application used the integration.
 
-**Expected result** — The reference test establishes that translation works. A separate observation in your host establishes that the event reached the bridge. For a styled reply, check that the client also used the returned hint.
-
-**Watch for this** — If only the fixture works, check the host extension point and activation state before changing the shared policy. A notification after an action cannot block it beforehand.
+If the first two pass and the third fails, inspect how the app loads the adapter. Reinstalling the same connection record will leave that step unfinished. Reading project instructions is also separate from loading a live adapter.
 
 ## Install
 

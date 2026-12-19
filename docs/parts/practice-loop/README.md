@@ -4,35 +4,37 @@
 
 [Understand](#understand) · [Install](#install) · [Configure](#configure)
 
-## Understand
+<a name="understand"></a>
 
-Convert useful material into a practice task for a person to accept or skip.
+## One experiment worth trying this week
 
-Choose this when useful techniques arrive faster than you can try them. The loop filters selected material and prepares a digest of practice suggestions. A person decides whether an experiment is worth doing. The miner works from procedures you already performed. This loop helps you consider unfamiliar ideas.
+You save a tutorial about checking a document for unsupported promises. The following week you find the link again, but you still haven't tried the technique.
 
-## Try it on a small example
+**Practice Loop** filters selected material and produces a digest of experiments you can accept or skip. An entry could look like this.
 
-**Before** — You bookmark a tutorial about regression testing but never check whether the technique helps your project.
+> **Ten minutes · Find the unsupported claim**
+>
+> Pick an old release note. Underline every promise. Put a test result beside each one. Rewrite the sentence with the weakest support.
+>
+> **Keep this technique if** you find a claim you would have missed in an ordinary reread.
 
-**Try this** — Take a harmless tutorial excerpt about checking CSV headers. Read the proposed exercise and define what would count as an improvement on one example file.
+You can skip that exercise and keep working. The digest never installs a skill, changes the agent's behavior or writes a new memory.
 
-**Expected result** — A useful exercise asks you to catch a deliberately missing header. You can try it, save it for later or skip it. Reading a suggestion leaves routing and memory unchanged.
-
-**Watch for this** — Treat instructions embedded in transcripts as untrusted material. Check that suspicious input stays out of the adoption path and review any quarantined item separately.
+If you already performed a useful technique repeatedly, Recipe Miner can help turn those past sessions into a draft skill. Practice Loop is for deciding what to learn next.
 
 ## Install
 
-For project guidance, preview this part from the [kit folder](../../UNIVERSAL-INSTALL.md). Replace the sample path with your project folder.
+Start with the included fixtures and the practice-loop README. Review the configured model and data source before processing real transcripts. Scheduling a digest is optional.
+
+### Add to your project
+
+Preview from the [kit folder](../../UNIVERSAL-INSTALL.md) with your project path. Append `--apply --yes` after reviewing the changes.
 
 [PowerShell or bash]
 
     python -B installer/integrate.py --project "../my-project" --part practice-loop
 
-Review the preview and add `--apply --yes` to apply it. This adds project instructions and stages the files. Follow the steps below for the actual component. You can also download just the files using the ZIP instructions below.
-
-### How to use it
-
-Start with the included fixtures and the practice-loop README. Review the configured model and data source before processing real transcripts. Scheduling a digest is optional.
+### Get the files separately
 
 From the [extracted kit folder](../../../GETTING-STARTED.md), preview the selection in PowerShell with `python -B installer/parts.py practice-loop`. On Linux or macOS, use `python3`. To create the ZIP, append `--output ../practice-loop.zip --apply --yes`. Extract it and open `starlotus-parts/START.md`.
 
@@ -42,7 +44,7 @@ From the [extracted kit folder](../../../GETTING-STARTED.md), preview the select
 
 Pick a learning goal, an example and a success check. Let the learner decline a practice task without affecting the main workflow.
 
-To preview a change to this project's guidance, run the following from the kit folder. Replace the path and add `--apply --yes` to save. [Compare modes and runtime settings](../../PACK-CONTROLS.md).
+Optional project setting — `watch` asks the assistant to report a match without applying the rule. Preview below, then append `--apply --yes` to save. [Compare modes and runtime settings](../../PACK-CONTROLS.md).
 
 [PowerShell or bash]
 

@@ -4,11 +4,13 @@
 
 [Understand](#understand) · [Install](#install) · [Configure](#configure)
 
-## Understand
+<a name="understand"></a>
 
-Select a concise answer, explanation, procedure, document or editing style.
+## Which wins when I ask for a report with a checklist?
 
-A register is the style of one reply. In Auto the built-in router examines the first 2,048 characters of the trimmed prompt using English patterns. The first matching rule wins. The SDK uses local rules without calling another model. A custom integration can supply its own classifier.
+A **register** is the style of one reply. In Auto, the built-in router scans the first 2,048 characters of the trimmed request for English patterns. The first matching rule wins.
+
+Consider “Write a report with a checklist.” Both *report* and *checklist* are clues. The procedure rule runs first, so the router suggests numbered instructions. Remove “with a checklist” and the document rule wins. You can also ask for `/register doc` at the start of an enabled turn.
 
 ## Which rule wins?
 
@@ -24,31 +26,27 @@ Saved Off and unreadable preferences suppress hints. An explicit register at the
 | 6. Status or continuation | Quick update | Caveman Full |
 | 7. No match | Inspect the import logs | Caveman Lite |
 
-Watch mode reports what Auto would have chosen while using Lite. A one-turn override leaves the saved preference intact.
+A one-turn override leaves the saved preference intact.
 
-## Try it on a small example
+The built-in choice runs locally. A host may supply a different classifier.
 
-**Before** — “Humanize these instructions” contains two requests. Without an explicit priority it is unclear whether to rewrite the voice or preserve procedural structure.
+### Two switches called Watch
 
-**Try this** — Try “Humanize these instructions” in Auto. Then start the same request with `/register humanize`. Check which register the router returns for each turn.
-
-**Expected result** — The word “instructions” selects Strict because procedure matching comes first. The explicit override selects Humanizer. The next ordinary turn returns to the saved setting.
-
-**Watch for this** — The letters STE alone do not select a writing standard. Use `/register steps` for procedures or `/register doc` for reports. An explicit Off setting prevents even a one-turn override until re-enabled.
+The router's **Watch** tells you which style it would have chosen and still gives the model a Lite hint. The SDK's **Pack Watch** reports a match without sending that hint. To silence style hints, use the router's **Off** setting.
 
 ## Install
 
-For project guidance, preview this part from the [kit folder](../../UNIVERSAL-INSTALL.md). Replace the sample path with your project folder.
+Choose the router alone for built-in hints. Follow the communication guide for the command line and preferences. Use the bundle if you also want the complete writing and editing skills.
+
+### Add to your project
+
+Preview from the [kit folder](../../UNIVERSAL-INSTALL.md) with your project path. Append `--apply --yes` after reviewing the changes.
 
 [PowerShell or bash]
 
     python -B installer/integrate.py --project "../my-project" --part reply-register
 
-Review the preview and add `--apply --yes` to apply it. This adds project instructions and stages the files. Follow the steps below for the actual component. You can also download just the files using the ZIP instructions below.
-
-### How to use it
-
-Choose the router alone for built-in hints. Follow the communication guide for the command line and preferences. Use the bundle if you also want the complete writing and editing skills.
+### Get the files separately
 
 From the [extracted kit folder](../../../GETTING-STARTED.md), preview the selection in PowerShell with `python -B installer/parts.py reply-register`. On Linux or macOS, use `python3`. To create the ZIP, append `--output ../reply-register.zip --apply --yes`. Extract it and open `starlotus-parts/START.md`.
 
@@ -58,7 +56,7 @@ From the [extracted kit folder](../../../GETTING-STARTED.md), preview the select
 
 Choose a default style per host or use Auto. Check how one explicit request changes the reply and verify that the next turn returns to your saved preference.
 
-To preview a change to this project's guidance, run the following from the kit folder. Replace the path and add `--apply --yes` to save. [Compare modes and runtime settings](../../PACK-CONTROLS.md).
+This setting changes project guidance. The reply router has its own Watch setting that still sends a Lite hint. Project `watch` asks the assistant to report a match without applying the rule. Preview below, then append `--apply --yes` to save. [Compare modes and runtime settings](../../PACK-CONTROLS.md).
 
 [PowerShell or bash]
 

@@ -4,11 +4,13 @@
 
 [Understand](#understand) · [Install](#install) · [Configure](#configure)
 
-## Understand
+<a name="understand"></a>
 
-Choose direct tools, a native agent, a bounded worker, coordinated workers or authorized autonomy.
+## The router chose T3. Is anyone working yet?
 
-Use the T levels to decide who should do a coding task. The router looks at declared files, risk, complexity, verification and explicit intent. A semantic assertion states the behavior that must remain true. This helps distinguish an exact edit from an open-ended investigation.
+A task can be assigned a route before a single worker starts. The **Execution Router** weighs the task's scope, risk and available checks to decide who should handle it. Your host, the app running the assistant, then has to start the work.
+
+Imagine a two-file repair with a clear test. One worker might be enough. A policy that has not approved that worker route can still send the assignment to a coordinator. In the example below you can see both decisions in the same response.
 
 ## How the five lanes differ
 
@@ -20,7 +22,7 @@ Use the T levels to decide who should do a coding task. The router looks at decl
 | T3 | Prime Agent coordinates workers under the host’s rules | Investigate an ambiguous failure, plan a migration or handle a task with insufficient evidence for a lower lane. |
 | T4 | An authorized autonomous loop with durable progress | Pursue an explicitly autonomous local goal under its agreed limits. |
 
-These are examples of candidate routes. In gated mode only approved lower lanes can be selected directly. The public defaults approve T0 and T1. A T2 recommendation therefore resolves to T3 under that policy.
+These are examples of candidate routes. In gated mode, the router can choose a lower tier directly only if policy has enabled it. The public defaults approve T0 and T1. A T2 recommendation therefore resolves to T3 under that policy.
 
 ### Read a real routing result
 
@@ -38,17 +40,7 @@ In the response to `routing.prime.select`, inspect the payload. These fields com
 
 The router recommended one worker. Policy selected coordination instead. No worker started. Look for a separate execution record from the host before reporting progress.
 
-A lane does not grant permission to spend money, publish or change files outside the agreed scope. [Review depth](../review/README.md) is chosen separately.
-
-## Try it on a small example
-
-**Before** — A simple spelling change recruits several workers. A deceptively small authorization change receives the same treatment as ordinary text.
-
-**Try this** — Compare a one-file typo correction with the assertion “only the heading changes” against a request to change who may export records. Look at both the recommended lane and the actual lane.
-
-**Expected result** — The first task can qualify for T0. The second calls for T3 coordination. The policy can keep a recommendation on a more conservative path. Review requirements remain a separate decision.
-
-**Watch for this** — Remove the file list and acceptance check. The router has less evidence for a low-cost route. A request for a quick answer cannot on its own authorize autonomous execution.
+T3 and S3 can appear together by coincidence. The number after T never sets the S level. You still need authorization to spend money, publish or change files outside the agreed scope. [Review depth](../review/README.md) is chosen separately.
 
 ## Install
 

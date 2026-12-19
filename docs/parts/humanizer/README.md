@@ -4,35 +4,35 @@
 
 [Understand](#understand) · [Install](#install) · [Configure](#configure)
 
-## Understand
+<a name="understand"></a>
 
-Edit prose for natural voice without changing facts or certainty.
+## Make a delay sound human without promising a delivery date
 
-Choose Humanizer when the facts are already right but the prose sounds impersonal or repetitive. Identify the reader and the speaker first. Keep numbers, quoted text, attribution, promises and uncertainty intact. Replace vague phrasing with a concrete subject and verb.
+A customer asks when a replacement part will arrive. Here is the draft.
 
-## Try it on a small example
+> It is anticipated that dispatch of the replacement component may occur on Friday, subject to successful completion of inspection.
 
-**Before** — “It is anticipated that the team may be in a position to deliver the two samples by Friday.” A rushed rewrite could accidentally promise a date.
+A clearer version keeps the uncertainty where the customer can see it.
 
-**Try this** — Ask for a short update to a colleague. Require the same speaker, quantity and degree of certainty. Compare the proposed sentence with the draft before using it.
+> We may ship the replacement on Friday if it passes inspection.
 
-**Expected result** — “The team may deliver both samples by Friday.” This keeps the estimate and quantity. “We will deliver on Friday” changes the speaker and turns the estimate into a commitment.
+“Your part will arrive Friday” is warmer and shorter. It also changes **may** to **will**, turns shipping into delivery and drops the inspection requirement. That edit creates a promise the original author never made.
 
-**Watch for this** — Watch for newly invented motives, anecdotes or certainty. Keep quotations verbatim. For a safety procedure, check the required actions and warnings after any edit.
+**Humanizer** helps an assistant edit a draft for a particular reader. Give it the original text, identify who's speaking and flag any claims or quotations that must stay intact. Compare dates, numbers, sources and certainty before using the revision.
 
 ## Install
 
-For project guidance, preview this part from the [kit folder](../../UNIVERSAL-INSTALL.md). Replace the sample path with your project folder.
+Use the skill as a standalone editing instruction. In a connected router, begin a single request with `/register humanize`. Include the text and name the intended audience.
+
+### Add to your project
+
+Preview from the [kit folder](../../UNIVERSAL-INSTALL.md) with your project path. Append `--apply --yes` after reviewing the changes.
 
 [PowerShell or bash]
 
     python -B installer/integrate.py --project "../my-project" --part humanizer
 
-Review the preview and add `--apply --yes` to apply it. This adds project instructions and stages the files. Follow the steps below for the actual component. You can also download just the files using the ZIP instructions below.
-
-### How to use it
-
-Use the skill as a standalone editing instruction. In a connected router, begin a single request with `/register humanize`. Include the text and name the intended audience.
+### Get the files separately
 
 From the [extracted kit folder](../../../GETTING-STARTED.md), preview the selection in PowerShell with `python -B installer/parts.py humanizer`. On Linux or macOS, use `python3`. To create the ZIP, append `--output ../humanizer.zip --apply --yes`. Extract it and open `starlotus-parts/START.md`.
 
@@ -42,7 +42,7 @@ From the [extracted kit folder](../../../GETTING-STARTED.md), preview the select
 
 Choose a sample paragraph, mark facts and quotations that must stay intact, then compare the edited text with the original for changes in meaning.
 
-To preview a change to this project's guidance, run the following from the kit folder. Replace the path and add `--apply --yes` to save. [Compare modes and runtime settings](../../PACK-CONTROLS.md).
+This setting changes project guidance. The reply router has its own Watch setting that still sends a Lite hint. Project `watch` asks the assistant to report a match without applying the rule. Preview below, then append `--apply --yes` to save. [Compare modes and runtime settings](../../PACK-CONTROLS.md).
 
 [PowerShell or bash]
 

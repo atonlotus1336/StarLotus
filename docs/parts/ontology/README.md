@@ -4,21 +4,25 @@
 
 [Understand](#understand) · [Install](#install) · [Configure](#configure)
 
-## Understand
+<a name="understand"></a>
 
-Trace links between people, projects, decisions and documents without creating a second authority for facts.
+## What happens when a team changes its name?
 
-Choose this design when the hard question is how records relate. A sidecar is a secondary index built from the original sources. Give each entity a stable identifier. Store a relationship with a pointer to the record that supports it. Rebuild the index when the source changes.
+“Data” appears in one document and “Data Operations” in another. A keyword search cannot tell whether they describe two teams or one team that changed names.
 
-## Try it on a small example
+An **ontology** defines the kinds of things a project tracks and how they can relate. A **sidecar** is an extra index built from existing records. Here is one possible entry.
 
-**Before** — Two projects use the display name “Import”. A name search assigns both to the same owner.
+```text
+Team T-04
+  Current name    Data Operations
+  Former name     Data
+  Owns            Import service
+  Evidence        Service register, entry 18
+```
 
-**Try this** — Sketch three boxes for Fern, service A and the Data team. Draw “uses” and “owned by” arrows. Label each arrow with its source record. Add a second service called Import with a different identifier.
+The stable ID lets a reader follow older references through a rename. If a different team takes ownership, update the service register first and rebuild the index from that evidence. Guessing from similar names could merge unrelated teams.
 
-**Expected result** — The path from Fern still reaches only service A and the team named by that record. You can explain each hop and point to its supporting source.
-
-**Watch for this** — Remove the ownership record and redraw the graph. The unsupported edge should disappear. Preserve the original records so an index error can be repaired.
+StarLotus supplies a design to evaluate. You would need to build or connect the index yourself. MARM shows how a reader could follow its links.
 
 ## Install
 

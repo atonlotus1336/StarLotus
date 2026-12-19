@@ -4,21 +4,21 @@
 
 [Understand](#understand) · [Install](#install) · [Configure](#configure)
 
-## Understand
+<a name="understand"></a>
 
-Check that a client follows the shared protocol without contacting a model provider.
+## An echo test passed. What else could be wrong?
 
-Choose conformance tests when you need to know whether a client speaks the shared protocol correctly. A fixture supplies a known input and expected behavior. The runner exercises the adapter, bridge and core together without contacting a model provider.
+An adapter sends “hello” and receives “hello.” It might still return the reply to the wrong session or lose the error details when an operation fails.
 
-## Try it on a small example
+**Conformance tests** exercise the agreement between a client and the shared core. They use prepared inputs with known outcomes, so a developer can repeat the test without paying for a model call.
 
-**Before** — A custom adapter can echo a message. It still loses the session identifier or omits accounting when an operation fails.
+| A useful test asks… | A failure would look like… |
+|---|---|
+| Did the session ID survive translation? | The reply arrives without its original conversation. |
+| Can the adapter handle everything it advertises? | It declares an operation it cannot translate. |
+| Can the client recognize a rejected request? | The adapter turns an error into an empty success. |
 
-**Try this** — Run the fake harness self-test. In a disposable fixture, make the adapter claim an operation it cannot translate. Compare the result with the unchanged fixture.
-
-**Expected result** — The valid fixture establishes a baseline. The mismatch should produce a hold or a failed check. The failing operation tells the adapter author where to start investigating.
-
-**Watch for this** — An offline pass cannot verify a live model, network access or a native hook. Keep a separate check that sends one harmless event through the real client.
+Begin with the included fake client. A passing run establishes a comparison point for your own adapter. Account sign-in, network access and a real model reply need separate checks.
 
 ## Install
 

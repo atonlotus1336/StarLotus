@@ -129,9 +129,14 @@ def portable_guide(root, data, part):
     if hashlib.sha256(raw).hexdigest() != data["sha256"].get(card):
         raise ValueError(f"Guide source changed: {card}")
     source = raw.decode("utf-8")
-    example = source.split("## Understand\n", 1)[1].split("\n## Install\n", 1)[0]
+    anchor = '<a name="understand"></a>'
+    _, start, rest = source.partition(anchor)
+    body, end, _ = rest.partition("\n## Install\n")
+    if not start or not end or not body.strip().startswith("## "):
+        raise ValueError(f"Missing guide explanation: {card}")
+    example = anchor + "\n\n" + body.strip()
     configure = source.split("## Configure\n", 1)[1].split("\n\n", 1)[0].strip()
-    text = [f"# {part['name']}", guide_links(""), "## Understand", example.strip(),
+    text = [f"# {part['name']}", guide_links(""), example,
             "## Install", part["setup"], "See [your selection](../../../START.md) for the files in this ZIP.",
             "## Configure", configure,
             "For instruction-only use, edit this rule in [STARLOTUS.md](../../../STARLOTUS.md). "

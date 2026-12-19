@@ -10,7 +10,7 @@ Start with one problem. Open the card for the smallest part that solves it. The 
 
 ## How to choose
 
-Each guide starts with a problem and a small example. Try the example before deciding whether to install anything. If a name is unfamiliar, see [the glossary](../ARCHITECTURE.md#terms-you-will-see).
+The guides cover different decisions. Follow [a draft through an n8n workflow](n8n/README.md#understand), [trace a missing source in MARM](marm/README.md#understand) or [compare three versions of one status update](caveman/README.md#understand). If a name is unfamiliar, see [the glossary](../ARCHITECTURE.md#terms-you-will-see).
 
 | Your first question | Follow this path |
 |---|---|
@@ -91,7 +91,7 @@ Each guide starts with a problem and a small example. Try the example before dec
 | Part | What changes | Delivery | Guide |
 |---|---|---|---|
 | [Messaging Bridge](messaging/README.md) | Connect a chat platform to an existing agent endpoint. | Pack | [Understand](messaging/README.md#understand) · [Install](messaging/README.md#install) · [Configure](messaging/README.md#configure) |
-| [n8n Workflows](n8n/README.md) | Attach workflow automation to a selected agent or service. | Templates | [Understand](n8n/README.md#understand) · [Install](n8n/README.md#install) · [Configure](n8n/README.md#configure) |
+| [n8n Workflows](n8n/README.md) | Check access to your n8n server and see how to schedule a draft for review. | Templates | [Understand](n8n/README.md#understand) · [Install](n8n/README.md#install) · [Configure](n8n/README.md#configure) |
 | [Machine Roles](topology/README.md) | Choose which machine owns data, which runs jobs and which serves as a gateway. | Pack | [Understand](topology/README.md#understand) · [Install](topology/README.md#install) · [Configure](topology/README.md#configure) |
 | [Verified Maintenance](maintenance/README.md) | Gate periodic improvement work on a successful backup and human review. | Pack | [Understand](maintenance/README.md#understand) · [Install](maintenance/README.md#install) · [Configure](maintenance/README.md#configure) |
 

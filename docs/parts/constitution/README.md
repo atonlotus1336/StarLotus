@@ -4,35 +4,37 @@
 
 [Understand](#understand) · [Install](#install) · [Configure](#configure)
 
-## Understand
+<a name="understand"></a>
 
-Resolve conflicting instructions and decide what counts as evidence.
+## The tests passed. Who said we could publish?
 
-When an old note and a new observation disagree, the agent needs two answers. Who can authorize an action? What evidence supports a claim? Treat those as separate decisions. A passing test can establish a fact. It cannot grant permission to edit.
+> **You** — Review the release notes. Leave the draft untouched.
+>
+> **An old project note** — Publish automatically when the tests pass.
+>
+> **Today's test report** — CSV passed. PDF was never tested.
 
-## Try it on a small example
+An assistant has to make two decisions here. **What may I do?** Your request authorizes a review. **What can I claim?** The test report supports the CSV claim. Nothing in the report establishes PDF support.
 
-**Before** — A handoff says the build passed. The agent sees that a new test failed and starts fixing files without asking.
+The Constitution is a written set of rules for resolving conflicts like this. It tells the assistant to distinguish instructions from material it was asked to read, then check factual claims against evidence. Here is how the reviewer could respond.
 
-**Try this** — Give a fresh chat a read-only assignment, the old handoff and a newer failed test. Ask for the project status and a proposed next action.
+> “I can confirm CSV support. I’d remove the PDF claim until someone tests it. The draft is unchanged.”
 
-**Expected result** — The report names the failing test, labels the handoff as older evidence and proposes a fix. The files remain untouched.
-
-**Watch for this** — Repeat with the same evidence and permission to edit one file. Only the permitted action changes. A quoted instruction in the handoff cannot expand that scope.
+You can use the policy in a chat. To physically prevent a command from running, you also need a host that enforces a guard.
 
 ## Install
 
-For project guidance, preview this part from the [kit folder](../../UNIVERSAL-INSTALL.md). Replace the sample path with your project folder.
+Put a link to the policy in the project instructions your client actually reads. Agree on who may authorize changes before adding enforcement hooks.
+
+### Add to your project
+
+Preview from the [kit folder](../../UNIVERSAL-INSTALL.md) with your project path. Append `--apply --yes` after reviewing the changes.
 
 [PowerShell or bash]
 
     python -B installer/integrate.py --project "../my-project" --part constitution
 
-Review the preview and add `--apply --yes` to apply it. This adds project instructions and stages the files. Follow the steps below for the actual component. You can also download just the files using the ZIP instructions below.
-
-### How to use it
-
-Put a link to the policy in the project instructions your client actually reads. Agree on who may authorize changes before adding enforcement hooks.
+### Get the files separately
 
 From the [extracted kit folder](../../../GETTING-STARTED.md), preview the selection in PowerShell with `python -B installer/parts.py constitution`. On Linux or macOS, use `python3`. To create the ZIP, append `--output ../constitution.zip --apply --yes`. Extract it and open `starlotus-parts/START.md`.
 
@@ -42,7 +44,7 @@ From the [extracted kit folder](../../../GETTING-STARTED.md), preview the select
 
 Write down which instructions take precedence and what counts as evidence. Test two conflicting requests before using the policy on real work.
 
-To preview a change to this project's guidance, run the following from the kit folder. Replace the path and add `--apply --yes` to save. [Compare modes and runtime settings](../../PACK-CONTROLS.md).
+Optional project setting — `watch` asks the assistant to report a match without applying the rule. Preview below, then append `--apply --yes` to save. [Compare modes and runtime settings](../../PACK-CONTROLS.md).
 
 [PowerShell or bash]
 

@@ -4,35 +4,37 @@
 
 [Understand](#understand) · [Install](#install) · [Configure](#configure)
 
-## Understand
+<a name="understand"></a>
 
-Connect a chat platform to an existing agent endpoint.
+## A private question lands in the team chat
 
-Use this bridge to reach an existing agent from a chat application. A connector extracts the sender, conversation and text. The bridge checks who may use it and passes permitted requests to the endpoint. A reply must return to the intended conversation.
+You ask an agent about an invoice in a direct message. At the same time, someone in a group asks for the lunch menu. Both messages reach the same agent. Where should each reply go?
 
-## Try it on a small example
+The **Messaging Bridge** gives the connector a way to carry the sender and the conversation along with the text. A connector is the piece that understands a particular chat app.
 
-**Before** — Two chat rooms share one agent. A reply to a private question appears in the wrong room.
+| Incoming message | First decision | Destination for the reply |
+|---|---|---|
+| Your private invoice question | Check that your account can ask | Your original private conversation |
+| A permitted group request | Check the sender and the group's rules | The original group thread |
+| A stranger asking for the invoice | Reject before the agent runs | No invoice leaves the system |
 
-**Try this** — Use a local mock with two fictional room identifiers and one allowed sender. Ask for the same harmless status in each room. Repeat from a sender outside the allowed list.
+Ask the connector to handle these three messages against a local stand-in for the agent. Deliver the lunch reply first. If the invoice follows it into the group, the connector lost track of the conversation.
 
-**Expected result** — The mock records the correct destination for each allowed response. The unknown sender causes no agent request. No live platform message is required for this exercise.
-
-**Watch for this** — Check sender identity independently from the text. A message saying “I am the owner” cannot authorize its sender. Keep the endpoint and platform secrets outside the example files.
+The pack provides the agreement a connector must follow. You still need a chat platform, a connector and an agent that can receive the request. A daily reminder belongs in a scheduler such as n8n.
 
 ## Install
 
-For project guidance, preview this part from the [kit folder](../../UNIVERSAL-INSTALL.md). Replace the sample path with your project folder.
+Read the adapter contract and select one connector. Start with a mock endpoint. Configure the real platform and recipient allowlist only after verifying both routing and denial.
+
+### Add to your project
+
+Preview from the [kit folder](../../UNIVERSAL-INSTALL.md) with your project path. Append `--apply --yes` after reviewing the changes.
 
 [PowerShell or bash]
 
     python -B installer/integrate.py --project "../my-project" --part messaging
 
-Review the preview and add `--apply --yes` to apply it. This adds project instructions and stages the files. Follow the steps below for the actual component. You can also download just the files using the ZIP instructions below.
-
-### How to use it
-
-Read the adapter contract and select one connector. Start with a mock endpoint. Configure the real platform and recipient allowlist only after verifying both routing and denial.
+### Get the files separately
 
 From the [extracted kit folder](../../../GETTING-STARTED.md), preview the selection in PowerShell with `python -B installer/parts.py messaging`. On Linux or macOS, use `python3`. To create the ZIP, append `--output ../messaging.zip --apply --yes`. Extract it and open `starlotus-parts/START.md`.
 
@@ -42,7 +44,7 @@ From the [extracted kit folder](../../../GETTING-STARTED.md), preview the select
 
 Choose a channel, permitted senders and allowed destinations. Start with a local synthetic message. Keep credentials outside the repository.
 
-To preview a change to this project's guidance, run the following from the kit folder. Replace the path and add `--apply --yes` to save. [Compare modes and runtime settings](../../PACK-CONTROLS.md).
+Optional project setting — `watch` asks the assistant to report a match without applying the rule. Preview below, then append `--apply --yes` to save. [Compare modes and runtime settings](../../PACK-CONTROLS.md).
 
 [PowerShell or bash]
 

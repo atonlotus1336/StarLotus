@@ -4,35 +4,36 @@
 
 [Understand](#understand) · [Install](#install) · [Configure](#configure)
 
-## Understand
+<a name="understand"></a>
 
-Choose one of four reasoning methods for comparing alternatives or checking an answer.
+## Four ways to check a travel plan
 
-Choose a method based on how you can detect a wrong answer. Self-consistency compares three independent attempts. An ensemble compares different perspectives. Tree of Thoughts explores alternatives and discards those that fail a condition. LATS explores actions with observable results, such as a test run.
+You need to reach a station by 9 a.m. The bus is cheap, the train is faster and a taxi is expensive. “Think harder” gives the assistant little direction. A **reasoning shape** specifies how to look for a mistake.
 
-## Try it on a small example
+| Method | What the assistant would do |
+|---|---|
+| Self-consistency | Calculate the latest departure three times independently. Investigate any disagreement. |
+| Ensemble | Compare the plan from the perspectives of cost, accessibility and reliability. |
+| Tree of Thoughts | List possible routes, discard those arriving after nine, then compare the remaining choices. |
+| LATS, a search using feedback | Try a route in a timetable tool, read the result and adjust the next search. |
 
-**Before** — The first plausible explanation becomes the diagnosis, and the agent spends the rest of the session defending it.
+Three calculations can agree while using yesterday's timetable. When the deciding fact is whether a train runs today, get current evidence. The final method needs a tool or environment that can supply that feedback.
 
-**Try this** — For a planning question, list three possible meeting times. Supply constraints that eliminate two. Ask for the surviving choice and the constraint that ruled out each alternative.
-
-**Expected result** — A branching search leaves one feasible time. For a factual question with three different answers, the voting procedure should withhold a conclusion until there is evidence.
-
-**Watch for this** — Agreement can repeat a shared mistake. Check the selected answer against an independent source when consequences matter. Trying several methods also consumes more context.
+Reasoning Effort answers “how much work?” These four methods answer “what kind of work?”
 
 ## Install
 
-For project guidance, preview this part from the [kit folder](../../UNIVERSAL-INSTALL.md). Replace the sample path with your project folder.
+Open the linked methods and load one skill into a test chat. Use a small written record of attempts if the task spans several turns.
+
+### Add to your project
+
+Preview from the [kit folder](../../UNIVERSAL-INSTALL.md) with your project path. Append `--apply --yes` after reviewing the changes.
 
 [PowerShell or bash]
 
     python -B installer/integrate.py --project "../my-project" --part reasoning-shapes
 
-Review the preview and add `--apply --yes` to apply it. This adds project instructions and stages the files. Follow the steps below for the actual component. You can also download just the files using the ZIP instructions below.
-
-### How to use it
-
-Open the linked methods and load one skill into a test chat. Use a small written record of attempts if the task spans several turns.
+### Get the files separately
 
 From the [extracted kit folder](../../../GETTING-STARTED.md), preview the selection in PowerShell with `python -B installer/parts.py reasoning-shapes`. On Linux or macOS, use `python3`. To create the ZIP, append `--output ../reasoning-shapes.zip --apply --yes`. Extract it and open `starlotus-parts/START.md`.
 
@@ -42,7 +43,7 @@ From the [extracted kit folder](../../../GETTING-STARTED.md), preview the select
 
 Select a method suited to your task. For a comparison, name the alternatives and common criteria. For a verification, specify what could disprove the result.
 
-To preview a change to this project's guidance, run the following from the kit folder. Replace the path and add `--apply --yes` to save. [Compare modes and runtime settings](../../PACK-CONTROLS.md).
+Optional project setting — `watch` asks the assistant to report a match without applying the rule. Preview below, then append `--apply --yes` to save. [Compare modes and runtime settings](../../PACK-CONTROLS.md).
 
 [PowerShell or bash]
 

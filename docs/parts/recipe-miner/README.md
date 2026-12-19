@@ -4,35 +4,35 @@
 
 [Understand](#understand) · [Install](#install) · [Configure](#configure)
 
-## Understand
+<a name="understand"></a>
 
-Turn recurring successful work into draft skills for review.
+## Turn last week's successful repair into a reusable checklist
 
-Use the miner when you repeatedly carry out the same successful procedure. It examines a completed session transcript for sequences of three to six meaningful commands. A draft captures the steps so you can decide which assumptions should become explicit before anyone reuses them.
+Every time a spreadsheet import goes wrong, you work through the same sequence. Inspect the header, check the delimiter, parse a sample and compare the row counts. The useful procedure lives inside a long chat full of unrelated details.
 
-## Try it on a small example
+**Recipe Miner** reads a completed agent transcript and looks for sequences of three to six meaningful commands that worked. It drafts a candidate skill in a staging folder.
 
-**Before** — A successful export cleanup exists only in a long chat history. The next person repeats the investigation.
+Consider one step from the draft.
 
-**Try this** — Review a sanitized practice transcript with a recurring sequence that validates a file, builds an export and checks the result. Run the miner with a separate staging directory. Inspect any draft it produces.
+> “Check column three for the customer ID.”
 
-**Expected result** — A useful candidate identifies the repeated actions. The active skill list stays unchanged. Replace local paths, check prerequisites and try the draft on a different sample before promoting it.
+That worked last week because the customer ID happened to be in column three. A reviewer can improve the step to “Find the column named `customer_id`. Stop if it is missing or duplicated.”
 
-**Watch for this** — A command can succeed on the wrong input. Reject any candidate that assumes a specific private path, embeds a credential or lacks a check of the intended outcome.
+Run the draft against a file with reordered columns. If it still works, you have evidence for keeping it. You decide whether the skill enters your library.
 
 ## Install
 
-For project guidance, preview this part from the [kit folder](../../UNIVERSAL-INSTALL.md). Replace the sample path with your project folder.
+Follow the miner README with a transcript you may process. Keep the staging area separate from directories that your client automatically loads.
+
+### Add to your project
+
+Preview from the [kit folder](../../UNIVERSAL-INSTALL.md) with your project path. Append `--apply --yes` after reviewing the changes.
 
 [PowerShell or bash]
 
     python -B installer/integrate.py --project "../my-project" --part recipe-miner
 
-Review the preview and add `--apply --yes` to apply it. This adds project instructions and stages the files. Follow the steps below for the actual component. You can also download just the files using the ZIP instructions below.
-
-### How to use it
-
-Follow the miner README with a transcript you may process. Keep the staging area separate from directories that your client automatically loads.
+### Get the files separately
 
 From the [extracted kit folder](../../../GETTING-STARTED.md), preview the selection in PowerShell with `python -B installer/parts.py recipe-miner`. On Linux or macOS, use `python3`. To create the ZIP, append `--output ../recipe-miner.zip --apply --yes`. Extract it and open `starlotus-parts/START.md`.
 
@@ -42,7 +42,7 @@ From the [extracted kit folder](../../../GETTING-STARTED.md), preview the select
 
 Choose which completed tasks may supply examples. Keep drafts separate from approved skills and assign a reviewer before promoting a draft.
 
-To preview a change to this project's guidance, run the following from the kit folder. Replace the path and add `--apply --yes` to save. [Compare modes and runtime settings](../../PACK-CONTROLS.md).
+Optional project setting — `watch` asks the assistant to report a match without applying the rule. Preview below, then append `--apply --yes` to save. [Compare modes and runtime settings](../../PACK-CONTROLS.md).
 
 [PowerShell or bash]
 

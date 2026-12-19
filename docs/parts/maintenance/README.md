@@ -4,35 +4,37 @@
 
 [Understand](#understand) · [Install](#install) · [Configure](#configure)
 
-## Understand
+<a name="understand"></a>
 
-Gate periodic improvement work on a successful backup and human review.
+## The backup failed at 1:58 a.m. What happens at 2?
 
-Choose this policy for scheduled improvement work that must begin from a recoverable state. A maintenance window first checks for a successful backup. Analysis runs in an isolated area and produces a report for a person to review. Daily, weekly and monthly describe opportunities to run checks.
+At 2 a.m. a maintenance job is due to inspect an agent's recent performance and propose improvements. Without a usable recovery point, even a good suggestion could be hard to undo.
 
-## Try it on a small example
+**Verified Maintenance** makes the backup result part of the decision to start.
 
-**Before** — A scheduled cleanup changes files before anyone notices that the latest backup failed.
+| Evidence available at 2 a.m. | What the scheduled job should do |
+|---|---|
+| Backup failed | Stop and report the failure. |
+| A file exists but the backup result is missing | Hold the job until a successful backup can be verified. |
+| The required backup succeeded | Run the analysis in an isolated work area and produce a report for review. |
 
-**Try this** — Use a simulated backup command that reports failure. Check whether the analysis step starts. Repeat with a successful test checkpoint and inspect where the proposed changes are written.
+A daily, weekly or monthly schedule gives the job a chance to run. It never grants permission to change the live system.
 
-**Expected result** — The failure stops the maintenance window. The successful case produces a report in the test area. Applying changes remains a separate human decision.
-
-**Watch for this** — A checkpoint receipt cannot demonstrate that every file is restorable. Test recovery separately. This policy does not supply a backup destination, snapshot rotation or storage quota.
+The pack supplies maintenance rules and templates. Connect them to your own backup process and scheduler. A useful first rehearsal is to feed the job a simulated failure and check that it leaves the work area untouched.
 
 ## Install
 
-For project guidance, preview this part from the [kit folder](../../UNIVERSAL-INSTALL.md). Replace the sample path with your project folder.
+Review the maintenance templates. Provide your own backup command, sandbox and scheduler. Run both outcomes manually before enabling the first recurring window.
+
+### Add to your project
+
+Preview from the [kit folder](../../UNIVERSAL-INSTALL.md) with your project path. Append `--apply --yes` after reviewing the changes.
 
 [PowerShell or bash]
 
     python -B installer/integrate.py --project "../my-project" --part maintenance
 
-Review the preview and add `--apply --yes` to apply it. This adds project instructions and stages the files. Follow the steps below for the actual component. You can also download just the files using the ZIP instructions below.
-
-### How to use it
-
-Review the maintenance templates. Provide your own backup command, sandbox and scheduler. Run both outcomes manually before enabling the first recurring window.
+### Get the files separately
 
 From the [extracted kit folder](../../../GETTING-STARTED.md), preview the selection in PowerShell with `python -B installer/parts.py maintenance`. On Linux or macOS, use `python3`. To create the ZIP, append `--output ../maintenance.zip --apply --yes`. Extract it and open `starlotus-parts/START.md`.
 
@@ -42,7 +44,7 @@ From the [extracted kit folder](../../../GETTING-STARTED.md), preview the select
 
 Choose the backup evidence, review owner and recovery procedure. Test with missing backup evidence and confirm that the change stops.
 
-To preview a change to this project's guidance, run the following from the kit folder. Replace the path and add `--apply --yes` to save. [Compare modes and runtime settings](../../PACK-CONTROLS.md).
+Optional project setting — `watch` asks the assistant to report a match without applying the rule. Preview below, then append `--apply --yes` to save. [Compare modes and runtime settings](../../PACK-CONTROLS.md).
 
 [PowerShell or bash]
 

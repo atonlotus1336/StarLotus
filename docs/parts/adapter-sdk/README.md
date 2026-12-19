@@ -4,21 +4,18 @@
 
 [Understand](#understand) · [Install](#install) · [Configure](#configure)
 
-## Understand
+<a name="understand"></a>
 
-Connect a new harness by translating events and declaring capabilities.
+## What would it take to connect a chat app you built yourself?
 
-The adapter software development kit (SDK) is for people connecting a client that has no suitable adapter. A manifest lists what the host can do. A small translator maps native events into common requests and maps responses back. The core remains responsible for shared decisions.
+Suppose a classroom app has a **Send question** button. It can display a text reply but cannot run commands. The **Adapter SDK**, or software development kit, gives a developer the pieces to connect that app while describing its limits.
 
-## Try it on a small example
+1. Write a manifest, a short declaration of the operations the app supports.
+2. Translate a button press into a StarLotus message. Keep the classroom session ID attached.
+3. Translate the response back into something the app can display.
+4. Test a request to run a command. The integration should report that the operation is unavailable.
 
-**Before** — Every client implements its own review policy. Changing the policy requires a patch in every client.
-
-**Try this** — Take a sample user message and map its role, content and session identifier into the documented request. Trace the result back to the client. Leave one unsupported operation out of the manifest.
-
-**Expected result** — The original text survives the round trip. The bridge can reject an operation the client never negotiated. A host using Adaptive Communication can also consume the returned reply hint for that turn.
-
-**Watch for this** — A manifest is a claim about capabilities. Check it against the host before enabling a feature. Never copy private keys or session credentials into an example manifest.
+The adapter handles translation. The shared core still decides which requests are permitted. If the classroom app already has a suitable adapter, start with Harness Adapters and skip writing a second one.
 
 ## Install
 

@@ -4,21 +4,21 @@
 
 [Understand](#understand) · [Install](#install) · [Configure](#configure)
 
-## Understand
+<a name="understand"></a>
 
-Set request budgets, reuse context and track resource use across adapters.
+## Why was a two-word answer expensive?
 
-Use this layer when you need to know what a task consumes across clients. A request budget limits permitted work. Context reuse avoids resending eligible material. Usage records show actual consumption when the host reports it. Reply length, reasoning depth and the number of workers affect different costs.
+An agent replies “All clear.” Before writing those words, it may have read a long document three times and requested two independent reviews. Shortening the reply saves very little in that situation.
 
-## Try it on a small example
+**Token and Compute Controls** help a connected host budget requests, reuse eligible context and account for reported work. A token is a small unit of text the model processes.
 
-**Before** — A short final answer makes a run look cheap even though several workers each read the same large file.
+| If the record shows… | Investigate… |
+|---|---|
+| The same long input on every request | Can the host reuse an unchanged, authorized portion? |
+| Several workers reading the same file | Does each worker need the entire file? |
+| A missing usage figure | Does this provider return accounting data? |
 
-**Try this** — Give a test host a fixed request budget and the same sample input twice. Compare the recorded calls, reused context and remaining allowance. Change one source file and check the reuse decision again.
-
-**Expected result** — The report separates observed usage from estimates. The host can explain whether it reused any context. A modified file needs fresh evidence before its previous result can be trusted.
-
-**Watch for this** — Missing accounting data cannot establish a saving. With weak evidence the safe profile retains full depth. Its experimental stopping recommendation stays advisory.
+A missing number leaves the cost unknown. Compare the same task twice with the same scope and checks. Otherwise a cheaper run might simply have skipped work you needed.
 
 ## Install
 

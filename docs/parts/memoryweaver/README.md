@@ -4,35 +4,39 @@
 
 [Understand](#understand) · [Install](#install) · [Configure](#configure)
 
-## Understand
+<a name="understand"></a>
 
-Carry decisions and their sources across sessions in a local store.
+## Will the next chat remember why we chose CSV?
 
-Choose a persistent store when a project decision needs to survive a closed chat. Save a short record of the decision, its scope and where the evidence lives. A later session can retrieve that record by subject. A startup digest can point to it, but the store is where the record lives.
+On Monday, you explain that a partner imports orders through a spreadsheet. On Friday, a new chat proposes switching to another format. The original decision is buried in a closed conversation.
 
-## Try it on a small example
+**MemoryWeaver** stores selected project records on your machine so a connected assistant can find them again. A useful entry would look like this.
 
-**Before** — After a restart, the agent proposes a format the project already rejected.
+> **Fern-17 · Order exports**
+>
+> Keep CSV for the partner's order feed. Their spreadsheet imports it directly.
+>
+> **Source** — Partner acceptance notes, section 2.
+>
+> **Scope** — Order exports only. Internal reports can use other formats.
 
-**Try this** — Use a disposable store. Save a fictional decision called Fern-17 that says the export must open in a spreadsheet. Include a source note. Close the session, reopen the same store and look up Fern-17.
+Ask a fresh session connected to the same store why the order feed uses CSV. Look for the reason, the source and the limit on where the decision applies. Then ask about internal reports. The assistant should leave that choice open.
 
-**Expected result** — The new session retrieves the project decision and can point you back to the note. It can explain why the format was chosen without relying on the previous chat.
-
-**Watch for this** — Open an empty store and repeat. Finding the decision there would suggest that another source supplied the answer. Verify the data directory before saving private material.
+You choose which material to save. The separate Memory Digest can surface recent entries at the start of a session.
 
 ## Install
 
-For project guidance, preview this part from the [kit folder](../../UNIVERSAL-INSTALL.md). Replace the sample path with your project folder.
+Follow the system README for a local installation. Choose a test data directory outside the kit. Add the Model Context Protocol (MCP) connection only if your client needs to call the store as a tool.
+
+### Add to your project
+
+Preview from the [kit folder](../../UNIVERSAL-INSTALL.md) with your project path. Append `--apply --yes` after reviewing the changes.
 
 [PowerShell or bash]
 
     python -B installer/integrate.py --project "../my-project" --part memoryweaver
 
-Review the preview and add `--apply --yes` to apply it. This adds project instructions and stages the files. Follow the steps below for the actual component. You can also download just the files using the ZIP instructions below.
-
-### How to use it
-
-Follow the system README for a local installation. Choose a test data directory outside the kit. Add the Model Context Protocol (MCP) connection only if your client needs to call the store as a tool.
+### Get the files separately
 
 From the [extracted kit folder](../../../GETTING-STARTED.md), preview the selection in PowerShell with `python -B installer/parts.py memoryweaver`. On Linux or macOS, use `python3`. To create the ZIP, append `--output ../memoryweaver.zip --apply --yes`. Extract it and open `starlotus-parts/START.md`.
 
@@ -42,7 +46,7 @@ From the [extracted kit folder](../../../GETTING-STARTED.md), preview the select
 
 Choose a private data folder outside the kit. Define which decisions can be stored and how each record names its source. Test with a disposable record.
 
-To preview a change to this project's guidance, run the following from the kit folder. Replace the path and add `--apply --yes` to save. [Compare modes and runtime settings](../../PACK-CONTROLS.md).
+Optional project setting — `watch` asks the assistant to report a match without applying the rule. Preview below, then append `--apply --yes` to save. [Compare modes and runtime settings](../../PACK-CONTROLS.md).
 
 [PowerShell or bash]
 

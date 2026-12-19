@@ -4,11 +4,13 @@
 
 [Understand](#understand) · [Install](#install) · [Configure](#configure)
 
-## Understand
+<a name="understand"></a>
 
-Give long jobs a finite endpoint, evidence checks and a stopping rule.
+## A file with twelve rows can still be a failed export
 
-Use a goalpost for work that can take several attempts. Record a stable goal identifier, a finite endpoint, the checks that establish success and the resource limits. At each checkpoint, compare the actual evidence with that original agreement. Keep the same identity and limits through handoffs.
+Your goal was to open twelve customer records in a spreadsheet. The agent counts twelve lines in the output file and declares success. The spreadsheet refuses to open it.
+
+A **goalpost** is a point where the agent checks the evidence against the result you originally asked for. It keeps an unfinished task from quietly becoming an easier one.
 
 ## What travels with a handoff?
 
@@ -21,15 +23,7 @@ Use a goalpost for work that can take several attempts. Record a stable goal ide
 
 Keep these records under the same goal identifier. A checkpoint can preserve useful work without marking the goal complete.
 
-## Try it on a small example
-
-**Before** — Each retry fixes one symptom. A new session forgets why the previous attempt failed and starts counting its budget from zero.
-
-**Try this** — Define a successful export as preserving all rows and opening in the target spreadsheet. Give the next session a passing row count, a failed opening check and the remaining attempts.
-
-**Expected result** — The goal stays open. The next action addresses the failed opening check. At the agreed limit the worker reports the unresolved condition and preserves the evidence for a handoff.
-
-**Watch for this** — Try replacing the opening check with “file exists”. That would weaken the endpoint. Record any approved change to the goal explicitly so a retry cannot silently redefine success.
+If the second attempt still produces an unreadable file, the useful outcome is a clear report of the failed check and the saved work. Starting a new chat should never reset the agreed attempt limit.
 
 ## Install
 

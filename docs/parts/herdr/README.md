@@ -4,21 +4,19 @@
 
 [Understand](#understand) · [Install](#install) · [Configure](#configure)
 
-## Understand
+<a name="understand"></a>
 
-Host isolated reviewers while the parent evaluator retains the verdict.
+## Who gets to review the change?
 
-Use Herdr when a supported environment can run isolated reviewers. A reviewer receives a bounded packet and reports findings. The parent checks evidence and decides the verdict. Herdr supplies a place to run eligible reviewers for S1 through S4. S0 requires no reviewer.
+A reviewer finds that a new importer drops the last row of a file. The reviewer needs the proposed change, a small sample and the test result. Giving that reviewer permission to rewrite the live importer would change the job entirely.
 
-## Try it on a small example
+**Herdr** can host separate review sessions. The parent agent decides what each reviewer may see and keeps responsibility for the verdict.
 
-**Before** — A review tool prints “passed” and the project closes even though a required check is missing.
+> A useful finding might read “The sample contains 12 rows. The import result contains 11. The final row has no line break.”
 
-**Try this** — Prepare a mock review packet with an omitted test result. Give the reviewer permission to report findings only. Ask the parent whether the evidence is sufficient for completion.
+The parent can now reproduce that case. A message saying only “review finished” gives it nothing to verify.
 
-**Expected result** — The reviewer can identify the missing result. The parent keeps the task open and requests the missing evidence. No reviewer receives permission to apply a fix.
-
-**Watch for this** — A working connection on one operating system establishes nothing about a second environment. Verify the host that actually starts the reviewers. S4 still needs explicit confirmation.
+Herdr is an external host for eligible S1–S4 reviews. S0 needs no reviewer. Check availability in the environment running the review. A successful Windows check cannot establish that a separate Linux session can launch the same host.
 
 ## Install
 

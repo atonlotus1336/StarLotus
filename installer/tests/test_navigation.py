@@ -18,20 +18,38 @@ def check_destinations(name, content, available):
         file, _, anchor = path.partition("#")
         relative = posixpath.normpath(posixpath.join(posixpath.dirname(name), file)) if file else name
         assert relative in available, (name, path)
-        if anchor in {"understand", "install", "configure"}:
+        if anchor == "understand":
+            assert UNDERSTAND in available[relative].decode()
+        elif anchor in {"install", "configure"}:
             assert f"## {anchor.title()}\n" in available[relative].decode()
 
 
-def test_every_guide_has_a_worked_example_before_setup():
+UNDERSTAND = '<a name="understand"></a>'
+
+
+def explanation(text):
+    assert text.count(UNDERSTAND) == 1
+    assert text.index(UNDERSTAND) < text.index("## Install") < text.index("## Configure")
+    content = text.split(UNDERSTAND)[1].split("## Install")[0].strip()
+    assert content.startswith("## ")
+    assert content.count(chr(96) * 3) % 2 == 0
+    return content
+
+
+def test_each_catalog_entry_identifies_its_own_explanation():
+    titles = set()
     index = (ROOT / "docs/parts/README.md").read_text(encoding="utf-8")
     home = (ROOT / "README.md").read_text(encoding="utf-8")
     assert home.index("[Understand]") < home.index("## Install with your agent")
     for row in parts.catalog()["parts"]:
         guide = row["card"]
         text = (ROOT / guide).read_text(encoding="utf-8")
-        assert text.index("## Understand") < text.index("**Expected result**") < text.index("## Install")
-        assert text.index("## Install") < text.index("## Configure")
-        assert parts.guide_links(guide.removeprefix("docs/parts/")) in index
+        assert text.splitlines()[0] == "# " + row["name"]
+        title, _, example = explanation(text).partition("\n")
+        assert title not in titles and example.strip()
+        titles.add(title)
+        entry, = [line for line in index.splitlines() if line.startswith(f"| [{row['name']}](")]
+        assert parts.guide_links(guide.removeprefix("docs/parts/")) in entry
         assert parts.guide_links("") in text
 
 
@@ -47,7 +65,8 @@ def test_portable_navigation():
         for row in chosen:
             assert parts.guide_links(row["card"]) in start
             text = files[row["card"]].decode()
-            assert "## Try it on a small example" in text
+            original = (ROOT / row["card"]).read_text(encoding="utf-8")
+            assert explanation(text) == explanation(original)
             check_destinations(row["card"], text, files)
         for name in files:
             if name.endswith("/README.md") and not name.startswith("docs/"):

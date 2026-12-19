@@ -4,21 +4,23 @@
 
 [Understand](#understand) · [Install](#install) · [Configure](#configure)
 
-## Understand
+<a name="understand"></a>
 
-Preview an installation, verify managed files and recover an earlier version.
+## I only want better reviews. What will change on my computer?
 
-Use the installer when you want the kit to track the files it manages. Keep program files in one directory and your own data in another. A preview reports planned work. Applying the plan writes the managed files. The doctor checks installation health and verification exercises the installed behavior.
+Imagine you want help judging claims in a draft. You can read the Constitution in a chat, add its project instructions or install the entire shared system. Those choices leave very different footprints.
 
-## Try it on a small example
+| Choice | What changes | How to undo it |
+|---|---|---|
+| Read the guide | Nothing on disk | End the chat. |
+| Select only Constitution | A managed section in the project's instruction file and a private copy of the pack | Detach the guidance. |
+| Install everything | Project guidance, all selectable packs and the managed core | Detach the guidance and use the core's removal command if needed. |
 
-**Before** — Updating a copied folder replaces local edits and makes it hard to tell which version was tested.
+To try just the Constitution, use `--part constitution` in the [project installer](../../UNIVERSAL-INSTALL.md). Choose `--all` only when you want all the packs and the managed core.
 
-**Try this** — Open the quick start and choose two new disposable directories. Run only the preview first. Compare its proposed target and data paths with your choices. Apply to the disposable target only after they match.
+A **preview** lets you inspect the proposed changes before writing them. **Doctor** checks the installation's health. **Verify** exercises installed behavior. A fresh client session tells you whether the app actually read its new project instructions.
 
-**Expected result** — The preview leaves the target unchanged. After installation, the doctor and verification commands should identify a healthy test client. A reference connection alone makes no live model call.
-
-**Watch for this** — Before upgrading, review local differences and the rollback procedure. Rolling back managed files cannot restore separately stored personal data. Keep an independent backup of that data.
+Project rollback restores the previous selection. It keeps the private backups and staged files so you can recover them later.
 
 ## Install
 

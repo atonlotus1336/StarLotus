@@ -26,7 +26,7 @@ Choose **Understand** for a plain-language explanation and a worked example. **I
 | Decide how much checking a change needs | [Review Evaluator · S0–S4](docs/parts/review/README.md) | Independent risk and evidence checks in the core  | [Understand](docs/parts/review/README.md#understand) · [Install](docs/parts/review/README.md#install) · [Configure](docs/parts/review/README.md#configure) |
 | Know when a long task is finished | [Goals and Goalposts](docs/parts/goalposts/README.md) | An agreed endpoint and a record of remaining work  | [Understand](docs/parts/goalposts/README.md#understand) · [Install](docs/parts/goalposts/README.md#install) · [Configure](docs/parts/goalposts/README.md#configure) |
 | Control resource usage | [Token and Compute Controls](docs/parts/token-compute/README.md) | An optional full-kit integration  | [Understand](docs/parts/token-compute/README.md#understand) · [Install](docs/parts/token-compute/README.md#install) · [Configure](docs/parts/token-compute/README.md#configure) |
-| Automate a workflow | [n8n](docs/parts/n8n/README.md) | Templates for your own instance  | [Understand](docs/parts/n8n/README.md#understand) · [Install](docs/parts/n8n/README.md#install) · [Configure](docs/parts/n8n/README.md#configure) |
+| Schedule a blog draft | [n8n](docs/parts/n8n/README.md) | A connection template, API checks and an example to build | [Understand](docs/parts/n8n/README.md#understand) · [Install](docs/parts/n8n/README.md#install) · [Configure](docs/parts/n8n/README.md#configure) |
 
 The catalog identifies which parts are file packs, full-kit features, outside services or examples.
 

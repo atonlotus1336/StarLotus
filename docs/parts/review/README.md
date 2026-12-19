@@ -4,11 +4,15 @@
 
 [Understand](#understand) · [Install](#install) · [Configure](#configure)
 
-## Understand
+<a name="understand"></a>
 
-Set review depth independently from the execution tier.
+## Why can a tiny change need a serious review?
 
-Use this when you need to know how much independent checking a change deserves. S means review depth. T means execution strategy. The two decisions can differ even for one file. The shared classifier reads evidence, scope and risk. It returns a level, reasons and any conditions that prevent a review from running.
+A developer changes the default visibility of a new document from private to shared. The edit fits on one line. The important question is whether a guest can now read something they shouldn't.
+
+The **S level** describes the review that the change deserves. The **T level** describes who does the work. A simple edit can need a specialist to check access across several accounts.
+
+When a report recommends S3, look for a separate record of who reviewed the change, what they checked and whether the check passed. The default policy can recommend a review before anyone has performed it.
 
 ## How the five levels differ
 
@@ -20,19 +24,9 @@ Use this when you need to know how much independent checking a change deserves. 
 | S3 | Security, public interfaces, persistence, concurrency, architecture or multiple subsystems | Examine boundaries and failure modes across the affected code. |
 | S4 | A system review request or a scope beyond the S3 ceiling of 40 files | Broader audit, accumulated technical debt and improvement review. Explicit confirmation is required. |
 
-Risk can outweigh size. A checkpoint permits S0–S1, a phase permits S0–S3, a plan permits S1–S4 and system scope requires S4. If a required level exceeds the permitted range, the result is inconclusive. Do not treat the lower displayed level as a pass.
+Risk can outweigh size. A checkpoint covers one progress check (S0–S1). A phase covers one stage of work (S0–S3). A plan covers the proposed work as a whole (S1–S4). Reviewing the entire system requires S4. If a required level exceeds the permitted range, the result is inconclusive. Do not treat the lower displayed level as a pass.
 
 The shipped review policy runs in **shadow mode**. Classification reports what should happen without calling a reviewer. Check `review_completed` separately. A host must collect evidence, authorize the reviewers and check the final outcome.
-
-## Try it on a small example
-
-**Before** — A worker edits four lines and reports success. The file controls who can sign in, but a small line count hides the risk.
-
-**Try this** — Compare four changed lines in a help page with four lines in an authentication module. Supply measured scope and independent validation for the help page. Mark the second change as security-sensitive.
-
-**Expected result** — A qualifying mechanical correction can receive S0. Authentication changes raise the review requirement to at least S3. Both decisions still need evidence of the actual checks before anyone claims completion.
-
-**Watch for this** — Remove independent validation from the first example. The S0 shortcut disappears. If the current scope cannot support the required depth, an inconclusive result means the task still needs attention.
 
 ## Install
 

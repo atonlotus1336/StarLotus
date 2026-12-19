@@ -4,21 +4,23 @@
 
 [Understand](#understand) · [Install](#install) · [Configure](#configure)
 
-## Understand
+<a name="understand"></a>
 
-Split independent work into bounded jobs and return results to one parent.
+## Which parts of a book can three editors work on today?
 
-Use parallel work only when tasks can finish independently. A parent assigns ownership, bounds time and capacity, and checks each returned result. Two workers that depend on the same changing output can undo each other or validate different versions.
+Three chapters need proofreading. Each editor can check a different chapter. The index, however, depends on the final page numbers.
 
-## Try it on a small example
+```text
+Proofread chapter 1 ──┐
+Proofread chapter 2 ──┼── Finalize pagination ── Build the index
+Proofread chapter 3 ──┘
+```
 
-**Before** — Two agents edit the same release notes at once. The last save removes the first correction.
+**Adaptive Parallelism** lets a parent agent assign independent jobs and collect results. Give each worker its own output, a limit and a way to show it finished. If chapter two comes back incomplete, the other edits remain useful. Pagination still has to wait.
 
-**Try this** — Draw a dependency map for checking links in one guide, testing a separate parser and rewriting a summary that depends on both checks. Mark which files each task can change.
+Start with one worker when two jobs edit the same passage or depend on the same unfinished result. Additional workers would create a reconciliation problem.
 
-**Expected result** — The two independent checks can run together if capacity permits. The summary waits for both. One parent collects the results and reports any missing check.
-
-**Watch for this** — Change the two tasks so both must edit one file. They should run in order. Extra available workers cannot resolve that dependency.
+The full kit includes the coordination logic. Fresh installations leave parallel execution inactive until a host is set up to run it.
 
 ## Install
 

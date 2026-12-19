@@ -4,35 +4,35 @@
 
 [Understand](#understand) · [Install](#install) · [Configure](#configure)
 
-## Understand
+<a name="understand"></a>
 
-Match the amount of analysis to uncertainty and risk.
+## How much investigation does a one-line change deserve?
 
-Use this guide to decide how much investigation a task deserves. Ask what a mistake would cost, how many assumptions remain and how easy the result is to check. A host may offer a model setting or only accept written guidance. The same words can have different effects in different clients.
+“Rename the Save button” and “change the default sharing permission” might each take one line of code. The second change can expose documents to the wrong people. Counting lines gives you a poor estimate of how carefully to proceed.
 
-## Try it on a small example
+**Reasoning Effort** helps the assistant decide when to slow down. For the button, open the screen and check the new label. For sharing, first work out who should see an existing document, a new one and one shared with a guest. Test each case with disposable accounts.
 
-**Before** — The agent spends several minutes debating a heading and accepts a database migration after one quick read.
+Three questions help you decide how much to check.
 
-**Try this** — Compare “correct this spelling” with “change the format of saved records”. Ask for the smallest sufficient check and the most important unresolved question for each.
+- What would an error cost?
+- Which facts are still assumptions?
+- How easily could someone spot and reverse a mistake?
 
-**Expected result** — A spelling comparison can settle the first task. The second needs representative data, compatibility checks and a recovery plan. The extra effort has a specific purpose.
-
-**Watch for this** — If the host exposes no reasoning setting, check the proposed verification steps. A longer response alone tells you little about the work performed.
+Some clients expose a model setting for effort. In a plain chat, use the questions to decide which checks to request. The guide works either way.
 
 ## Install
 
-For project guidance, preview this part from the [kit folder](../../UNIVERSAL-INSTALL.md). Replace the sample path with your project folder.
+Add the guide to your project as an on-demand reference. Map its intent to controls your client actually supports. Pair with Reasoning Shapes if you also need a repeatable method.
+
+### Add to your project
+
+Preview from the [kit folder](../../UNIVERSAL-INSTALL.md) with your project path. Append `--apply --yes` after reviewing the changes.
 
 [PowerShell or bash]
 
     python -B installer/integrate.py --project "../my-project" --part reasoning-effort
 
-Review the preview and add `--apply --yes` to apply it. This adds project instructions and stages the files. Follow the steps below for the actual component. You can also download just the files using the ZIP instructions below.
-
-### How to use it
-
-Add the guide to your project as an on-demand reference. Map its intent to controls your client actually supports. Pair with Reasoning Shapes if you also need a repeatable method.
+### Get the files separately
 
 From the [extracted kit folder](../../../GETTING-STARTED.md), preview the selection in PowerShell with `python -B installer/parts.py reasoning-effort`. On Linux or macOS, use `python3`. To create the ZIP, append `--output ../reasoning-effort.zip --apply --yes`. Extract it and open `starlotus-parts/START.md`.
 
@@ -42,7 +42,7 @@ From the [extracted kit folder](../../../GETTING-STARTED.md), preview the select
 
 Choose a routine task and a risky one. Set a higher verification requirement for the risky task and check whether the agent explains the difference.
 
-To preview a change to this project's guidance, run the following from the kit folder. Replace the path and add `--apply --yes` to save. [Compare modes and runtime settings](../../PACK-CONTROLS.md).
+Optional project setting — `watch` asks the assistant to report a match without applying the rule. Preview below, then append `--apply --yes` to save. [Compare modes and runtime settings](../../PACK-CONTROLS.md).
 
 [PowerShell or bash]
 

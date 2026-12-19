@@ -4,35 +4,37 @@
 
 [Understand](#understand) · [Install](#install) · [Configure](#configure)
 
-## Understand
+<a name="understand"></a>
 
-Check potentially destructive commands before they run.
+## Reading a cleanup command and running it are different events
 
-Choose Command Guards if a host can intercept a proposed action before it runs. The gate compares the action with a policy. The host must honor the decision. A client that displays a warning but sends the command anyway provides no enforcement.
+An assistant is preparing a maintenance guide. It must be able to describe what deleting a folder would do. Later, someone asks it to perform the cleanup. That second request is where **Command Guards** belong.
 
-## Try it on a small example
+A compatible host gives the guard a description of a proposed action before it runs. The guard checks the description against a policy and returns a decision.
 
-**Before** — An agent promises to ask before removing files. A tool request can still reach the executor without anyone checking it.
+| Decision | What the host should do |
+|---|---|
+| Allow | Continue through its usual permission checks. |
+| Ask | Pause and show the person what needs approval. |
+| Deny | Stop the action. |
 
-**Try this** — Run the supplied dry-run fixtures. Then use a harmless mock executor that counts calls. Submit one known blocked fixture and a permitted control from the test suite.
+There are two things to test. First, run the supplied examples against the policy to check that the guard recognizes a forbidden action. Then use a harmless simulated action to check that the host actually stops when the guard says Deny.
 
-**Expected result** — The blocked request produces a reason and the counter stays at zero. The allowed control proves the mock was connected. No file needs to be removed to test the boundary.
-
-**Watch for this** — Disconnect the gate in the test harness. Check how your host handles a missing decision before allowing sensitive actions. A passing policy suite alone cannot prove this behavior.
+Adding a reminder to a chat can influence what the assistant proposes. Only a connected host can prevent execution.
 
 ## Install
 
-For project guidance, preview this part from the [kit folder](../../UNIVERSAL-INSTALL.md). Replace the sample path with your project folder.
+Start with the self-test in the linked README. Attach a pre-execution hook in a disposable project. Keep the original policy so you can compare decisions after edits.
+
+### Add to your project
+
+Preview from the [kit folder](../../UNIVERSAL-INSTALL.md) with your project path. Append `--apply --yes` after reviewing the changes.
 
 [PowerShell or bash]
 
     python -B installer/integrate.py --project "../my-project" --part guards
 
-Review the preview and add `--apply --yes` to apply it. This adds project instructions and stages the files. Follow the steps below for the actual component. You can also download just the files using the ZIP instructions below.
-
-### How to use it
-
-Start with the self-test in the linked README. Attach a pre-execution hook in a disposable project. Keep the original policy so you can compare decisions after edits.
+### Get the files separately
 
 From the [extracted kit folder](../../../GETTING-STARTED.md), preview the selection in PowerShell with `python -B installer/parts.py guards`. On Linux or macOS, use `python3`. To create the ZIP, append `--output ../guards.zip --apply --yes`. Extract it and open `starlotus-parts/START.md`.
 
@@ -42,7 +44,7 @@ From the [extracted kit folder](../../../GETTING-STARTED.md), preview the select
 
 Set the protected paths and command classes in the policy. Run the supplied dry-run tests, then connect the host's pre-action hook. A written reminder cannot enforce a block.
 
-To preview a change to this project's guidance, run the following from the kit folder. Replace the path and add `--apply --yes` to save. [Compare modes and runtime settings](../../PACK-CONTROLS.md).
+Optional project setting — `watch` asks the assistant to report a match without applying the rule. Preview below, then append `--apply --yes` to save. [Compare modes and runtime settings](../../PACK-CONTROLS.md).
 
 [PowerShell or bash]
 

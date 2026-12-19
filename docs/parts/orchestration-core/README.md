@@ -4,21 +4,23 @@
 
 [Understand](#understand) · [Install](#install) · [Configure](#configure)
 
-## Understand
+<a name="understand"></a>
 
-Apply one set of authority, capability and execution rules across connected clients.
+## One decision about access, even when you switch apps
 
-Choose the shared core when multiple clients should follow the same rules. An adapter converts a client event into a common request. The core checks the request against policy and capabilities, then returns a structured decision or result. The host supplies the services and permissions needed to act.
+You give a desktop assistant permission to read project notes. Later, you open the same project in a chat client. Should that client also be able to edit the notes?
 
-## Try it on a small example
+The **Orchestration Core** is the shared code that evaluates requests. Each connected app translates its own events into a common form. The core checks which operations the client supports and which ones policy allows.
 
-**Before** — Two clients handle the same project differently. One asks for review and the other assumes it can proceed.
+```text
+Desktop editor ── adapter ──┐
+                             ├── Shared rules ── decision and evidence
+Chat client ───── adapter ──┘
+```
 
-**Try this** — Give two reference adapters the same bounded task, permissions and review facts. Inspect the translated requests, selected execution path and review classification.
+Under a read-only policy, either client can request a permitted lookup. A write request must stop even if one app has an Edit button.
 
-**Expected result** — Equivalent evidence under the same policy should produce consistent decisions. If a host lacks a capability, the response should expose the limitation. A routing response alone starts no worker.
-
-**Watch for this** — Change only the available permissions. Verify that neither client can grant itself a capability by including a persuasive instruction in the user message.
+Use the core when several clients need consistent decisions. The host still supplies the actual storage and controls access to it. A Markdown guide alone cannot enforce that boundary.
 
 ## Install
 

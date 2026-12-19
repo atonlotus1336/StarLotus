@@ -4,37 +4,37 @@
 
 [Understand](#understand) · [Install](#install) · [Configure](#configure)
 
-## Understand
+<a name="understand"></a>
 
-Organize a project into stages so an agent opens only the context needed for the current step.
+## Give the reviewer a smaller desk
 
-Use a stage folder when planning, drafting and review need different material. The entry file points to the current stage. That stage names the inputs, instructions and next handoff. This limits how much unrelated material the agent must read and makes the boundary visible to a human.
+An author needs drafts, background notes and a brief. A reviewer may need just one paragraph and the evidence behind it. Loading both sets of instructions can leave the assistant rewriting a draft it was only asked to check.
 
-ICM stands for **Interpretable Context Methodology**. The included pilot asks you to review a draft release note against the evidence for this stage.
+**ICM** stands for Interpretable Context Methodology. It organizes the project by stage. A short entry file tells the assistant which stage is active and where to go next.
 
-## Try it on a small example
+```text
+START.md
+└─ 01-review/README.md     Read the review rules
+   └─ draft.md             Check the claim against those rules
+```
 
-**Before** — A reviewer opens every draft and follows an instruction intended for the author.
+In the included release-note exercise, the draft promises CSV and PDF imports. The review rules confirm CSV alone. The reviewer suggests “The import tool accepts CSV” and sends the suggestion back to the author. The original file stays intact.
 
-**Try this** — Open the sample START file. Follow only the review link, read its draft and list the issue to send back. Record which files you opened.
-
-**Expected result** — The reviewer flags the PDF claim, suggests a CSV-only sentence and asks a human to review it. The author keeps control of the next revision.
-
-**Watch for this** — Try an unrelated task from the entry file. Stop if it has no matching stage. Folder structure guides reading and provides no access control.
+The Master Index helps find a workflow. ICM controls which part of that workflow the reader sees next. Folder organization alone cannot restrict file access.
 
 ## Install
 
-For project guidance, preview this part from the [kit folder](../../UNIVERSAL-INSTALL.md). Replace the sample path with your project folder.
+Copy the sample workspace intact so relative links keep working. Point a test session at its START file. Change one stage at a time before applying this pattern to your project.
+
+### Add to your project
+
+Preview from the [kit folder](../../UNIVERSAL-INSTALL.md) with your project path. Append `--apply --yes` after reviewing the changes.
 
 [PowerShell or bash]
 
     python -B installer/integrate.py --project "../my-project" --part icm
 
-Review the preview and add `--apply --yes` to apply it. This adds project instructions and stages the files. Follow the steps below for the actual example. You can also download just the files using the ZIP instructions below.
-
-### How to use it
-
-Copy the sample workspace intact so relative links keep working. Point a test session at its START file. Change one stage at a time before applying this pattern to your project.
+### Get the files separately
 
 From the [extracted kit folder](../../../GETTING-STARTED.md), preview the selection in PowerShell with `python -B installer/parts.py icm`. On Linux or macOS, use `python3`. To create the ZIP, append `--output ../icm.zip --apply --yes`. Extract it and open `starlotus-parts/START.md`.
 
@@ -44,7 +44,7 @@ From the [extracted kit folder](../../../GETTING-STARTED.md), preview the select
 
 Set the project entry point and active stage. Give that stage only its required inputs and one next step. Keep draft and review material separate.
 
-To preview a change to this project's guidance, run the following from the kit folder. Replace the path and add `--apply --yes` to save. [Compare modes and runtime settings](../../PACK-CONTROLS.md).
+Optional project setting — `watch` asks the assistant to report a match without applying the rule. Preview below, then append `--apply --yes` to save. [Compare modes and runtime settings](../../PACK-CONTROLS.md).
 
 [PowerShell or bash]
 

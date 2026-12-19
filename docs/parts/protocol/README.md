@@ -4,21 +4,22 @@
 
 [Understand](#understand) · [Install](#install) · [Configure](#configure)
 
-## Understand
+<a name="understand"></a>
 
-Give clients and the core one versioned format for requests and results.
+## How does a reply find its way back to the right chat?
 
-A protocol is an agreement about the messages clients exchange. The operation catalog defines the requests the core understands. The envelope schema defines the fields around a request, including its identity and version. Clients can use different native names while agreeing on the same operation.
+Two chats ask “Is it ready?” at the same time. One is about the cover design and the other is about a software release. The words alone cannot tell the system which conversation should get which answer.
 
-## Try it on a small example
+A **protocol** is the agreement about what information travels with a request. Here is a simplified view of two messages, with most fields left out.
 
-**Before** — A chat client calls an event “send” and an editor calls it “submit”. Each integration has its own interpretation of what the backend should do.
+| Operation | Session | Message ID | Text |
+|---|---|---|---|
+| `message.submit` | Cover | 17 | Is it ready? |
+| `message.submit` | Release | 18 | Is it ready? |
 
-**Try this** — Open the catalog and find `message.submit`. Compare it with the event in your client. In a test fixture, replace the operation with an unknown name and keep the rest unchanged.
+The session keeps each conversation separate. The message ID distinguishes individual requests. A version identifies which set of rules the sender used.
 
-**Expected result** — The valid request has a known meaning. The unknown operation should fail validation or negotiation before dispatch. A well-formed message still needs permission for the requested action.
-
-**Watch for this** — If the client and core disagree on the protocol version, check the catalog and schema together. Changing only a version string can conceal a real incompatibility.
+The operation catalog lists the requests the shared system understands. An adapter translates the app's local names into those requests. Start with the catalog if you are building a new client.
 
 ## Install
 
