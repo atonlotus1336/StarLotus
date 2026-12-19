@@ -1,5 +1,7 @@
 # installer — the client-safe staged installer
 
+**Installing into a project?** Use [the universal installer](../docs/UNIVERSAL-INSTALL.md) for all compatible packs, a profile or individual parts. It previews project changes and includes rollback.
+
 **What it is:** the deterministic client path. It installs a small core first and
 keeps external services optional. Commands are dry-run by default and require both
 `--apply` and `--yes` before writing.

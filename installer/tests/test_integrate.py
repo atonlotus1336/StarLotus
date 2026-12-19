@@ -1,0 +1,180 @@
+"""Disposable projects only. No live client, provider or account required."""
+import json
+from pathlib import Path
+import sys
+
+import pytest
+
+ROOT = Path(__file__).resolve().parents[2]
+sys.path.insert(0, str(ROOT))
+from installer import integrate as app
+
+
+@pytest.fixture
+def project(tmp_path, monkeypatch):
+    home = tmp_path / "isolated"
+    home.mkdir()
+    monkeypatch.setattr(Path, "home", classmethod(lambda cls: home))
+    monkeypatch.setattr(app.shutil, "which", lambda name: None)
+    monkeypatch.setenv("STARLOTUS_PACK_SETTINGS", str(home / "prefs.json"))
+    folder = tmp_path / "new project"
+    folder.mkdir()
+    return folder
+
+
+@pytest.fixture
+def run(project, capsys):
+    def invoke(*args, apply=True, blocked=False):
+        cmd = ["--project", str(project), *args]
+        if apply:
+            cmd.extend(["--apply", "--yes"])
+        code = app.main(cmd)
+        result = json.loads(capsys.readouterr().out)
+        assert code == (2 if blocked else 0), result
+        return result
+    return invoke
+
+
+def test_preview_and_invalid_selections(project, run):
+    report = run("--all", apply=False)
+    assert report["status"] == "DRY-RUN" and len(report["selected"]) == 24
+    assert report["manual_attach"] == ["generic"]
+    assert len(report["other_components"]) == 15
+    assert not list(project.iterdir()) and not list(Path.home().iterdir())
+    for args in [(), ("--all", "--part", "icm"), ("--part", "ontology"),
+                 ("--profile", "unknown"), ("--all", "--apply")]:
+        run(*args, apply=False, blocked=True)
+    assert not list(project.iterdir())
+
+
+@pytest.mark.parametrize("host", list(app.HOSTS))
+def test_each_host(project, run, host):
+    (Path.home() / app.HOSTS[host][1]).mkdir(parents=True)
+    result = run("--part", "memory-digest")
+    assert result["hosts"] == [host]
+    assert not result["core"]
+    assert len(result["changed_files"]) == 1
+    folder = Path(result["pack_folder"])
+    assert json.loads((folder / "selection.json").read_bytes())["parts"] == ["memoryweaver", "memory-digest"]
+    assert not (folder / "installer").exists()
+    run("--verify", apply=False)
+    (folder / "START.md").write_bytes(b"changed")
+    run("--verify", apply=False, blocked=True)
+
+
+def test_modular_lifecycle(project, run):
+    file = project / "AGENTS.md"
+    original = b"\xef\xbb\xbf# Keep me\r\n"
+    file.write_bytes(original)
+    result = run("--harness", "codex", "--profile", "foundation")
+    assert Path(result["backup"]).is_file()
+    first = file.read_bytes()
+    assert first.startswith(original) and b"memoryweaver" not in first
+    assert run("--profile", "foundation")["result"] == "unchanged"
+    run("--part", "marm", "--part", "icm")
+    assert b"marm [auto]" in file.read_bytes()
+    run("--rollback")
+    assert file.read_bytes() == first
+    run("--profile", "reasoning")
+    run("--part", "reasoning-shapes", "--mode", "watch")
+    assert "reasoning-shapes [watch]" in file.read_text()
+    run("--profile", "reasoning", "--mode", "off")
+    assert "reasoning-shapes" not in file.read_text()
+    run("--profile", "reasoning", "--remove")
+    assert file.read_bytes() == first
+    run("--detach")
+    assert file.read_bytes() == original
+    run("--rollback")
+    assert file.read_bytes() == first
+
+
+def test_host_override_and_shared_off(project, run):
+    (project / "AGENTS.override.md").write_text("# Existing")
+    (Path.home() / "prefs.json").write_text(json.dumps(
+        {"version": 1, "modes": {"codex": {"icm": "off"}}}))
+    report = run("--harness", "codex", "--harness", "hermes", "--part", "icm")
+    assert report["guidance"]["AGENTS.override.md"]["icm"] == "off"
+    assert report["guidance"]["AGENTS.md"]["icm"] == "auto"
+    run("--detach")
+    assert not (project / "AGENTS.md").exists()
+    assert (project / "AGENTS.override.md").read_text() == "# Existing"
+
+
+def test_keeps_user_edits_and_refuses_conflict(project, run):
+    file = project / "STARLOTUS.md"
+    run("--part", "marm")
+    file.write_bytes(file.read_bytes() + b"my edits")
+    run("--detach")
+    assert file.read_bytes() == b"my edits"
+    run("--part", "marm")
+    edited = file.read_bytes().replace(b"[auto]", b"[manual]")
+    file.write_bytes(edited)
+    run("--detach", blocked=True)
+    run("--verify", apply=False, blocked=True)
+    assert file.read_bytes() == edited
+
+
+def test_partial_write_recovers(project, run, monkeypatch):
+    first = project / "AGENTS.md"
+    first.write_bytes(b"original")
+    real = app.replace
+
+    def fail_second(path, before, after):
+        if path.name == "CLAUDE.md":
+            raise OSError("simulated failure")
+        real(path, before, after)
+    monkeypatch.setattr(app, "replace", fail_second)
+    run("--harness", "claude-code", "--harness", "codex", "--part", "icm", blocked=True)
+    assert first.read_bytes() == b"original"
+    assert not (project / "CLAUDE.md").exists()
+    assert not list(Path.home().rglob("project.json"))
+
+
+def test_linked_target_blocked(project, run):
+    target = Path.home() / "elsewhere"
+    target.write_text("preserve")
+    (project / "AGENTS.md").hardlink_to(target)
+    run("--part", "icm", "--harness", "codex", blocked=True)
+    assert target.read_text() == "preserve"
+
+
+def test_all_stage_failure_leaves_instructions_alone(project, run, monkeypatch):
+    def fail(*args):
+        raise ValueError("core unavailable")
+    monkeypatch.setattr(app, "kit", fail)
+    run("--all", blocked=True)
+    assert not list(project.iterdir())
+
+
+def test_replace_scope_and_defaults(project, run):
+    (project / "AGENTS.md").write_text("Keep")
+    run("--profile", "foundation")
+    result = run("--only", "--part", "icm")
+    assert result["hosts"] == ["agents"]
+    assert result["selected"] == ["icm"] and not result["core"]
+    assert result["guidance_check"]["AGENTS.md"] in (project / "AGENTS.md").read_text()
+    run("--part", "icm", "--mode", "off")
+    assert "icm [auto]" not in (project / "AGENTS.md").read_text()
+    run("--part", "icm", "--mode", "reset")
+    assert "icm [auto]" in (project / "AGENTS.md").read_text()
+
+
+def test_reconnect_keeps_custom_descriptor(project, run, monkeypatch):
+    calls = []
+
+    def fake(action, *args):
+        calls.append(action)
+        core = Path(args[1])
+        if action == "install":
+            (core / "connections").mkdir(parents=True)
+        if action == "connect":
+            (core / "connections/codex.json").write_text('{"harness":"codex"}')
+    monkeypatch.setattr(app, "kit", fake)
+    result = run("--all", "--harness", "codex")
+    descriptor = Path(result["core"]) / "connections/codex.json"
+    custom = '{"harness":"codex","config_reference":"recipient://local/settings"}'
+    descriptor.write_text(custom)
+    run("--part", "icm", "--mode", "off")
+    assert calls.count("connect") == 1 and descriptor.read_text() == custom
+    descriptor.unlink()
+    run("--verify", apply=False, blocked=True)

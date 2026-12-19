@@ -1,5 +1,7 @@
 # Small-model start — local open-source LLMs
 
+**Installing into a project?** Use [the universal installer](UNIVERSAL-INSTALL.md) for all compatible packs, a profile or individual parts. It previews project changes and includes rollback.
+
 Use this page when the agent has limited context or is roughly 7B–14B. Give it
 this file first. Do not ask it to read the whole repository.
 

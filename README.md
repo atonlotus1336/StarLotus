@@ -1,5 +1,21 @@
 # StarLotus
 
+## Install with your agent
+
+Paste the GitHub repository link alongside this request.
+
+> Install StarLotus from the linked repository for my current project. Follow docs/UNIVERSAL-INSTALL.md, preview all compatible packs, preserve my settings, apply the approved changes and verify the result.
+
+**Want less?** Replace "all compatible packs" with "only the reasoning profile" or "only constitution and icm". [Universal installer and controls](docs/UNIVERSAL-INSTALL.md) | [Browse 39 parts](docs/parts/README.md)
+
+From a separate trusted checkout with Python 3.11+, preview your choice. Substitute your actual project path.
+
+[PowerShell or bash]
+
+    python -B installer/integrate.py --project "../my-project" --all
+
+Review the output, then repeat with `--apply --yes`. Reopen the project to load its instructions. Hooks, accounts and services still need their own setup.
+
 StarLotus is a collection of parts for AI assistants. Use a single guide in a chat, assemble a pack for your project or connect several coding clients to the same rules for work and review.
 
 [All 39 parts](docs/parts/README.md) · [How the parts work together](docs/ARCHITECTURE.md) · [Get started](GETTING-STARTED.md) · [Compatibility](COMPATIBILITY.md) · [Attribution](ATTRIBUTION.md)

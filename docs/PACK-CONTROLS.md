@@ -1,5 +1,7 @@
 # Turn packs on or off
 
+**Installing into a project?** Use [the universal installer](UNIVERSAL-INSTALL.md) for all compatible packs, a profile or individual parts. It previews project changes and includes rollback.
+
 **Auto is the default as soon as a host connects a pack.** You do not need to save preferences to get started. An archive on disk cannot change another app. Choose one integration path per feature to avoid duplicate instructions.
 
 | Mode | What happens on an eligible event |

@@ -1,5 +1,7 @@
 # Try one upgrade
 
+**Installing into a project?** Use [the universal installer](docs/UNIVERSAL-INSTALL.md) for all compatible packs, a profile or individual parts. It previews project changes and includes rollback.
+
 StarLotus is licensed under GNU GPL version 3. Read the [license](LICENSE) and [third-party notices](THIRD-PARTY-NOTICES.md). The [catalog](docs/parts/README.md) shows which capabilities are available as files and which require a host.
 
 ## Start without a terminal

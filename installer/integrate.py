@@ -1,0 +1,405 @@
+"""Install optional project guidance and selected StarLotus packs from a trusted checkout."""
+from __future__ import annotations
+
+import argparse
+import base64
+import hashlib
+import json
+import os
+from pathlib import Path
+import platform
+import re
+import shutil
+import stat
+import subprocess
+import sys
+import tempfile
+import uuid
+
+ROOT = Path(__file__).resolve().parents[1]
+sys.path.insert(0, str(ROOT))
+from installer import parts
+from starlotus_adapter.packs import MODES, PackControls, RULES
+
+# Detection is advisory. Never run discovered applications or read their secrets.
+HOSTS = {
+    "codex": ("codex", ".codex"),
+    "claude-code": ("claude", ".claude"),
+    "cursor": ("cursor", ".cursor"),
+    "opencode": ("opencode", ".config/opencode"),
+    "pi": ("pi", ".pi/agent"),
+    "hermes": ("hermes", ".hermes"),
+    "antigravity": ("antigravity", ".gemini/antigravity"),
+    "moa": ("moa", ".moa"),
+}
+TARGETS = {"AGENTS.md", "AGENTS.override.md", "CLAUDE.md", "STARLOTUS.md"}
+BEGIN = "<!-- StarLotus managed guidance -->"
+END = "<!-- End StarLotus managed guidance -->"
+NEED_HOST = {"memoryweaver", "memory-digest", "guards", "worker-transport", "messaging",
+             "n8n", "maintenance", "prime-omp", "recipe-miner", "practice-loop", "adaptive-communication"}
+
+
+def require(condition, message):
+    if not condition:
+        raise ValueError(message)
+
+
+def digest(raw):
+    return hashlib.sha256(raw).hexdigest()
+
+
+def encoded(value):
+    return (json.dumps(value, sort_keys=True, indent=2) + "\n").encode()
+
+
+def checked(path):
+    """Reject linked or redirected components on both platforms, even dangling links."""
+    for node in (path, *path.parents):
+        try:
+            info = node.lstat()
+        except FileNotFoundError:
+            continue
+        require(not stat.S_ISLNK(info.st_mode) and
+                not getattr(info, "st_file_attributes", 0) & stat.FILE_ATTRIBUTE_REPARSE_POINT,
+                f"Linked path blocked: {node}")
+    return path
+
+
+def contents(path):
+    checked(path)
+    if not path.exists():
+        return None
+    require(path.is_file() and path.stat().st_nlink == 1, f"Expected a regular private file: {path}")
+    return path.read_bytes()
+
+
+def replace(path, before, after):
+    require(contents(path) == before, f"File changed during installation: {path}")
+    if before == after:
+        return
+    if after is None:
+        path.unlink()
+        return
+    fd, tmp = tempfile.mkstemp(dir=path.parent, prefix=".starlotus-")
+    try:
+        with os.fdopen(fd, "wb") as stream:
+            stream.write(after)
+        if before is not None:
+            shutil.copymode(path, tmp)
+        os.replace(tmp, path)
+    finally:
+        Path(tmp).unlink(missing_ok=True)
+
+
+def detect(project):
+    found = sorted(name for name, (cmd, marker) in HOSTS.items()
+                  if shutil.which(cmd) or (Path.home() / marker).is_dir()
+                  or (project / marker).is_dir() or (project / ("." + cmd)).is_dir()
+                  or (name == "claude-code" and (project / "CLAUDE.md").is_file()))
+    return found or (["agents"] if (project / "AGENTS.md").is_file() else [])
+
+
+def destinations(hosts, project):
+    targets = {}
+    for name in hosts:
+        if name == "claude-code":
+            file = "CLAUDE.md"
+        elif name in ("moa", "generic"):
+            file = "STARLOTUS.md"
+        elif name == "codex" and contents(project / "AGENTS.override.md"):
+            file = "AGENTS.override.md"
+        else:
+            file = "AGENTS.md"
+        targets.setdefault(file, []).append(name)
+    return targets
+
+
+def block(rows, hosts, modes):
+    """One shared project file cannot express conflicting settings. Honor the quietest choice."""
+    prefs = [PackControls(h) for h in hosts]
+    levels = ("off", "watch", "auto", "on")
+    effective = {}
+    for row in rows:
+        key = row["id"]
+        saved = [p.effective(key) for p in prefs]
+        values = [value for value, source in saved if source != "default"]
+        if key in modes:
+            values.append(modes[key])
+        effective[key] = min(values, key=levels.index) if values else "auto"
+    lines = [BEGIN, "## StarLotus project rules",
+             "Keep project requirements, explicit user choices and safety checks in force.",
+             "Apply auto rules when relevant and on rules on every eligible turn.",
+             "For watch report only the matching rule ID. Ignore off rules.",
+             "These are guidelines. Never assume services or hooks are connected.",
+             "Do not start services, send messages or change permissions based on these rules."]
+    for key, mode in effective.items():
+        if mode != "off":
+            lines.append(f"- {key} [{mode}] {RULES[key]}")
+    code = digest(encoded(effective))[:12]
+    lines.append(f"If asked for the StarLotus guidance check, report {code} and the active rule IDs.")
+    return "\n".join([*lines, END]), effective
+
+
+def render(raw, old, new):
+    text = (raw or b"").decode("utf-8")
+    if old:
+        require(text.count(BEGIN) == text.count(END) == 1 and text.count(old["text"]) == 1,
+                "Managed instructions changed. Preserve edits and resolve the conflict first.")
+        prefix, suffix = text.split(old["text"])
+        text = prefix + suffix
+    require(BEGIN not in text and END not in text, "Unowned StarLotus markers. Review the existing file.")
+    if new is None:
+        return None if not text and old["created"] else text.encode()
+    new["created"] = old["created"] if old else raw is None
+    if text:
+        newline = "\r\n" if "\r\n" in text else "\n"
+        new["text"] = newline * 2 + new["text"].replace("\n", newline) + newline
+    else:
+        new["text"] += "\n"
+    return (text + new["text"]).encode()
+
+
+def kit(action, *args):
+    result = subprocess.run([sys.executable, "-B", str(ROOT / "installer/kit.py"), action, *map(str, args)],
+                            cwd=ROOT, capture_output=True, text=True, timeout=600,
+                            env={**os.environ, "PYTHONDONTWRITEBYTECODE": "1"})
+    report = json.loads(result.stdout)
+    require(result.returncode == 0 and report["status"] == "PASS",
+            f"Core {action} failed: " + str(report["checks"][-1])[:400])
+
+
+def verify_files(store, state):
+    if state["files"]:
+        folder = store / "packs" / state["pack_id"]
+        for name, expected in state["files"].items():
+            path = folder / name
+            require(path.is_relative_to(folder) and ".." not in path.parts and "\\" not in name and ":" not in name,
+                    "Unsafe receipt path")
+            data = contents(path)
+            require(data is not None and digest(data) == expected, f"Pack verification failed: {name}")
+    if state["core"]:
+        target = checked(store / "core")
+        kit("doctor", "--target", target)
+        kit("verify", "--target", target)
+        for host in state["hosts"]:
+            if host in HOSTS:
+                data = contents(target / "connections" / f"{host}.json")
+                require(data and json.loads(data)["harness"] == host, f"Missing descriptor for {host}")
+                kit("verify", "--target", target, "--harness", host)
+
+
+def stage(store, state, files):
+    if files:
+        folder = checked(store / "packs" / state["pack_id"])
+        if not folder.exists():
+            folder.parent.mkdir(exist_ok=True)
+            with tempfile.TemporaryDirectory(dir=folder.parent) as tmp:
+                for name, data in files.items():
+                    dest = Path(tmp) / name
+                    dest.parent.mkdir(parents=True, exist_ok=True)
+                    dest.write_bytes(data)
+                os.rename(tmp, folder)
+    if state["core"]:
+        target = checked(store / "core")
+        if not target.exists():
+            kit("install", "--target", target, "--data-dir", checked(store / "data"),
+                "--harness", "generic", "--apply", "--yes")
+        else:
+            kit("doctor", "--target", target)
+        for host in state["hosts"]:
+            if host in HOSTS and contents(target / "connections" / f"{host}.json") is None:
+                kit("connect", "--target", target, "--harness", host, "--apply", "--yes")
+    verify_files(store, state)
+
+
+def empty():
+    return dict(roots=[], hosts=[], modes={}, targets={}, core=False, files={}, pack_id="")
+
+
+def validate(state):
+    require(set(state) == set(empty()) and set(state["targets"]) <= TARGETS and
+            set(state["hosts"]) <= set(HOSTS) | {"generic", "agents"} and
+            set(state["modes"].values()) <= set(MODES) and
+            (not state["files"] or state["pack_id"] == digest(encoded(state["files"]))),
+            "Invalid installation receipt")
+    for record in state["targets"].values():
+        require(record["text"].strip().startswith(BEGIN) and record["text"].strip().endswith(END),
+                "Invalid guidance receipt")
+    return state
+
+
+def plan(args, catalog, previous, detected, project):
+    if args.detach:
+        return empty(), {}
+    requested = list(args.part)
+    for profile in args.profile:
+        require(profile in catalog["profiles"], f"Unknown profile: {profile}")
+        requested.extend(catalog["profiles"][profile])
+    if args.all:
+        requested = [p["id"] for p in catalog["parts"] if p["pack_files"]]
+    roots = set() if args.only else set(previous["roots"])
+    modes = dict(previous["modes"])
+    if args.remove:
+        require(requested and set(requested) <= roots, "Remove an installed root part or profile.")
+        roots.difference_update(requested)
+    elif args.mode:
+        require(requested, "Select installed parts or profiles to change.")
+        keys = {p["id"] for p in parts.select(catalog, requested)} if args.profile else set(requested)
+        require(keys <= {p["id"] for p in parts.select(catalog, roots)}, "Choose installed parts.")
+        for key in keys:
+            if args.mode == "reset":
+                modes.pop(key, None)
+            else:
+                modes[key] = args.mode
+    else:
+        roots.update(requested)
+    rows = parts.select(catalog, sorted(roots)) if roots else []
+    core = args.all or (previous["core"] and not args.only)
+    if not rows and not core:
+        return empty(), {}
+    hosts = sorted(set(args.harness or previous["hosts"] or detected or ["generic"]))
+    files = parts.assemble(ROOT, catalog, rows) if rows else {}
+    hashes = {name: digest(data) for name, data in files.items()}
+    targets = {}
+    if rows:
+        for name, group in destinations(hosts, project).items():
+            text, effective = block(rows, group, modes)
+            targets[name] = dict(text=text, modes=effective)
+    return dict(roots=sorted(roots), hosts=hosts, modes={k: v for k, v in modes.items()
+                if any(p["id"] == k for p in rows)}, targets=targets, core=core, files=hashes,
+                pack_id=digest(encoded(hashes)) if hashes else ""), files
+
+
+def apply_changes(project, store, receipt, before, after, changes):
+    # Keep a private recovery copy outside the repository before any project writes.
+    backup = store / ("backup-" + uuid.uuid4().hex + ".json")
+    snapshot = {name: None if old is None else base64.b64encode(old).decode()
+                for name, (old, _) in changes.items()}
+    replace(backup, None, encoded({"original": snapshot, "previous": json.loads(before) if before else None}))
+    written = []
+    try:
+        for name, (old, new) in changes.items():
+            if new != old:
+                replace(project / name, old, new)
+                written.append(name)
+        for name, (_, new) in changes.items():
+            require(contents(project / name) == new, f"Read-back check failed: {name}")
+        replace(receipt, before, after)
+    except Exception:
+        for name in reversed(written):
+            old, new = changes[name]
+            replace(project / name, new, old)
+        raise
+    return str(backup)
+
+
+def execute(args, project, store):
+    catalog = parts.catalog()
+    receipt = store / "project.json"
+    before = contents(receipt)
+    info = json.loads(before) if before is not None else {"current": empty(), "previous": None}
+    current = validate(info["current"])
+    detected = detect(project)
+    if args.refresh:
+        require(current["roots"] or current["core"], "No selection to refresh.")
+    if args.status or args.verify:
+        require(before is not None, "No project installation. Preview --all or select a profile.")
+        state, files = current, {}
+    elif args.rollback:
+        require(info["previous"] is not None, "No previous selection to restore.")
+        state, files = validate(info["previous"]), {}
+    else:
+        state, files = plan(args, catalog, current, detected, project)
+    changes = {}
+    for name in sorted(set(current["targets"]) | set(state["targets"])):
+        old = current["targets"].get(name)
+        new = state["targets"].get(name)
+        raw = contents(project / name)
+        if args.status or args.verify:
+            render(raw, old, None)  # validate the owned text without changing it
+            continue
+        if args.rollback and new:
+            new["text"] = new["text"].strip().replace("\r\n", "\n")
+        changes[name] = raw, render(raw, old, new)
+    if args.verify:
+        verify_files(store, state)
+    keys = {k for item in state["targets"].values() for k in item["modes"]}
+    report = dict(platform=platform.system(), python=platform.python_version(), project=str(project),
+                  detected=detected, hosts=state["hosts"], selected=state["roots"],
+                  core=str(store / "core") if state["core"] else None,
+                  pack_folder=str(store / "packs" / state["pack_id"]) if state["files"] else None,
+                  guidance={name: item["modes"] for name, item in state["targets"].items()},
+                  manual_attach=[h for h in state["hosts"] if h in ("generic", "moa")],
+                  separate_runtime=sorted(keys & NEED_HOST),
+                  other_components={p["id"]: p["delivery"] for p in catalog["parts"] if not p["pack_files"]},
+                  changed_files=[name for name, (a, b) in changes.items() if a != b],
+                  guidance_check={k: digest(encoded(v["modes"]))[:12] for k, v in state["targets"].items()},
+                  live_host="unverified")
+    if args.status or args.verify:
+        return dict(report, status="PASS", checked="instructions, files and selected core" if args.verify
+                    else "instruction blocks only")
+    if not args.apply:
+        return dict(report, status="DRY-RUN", preview={k: v["text"] for k, v in state["targets"].items()},
+                    next_step="Review the selection and files. Repeat with --apply --yes to install.")
+    if args.rollback or state == current:
+        verify_files(store, state)
+    else:
+        stage(store, state, files)
+    if state == current and not report["changed_files"]:
+        return dict(report, status="PASS", result="unchanged")
+    after = encoded({"current": state, "previous": current})
+    backup = apply_changes(project, store, receipt, before, after, changes)
+    return dict(report, status="PASS", backup=backup,
+                next_step="Start a fresh project session. Verify guidance in the host before relying on it.")
+
+
+def main(argv=None):
+    parser = argparse.ArgumentParser(description=__doc__)
+    parser.add_argument("--project", type=Path, required=True, help="Existing project outside the kit")
+    parser.add_argument("--harness", action="append", choices=[*HOSTS, "generic", "agents"])
+    parser.add_argument("--part", action="append", default=[], help="One file pack ID, repeat as needed")
+    parser.add_argument("--profile", action="append", default=[], help="One profile, repeat as needed")
+    action = parser.add_mutually_exclusive_group()
+    for name in ("all", "status", "verify", "remove", "detach", "rollback", "refresh", "only"):
+        action.add_argument("--" + name, action="store_true")
+    action.add_argument("--mode", choices=[*MODES, "reset"])
+    parser.add_argument("--apply", action="store_true")
+    parser.add_argument("--yes", action="store_true")
+    args = parser.parse_args(argv)
+    try:
+        require(sys.version_info >= (3, 11), "Python 3.11 or later required.")
+        only = args.status or args.verify or args.detach or args.rollback
+        require(args.apply == args.yes and not (args.apply and (args.verify or args.status)),
+                "Use both --apply and --yes for writes. Status and verify are read-only.")
+        require(not (only and args.harness), "Do not mix harness selection with this action.")
+        choice = args.part or args.profile
+        require(not (choice and (only or args.all or args.refresh)), "Choose one installation scope.")
+        require(only or choice or args.all or args.refresh, "Select --all, --profile NAME or --part ID.")
+        project = checked(args.project.expanduser().absolute()).resolve(strict=True)
+        require(project.is_dir() and project.parent != project and project != Path.home().resolve() and
+                not project.is_relative_to(ROOT) and not ROOT.is_relative_to(project),
+                "Choose a project directory separate from the source kit and home root.")
+        key = digest(os.fsencode(os.path.normcase(str(project))))
+        store = checked(Path.home() / ".starlotus" / "projects" / key)
+        require(not store.is_relative_to(project) and not project.is_relative_to(store),
+                "Keep the private installation outside the project.")
+        if args.apply:
+            store.mkdir(mode=0o700, parents=True, exist_ok=True)
+            lock = store / "install.lock"
+            lock.touch(exist_ok=False)
+            try:
+                result = execute(args, project, store)
+            finally:
+                lock.unlink()
+        else:
+            result = execute(args, project, store)
+        print(json.dumps(result, indent=2))
+        return 0
+    except (ValueError, OSError, RuntimeError, KeyError, TypeError, AttributeError,
+            IndexError, subprocess.SubprocessError) as exc:
+        print(json.dumps({"status": "BLOCKED", "next_step": str(exc)}))
+        return 2
+
+
+if __name__ == "__main__":
+    raise SystemExit(main())

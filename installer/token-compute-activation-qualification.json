@@ -29,10 +29,10 @@
     "state": "HISTORICAL_IMMUTABLE"
   },
   "source_hashes": {
-    "CHANGELOG.md": "2ce4e1385ec400edc77719dde5ff24359c28b6f2f9719487188d38fc6d7c6378",
+    "CHANGELOG.md": "4c673ebe6c3acc7ab4f40571c82ca38cf43833486280e7b9d9e32c5332e99868",
     "LICENSE": "3972dc9744f6499f0f9b2dbf76696f2ae7ad8af9b23dde66d6af86c9dfb36986",
     "PRIVATE-DISTRIBUTION.md": "d1a3b418ab5c24ec9a212bee33ce52e02f1ce5f5f7fa42854a3a938da9febd98",
-    "README.md": "757eee0ec0ede83c34a41ee7b9aa0ed742ec8d87d858f560684f74220bda35be",
+    "README.md": "870297bdf2ca0480d5d30578dff664403b12b86576a678181cb8e964b8977c0a",
     "THIRD-PARTY-NOTICES.md": "1d0d39d2176154c3b729d4806f98c3b8e97c95faa61ff35edac736f3d07d2a18",
     "docs/v2/ACTIVATION.md": "83d22d125d0ea2f288f8b8411cfbce57861c581833a31d21621deba07bfc0535",
     "docs/v2/ADAPTER-AUTHORING.md": "cdfcf8c3adadc678c82a8e1195b5a072ace633d5a48b7c9ccc325fc6baf1097e",
@@ -44,7 +44,7 @@
     "docs/v2/RELEASE-CHECKLIST.md": "a988749d1a5f108a9745ac38cfd288dfca375937451c867ab9031be9849574af",
     "docs/v2/RELEASE-NOTES-2.1.0.md": "bda98abd119495ee7f609d4da1400e3a3404d32aa7485ce244a3ecb4e80941ae",
     "docs/v2/TRANSACTIONAL-SWITCH-QUALIFICATION.md": "707384bd0fe0252c6678f9acf40edd978a03cc57f603f66c3e3c41d21ed370f0",
-    "installer/contracts/public-payload.json": "7f1e0d89721f6885420eb4a25416568d3f8ea15df42db783f0fae6c1b28fa7a4",
+    "installer/contracts/public-payload.json": "a88516d19126c8d4c830dc1bdadba10c0d4bf9552cce0678ec3f39a72ed132ec",
     "installer/contracts/version-policy.json": "d878761cfab9fa355d14592d89cf65e09941a0a8c06ce9362ac7c53180937e2a",
     "installer/kit.py": "ee4afa9b70101797e564d123263a789de928b1386e16ae70f05635f53b8624a1",
     "installer/modules/module-manifest.json": "5a8dbfa6ff375e7f0ef6e051a9f85756c0e6e5e0c70601b766a691649d6f8e1f",

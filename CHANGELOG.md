@@ -4,6 +4,10 @@
 
 - Licensed original StarLotus materials in this version under GNU GPL version 3. See the [license](LICENSE), [distribution guide](PRIVATE-DISTRIBUTION.md) and [third-party notices](THIRD-PARTY-NOTICES.md).
 
+## Universal project installer
+
+- [Install selected packs or the full kit](docs/UNIVERSAL-INSTALL.md) with project guidance, host detection, automatic backups, verification and rollback.
+
 ## Pack controls
 
 - Added [per-part and per-host controls](docs/PACK-CONTROLS.md), automatic guidance on accepted turns and editable instructions in selected archives.

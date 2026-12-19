@@ -1,5 +1,7 @@
 # AGENTS.md — instructions for any LLM working on this repository
 
+**Installing for a user?** Follow [the project installer](docs/UNIVERSAL-INSTALL.md) in a separate checkout. Keep the requested scope. The maintenance instructions below concern development of this repository.
+
 You are working on a **portable agentic-harness kit**: memory engine, RAG
 front-door, doctrine docs, safety gate, reasoning shapes, recipe miner,
 messenger adapters, and the privacy pipeline that keeps personal data out of

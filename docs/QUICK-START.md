@@ -1,5 +1,7 @@
 # Client quick start — ten-minute provider-free path
 
+**Installing into a project?** Use [the universal installer](UNIVERSAL-INSTALL.md) for all compatible packs, a profile or individual parts. It previews project changes and includes rollback.
+
 Prerequisite: Python 3.11 or newer. The core does not require an LLM, GPU, cloud
 account, or API key.
 
