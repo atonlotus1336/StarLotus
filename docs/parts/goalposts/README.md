@@ -2,6 +2,10 @@
 
 [All parts](../README.md) · Safety and governance · **Included in core**
 
+[Understand](#understand) · [Install](#install) · [Configure](#configure)
+
+## Understand
+
 Give long jobs a finite endpoint, evidence checks and a stopping rule.
 
 Use a goalpost for work that can take several attempts. Record a stable goal identifier, a finite endpoint, the checks that establish success and the resource limits. At each checkpoint, compare the actual evidence with that original agreement. Keep the same identity and limits through handoffs.
@@ -27,13 +31,21 @@ Keep these records under the same goal identifier. A checkpoint can preserve use
 
 **Watch for this** — Try replacing the opening check with “file exists”. That would weaken the endpoint. Record any approved change to the goal explicitly so a retry cannot silently redefine success.
 
-## How to use it
+## Install
+
+This capability ships with the [full kit](../../UNIVERSAL-INSTALL.md). Choose `--all` for a project installation or follow the [core quick start](../../QUICK-START.md). Separate runtime connections may still be required.
+
+### How to use it
 
 Use the shared core through a host that stores progress. Agree on the endpoint, evidence and stopping limits before starting a long task. Test recovery with a sample handoff first.
 
 Use the [full-kit quick start](../../QUICK-START.md). The file selector has no separate package for this feature.
 
 [Technical guide](../../../docs/v2/GOALS-AND-ROUTING.md)
+
+## Configure
+
+Define the finish condition, evidence, remaining budget and stop rule. Check that meeting a test count alone cannot close an unusable deliverable.
 
 ## What connects
 

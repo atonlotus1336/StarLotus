@@ -1,5 +1,7 @@
 # Portable worker metadata
 
+**Worker Identity and Reconnect** · [Understand](../../docs/parts/worker-transport/README.md#understand) · [Install](../../docs/parts/worker-transport/README.md#install) · [Configure](../../docs/parts/worker-transport/README.md#configure)
+
 This module attaches worktree identity and external status observations to an
 existing job ledger. It does not launch agents, approve execution, complete jobs,
 select review tiers, merge changes, or delete worktrees.

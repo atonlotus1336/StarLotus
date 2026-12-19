@@ -1,5 +1,7 @@
 # messaging — text your agent from any messenger
 
+**Messaging Bridge** · [Understand](../../docs/parts/messaging/README.md#understand) · [Install](../../docs/parts/messaging/README.md#install) · [Configure](../../docs/parts/messaging/README.md#configure)
+
 **What it is:** a tiny contract plus a reference implementation that connects ANY
 messaging platform (Telegram, Discord, Slack, WhatsApp, SMS, email…) to your AI
 agent. The design principle: **ship the port, not the plug** — the kit defines the

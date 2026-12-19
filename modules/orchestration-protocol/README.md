@@ -1,5 +1,7 @@
 # Universal orchestration protocol
 
+**Orchestration Protocol** · [Understand](../../docs/parts/protocol/README.md#understand) · [Install](../../docs/parts/protocol/README.md#install) · [Configure](../../docs/parts/protocol/README.md#configure)
+
 **What it is:** the versioned language spoken between the StarLotus shared core and
 any Hermes, OpenCode, Pi, Antigravity, Codex, Claude Code, MOA, or future adapter.
 

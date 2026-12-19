@@ -1,5 +1,7 @@
 # practice-loop (opt-in kit module)
 
+**Practice Loop** · [Understand](../docs/parts/practice-loop/README.md#understand) · [Install](../docs/parts/practice-loop/README.md#install) · [Configure](../docs/parts/practice-loop/README.md#configure)
+
 A curated weekly learning loop that SURFACES new AI tools/techniques for a human to
 adopt or skip. It is **digest-only by design**: the loop never writes memory, never
 changes routing or behavior, and ships with **no unattended auto-adopt mode** — that

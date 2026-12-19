@@ -117,6 +117,29 @@ def instructions(chosen):
     return ("\n".join(lines) + "\n").encode()
 
 
+def guide_links(card):
+    return " · ".join(f"[{title}]({card}#{title.lower()})"
+                      for title in ("Understand", "Install", "Configure"))
+
+
+def portable_guide(root, data, part):
+    """Keep worked examples and settings readable without the rest of the checkout."""
+    card = part["card"]
+    raw = read_file(root, card)
+    if hashlib.sha256(raw).hexdigest() != data["sha256"].get(card):
+        raise ValueError(f"Guide source changed: {card}")
+    source = raw.decode("utf-8")
+    example = source.split("## Understand\n", 1)[1].split("\n## Install\n", 1)[0]
+    configure = source.split("## Configure\n", 1)[1].split("\n\n", 1)[0].strip()
+    text = [f"# {part['name']}", guide_links(""), "## Understand", example.strip(),
+            "## Install", part["setup"], "See [your selection](../../../START.md) for the files in this ZIP.",
+            "## Configure", configure,
+            "For instruction-only use, edit this rule in [STARLOTUS.md](../../../STARLOTUS.md). "
+            "Live tools and services need their own setup.",
+            "## Check the result", part["acceptance"], "## Remove it", part["detach"]]
+    return ("\n\n".join(text) + "\n").encode()
+
+
 def assemble(root, data, chosen):
     if data["common"] != NOTICES:
         raise ValueError("Missing distribution notices")
@@ -129,12 +152,19 @@ def assemble(root, data, chosen):
         files[name] = payload
     intro = ["# StarLotus selected parts", "These files do not change your agent. Review LICENSE and the third-party notices first."]
     for p in chosen:
-        intro.extend(["## " + p["name"] + " · " + p["delivery"], p["benefit"], p["setup"]])
+        files[p["card"]] = portable_guide(root, data, p)
+        intro.extend(["## " + p["name"] + " · " + p["delivery"], p["benefit"],
+                      guide_links(p["card"]), p["setup"]])
         if p["delivery"] in {"Paper exercise", "Pilot example", "Index template"}:
             intro.append("This selection provides only the written example. Start at " + p["pack_files"][0] + ".")
         else:
             intro.extend(["Host requirements — " + p["host"], "Check — " + p["acceptance"], "Detach — " + p["detach"]])
         intro.append("Included files\n\n" + "\n".join("- " + f for f in p["pack_files"]))
+    # The same technical README also ships in the smaller router-only ZIP.
+    if "reply-register" in {p["id"] for p in chosen} and "docs/parts/adaptive-communication/README.md" not in files:
+        name = "modules/adaptive-communication/README.md"
+        files[name] = files[name].replace(
+            b"docs/parts/adaptive-communication/", b"docs/parts/reply-register/")
     files["STARLOTUS.md"] = instructions(chosen)
     intro.insert(2, "Link STARLOTUS.md as project instructions in your host. Each rule starts in auto. "
                  "Edit its bracketed mode to on, watch or off. This file supplies guidance only. "

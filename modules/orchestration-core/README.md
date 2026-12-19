@@ -1,5 +1,7 @@
 # Shared orchestration core
 
+**Orchestration Core** · [Understand](../../docs/parts/orchestration-core/README.md#understand) · [Install](../../docs/parts/orchestration-core/README.md#install) · [Configure](../../docs/parts/orchestration-core/README.md#configure)
+
 **What it is:** one deterministic core that applies StarLotus routing, safety,
 capability, context, provider, accounting, health, activation, and rollback policy
 for every harness adapter.

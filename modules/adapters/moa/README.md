@@ -1,5 +1,7 @@
 # MOA adapter
 
+**Harness Adapters** · [Understand](../../../docs/parts/adapters/README.md#understand) · [Install](../../../docs/parts/adapters/README.md#install) · [Configure](../../../docs/parts/adapters/README.md#configure)
+
 This adapter translates MOA proposal, critique, aggregation, and lifecycle
 events into the universal orchestration protocol. It does not copy the Hermes
 MOA loop, aggregator, trace store, model-slot selection, or cost policy.

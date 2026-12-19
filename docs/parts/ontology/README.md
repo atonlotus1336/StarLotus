@@ -2,6 +2,10 @@
 
 [All parts](../README.md) · Memory and knowledge · **Design only**
 
+[Understand](#understand) · [Install](#install) · [Configure](#configure)
+
+## Understand
+
 Trace links between people, projects, decisions and documents without creating a second authority for facts.
 
 Choose this design when the hard question is how records relate. A sidecar is a secondary index built from the original sources. Give each entity a stable identifier. Store a relationship with a pointer to the record that supports it. Rebuild the index when the source changes.
@@ -16,11 +20,19 @@ Choose this design when the hard question is how records relate. A sidecar is a 
 
 **Watch for this** — Remove the ownership record and redraw the graph. The unsupported edge should disappear. Preserve the original records so an index error can be repaired.
 
-## How to use it
+## Install
+
+This is a design guide. No executable component is available to install. Use the example above to evaluate the idea.
+
+### How to use it
 
 Read the design and model a few links with the MARM example. You need a separate graph builder and source-access rules to make this a live service.
 
 [Integration design](../../../docs/superpowers/specs/2026-09-20-marm-v3-kit-design.md)
+
+## Configure
+
+Sketch the entity types and allowed relationships. Make every link point back to evidence. This design does not provision a graph database.
 
 ## What connects
 

@@ -2,6 +2,10 @@
 
 [All parts](../README.md) · Agent orchestration · **Full kit**
 
+[Understand](#understand) · [Install](#install) · [Configure](#configure)
+
+## Understand
+
 Apply one set of authority, capability and execution rules across connected clients.
 
 Choose the shared core when multiple clients should follow the same rules. An adapter converts a client event into a common request. The core checks the request against policy and capabilities, then returns a structured decision or result. The host supplies the services and permissions needed to act.
@@ -16,13 +20,21 @@ Choose the shared core when multiple clients should follow the same rules. An ad
 
 **Watch for this** — Change only the available permissions. Verify that neither client can grant itself a capability by including a persuasive instruction in the user message.
 
-## How to use it
+## Install
+
+This capability ships with the [full kit](../../UNIVERSAL-INSTALL.md). Choose `--all` for a project installation or follow the [core quick start](../../QUICK-START.md). Separate runtime connections may still be required.
+
+### How to use it
 
 Use the full kit with its protocol and installer libraries. Run the isolated core self-test before binding a single reference adapter. Add another host after the first result is reproducible.
 
 Use the [full-kit quick start](../../QUICK-START.md). The file selector has no separate package for this feature.
 
 [Execution choices](../execution-router/README.md) · [Review levels](../review/README.md) · [Technical guide](../../../modules/orchestration-core/README.md)
+
+## Configure
+
+Choose the client and its allowed capabilities. Start with a provider-free request and verify that the core rejects an unsupported operation.
 
 ## What connects
 

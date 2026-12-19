@@ -1,5 +1,7 @@
 # reasoning-shapes — reliability techniques any model can follow
 
+**Reasoning Shapes** · [Understand](../../docs/parts/reasoning-shapes/README.md#understand) · [Install](../../docs/parts/reasoning-shapes/README.md#install) · [Configure](../../docs/parts/reasoning-shapes/README.md#configure)
+
 **What they are:** four step-by-step reasoning procedures written as skill files.
 Each one is a "shape" — a structure that forces a model to work more carefully than
 a single stream of text. No code, no dependencies: they're documents a model reads

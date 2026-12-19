@@ -1,5 +1,7 @@
 # recipe-miner — your skill library grows itself
 
+**Recipe Miner** · [Understand](../../docs/parts/recipe-miner/README.md#understand) · [Install](../../docs/parts/recipe-miner/README.md#install) · [Configure](../../docs/parts/recipe-miner/README.md#configure)
+
 **What it is:** a script that reads a finished agent session transcript and looks
 for repeatable procedures — sequences of 3–6 meaningful commands that worked. When
 it finds one, it drafts a *candidate* skill file into a staging folder.

@@ -1,5 +1,7 @@
 # Choose your upgrades
 
+Select a name or **Understand** for the purpose and a worked example. **Install** shows what is available. **Configure** explains the choices you control.
+
 Start with one problem. Open the card for the smallest part that solves it. The numbers suggest a reading order. The shared integration layer works across these categories.
 
 [Get started](../../GETTING-STARTED.md) · [Compatibility](../../COMPATIBILITY.md) · [Machine-readable inventory](parts.json) · [Attribution](../../ATTRIBUTION.md)
@@ -25,89 +27,89 @@ Each guide starts with a problem and a small example. Try the example before dec
 
 ## 01 · Foundation
 
-| Part | Upgrade | Delivery |
-|---|---|---|
-| [Constitution](constitution/README.md) | Resolve conflicting instructions and decide what counts as evidence. | Pack |
-| [Methodology Charter](methodology/README.md) | Set a repeatable process for planning, checking work and reporting gaps. | Pack |
-| [Master Index](master-index/README.md) | Find the right skill or reference by name and task. Keep a single canonical path per entry. | Index template |
+| Part | What changes | Delivery | Guide |
+|---|---|---|---|
+| [Constitution](constitution/README.md) | Resolve conflicting instructions and decide what counts as evidence. | Pack | [Understand](constitution/README.md#understand) · [Install](constitution/README.md#install) · [Configure](constitution/README.md#configure) |
+| [Methodology Charter](methodology/README.md) | Set a repeatable process for planning, checking work and reporting gaps. | Pack | [Understand](methodology/README.md#understand) · [Install](methodology/README.md#install) · [Configure](methodology/README.md#configure) |
+| [Master Index](master-index/README.md) | Find the right skill or reference by name and task. Keep a single canonical path per entry. | Index template | [Understand](master-index/README.md#understand) · [Install](master-index/README.md#install) · [Configure](master-index/README.md#configure) |
 
 ## 02 · Context management
 
-| Part | Upgrade | Delivery |
-|---|---|---|
-| [ICM Workspace](icm/README.md) | Organize a project into stages so an agent opens only the context needed for the current step. | Pilot example |
-| [Retrieval Playbook](retrieval-playbook/README.md) | Decide when to look in a skill index, memory, a document or a relationship graph. | Pack |
+| Part | What changes | Delivery | Guide |
+|---|---|---|---|
+| [ICM Workspace](icm/README.md) | Organize a project into stages so an agent opens only the context needed for the current step. | Pilot example | [Understand](icm/README.md#understand) · [Install](icm/README.md#install) · [Configure](icm/README.md#configure) |
+| [Retrieval Playbook](retrieval-playbook/README.md) | Decide when to look in a skill index, memory, a document or a relationship graph. | Pack | [Understand](retrieval-playbook/README.md#understand) · [Install](retrieval-playbook/README.md#install) · [Configure](retrieval-playbook/README.md#configure) |
 
 ## 03 · Memory and knowledge
 
-| Part | Upgrade | Delivery |
-|---|---|---|
-| [MemoryWeaver](memoryweaver/README.md) | Carry decisions and their sources across sessions in a local store. | Pack |
-| [Memory Digest](memory-digest/README.md) | Give a new session a short summary of recent memory. | Pack |
-| [RAG Orchestrator](rag-orchestrator/README.md) | Ask several knowledge sources through one retrieval interface. | External service |
-| [MARM Retrieval](marm/README.md) | Choose exact, semantic, document, relationship or multi-hop retrieval. Preserve source ranking and explain where results came from. | Paper exercise |
-| [Ontology Sidecar](ontology/README.md) | Trace links between people, projects, decisions and documents without creating a second authority for facts. | Design only |
+| Part | What changes | Delivery | Guide |
+|---|---|---|---|
+| [MemoryWeaver](memoryweaver/README.md) | Carry decisions and their sources across sessions in a local store. | Pack | [Understand](memoryweaver/README.md#understand) · [Install](memoryweaver/README.md#install) · [Configure](memoryweaver/README.md#configure) |
+| [Memory Digest](memory-digest/README.md) | Give a new session a short summary of recent memory. | Pack | [Understand](memory-digest/README.md#understand) · [Install](memory-digest/README.md#install) · [Configure](memory-digest/README.md#configure) |
+| [RAG Orchestrator](rag-orchestrator/README.md) | Ask several knowledge sources through one retrieval interface. | External service | [Understand](rag-orchestrator/README.md#understand) · [Install](rag-orchestrator/README.md#install) · [Configure](rag-orchestrator/README.md#configure) |
+| [MARM Retrieval](marm/README.md) | Choose exact, semantic, document, relationship or multi-hop retrieval. Preserve source ranking and explain where results came from. | Paper exercise | [Understand](marm/README.md#understand) · [Install](marm/README.md#install) · [Configure](marm/README.md#configure) |
+| [Ontology Sidecar](ontology/README.md) | Trace links between people, projects, decisions and documents without creating a second authority for facts. | Design only | [Understand](ontology/README.md#understand) · [Install](ontology/README.md#install) · [Configure](ontology/README.md#configure) |
 
 ## 04 · Cognitive enhancement
 
-| Part | Upgrade | Delivery |
-|---|---|---|
-| [Reasoning Effort](reasoning-effort/README.md) | Match the amount of analysis to uncertainty and risk. | Pack |
-| [Reasoning Shapes](reasoning-shapes/README.md) | Choose one of four reasoning methods for comparing alternatives or checking an answer. | Pack |
-| [Recipe Miner](recipe-miner/README.md) | Turn recurring successful work into draft skills for review. | Pack |
-| [Practice Loop](practice-loop/README.md) | Convert useful material into a practice task for a person to accept or skip. | Pack |
-| [Writing Standard](writing-standard/README.md) | Apply consistent technical writing rules and optionally check them with a linter. | Pack |
+| Part | What changes | Delivery | Guide |
+|---|---|---|---|
+| [Reasoning Effort](reasoning-effort/README.md) | Match the amount of analysis to uncertainty and risk. | Pack | [Understand](reasoning-effort/README.md#understand) · [Install](reasoning-effort/README.md#install) · [Configure](reasoning-effort/README.md#configure) |
+| [Reasoning Shapes](reasoning-shapes/README.md) | Choose one of four reasoning methods for comparing alternatives or checking an answer. | Pack | [Understand](reasoning-shapes/README.md#understand) · [Install](reasoning-shapes/README.md#install) · [Configure](reasoning-shapes/README.md#configure) |
+| [Recipe Miner](recipe-miner/README.md) | Turn recurring successful work into draft skills for review. | Pack | [Understand](recipe-miner/README.md#understand) · [Install](recipe-miner/README.md#install) · [Configure](recipe-miner/README.md#configure) |
+| [Practice Loop](practice-loop/README.md) | Convert useful material into a practice task for a person to accept or skip. | Pack | [Understand](practice-loop/README.md#understand) · [Install](practice-loop/README.md#install) · [Configure](practice-loop/README.md#configure) |
+| [Writing Standard](writing-standard/README.md) | Apply consistent technical writing rules and optionally check them with a linter. | Pack | [Understand](writing-standard/README.md#understand) · [Install](writing-standard/README.md#install) · [Configure](writing-standard/README.md#configure) |
 
 ## 05 · Safety and governance
 
-| Part | Upgrade | Delivery |
-|---|---|---|
-| [Command Guards](guards/README.md) | Check potentially destructive commands before they run. | Pack |
-| [Review Evaluator · S0–S4](review/README.md) | Set review depth independently from the execution tier. | Included in core |
-| [Goals and Goalposts](goalposts/README.md) | Give long jobs a finite endpoint, evidence checks and a stopping rule. | Included in core |
+| Part | What changes | Delivery | Guide |
+|---|---|---|---|
+| [Command Guards](guards/README.md) | Check potentially destructive commands before they run. | Pack | [Understand](guards/README.md#understand) · [Install](guards/README.md#install) · [Configure](guards/README.md#configure) |
+| [Review Evaluator · S0–S4](review/README.md) | Set review depth independently from the execution tier. | Included in core | [Understand](review/README.md#understand) · [Install](review/README.md#install) · [Configure](review/README.md#configure) |
+| [Goals and Goalposts](goalposts/README.md) | Give long jobs a finite endpoint, evidence checks and a stopping rule. | Included in core | [Understand](goalposts/README.md#understand) · [Install](goalposts/README.md#install) · [Configure](goalposts/README.md#configure) |
 
 ## 06 · Agent orchestration
 
-| Part | Upgrade | Delivery |
-|---|---|---|
-| [Orchestration Core](orchestration-core/README.md) | Apply one set of authority, capability and execution rules across connected clients. | Full kit |
-| [Execution Router · T0–T4](execution-router/README.md) | Choose direct tools, a native agent, a bounded worker, coordinated workers or authorized autonomy. | Included in core |
-| [Prime + OMP](prime-omp/README.md) | Coordinate a coding proposal while the host controls final changes. | Contract only |
+| Part | What changes | Delivery | Guide |
+|---|---|---|---|
+| [Orchestration Core](orchestration-core/README.md) | Apply one set of authority, capability and execution rules across connected clients. | Full kit | [Understand](orchestration-core/README.md#understand) · [Install](orchestration-core/README.md#install) · [Configure](orchestration-core/README.md#configure) |
+| [Execution Router · T0–T4](execution-router/README.md) | Choose direct tools, a native agent, a bounded worker, coordinated workers or authorized autonomy. | Included in core | [Understand](execution-router/README.md#understand) · [Install](execution-router/README.md#install) · [Configure](execution-router/README.md#configure) |
+| [Prime + OMP](prime-omp/README.md) | Coordinate a coding proposal while the host controls final changes. | Contract only | [Understand](prime-omp/README.md#understand) · [Install](prime-omp/README.md#install) · [Configure](prime-omp/README.md#configure) |
 
 ## 07 · Performance and scaling
 
-| Part | Upgrade | Delivery |
-|---|---|---|
-| [Token and Compute Controls](token-compute/README.md) | Set request budgets, reuse context and track resource use across adapters. | Full kit |
-| [Adaptive Parallelism](parallel/README.md) | Split independent work into bounded jobs and return results to one parent. | Full kit |
-| [Orca Workers](orca/README.md) | Run eligible independent coding tasks using a qualified execution provider. | Full kit + host |
-| [Herdr Review Host](herdr/README.md) | Host isolated reviewers while the parent evaluator retains the verdict. | External host |
-| [Worker Identity and Reconnect](worker-transport/README.md) | Reconnect to a job without confusing worktrees or recording duplicate events. | Pack |
+| Part | What changes | Delivery | Guide |
+|---|---|---|---|
+| [Token and Compute Controls](token-compute/README.md) | Set request budgets, reuse context and track resource use across adapters. | Full kit | [Understand](token-compute/README.md#understand) · [Install](token-compute/README.md#install) · [Configure](token-compute/README.md#configure) |
+| [Adaptive Parallelism](parallel/README.md) | Split independent work into bounded jobs and return results to one parent. | Full kit | [Understand](parallel/README.md#understand) · [Install](parallel/README.md#install) · [Configure](parallel/README.md#configure) |
+| [Orca Workers](orca/README.md) | Run eligible independent coding tasks using a qualified execution provider. | Full kit + host | [Understand](orca/README.md#understand) · [Install](orca/README.md#install) · [Configure](orca/README.md#configure) |
+| [Herdr Review Host](herdr/README.md) | Host isolated reviewers while the parent evaluator retains the verdict. | External host | [Understand](herdr/README.md#understand) · [Install](herdr/README.md#install) · [Configure](herdr/README.md#configure) |
+| [Worker Identity and Reconnect](worker-transport/README.md) | Reconnect to a job without confusing worktrees or recording duplicate events. | Pack | [Understand](worker-transport/README.md#understand) · [Install](worker-transport/README.md#install) · [Configure](worker-transport/README.md#configure) |
 
 ## 08 · Infrastructure and automation
 
-| Part | Upgrade | Delivery |
-|---|---|---|
-| [Messaging Bridge](messaging/README.md) | Connect a chat platform to an existing agent endpoint. | Pack |
-| [n8n Workflows](n8n/README.md) | Attach workflow automation to a selected agent or service. | Templates |
-| [Machine Roles](topology/README.md) | Choose which machine owns data, which runs jobs and which serves as a gateway. | Pack |
-| [Verified Maintenance](maintenance/README.md) | Gate periodic improvement work on a successful backup and human review. | Pack |
+| Part | What changes | Delivery | Guide |
+|---|---|---|---|
+| [Messaging Bridge](messaging/README.md) | Connect a chat platform to an existing agent endpoint. | Pack | [Understand](messaging/README.md#understand) · [Install](messaging/README.md#install) · [Configure](messaging/README.md#configure) |
+| [n8n Workflows](n8n/README.md) | Attach workflow automation to a selected agent or service. | Templates | [Understand](n8n/README.md#understand) · [Install](n8n/README.md#install) · [Configure](n8n/README.md#configure) |
+| [Machine Roles](topology/README.md) | Choose which machine owns data, which runs jobs and which serves as a gateway. | Pack | [Understand](topology/README.md#understand) · [Install](topology/README.md#install) · [Configure](topology/README.md#configure) |
+| [Verified Maintenance](maintenance/README.md) | Gate periodic improvement work on a successful backup and human review. | Pack | [Understand](maintenance/README.md#understand) · [Install](maintenance/README.md#install) · [Configure](maintenance/README.md#configure) |
 
 ## 09 · Adaptive communication
 
-| Part | Upgrade | Delivery |
-|---|---|---|
-| [Adaptive Communication Layer](adaptive-communication/README.md) | Select a reply style per turn and share preferences across hosts. | Pack |
-| [Reply Register Router](reply-register/README.md) | Select a concise answer, explanation, procedure, document or editing style. | Pack |
-| [Caveman](caveman/README.md) | Shorten replies with Lite, Full or Ultra while preserving warnings. | Pack |
-| [Humanizer](humanizer/README.md) | Edit prose for natural voice without changing facts or certainty. | Pack |
+| Part | What changes | Delivery | Guide |
+|---|---|---|---|
+| [Adaptive Communication Layer](adaptive-communication/README.md) | Select a reply style per turn and share preferences across hosts. | Pack | [Understand](adaptive-communication/README.md#understand) · [Install](adaptive-communication/README.md#install) · [Configure](adaptive-communication/README.md#configure) |
+| [Reply Register Router](reply-register/README.md) | Select a concise answer, explanation, procedure, document or editing style. | Pack | [Understand](reply-register/README.md#understand) · [Install](reply-register/README.md#install) · [Configure](reply-register/README.md#configure) |
+| [Caveman](caveman/README.md) | Shorten replies with Lite, Full or Ultra while preserving warnings. | Pack | [Understand](caveman/README.md#understand) · [Install](caveman/README.md#install) · [Configure](caveman/README.md#configure) |
+| [Humanizer](humanizer/README.md) | Edit prose for natural voice without changing facts or certainty. | Pack | [Understand](humanizer/README.md#understand) · [Install](humanizer/README.md#install) · [Configure](humanizer/README.md#configure) |
 
 ## Shared · Harness interoperability
 
-| Part | Upgrade | Delivery |
-|---|---|---|
-| [Installer and Rollback](installer/README.md) | Preview an installation, verify managed files and recover an earlier version. | Full kit |
-| [Orchestration Protocol](protocol/README.md) | Give clients and the core one versioned format for requests and results. | Full kit |
-| [Adapter SDK](adapter-sdk/README.md) | Connect a new harness by translating events and declaring capabilities. | Full kit |
-| [Harness Adapters](adapters/README.md) | Connect one supported client to shared services using its own event format. | Full kit + host |
-| [Adapter Conformance Tests](conformance/README.md) | Check that a client follows the shared protocol without contacting a model provider. | Full kit |
+| Part | What changes | Delivery | Guide |
+|---|---|---|---|
+| [Installer and Rollback](installer/README.md) | Preview an installation, verify managed files and recover an earlier version. | Full kit | [Understand](installer/README.md#understand) · [Install](installer/README.md#install) · [Configure](installer/README.md#configure) |
+| [Orchestration Protocol](protocol/README.md) | Give clients and the core one versioned format for requests and results. | Full kit | [Understand](protocol/README.md#understand) · [Install](protocol/README.md#install) · [Configure](protocol/README.md#configure) |
+| [Adapter SDK](adapter-sdk/README.md) | Connect a new harness by translating events and declaring capabilities. | Full kit | [Understand](adapter-sdk/README.md#understand) · [Install](adapter-sdk/README.md#install) · [Configure](adapter-sdk/README.md#configure) |
+| [Harness Adapters](adapters/README.md) | Connect one supported client to shared services using its own event format. | Full kit + host | [Understand](adapters/README.md#understand) · [Install](adapters/README.md#install) · [Configure](adapters/README.md#configure) |
+| [Adapter Conformance Tests](conformance/README.md) | Check that a client follows the shared protocol without contacting a model provider. | Full kit | [Understand](conformance/README.md#understand) · [Install](conformance/README.md#install) · [Configure](conformance/README.md#configure) |

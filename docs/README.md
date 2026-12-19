@@ -1,5 +1,7 @@
 # docs — the operating doctrine and the install guide
 
+[Understand the 39 parts](parts/README.md) · [Install](UNIVERSAL-INSTALL.md) · [Configure](PACK-CONTROLS.md)
+
 **What this is:** the written rules that make a multi-agent setup behave
 consistently — the part of the stack that isn't code at all. Load them into any
 harness (via CLAUDE.md / AGENTS.md pointers) and every agent you run inherits the

@@ -2,7 +2,7 @@
   "schema": "starlotus.adapter-module-source-hashes.v1",
   "algorithm": "sha256",
   "files": {
-    "modules/adapters/pi/README.md": "7f64b1b7faae954a614a4f0b6d15c0bef63e32a614c5fec09cacd134e5ff5bd5",
+    "modules/adapters/pi/README.md": "eaaebd3cafd24ee6fa940691f847ff6342a4f09abafa6c08dda647a100f392b9",
     "modules/adapters/pi/conformance_driver.py": "29c4bfaf49f975732913156efd06b1820b8ba930a6de56c9e4542205ec3d56d8",
     "modules/adapters/pi/harness-manifest.json": "89656082456ff03fe6e6b9394d0be6e6d5b92fcf8a1eecda0ebdc1679cc49994",
     "modules/adapters/pi/pi_adapter.py": "d4d852450ffad536c93446fa7349752647151d49c0981ed85d229421923286c2",

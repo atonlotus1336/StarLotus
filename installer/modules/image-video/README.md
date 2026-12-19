@@ -1,5 +1,7 @@
 # image-video module (M14, opt-in tier)
 
+**Installer and Rollback** · [Understand](../../../docs/parts/installer/README.md#understand) · [Install](../../../docs/parts/installer/README.md#install) · [Configure](../../../docs/parts/installer/README.md#configure)
+
 Adds ComfyUI-based image/video generation to the orchestration stack. This module is
 **optional and GPU-gated**: the installer runs only when the M11 preflight (or its own
 check) finds an NVIDIA GPU; on a no-GPU machine it **skips with a note and exit 0** —

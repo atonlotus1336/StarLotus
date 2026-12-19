@@ -2,6 +2,10 @@
 
 [All parts](../README.md) · Performance and scaling · **Full kit**
 
+[Understand](#understand) · [Install](#install) · [Configure](#configure)
+
+## Understand
+
 Split independent work into bounded jobs and return results to one parent.
 
 Use parallel work only when tasks can finish independently. A parent assigns ownership, bounds time and capacity, and checks each returned result. Two workers that depend on the same changing output can undo each other or validate different versions.
@@ -16,13 +20,21 @@ Use parallel work only when tasks can finish independently. A parent assigns own
 
 **Watch for this** — Change the two tasks so both must edit one file. They should run in order. Extra available workers cannot resolve that dependency.
 
-## How to use it
+## Install
+
+This capability ships with the [full kit](../../UNIVERSAL-INSTALL.md). Choose `--all` for a project installation or follow the [core quick start](../../QUICK-START.md). Separate runtime connections may still be required.
+
+### How to use it
 
 Fresh installs leave adaptive parallelism inactive. Use the full-kit guide and a local adapter. Start with a bounded fixture and compare serial results before permitting real work.
 
 Use the [full-kit quick start](../../QUICK-START.md). The file selector has no separate package for this feature.
 
 [Technical guide](../../../modules/additive-parallel/README.md)
+
+## Configure
+
+Separate independent jobs, assign disjoint outputs and choose the parent responsible for merging results. Test how a failed job is reported.
 
 ## What connects
 

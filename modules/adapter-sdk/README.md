@@ -1,5 +1,7 @@
 # Universal harness adapter SDK
 
+**Adapter SDK** · [Understand](../../docs/parts/adapter-sdk/README.md#understand) · [Install](../../docs/parts/adapter-sdk/README.md#install) · [Configure](../../docs/parts/adapter-sdk/README.md#configure)
+
 **What it is:** the small, public boundary between any AI harness and the shared
 StarLotus orchestration core.
 

@@ -2,7 +2,7 @@
   "schema": "starlotus.adapter-module-source-hashes.v1",
   "algorithm": "sha256",
   "files": {
-    "modules/adapters/claude-code/README.md": "6b7cead92e599daf5161f5c06d248636e41a4fe605ed6c23c79dc57e1bd52f12",
+    "modules/adapters/claude-code/README.md": "20163dce7a4c19acd2a6aa823ca9a4a0b20d7709ec67a5321dbc2d697e5f2f13",
     "modules/adapters/claude-code/claude_code_adapter.py": "b07fbd75ed637282819dafa36a26c77143e45366bb1ab9ef92300135a03ce988",
     "modules/adapters/claude-code/conformance_driver.py": "c3618da984d21c32b22b5f23b156a29d12398ab939c1c533e57deadf809d8b45",
     "modules/adapters/claude-code/harness-manifest.json": "6eb287a57e8508025c7b5e4197eafe46fef40ea9280336e6462010fa165a066b",

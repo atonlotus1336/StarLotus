@@ -2,6 +2,10 @@
 
 [All parts](../README.md) · Harness interoperability · **Full kit**
 
+[Understand](#understand) · [Install](#install) · [Configure](#configure)
+
+## Understand
+
 Preview an installation, verify managed files and recover an earlier version.
 
 Use the installer when you want the kit to track the files it manages. Keep program files in one directory and your own data in another. A preview reports planned work. Applying the plan writes the managed files. The doctor checks installation health and verification exercises the installed behavior.
@@ -16,13 +20,21 @@ Use the installer when you want the kit to track the files it manages. Keep prog
 
 **Watch for this** — Before upgrading, review local differences and the rollback procedure. Rolling back managed files cannot restore separately stored personal data. Keep an independent backup of that data.
 
-## How to use it
+## Install
+
+This capability ships with the [full kit](../../UNIVERSAL-INSTALL.md). Choose `--all` for a project installation or follow the [core quick start](../../QUICK-START.md). Separate runtime connections may still be required.
+
+### How to use it
 
 Follow the full quick start using Python 3.11 or newer. Start with the generic client. Use the update and removal guide before moving to your working project.
 
 Use the [full-kit quick start](../../QUICK-START.md). The file selector has no separate package for this feature.
 
 [Updates and removal](../../UPDATE-AND-REMOVE.md) · [Technical guide](../../../docs/QUICK-START.md)
+
+## Configure
+
+Choose separate program and data directories and the intended project. Preview the file list. Verify the resulting installation before connecting a client.
 
 ## What connects
 

@@ -1,5 +1,7 @@
 # system — the memory engine and RAG front-door
 
+**MemoryWeaver** · [Understand](../docs/parts/memoryweaver/README.md#understand) · [Install](../docs/parts/memoryweaver/README.md#install) · [Configure](../docs/parts/memoryweaver/README.md#configure)
+
 **What it is:** the persistent brain. Two services your agents talk to through MCP
 (the standard tool protocol all major harnesses speak):
 

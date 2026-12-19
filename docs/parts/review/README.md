@@ -2,6 +2,10 @@
 
 [All parts](../README.md) · Safety and governance · **Included in core**
 
+[Understand](#understand) · [Install](#install) · [Configure](#configure)
+
+## Understand
+
 Set review depth independently from the execution tier.
 
 Use this when you need to know how much independent checking a change deserves. S means review depth. T means execution strategy. The two decisions can differ even for one file. The shared classifier reads evidence, scope and risk. It returns a level, reasons and any conditions that prevent a review from running.
@@ -30,13 +34,21 @@ The shipped review policy runs in **shadow mode**. Classification reports what s
 
 **Watch for this** — Remove independent validation from the first example. The S0 shortcut disappears. If the current scope cannot support the required depth, an inconclusive result means the task still needs attention.
 
-## How to use it
+## Install
+
+This capability ships with the [full kit](../../UNIVERSAL-INSTALL.md). Choose `--all` for a project installation or follow the [core quick start](../../QUICK-START.md). Separate runtime connections may still be required.
+
+### How to use it
 
 Use the full kit and its shared review policy. Begin with the provider-free checks. Only connect live reviewers after the host verifies permissions, the complete reviewer set and its budget.
 
 Use the [full-kit quick start](../../QUICK-START.md). The file selector has no separate package for this feature.
 
 [Review policy](../../../modules/orchestration-core/review-policy.json) · [S4 scenarios](../../../modules/orchestration-core/starlotus_core/review/S4-SCENARIOS.md) · [Technical guide](../../../modules/orchestration-core/starlotus_core/review/README.md)
+
+## Configure
+
+Choose the review depth independently of execution. Specify the evidence the reviewer must see and reserve the final decision for the authorized owner.
 
 ## What connects
 

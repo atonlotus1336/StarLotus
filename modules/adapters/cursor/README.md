@@ -1,5 +1,7 @@
 # Cursor adapter
 
+**Harness Adapters** · [Understand](../../../docs/parts/adapters/README.md#understand) · [Install](../../../docs/parts/adapters/README.md#install) · [Configure](../../../docs/parts/adapters/README.md#configure)
+
 This adapter maps Cursor hook events to the Universal Orchestration SDK v2.
 It keeps authority, routing, memory, retrieval, capability discovery, token
 optimization, provider accounting, and activation policy in the shared core.

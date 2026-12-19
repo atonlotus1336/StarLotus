@@ -1,5 +1,7 @@
 # prime-omp — governed coding workers for Hermes
 
+**Prime + OMP** · [Understand](../../docs/parts/prime-omp/README.md#understand) · [Install](../../docs/parts/prime-omp/README.md#install) · [Configure](../../docs/parts/prime-omp/README.md#configure)
+
 **What it is:** an optional integration contract for connecting Prime Agent and
 oh-my-pi (OMP) to Hermes without giving either tool control of your machine or
 your authoritative repository.

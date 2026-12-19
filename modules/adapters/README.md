@@ -1,5 +1,7 @@
 # Reference adapters
 
+**Harness Adapters** · [Understand](../../docs/parts/adapters/README.md#understand) · [Install](../../docs/parts/adapters/README.md#install) · [Configure](../../docs/parts/adapters/README.md#configure)
+
 Each directory contains one declarative harness manifest and a translation-only
 adapter for the Universal Orchestration SDK v2. Shared policy stays in
 `modules/orchestration-core`; these adapters only normalize harness-local events,

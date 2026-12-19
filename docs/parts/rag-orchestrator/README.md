@@ -2,6 +2,10 @@
 
 [All parts](../README.md) · Memory and knowledge · **External service**
 
+[Understand](#understand) · [Install](#install) · [Configure](#configure)
+
+## Understand
+
 Ask several knowledge sources through one retrieval interface.
 
 Retrieval-augmented generation (RAG) means looking up material to support an answer. An orchestrator gives the client one place to send a question to several search services. Each result needs an identifiable source and a clear indication of which services responded.
@@ -16,11 +20,19 @@ Retrieval-augmented generation (RAG) means looking up material to support an ans
 
 **Watch for this** — An empty result and a failed request have different meanings. Require a separate availability indicator for each source before relying on combined answers.
 
-## How to use it
+## Install
+
+This component runs outside StarLotus. There is no standalone installer in this kit. Check [host requirements](#what-connects) before connecting your own service.
+
+### How to use it
 
 This public kit describes the integration boundary. It omits the gateway implementation. Use the retrieval playbook for a manual alternative, or connect a separately provided gateway to test sources first.
 
 [Manual alternative](../retrieval-playbook/README.md)
+
+## Configure
+
+Choose authorized sources, set a timeout per source and decide how partial results are reported. Verify that an unavailable source is visible to the caller.
 
 ## What connects
 

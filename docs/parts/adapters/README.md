@@ -2,6 +2,10 @@
 
 [All parts](../README.md) · Harness interoperability · **Full kit + host**
 
+[Understand](#understand) · [Install](#install) · [Configure](#configure)
+
+## Understand
+
 Connect one supported client to shared services using its own event format.
 
 Pick an existing translator when your host is already represented. The eight reference clients are Hermes, Claude Code, Codex, OpenCode, Pi, Antigravity, MOA and Cursor. They have different event formats and capabilities. A reference adapter shows how that client can talk to the core.
@@ -16,13 +20,21 @@ Pick an existing translator when your host is already represented. The eight ref
 
 **Watch for this** — If only the fixture works, check the host extension point and activation state before changing the shared policy. A notification after an action cannot block it beforehand.
 
-## How to use it
+## Install
+
+This capability ships with the [full kit](../../UNIVERSAL-INSTALL.md). Choose `--all` for a project installation or follow the [core quick start](../../QUICK-START.md). Separate runtime connections may still be required.
+
+### How to use it
 
 Use the quick start to create a reference connection for one client. Read the native adapter instructions and test within the permissions of that host before enabling anything live.
 
 Use the [full-kit quick start](../../QUICK-START.md). The file selector has no separate package for this feature.
 
 [Technical guide](../../../modules/adapters/README.md)
+
+## Configure
+
+Select only the clients you use. Verify each adapter against its manifest. Open a fresh project session to check whether its instructions loaded.
 
 ## What connects
 

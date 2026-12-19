@@ -1,5 +1,7 @@
 # Additive parallelism
 
+**Adaptive Parallelism** · [Understand](../../docs/parts/parallel/README.md#understand) · [Install](../../docs/parts/parallel/README.md#install) · [Configure](../../docs/parts/parallel/README.md#configure)
+
 ### Simple switches
 
 `adaptive_switch.py` is the portable transaction coordinator;

@@ -1,5 +1,7 @@
 # verified-maintenance — backup-gated improvement windows
 
+**Verified Maintenance** · [Understand](../../docs/parts/maintenance/README.md#understand) · [Install](../../docs/parts/maintenance/README.md#install) · [Configure](../../docs/parts/maintenance/README.md#configure)
+
 **What it is:** a portable policy for daily, weekly, and monthly maintenance
 windows. Each window begins only after a successful backup checkpoint and is
 limited to sandbox analysis and a human-reviewed report.

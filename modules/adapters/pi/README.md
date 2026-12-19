@@ -1,5 +1,7 @@
 # Pi adapter
 
+**Harness Adapters** · [Understand](../../../docs/parts/adapters/README.md#understand) · [Install](../../../docs/parts/adapters/README.md#install) · [Configure](../../../docs/parts/adapters/README.md#configure)
+
 This adapter maps Pi extension events to the universal orchestration protocol.
 It evolves the earlier request-projection extension: tool selection,
 token-compute optimization, routing, authority, memory, retrieval, and provider

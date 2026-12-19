@@ -1,5 +1,7 @@
 # installer — the client-safe staged installer
 
+**Installer and Rollback** · [Understand](../docs/parts/installer/README.md#understand) · [Install](../docs/parts/installer/README.md#install) · [Configure](../docs/parts/installer/README.md#configure)
+
 **Installing into a project?** Use [the universal installer](../docs/UNIVERSAL-INSTALL.md) for all compatible packs, a profile or individual parts. It previews project changes and includes rollback.
 
 **What it is:** the deterministic client path. It installs a small core first and

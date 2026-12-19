@@ -2,7 +2,7 @@
   "schema": "starlotus.token-compute-source-hashes.v1",
   "algorithm": "sha256",
   "files": {
-    "modules/token-compute-optimization/README.md": "1a35b915d9d1d8cfa15b583150e0faac6f10a3c465e6d9646e3aea30eed25871",
+    "modules/token-compute-optimization/README.md": "55f6d02fbfec8176efb0dbc01b2303e8b74ee978f7338ec81a664a240f8c4c77",
     "modules/token-compute-optimization/activate-token-compute.py": "fe70178f182748a46c1fbe57eeada17c4a3f83248c557abd7a2f6a7c9d71167c",
     "modules/token-compute-optimization/starlotus_token_compute/__init__.py": "29ab4cc7f9b9d236c4b0f4206369dee5c48145e63cf79bb374d251d0a4b96099",
     "modules/token-compute-optimization/starlotus_token_compute/activation.py": "6dec383d0c3b44628cf270dc66e777e3656cc227ae692aa53816aa4aaac9282d",

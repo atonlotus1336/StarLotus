@@ -2,7 +2,7 @@
   "schema": "starlotus.hermes-adapter-source-hashes.v1",
   "algorithm": "sha256",
   "files": {
-    "modules/adapters/hermes/README.md": "036ee2f0169f66cd7f8c61b50fa58a17042b50f920e0b4d196819fd80cfbf557",
+    "modules/adapters/hermes/README.md": "1537d8e97c84ba29ff90b8a28cc1148814c3e0bcc80e9c0226698ab1edde0425",
     "modules/adapters/hermes/conformance_driver.py": "83df9a286b6281affdfa101c7c7d2922db5a6c455ad81f56ec39acbc0141c931",
     "modules/adapters/hermes/harness-manifest.json": "6f58b1abc51e79a37d3e8185bd3af19388b8a927bf3da1d479f6fa4a1208011d",
     "modules/adapters/hermes/hermes_adapter.py": "8f881fb65dd2a3cdc30d760e022d434736356bce4ebbf82c0079a7cde88b8374",

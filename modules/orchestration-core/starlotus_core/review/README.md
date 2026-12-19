@@ -1,5 +1,7 @@
 # Shared review checks
 
+**Review Evaluator · S0–S4** · [Understand](../../../../docs/parts/review/README.md#understand) · [Install](../../../../docs/parts/review/README.md#install) · [Configure](../../../../docs/parts/review/README.md#configure)
+
 This package chooses how much review a change needs. Execution lanes T0-T4
 choose who does the work; review levels S0-S4 choose how to check it. There is
 no numeric mapping between them.

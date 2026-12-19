@@ -1,5 +1,7 @@
 # Claude Code adapter
 
+**Harness Adapters** · [Understand](../../../docs/parts/adapters/README.md#understand) · [Install](../../../docs/parts/adapters/README.md#install) · [Configure](../../../docs/parts/adapters/README.md#configure)
+
 This adapter maps Claude Code hook events to the universal orchestration
 protocol. Hook events remain harness-local transport and lifecycle signals;
 authority and approvals are decided by the shared core.

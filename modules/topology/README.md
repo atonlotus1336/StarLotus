@@ -1,5 +1,7 @@
 # topology — one PC first, expansion when you choose it
 
+**Machine Roles** · [Understand](../../docs/parts/topology/README.md#understand) · [Install](../../docs/parts/topology/README.md#install) · [Configure](../../docs/parts/topology/README.md#configure)
+
 The default installation is one agentic system on one PC. That PC owns the
 home disk, memory store, approvals, backups, gateway, and dashboard. You do not
 need a VPS, second computer, VPN, or network share.

@@ -2,6 +2,10 @@
 
 [All parts](../README.md) · Agent orchestration · **Included in core**
 
+[Understand](#understand) · [Install](#install) · [Configure](#configure)
+
+## Understand
+
 Choose direct tools, a native agent, a bounded worker, coordinated workers or authorized autonomy.
 
 Use the T levels to decide who should do a coding task. The router looks at declared files, risk, complexity, verification and explicit intent. A semantic assertion states the behavior that must remain true. This helps distinguish an exact edit from an open-ended investigation.
@@ -46,13 +50,21 @@ A lane does not grant permission to spend money, publish or change files outside
 
 **Watch for this** — Remove the file list and acceptance check. The router has less evidence for a low-cost route. A request for a quick answer cannot on its own authorize autonomous execution.
 
-## How to use it
+## Install
+
+This capability ships with the [full kit](../../UNIVERSAL-INSTALL.md). Choose `--all` for a project installation or follow the [core quick start](../../QUICK-START.md). Separate runtime connections may still be required.
+
+### How to use it
 
 Use the full core through a compatible client. Inspect the routing response on a sample task before you connect a worker. Confirm which execution lanes the host actually supports.
 
 Use the [full-kit quick start](../../QUICK-START.md). The file selector has no separate package for this feature.
 
 [Execution policy](../../../modules/orchestration-core/core-policy.json) · [Implementation](../../../modules/orchestration-core/starlotus_core/execution_value_router.py)
+
+## Configure
+
+Declare the task, allowed scope and available execution paths. Compare the recommended lane with the lane actually selected. Do not authorize workers from a recommendation.
 
 ## What connects
 

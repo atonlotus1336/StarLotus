@@ -3,7 +3,7 @@
   "algorithm": "sha256",
   "files": {
     "installer/tests/test_s4_scenarios.py": "1db049a5f5ab85b5a65b6fbe23400f70fc8d1b69e802b365ddc66e894871a862",
-    "modules/orchestration-core/README.md": "de49e2f586abe873d84d5d6955f19581b815942a31be30c72765f236bb52e4a1",
+    "modules/orchestration-core/README.md": "8541d63752fb388ed172690e7c1441e8106826b7050ede715551bc0c29380480",
     "modules/orchestration-core/bootstrap-context.json": "ccbaecf5dc9be6a1f1f5f651781effb30339a012649e16d335e5ae136122933a",
     "modules/orchestration-core/check-envelope.py": "b8cdf3f1631d713c5fa28818d601207a628c41ab92ab23d73baf632a532274ae",
     "modules/orchestration-core/core-policy.json": "17cca17bdd01090a4d8366b58198b912dafbd5b5b9ff38df322cbce4e080524c",
@@ -24,7 +24,7 @@
     "modules/orchestration-core/starlotus_core/projection.py": "7c9273c7fdbb9d22dd0b8fda5b4d384ff752ccf0682742cc46b6db7068a5e4b0",
     "modules/orchestration-core/starlotus_core/providers.py": "68ef5026654b9b23d46fa48ecd650c9e1104b485eb76a00ed1761b4268c9aa41",
     "modules/orchestration-core/starlotus_core/review/COMPLETION.md": "a67e57ce4ea287a43c4ca21f08d55691416edc409913256d379229adfa0ed870",
-    "modules/orchestration-core/starlotus_core/review/README.md": "c5972bc094257a6111440ff0be57856178e18769de8571be434101c489d15678",
+    "modules/orchestration-core/starlotus_core/review/README.md": "d29993a48d4e28a8507b3c8c8b4a502806ad6df354b012911396933a995ba774",
     "modules/orchestration-core/starlotus_core/review/S4-SCENARIOS.md": "ebc57cba6c22d1851efbcc56037f06fb012b6b2dd6f5f8b54ac5a23ad030de5a",
     "modules/orchestration-core/starlotus_core/review/__init__.py": "de557ada7e1aef5c577bbab55b32aa2a25af27551c3bd78742b9986653fd51c7",
     "modules/orchestration-core/starlotus_core/review/adapters.py": "4fcbba9e59e3f9e6201aadd5799d0ee7e36beb1cf1e7859c318c0b12e1a3b61a",

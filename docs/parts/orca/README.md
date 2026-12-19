@@ -2,6 +2,10 @@
 
 [All parts](../README.md) · Performance and scaling · **Full kit + host**
 
+[Understand](#understand) · [Install](#install) · [Configure](#configure)
+
+## Understand
+
 Run eligible independent coding tasks using a qualified execution provider.
 
 Choose Orca when a qualified host can run a batch of independent coding jobs. The parent still selects the execution strategy and checks returned work. Orca supplies worker capacity inside an eligible route. It does not decide how much review the result needs.
@@ -16,13 +20,21 @@ Choose Orca when a qualified host can run a batch of independent coding jobs. Th
 
 **Watch for this** — An installed executable proves only that a file exists. Check capacity and the ability to return results from the same environment that will launch the jobs.
 
-## How to use it
+## Install
+
+This capability ships with the [full kit](../../UNIVERSAL-INSTALL.md). Choose `--all` for a project installation or follow the [core quick start](../../QUICK-START.md). Separate runtime connections may still be required.
+
+### How to use it
 
 Read the provider guide in the full kit. Supply a compatible Orca runtime separately and qualify the host with disposable work. Leave other clients unchanged until each passes.
 
 Use the [full-kit quick start](../../QUICK-START.md). The file selector has no separate package for this feature.
 
 [Provider guide](../../../modules/additive-parallel/docs/ORCA-EXECUTION-PROVIDER.md) · [Implementation](../../../modules/additive-parallel/prime_bridge/orca_execution.py)
+
+## Configure
+
+Identify eligible independent jobs and verify provider availability in the runtime that will dispatch them. Keep unsupported work on the parent.
 
 ## What connects
 

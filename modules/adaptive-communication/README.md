@@ -1,5 +1,9 @@
 # Adaptive Communication Layer
 
+**Adaptive Communication Layer** · [Understand](../../docs/parts/adaptive-communication/README.md#understand) · [Install](../../docs/parts/adaptive-communication/README.md#install) · [Configure](../../docs/parts/adaptive-communication/README.md#configure)
+
+[Reply Register Router](../../docs/parts/reply-register/README.md)
+
 Use one reply policy for several agents. The router reads each user turn and returns one short style instruction. It leaves the user's message, task routing, model choice and tool permissions unchanged.
 
 **Auto starts on the first accepted user message** when this module is installed beside the kit's adapter SDK. No activation command, settings file or provider is required. Existing choices, including Off, take priority. The router does not log prompts.

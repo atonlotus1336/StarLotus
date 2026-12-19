@@ -1,5 +1,7 @@
 # OpenCode adapter
 
+**Harness Adapters** · [Understand](../../../docs/parts/adapters/README.md#understand) · [Install](../../../docs/parts/adapters/README.md#install) · [Configure](../../../docs/parts/adapters/README.md#configure)
+
 This adapter maps OpenCode plugin hooks to the universal orchestration protocol.
 It replaces the earlier request-projection design as the v2 integration target:
 classification, tool selection, token-compute optimization, routing, safety, and

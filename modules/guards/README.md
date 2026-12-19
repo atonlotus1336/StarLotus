@@ -1,5 +1,7 @@
 # guards — the destructive-command safety gate
 
+**Command Guards** · [Understand](../../docs/parts/guards/README.md#understand) · [Install](../../docs/parts/guards/README.md#install) · [Configure](../../docs/parts/guards/README.md#configure)
+
 **What it is:** a small Python hook that intercepts dangerous commands *before your
 AI agent runs them*. It recognizes destructive patterns (recursive deletes, disk
 formats, force-pushes, database drops…), predicts what would happen, and asks you

@@ -2,6 +2,10 @@
 
 [All parts](../README.md) · Adaptive communication · **Pack**
 
+[Understand](#understand) · [Install](#install) · [Configure](#configure)
+
+## Understand
+
 Select a reply style per turn and share preferences across hosts.
 
 Choose this bundle when one agent needs to answer brief status questions, explain decisions, write procedures and edit prose. The router selects a style for the current message. Caveman shortens conversational answers. Humanizer edits for voice. The writing standard helps people follow technical instructions.
@@ -16,13 +20,35 @@ Choose this bundle when one agent needs to answer brief status questions, explai
 
 **Watch for this** — If the guidance changes but the replies never do, inspect the host integration. A saved Off preference suppresses hints. The standard bridge ignores tool events and rejected requests.
 
-## How to use it
+## Install
+
+For project guidance, preview this part from the [kit folder](../../UNIVERSAL-INSTALL.md). Replace the sample path with your project folder.
+
+[PowerShell or bash]
+
+    python -B installer/integrate.py --project "../my-project" --part adaptive-communication
+
+Review the preview and add `--apply --yes` to apply it. This adds project instructions and stages the files. Follow the steps below for the actual component. You can also download just the files using the ZIP instructions below.
+
+Included dependencies — [Reply Register Router](../reply-register/README.md), [Caveman](../caveman/README.md), [Humanizer](../humanizer/README.md), [Writing Standard](../writing-standard/README.md).
+
+### How to use it
 
 Choose the communication profile for all four components. With the SDK installed alongside the router, consume `reply_hint` once per reply. A standalone client must provide its own prompt hook or wrapper.
 
 From the [extracted kit folder](../../../GETTING-STARTED.md), preview the selection in PowerShell with `python -B installer/parts.py adaptive-communication`. On Linux or macOS, use `python3`. To create the ZIP, append `--output ../adaptive-communication.zip --apply --yes`. Extract it and open `starlotus-parts/START.md`.
 
 [Selection rules](../reply-register/README.md) · [Technical guide](../../../modules/adaptive-communication/README.md)
+
+## Configure
+
+Start with Auto. Try a short answer, a procedure and an editing request. Disable individual styles when you want to keep the other routes available.
+
+To preview a change to this project's guidance, run the following from the kit folder. Replace the path and add `--apply --yes` to save. [Compare modes and runtime settings](../../PACK-CONTROLS.md).
+
+[PowerShell or bash]
+
+    python -B installer/integrate.py --project "../my-project" --part adaptive-communication --mode watch
 
 ## What connects
 

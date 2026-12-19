@@ -1,5 +1,7 @@
 # Token-compute optimization
 
+**Token and Compute Controls** · [Understand](../../docs/parts/token-compute/README.md#understand) · [Install](../../docs/parts/token-compute/README.md#install) · [Configure](../../docs/parts/token-compute/README.md#configure)
+
 **What it is:** the portable, provider-free control plane for request budgets,
 adaptive execution depth, context reuse, bounded rendering, usage accounting,
 and marginal-value stop decisions across every SDK adapter.

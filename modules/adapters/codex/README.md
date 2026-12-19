@@ -1,5 +1,7 @@
 # Codex adapter
 
+**Harness Adapters** · [Understand](../../../docs/parts/adapters/README.md#understand) · [Install](../../../docs/parts/adapters/README.md#install) · [Configure](../../../docs/parts/adapters/README.md#configure)
+
 This adapter translates Codex thread, turn, item, tool, and lifecycle
 notifications into the universal orchestration protocol. Native Codex events are
 transport signals, not proof that the SDK authorized a native action.

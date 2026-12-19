@@ -1,5 +1,7 @@
 # Hermes OS reference adapter
 
+**Harness Adapters** · [Understand](../../../docs/parts/adapters/README.md#understand) · [Install](../../../docs/parts/adapters/README.md#install) · [Configure](../../../docs/parts/adapters/README.md#configure)
+
 This module is the canonical example of connecting Hermes OS to the Universal
 Orchestration SDK v2. It translates Hermes-shaped events and responses; the
 shared core continues to own routing, authority, capability discovery, context

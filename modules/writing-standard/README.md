@@ -1,5 +1,7 @@
 # writing-standard — docs that can't be misread
 
+**Writing Standard** · [Understand](../../docs/parts/writing-standard/README.md#understand) · [Install](../../docs/parts/writing-standard/README.md#install) · [Configure](../../docs/parts/writing-standard/README.md#configure)
+
 **What it is:** a two-mode writing system (derived from ASD-STE100, the
 aerospace "Simplified Technical English" standard) plus a zero-cost linter
 that checks compliance mechanically. AI "slop" — hedging, synonym rotation,

@@ -1,5 +1,7 @@
 # Provider-free adapter conformance kit
 
+**Adapter Conformance Tests** · [Understand](../../docs/parts/conformance/README.md#understand) · [Install](../../docs/parts/conformance/README.md#install) · [Configure](../../docs/parts/conformance/README.md#configure)
+
 **What it is:** a deterministic test runner that sends every orchestration
 operation through a real thin adapter, the universal bridge, and the shared core.
 

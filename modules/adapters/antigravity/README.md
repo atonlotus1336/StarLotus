@@ -1,5 +1,7 @@
 # Antigravity adapter
 
+**Harness Adapters** · [Understand](../../../docs/parts/adapters/README.md#understand) · [Install](../../../docs/parts/adapters/README.md#install) · [Configure](../../../docs/parts/adapters/README.md#configure)
+
 This adapter translates Antigravity CLI invocation events into the universal
 orchestration protocol. The predecessor wrapper’s Prime-lane selection,
 execution budgets, provider accounting, safety checks, and token-compute policy

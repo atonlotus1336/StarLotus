@@ -2,6 +2,10 @@
 
 [All parts](../README.md) · Harness interoperability · **Full kit**
 
+[Understand](#understand) · [Install](#install) · [Configure](#configure)
+
+## Understand
+
 Check that a client follows the shared protocol without contacting a model provider.
 
 Choose conformance tests when you need to know whether a client speaks the shared protocol correctly. A fixture supplies a known input and expected behavior. The runner exercises the adapter, bridge and core together without contacting a model provider.
@@ -16,13 +20,21 @@ Choose conformance tests when you need to know whether a client speaks the share
 
 **Watch for this** — An offline pass cannot verify a live model, network access or a native hook. Keep a separate check that sends one harmless event through the real client.
 
-## How to use it
+## Install
+
+This capability ships with the [full kit](../../UNIVERSAL-INSTALL.md). Choose `--all` for a project installation or follow the [core quick start](../../QUICK-START.md). Separate runtime connections may still be required.
+
+### How to use it
 
 Use the full kit and run the example from the conformance directory. Substitute your adapter only after the included example passes. Keep the failure report with the tested revision.
 
 Use the [full-kit quick start](../../QUICK-START.md). The file selector has no separate package for this feature.
 
 [Technical guide](../../../modules/conformance-kit/README.md)
+
+## Configure
+
+Pick the target adapter and its test driver. Run the provider-free checks and review any rejected operations before connecting a live account.
 
 ## What connects
 

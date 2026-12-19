@@ -2,6 +2,10 @@
 
 [All parts](../README.md) · Performance and scaling · **Full kit**
 
+[Understand](#understand) · [Install](#install) · [Configure](#configure)
+
+## Understand
+
 Set request budgets, reuse context and track resource use across adapters.
 
 Use this layer when you need to know what a task consumes across clients. A request budget limits permitted work. Context reuse avoids resending eligible material. Usage records show actual consumption when the host reports it. Reply length, reasoning depth and the number of workers affect different costs.
@@ -16,13 +20,21 @@ Use this layer when you need to know what a task consumes across clients. A requ
 
 **Watch for this** — Missing accounting data cannot establish a saving. With weak evidence the safe profile retains full depth. Its experimental stopping recommendation stays advisory.
 
-## How to use it
+## Install
+
+This capability ships with the [full kit](../../UNIVERSAL-INSTALL.md). Choose `--all` for a project installation or follow the [core quick start](../../QUICK-START.md). Separate runtime connections may still be required.
+
+### How to use it
 
 Use the full kit and its local activation registry. Check the current profile before enabling controls on a test adapter. Compare matched tasks before changing a limit.
 
 Use the [full-kit quick start](../../QUICK-START.md). The file selector has no separate package for this feature.
 
 [Technical guide](../../../modules/token-compute-optimization/README.md)
+
+## Configure
+
+Set a request budget and decide which context may be reused. Compare two similar requests and check the reported usage before changing limits.
 
 ## What connects
 

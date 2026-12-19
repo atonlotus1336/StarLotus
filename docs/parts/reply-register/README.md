@@ -2,6 +2,10 @@
 
 [All parts](../README.md) · Adaptive communication · **Pack**
 
+[Understand](#understand) · [Install](#install) · [Configure](#configure)
+
+## Understand
+
 Select a concise answer, explanation, procedure, document or editing style.
 
 A register is the style of one reply. In Auto the built-in router examines the first 2,048 characters of the trimmed prompt using English patterns. The first matching rule wins. The SDK uses local rules without calling another model. A custom integration can supply its own classifier.
@@ -32,13 +36,33 @@ Watch mode reports what Auto would have chosen while using Lite. A one-turn over
 
 **Watch for this** — The letters STE alone do not select a writing standard. Use `/register steps` for procedures or `/register doc` for reports. An explicit Off setting prevents even a one-turn override until re-enabled.
 
-## How to use it
+## Install
+
+For project guidance, preview this part from the [kit folder](../../UNIVERSAL-INSTALL.md). Replace the sample path with your project folder.
+
+[PowerShell or bash]
+
+    python -B installer/integrate.py --project "../my-project" --part reply-register
+
+Review the preview and add `--apply --yes` to apply it. This adds project instructions and stages the files. Follow the steps below for the actual component. You can also download just the files using the ZIP instructions below.
+
+### How to use it
 
 Choose the router alone for built-in hints. Follow the communication guide for the command line and preferences. Use the bundle if you also want the complete writing and editing skills.
 
 From the [extracted kit folder](../../../GETTING-STARTED.md), preview the selection in PowerShell with `python -B installer/parts.py reply-register`. On Linux or macOS, use `python3`. To create the ZIP, append `--output ../reply-register.zip --apply --yes`. Extract it and open `starlotus-parts/START.md`.
 
 [Bundle guide](../adaptive-communication/README.md) · [Technical guide](../../../modules/adaptive-communication/README.md)
+
+## Configure
+
+Choose a default style per host or use Auto. Check how one explicit request changes the reply and verify that the next turn returns to your saved preference.
+
+To preview a change to this project's guidance, run the following from the kit folder. Replace the path and add `--apply --yes` to save. [Compare modes and runtime settings](../../PACK-CONTROLS.md).
+
+[PowerShell or bash]
+
+    python -B installer/integrate.py --project "../my-project" --part reply-register --mode watch
 
 ## What connects
 

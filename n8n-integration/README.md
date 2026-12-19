@@ -1,5 +1,7 @@
 # n8n-integration — wire an n8n automation server to the stack
 
+**n8n Workflows** · [Understand](../docs/parts/n8n/README.md#understand) · [Install](../docs/parts/n8n/README.md#install) · [Configure](../docs/parts/n8n/README.md#configure)
+
 **What it is:** templates and verification scripts for connecting
 [n8n](https://n8n.io) (a self-hostable workflow-automation server) to this kit's
 agent stack.
