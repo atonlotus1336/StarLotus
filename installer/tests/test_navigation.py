@@ -86,16 +86,22 @@ def test_changed_guide_blocks_export():
 def test_home_shows_the_full_catalog_by_category():
     home = (ROOT / "README.md").read_text(encoding="utf-8")
     index = (ROOT / "docs/parts/README.md").read_text(encoding="utf-8")
-    catalog = home.split("## Upgrade catalog\n", 1)[1].split("\n## ", 1)[0]
+    catalog = home.split("## Choose your upgrades\n", 1)[1].split("\n## ", 1)[0]
     assert not re.search(r"<details\b", home, re.I)
-    headings = re.findall(r"^## (?:\d+|Shared) · (.+)$", index, re.M)
-    assert headings and re.findall(r"^### (.+)$", catalog, re.M) == headings
+    assert "### How to choose" in catalog and "**How to read delivery labels**" in catalog
+    headings = re.findall(r"^## ((?:[0-9]+|Shared) · .+)$", index, re.M)
+    assert [h.split(" · ")[0] for h in headings] == [
+        "01", "02", "03", "04", "05", "06", "07", "08", "09", "Shared"
+    ]
+    assert re.findall(r"^### (.+)$", catalog, re.M) == ["How to choose", *headings]
     expected = []
-    for name in headings:
+    for heading in headings:
+        number, name = heading.split(" · ", 1)
         slug = name.lower().replace(" ", "-")
-        assert f"](#{slug})" in catalog.split("\n### ", 1)[0]
-        section = index.split(f" · {name}\n", 1)[1].split("\n## ", 1)[0]
-        visible = catalog.split(f"### {name}\n", 1)[1].split("\n### ", 1)[0]
+        assert re.search(rf"\[{number} [^\]]+\]\(#{slug}\)", catalog.split("\n### ", 1)[0])
+        assert f'<a name="{slug}"></a>\n\n### {heading}' in catalog
+        section = index.split(f"## {heading}\n", 1)[1].split("\n## ", 1)[0]
+        visible = catalog.split(f"### {heading}\n", 1)[1].split("\n### ", 1)[0]
         rows = [line.replace("](", "](docs/parts/") for line in section.splitlines()
                 if line.startswith("| [")]
         assert rows and rows == [line for line in visible.splitlines() if line.startswith("| [")]

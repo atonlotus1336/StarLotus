@@ -2,18 +2,41 @@
 
 StarLotus gives AI assistants tools and instructions for remembering decisions, coordinating work, checking edits and communicating clearly. Choose the upgrades you need for one assistant or share them across several coding clients.
 
-[**43 parts**](#upgrade-catalog) · [28 selectable packs](#start-with-one-part) · [9 installation profiles](GETTING-STARTED.md) · [Install with your agent](#install-with-your-agent) · [Compatibility](COMPATIBILITY.md)
+[**43 parts**](#choose-your-upgrades) · [28 selectable packs](#start-with-one-part) · [9 installation profiles](GETTING-STARTED.md) · [Install with your agent](#install-with-your-agent) · [How the parts work together](docs/ARCHITECTURE.md)
 
 > **Open source under GNU GPL version 3.** You may use StarLotus commercially, modify it, and redistribute it under the terms of the license. Read the [license](LICENSE), [distribution guide](PRIVATE-DISTRIBUTION.md) and [third-party notices](THIRD-PARTY-NOTICES.md).
 
-## Upgrade catalog
+<a name="upgrade-catalog"></a>
 
-A harness is the software around a model that supplies instructions, context and tools. Choose **Understand** to see what a part adds to your harness and why it helps. **Install** shows what you need. **Configure** explains how to change its behavior.
+## Choose your upgrades
 
-[Foundation](#foundation) · [Context](#context-management) · [Memory](#memory-and-knowledge) · [Reasoning](#cognitive-enhancement) · [Safety](#safety-and-governance)<br>
-[Orchestration](#agent-orchestration) · [Performance](#performance-and-scaling) · [Automation](#infrastructure-and-automation) · [Communication](#adaptive-communication) · [Compatibility across harnesses](#harness-interoperability)
+A harness is the software around a model that supplies instructions, context and tools. Select a name or **Understand** to learn what a part is and how it upgrades your harness before trying the example. **Install** shows what is available. **Configure** explains the choices you control.
 
-### Foundation
+Start with one problem. Open the card for the smallest part that solves it. The numbers suggest a reading order. The shared integration layer works across these categories.
+
+[01 Foundation](#foundation) · [02 Context](#context-management) · [03 Memory](#memory-and-knowledge) · [04 Reasoning](#cognitive-enhancement) · [05 Safety](#safety-and-governance)<br>
+[06 Orchestration](#agent-orchestration) · [07 Performance](#performance-and-scaling) · [08 Automation](#infrastructure-and-automation) · [09 Communication](#adaptive-communication) · [Shared Interoperability](#harness-interoperability)
+
+### How to choose
+
+The guides cover different decisions. Follow [a draft through an n8n workflow](docs/parts/n8n/README.md#understand), [trace a missing source in MARM](docs/parts/marm/README.md#understand) or [compare three versions of one status update](docs/parts/caveman/README.md#understand). If a name is unfamiliar, see [the glossary](docs/ARCHITECTURE.md#terms-you-will-see).
+
+| Your first question | Follow this path |
+|---|---|
+| Can I use these ideas in an ordinary chat? | Try [Constitution](docs/parts/constitution/README.md), [Master Index](docs/parts/master-index/README.md) or [ICM](docs/parts/icm/README.md) with sample text. |
+| Which parts handle memory? | [MemoryWeaver](docs/parts/memoryweaver/README.md) stores records. [Memory Digest](docs/parts/memory-digest/README.md) brings recent pointers into a session. [MARM](docs/parts/marm/README.md) searches local records and follows cited links. |
+| Who does the work and who checks it? | Compare [T0–T4](docs/parts/execution-router/README.md) with [S0–S4](docs/parts/review/README.md). Try the [two-job walkthrough](docs/ARCHITECTURE.md). |
+| Can I change how the agent writes? | Choose the [communication bundle](docs/parts/adaptive-communication/README.md) or just [Caveman](docs/parts/caveman/README.md), [Humanizer](docs/parts/humanizer/README.md) or [technical writing](docs/parts/writing-standard/README.md). |
+
+**How to read delivery labels**
+
+- **Pack, index template, pilot example, templates or contract only** — 28 selections can be exported. Read the description to see whether the files contain executable tools, instructions or an example.
+- **Full kit or included in core** — keep shared libraries together. A host is the application that supplies events, permissions and live services.
+- **External host, external service or design only** — the guide describes the requirements. Obtain or build the runtime separately.
+
+<a name="foundation"></a>
+
+### 01 · Foundation
 
 | Part | What changes | Delivery | Guide |
 |---|---|---|---|
@@ -21,14 +44,18 @@ A harness is the software around a model that supplies instructions, context and
 | [Methodology Charter](docs/parts/methodology/README.md) | Set a repeatable process for planning, checking work and reporting gaps. | Pack | [Understand](docs/parts/methodology/README.md#understand) · [Install](docs/parts/methodology/README.md#install) · [Configure](docs/parts/methodology/README.md#configure) |
 | [Master Index](docs/parts/master-index/README.md) | Find the right skill or reference by name and task. Keep a single canonical path per entry. | Index template | [Understand](docs/parts/master-index/README.md#understand) · [Install](docs/parts/master-index/README.md#install) · [Configure](docs/parts/master-index/README.md#configure) |
 
-### Context management
+<a name="context-management"></a>
+
+### 02 · Context management
 
 | Part | What changes | Delivery | Guide |
 |---|---|---|---|
 | [ICM Workspace](docs/parts/icm/README.md) | Organize a project into stages so an agent opens only the context needed for the current step. | Pilot example | [Understand](docs/parts/icm/README.md#understand) · [Install](docs/parts/icm/README.md#install) · [Configure](docs/parts/icm/README.md#configure) |
 | [Retrieval Playbook](docs/parts/retrieval-playbook/README.md) | Decide when to look in a skill index, memory, a document or a relationship graph. | Pack | [Understand](docs/parts/retrieval-playbook/README.md#understand) · [Install](docs/parts/retrieval-playbook/README.md#install) · [Configure](docs/parts/retrieval-playbook/README.md#configure) |
 
-### Memory and knowledge
+<a name="memory-and-knowledge"></a>
+
+### 03 · Memory and knowledge
 
 | Part | What changes | Delivery | Guide |
 |---|---|---|---|
@@ -38,7 +65,9 @@ A harness is the software around a model that supplies instructions, context and
 | [MARM Retrieval](docs/parts/marm/README.md) | Search scoped records, find documents and follow up to three explicit links with a citation for each step. | Pack | [Understand](docs/parts/marm/README.md#understand) · [Install](docs/parts/marm/README.md#install) · [Configure](docs/parts/marm/README.md#configure) |
 | [Ontology Sidecar](docs/parts/ontology/README.md) | Trace links between people, projects, decisions and documents without creating a second authority for facts. | Design only | [Understand](docs/parts/ontology/README.md#understand) · [Install](docs/parts/ontology/README.md#install) · [Configure](docs/parts/ontology/README.md#configure) |
 
-### Cognitive enhancement
+<a name="cognitive-enhancement"></a>
+
+### 04 · Cognitive enhancement
 
 | Part | What changes | Delivery | Guide |
 |---|---|---|---|
@@ -48,7 +77,9 @@ A harness is the software around a model that supplies instructions, context and
 | [Practice Loop](docs/parts/practice-loop/README.md) | Convert useful material into a practice task for a person to accept or skip. | Pack | [Understand](docs/parts/practice-loop/README.md#understand) · [Install](docs/parts/practice-loop/README.md#install) · [Configure](docs/parts/practice-loop/README.md#configure) |
 | [Writing Standard](docs/parts/writing-standard/README.md) | Apply consistent technical writing rules and optionally check them with a linter. | Pack | [Understand](docs/parts/writing-standard/README.md#understand) · [Install](docs/parts/writing-standard/README.md#install) · [Configure](docs/parts/writing-standard/README.md#configure) |
 
-### Safety and governance
+<a name="safety-and-governance"></a>
+
+### 05 · Safety and governance
 
 | Part | What changes | Delivery | Guide |
 |---|---|---|---|
@@ -56,9 +87,11 @@ A harness is the software around a model that supplies instructions, context and
 | [Review Evaluator · S0–S4](docs/parts/review/README.md) | Set review depth independently from the execution tier. | Included in core | [Understand](docs/parts/review/README.md#understand) · [Install](docs/parts/review/README.md#install) · [Configure](docs/parts/review/README.md#configure) |
 | [Goals and Goalposts](docs/parts/goalposts/README.md) | Give long jobs a finite endpoint, evidence checks and a stopping rule. | Included in core | [Understand](docs/parts/goalposts/README.md#understand) · [Install](docs/parts/goalposts/README.md#install) · [Configure](docs/parts/goalposts/README.md#configure) |
 
-[Back to the catalog](#upgrade-catalog) · [Install with your agent](#install-with-your-agent)
+[Back to Choose your upgrades](#choose-your-upgrades) · [Install with your agent](#install-with-your-agent)
 
-### Agent orchestration
+<a name="agent-orchestration"></a>
+
+### 06 · Agent orchestration
 
 | Part | What changes | Delivery | Guide |
 |---|---|---|---|
@@ -66,9 +99,10 @@ A harness is the software around a model that supplies instructions, context and
 | [Execution Router · T0–T4](docs/parts/execution-router/README.md) | Choose direct tools, a native agent, a bounded worker, coordinated workers or authorized autonomy. | Included in core | [Understand](docs/parts/execution-router/README.md#understand) · [Install](docs/parts/execution-router/README.md#install) · [Configure](docs/parts/execution-router/README.md#configure) |
 | [Prime + OMP](docs/parts/prime-omp/README.md) | Coordinate a coding proposal while the host controls final changes. | Contract only | [Understand](docs/parts/prime-omp/README.md#understand) · [Install](docs/parts/prime-omp/README.md#install) · [Configure](docs/parts/prime-omp/README.md#configure) |
 
-### Performance and scaling
+<a name="performance-tools"></a>
+<a name="performance-and-scaling"></a>
 
-Choose the `performance` profile for Execution Efficiency, Verified Execution, Change Preview and Project Review. You can also install each separately. Project Review requires human confirmation to apply or undo a change.
+### 07 · Performance and scaling
 
 | Part | What changes | Delivery | Guide |
 |---|---|---|---|
@@ -82,7 +116,11 @@ Choose the `performance` profile for Execution Efficiency, Verified Execution, C
 | [Herdr Review Host](docs/parts/herdr/README.md) | Host isolated reviewers while the parent evaluator retains the verdict. | External host | [Understand](docs/parts/herdr/README.md#understand) · [Install](docs/parts/herdr/README.md#install) · [Configure](docs/parts/herdr/README.md#configure) |
 | [Worker Identity and Reconnect](docs/parts/worker-transport/README.md) | Reconnect to a job without confusing worktrees or recording duplicate events. | Pack | [Understand](docs/parts/worker-transport/README.md#understand) · [Install](docs/parts/worker-transport/README.md#install) · [Configure](docs/parts/worker-transport/README.md#configure) |
 
-### Infrastructure and automation
+Choose the `performance` profile for Execution Efficiency, Verified Execution, Change Preview and Project Review. You can also install each separately. Project Review requires human confirmation to apply or undo a change.
+
+<a name="infrastructure-and-automation"></a>
+
+### 08 · Infrastructure and automation
 
 | Part | What changes | Delivery | Guide |
 |---|---|---|---|
@@ -91,7 +129,9 @@ Choose the `performance` profile for Execution Efficiency, Verified Execution, C
 | [Machine Roles](docs/parts/topology/README.md) | Choose which machine owns data, which runs jobs and which serves as a gateway. | Pack | [Understand](docs/parts/topology/README.md#understand) · [Install](docs/parts/topology/README.md#install) · [Configure](docs/parts/topology/README.md#configure) |
 | [Verified Maintenance](docs/parts/maintenance/README.md) | Gate periodic improvement work on a successful backup and human review. | Pack | [Understand](docs/parts/maintenance/README.md#understand) · [Install](docs/parts/maintenance/README.md#install) · [Configure](docs/parts/maintenance/README.md#configure) |
 
-### Adaptive communication
+<a name="adaptive-communication"></a>
+
+### 09 · Adaptive communication
 
 | Part | What changes | Delivery | Guide |
 |---|---|---|---|
@@ -100,7 +140,9 @@ Choose the `performance` profile for Execution Efficiency, Verified Execution, C
 | [Caveman](docs/parts/caveman/README.md) | Shorten replies with Lite, Full or Ultra while preserving warnings. | Pack | [Understand](docs/parts/caveman/README.md#understand) · [Install](docs/parts/caveman/README.md#install) · [Configure](docs/parts/caveman/README.md#configure) |
 | [Humanizer](docs/parts/humanizer/README.md) | Edit prose for natural voice without changing facts or certainty. | Pack | [Understand](docs/parts/humanizer/README.md#understand) · [Install](docs/parts/humanizer/README.md#install) · [Configure](docs/parts/humanizer/README.md#configure) |
 
-### Harness interoperability
+<a name="harness-interoperability"></a>
+
+### Shared · Harness interoperability
 
 | Part | What changes | Delivery | Guide |
 |---|---|---|---|
@@ -110,9 +152,11 @@ Choose the `performance` profile for Execution Efficiency, Verified Execution, C
 | [Harness Adapters](docs/parts/adapters/README.md) | Connect one supported client to shared services using its own event format. | Full kit + host | [Understand](docs/parts/adapters/README.md#understand) · [Install](docs/parts/adapters/README.md#install) · [Configure](docs/parts/adapters/README.md#configure) |
 | [Adapter Conformance Tests](docs/parts/conformance/README.md) | Check that a client follows the shared protocol without contacting a model provider. | Full kit | [Understand](docs/parts/conformance/README.md#understand) · [Install](docs/parts/conformance/README.md#install) · [Configure](docs/parts/conformance/README.md#configure) |
 
-[Back to the catalog](#upgrade-catalog) · [Install with your agent](#install-with-your-agent)
+[Back to Choose your upgrades](#choose-your-upgrades) · [Install with your agent](#install-with-your-agent)
 
-[How to choose a part and read delivery labels](docs/parts/README.md#how-to-choose) · [How the parts work together](docs/ARCHITECTURE.md) · [Change modes](docs/PACK-CONTROLS.md) · [Attribution](ATTRIBUTION.md)
+[Get started](GETTING-STARTED.md) · [Compatibility](COMPATIBILITY.md) · [Machine-readable inventory](docs/parts/parts.json) · [Attribution](ATTRIBUTION.md)
+
+[Set modes for one part, a profile or a harness](docs/PACK-CONTROLS.md). Connected optional integrations start in Auto.
 
 ## See one change without installing anything
 
