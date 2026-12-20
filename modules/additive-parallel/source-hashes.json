@@ -35,7 +35,7 @@
     "modules/additive-parallel/prime_bridge/parallel_provider.py": "b5fa74218863768a869cbf4a377705ce5983a96a7b12e0ddae80d40958bafe24",
     "modules/additive-parallel/prime_bridge/parallel_provider_manager.py": "f16944ccd58ff59498a4fd5171ff054339599248ce11fae2e7dd0853b86eeaa8",
     "modules/additive-parallel/scripts/manage-orca.py": "4703bb1b8c3b352a4ac40c3997afc22d6ac87110477efd779773dc31ba544450",
-    "modules/additive-parallel/scripts/orca-control.py": "9daa5598352fed96ebc9de42888dd9282fcad71bebdb7cb9ca09bc431d753139",
+    "modules/additive-parallel/scripts/orca-control.py": "1bb2a73db3ee566afecbec92f4f136f10ecb29566ba9fb5d833b8445b3b04d86",
     "modules/additive-parallel/scripts/manage-parallel-provider.py": "ff03e94832d8709d8ee0df34a8acea41f39c888c9c9f18cf268d233579840b27",
     "modules/additive-parallel/scripts/orca-observer.py": "0c748d5d17b2ca4a83bef2894cf7875b48a92a87f3f545283f1d77bb608b86e6",
     "modules/additive-parallel/scripts/orca-spawn.mjs": "8ec36fc50b87817e36420cf7a5207ac1b815dcce0a6841563c65283f8f9452e1",

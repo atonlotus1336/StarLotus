@@ -14,6 +14,7 @@ from __future__ import annotations
 
 import json
 import os
+import tempfile
 from datetime import datetime, timezone
 from pathlib import Path
 from typing import Optional
@@ -29,6 +30,23 @@ _DEFAULT_N = 8
 _DEFAULT_MAX_AGE_SECONDS = 2 * 60 * 60
 
 
+def _publish(path, payload):
+    path.parent.mkdir(parents=True, exist_ok=True)
+    tmp = None
+    try:
+        with tempfile.NamedTemporaryFile("w", dir=path.parent, encoding="utf-8",
+                                         prefix=".snapshot-", delete=False) as f:
+            tmp = Path(f.name)
+            json.dump(payload, f, ensure_ascii=False, indent=1)
+            f.flush()
+            os.fsync(f.fileno())
+        os.replace(tmp, path)
+        tmp = None
+    finally:
+        if tmp is not None:
+            tmp.unlink(missing_ok=True)
+
+
 def _store_default():
     from .store.chroma import ChromaDBAdapter
     return ChromaDBAdapter()
@@ -39,13 +57,14 @@ def write_recent_digest(store=None, n: int = _DEFAULT_N, path=None) -> dict:
     Write the top-`n` most-recent NON-quarantined live memories as compact stubs
     to recent-digest.json (atomic). Fail-open: never raises. Returns the payload.
     """
-    store = store or _store_default()
     out_path = Path(path) if path else DIGEST_PATH
 
     try:
+        store = store if store is not None else _store_default()
         recs = store.query_browse(confidence="all")  # excludes superseded
     except Exception:
-        recs = []
+        # A failed read is different from a successful empty result.
+        return {"count": 0, "stubs": [], "error": "store_unavailable"}
     recs = [r for r in recs if getattr(r, "provenance_status", "valid") != "quarantined"]
     recs.sort(key=lambda r: r.timestamp, reverse=True)
 
@@ -56,7 +75,7 @@ def write_recent_digest(store=None, n: int = _DEFAULT_N, path=None) -> dict:
             s["ts"] = r.timestamp.isoformat()
             stubs.append(s)
         except Exception:
-            continue
+            return {"count": 0, "stubs": [], "error": "projection_failed"}
 
     payload = {
         "schema": "recent-digest/1",
@@ -66,13 +85,10 @@ def write_recent_digest(store=None, n: int = _DEFAULT_N, path=None) -> dict:
     }
 
     try:
-        out_path.parent.mkdir(parents=True, exist_ok=True)
-        tmp = out_path.with_suffix(".tmp")
-        tmp.write_text(json.dumps(payload, ensure_ascii=False, indent=1), encoding="utf-8")
-        os.replace(tmp, out_path)  # atomic publish
+        _publish(out_path, payload)  # atomic publish
         write_freshness_beacon(path=BEACON_PATH, digest_path=out_path)
     except Exception:
-        pass  # snapshot failure must never block ingest/session end
+        payload["error"] = "snapshot_unavailable"
 
     return payload
 
@@ -110,10 +126,7 @@ def write_freshness_beacon(
         "capture_status_path": str(MW_DATA_DIR / "capture-status.json"),
     }
     try:
-        out_path.parent.mkdir(parents=True, exist_ok=True)
-        tmp = out_path.with_suffix(".tmp")
-        tmp.write_text(json.dumps(payload, ensure_ascii=False, indent=1), encoding="utf-8")
-        os.replace(tmp, out_path)
+        _publish(out_path, payload)
     except Exception:
         pass
     return payload

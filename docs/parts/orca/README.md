@@ -42,6 +42,35 @@ Identify eligible independent jobs and verify provider availability in the runti
 - **Host requirements** — Orca runtime, supported routing host and local qualification.
 - **Required for full use** — [Adaptive Parallelism](../parallel/README.md)
 
+## Diagnose a worker that falls back to native execution
+
+From the full kit folder, run the doctor for the harness that will dispatch
+the job. It can explain a missing runtime even on a machine without Prime.
+
+[PowerShell or bash]
+
+    python -B modules/additive-parallel/scripts/orca-control.py doctor --harness codex --json
+
+To check one lane, use the qualification and evidence files from that lane
+on the intended host. Replace the example names with your local filenames.
+
+[PowerShell or bash]
+
+    python -B modules/additive-parallel/scripts/orca-control.py doctor --offline --harness codex --qualification t3.qualification.json --evidence t3.evidence.json --json
+
+| Result | What to check |
+|---|---|
+| `RUNTIME_MISSING` | The client cannot load the worker runtime here. Run the live check on the execution host. |
+| `MISSING` or `HARNESS_MISSING` | Select the correct file and harness. |
+| `HOST_MISMATCH` | Compare the record with `STARLOTUS_ORCA_EXECUTION_MACHINE` on that host. |
+| `ROUTE_MISMATCH` or `CONTRACT_MISMATCH` | Compare the live hashes with `--route-sha256` and `--contract-sha256`. Repeat qualification after a material change. |
+| `EVIDENCE_MISMATCH` or `MODEL_MISMATCH` | Pair the files from one trial. Supply `--model` with `--evidence` to check the expected model. |
+| `SLOWER` | The parallel run took longer. Check your host's performance policy. |
+| `HOST_CHECK_REQUIRED` | The checks you requested found no mismatch. The host still has to verify the signature, permissions and runtime. |
+
+Offline checks return exit code 2 and `BLOCKED` because they cannot establish
+live readiness. They never enable a worker, sign a record or start a model.
+
 ## Check the result
 
 Require a verified two-worker fixture and reject unqualified execution.

@@ -18,7 +18,7 @@ If the next question concerns an order export, the assistant can look up Fern-17
 
 ### Why an empty session can be correct
 
-The startup hook reads up to eight short entries from `recent-digest.json`. It needs access to that file. Only a later lookup of a full record needs the store. If no snapshot exists, the session starts without a digest. If the same entry appears twice, check whether two startup hooks are reading the same file. Removing the hook leaves your stored records in place.
+The startup hook reads up to eight short entries from `recent-digest.json`. It needs access to that file. With automatic refresh off, only a later lookup needs the store. If no snapshot exists, the session starts without a digest. If the same entry appears twice, check whether two startup hooks are reading the same file. Removing the hook leaves your stored records in place.
 
 ## Install
 
@@ -62,9 +62,40 @@ Optional project setting — `watch` asks the assistant to report a match withou
 - **Host requirements** — Session-start hook, Python and a configured snapshot path.
 - **Included by the selector** — [MemoryWeaver](../memoryweaver/README.md)
 
+## Refresh a stale snapshot at session start
+
+By default the reader uses the saved snapshot. If your host sometimes misses
+the session closing hook, set `STARLOTUS_DIGEST_REFRESH_SECONDS` to `3600` in
+the environment of the session-start hook. It checks the file age when a
+session opens. It does no work between sessions.
+
+Set `MEMORYWEAVER_DATA_DIR` to the absolute path of an existing, initialized
+store. Use the Python environment that runs MemoryWeaver. From the extracted
+kit folder, try a single startup with an example store you control.
+
+[PowerShell]
+
+    $env:MEMORYWEAVER_DATA_DIR = (Resolve-Path ../my-store).Path
+    $env:STARLOTUS_DIGEST_REFRESH_SECONDS = "3600"
+    '{}' | python -B hooks/memory-digest.py
+
+[bash]
+
+    export MEMORYWEAVER_DATA_DIR="$PWD/../my-store"
+    export STARLOTUS_DIGEST_REFRESH_SECONDS=3600
+    echo '{}' | python3 -B hooks/memory-digest.py
+
+A missing snapshot or one at least an hour old triggers a local refresh.
+A second session reuses the result. If the store is unavailable, the lock is
+busy or the refresh exceeds eight seconds, the session can start without
+memory context. Refresh uses the same local store as the regular writer.
+
+Choose a whole number of seconds from 60 to 999999999. Set the value to
+`0` or remove it to return to reading only. No background task is installed.
+
 ## Check the result
 
-Opening a session with no snapshot adds nothing. A known test snapshot appears once.
+With refresh disabled, opening a session with no snapshot adds nothing. A known test snapshot appears once.
 
 ## Remove it
 

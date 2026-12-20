@@ -10,7 +10,7 @@
 
 Every time a spreadsheet import goes wrong, you work through the same sequence. Inspect the header, check the delimiter, parse a sample and compare the row counts. The useful procedure lives inside a long chat full of unrelated details.
 
-**Recipe Miner** reads a completed agent transcript and looks for sequences of three to six meaningful commands that worked. It drafts a candidate skill in a staging folder.
+**Recipe Miner** reads a completed agent transcript and looks for sequences of three to six related shell commands. It drafts a candidate skill in a staging folder.
 
 Consider one step from the draft.
 
@@ -56,7 +56,9 @@ Optional project setting — `watch` asks the assistant to report a match withou
 
 ## Check the result
 
-A repeated sequence produces a draft without changing the active skill library.
+Run the same transcript twice. Expect one draft and one history entry. Two different procedures with the same theme can now finish on the same day without replacing each other. Review each step against the original result before approving it.
+
+If the miner reports a damaged ledger, keep the original file. Restore a known good copy of `_mined-ledger.json` and compare its entries with existing draft folders before retrying. Deleting the history would also forget rejected suggestions.
 
 ## Remove it
 

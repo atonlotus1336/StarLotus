@@ -3,6 +3,9 @@
 from __future__ import annotations
 
 import argparse
+import hashlib
+import re
+from datetime import datetime, timezone
 from dataclasses import dataclass
 import json
 import os
@@ -16,14 +19,6 @@ sys.path.insert(0, str(ROOT))
 from prime_bridge.harness_registry import (  # noqa: E402
     UNIVERSAL_HARNESS_REGISTRY,
 )
-from prime_bridge.job_ledger import JobLedger  # noqa: E402
-from prime_bridge.orca_control import OrcaControl  # noqa: E402
-from prime_bridge.orchestration_switch import (  # noqa: E402
-    OrchestrationSwitch, default_state_path,
-)
-from prime_bridge.parallel_provider import ParallelProviderCatalog  # noqa: E402
-
-
 PRIORITY_HARNESSES = (
     "codex", "hermes", "moa", "cursor", "dsh", "pi", "opencode",
 )
@@ -32,7 +27,7 @@ DEFERRED_HARNESSES = ("claude-code", "antigravity")
 
 @dataclass(frozen=True)
 class ControlContext:
-    control: OrcaControl
+    control: Any
     state_root: Path
     ledger: Path | None
     workspace: Path
@@ -56,6 +51,13 @@ def _ledger_path(explicit: Path | None, workspace: Path) -> Path | None:
 
 
 def build_context(args) -> ControlContext:
+    from prime_bridge.job_ledger import JobLedger
+    from prime_bridge.orca_control import OrcaControl
+    from prime_bridge.orchestration_switch import (
+        OrchestrationSwitch, default_state_path,
+    )
+    from prime_bridge.parallel_provider import ParallelProviderCatalog
+
     workspace = Path(args.workspace or ROOT.parent).resolve()
     state_root = Path(args.state_root or default_state_path().parent).resolve()
     ledger_path = _ledger_path(args.ledger, workspace)
@@ -200,6 +202,99 @@ def _print_human(report: dict[str, Any]) -> None:
     print("Deferred: " + ", ".join(report["deferred_harnesses"]))
 
 
+def _read_record(path, limit):
+    if path.is_symlink() or not path.is_file():
+        raise FileNotFoundError
+    with path.open("rb") as handle:
+        raw = handle.read(limit + 1)
+    if len(raw) > limit:
+        raise ValueError
+    value = json.loads(raw)
+    if not isinstance(value, dict):
+        raise ValueError
+    return raw, value
+
+
+def _inspect(args, harness):
+    """Explain mismatches without loading keys or claiming permission to dispatch."""
+    override = os.environ.get("STARLOTUS_ORCA_CODING_QUALIFICATION")
+    path = args.qualification or (Path(override) if override else
+                                  ROOT / ".state/orca-coding/qualification.json")
+    try:
+        _, document = _read_record(path, 262144)
+    except FileNotFoundError:
+        return "MISSING", "Choose the qualification file for this host and lane."
+    except (ValueError, OSError, RecursionError):
+        return "UNREADABLE", "Check file access, size and JSON syntax."
+    records = document.get("records")
+    if (document.get("provider") != "orca" or document.get("schema_version") != "1.1"
+            or not isinstance(records, dict)):
+        return "INVALID_FORMAT", "Export a current Orca qualification from the host."
+    if not re.fullmatch("[a-f0-9]{64}", str(document.get("authority_hmac_sha256", ""))):
+        return "SIGNATURE_MISSING_OR_INVALID", "Obtain a signed qualification from the host."
+    row = records.get(harness)
+    if not isinstance(row, dict):
+        return "HARNESS_MISSING", "Qualify this harness on the intended execution machine."
+    machine = os.environ.get("STARLOTUS_ORCA_EXECUTION_MACHINE", "").strip()
+    if machine and row.get("execution_machine") != machine:
+        return "HOST_MISMATCH", "Select the record for the machine running the workers."
+    if args.route_sha256 and row.get("route_sha256") != args.route_sha256:
+        return "ROUTE_MISMATCH", "Check the active profile and model route."
+    if args.contract_sha256 and row.get("qualification_contract_sha256") != args.contract_sha256:
+        return "CONTRACT_MISMATCH", "Repeat qualification with the current worker code."
+    try:
+        stamp = datetime.fromisoformat(row["qualified_at"].replace("Z", "+00:00"))
+        if stamp.tzinfo is None or stamp > datetime.now(timezone.utc):
+            raise ValueError
+        if (row["status"] != "qualified" or row["harness"] != harness
+                or row["validity"] != "until_material_change"
+                or row["automatic_dispatch_authorized"] is not True
+                or row["adapter_launch"] not in ("terminal", "native")
+                or any(type(row[k]) is not int or row[k] < minimum for k, minimum in
+                       (("sample_count", 2), ("native_successes", 1),
+                        ("orca_successes", 1), ("max_parallel", 2)))
+                or type(row["quality_regressions"]) is not int or row["quality_regressions"] != 0
+                or type(row["wall_time_ratio"]) not in (int, float)
+                or not 0 < row["wall_time_ratio"] < float("inf")
+                or any(not re.fullmatch("[0-9a-f]{64}", str(row[k])) for k in
+                       ("route_sha256", "qualification_contract_sha256", "adapter_sha256",
+                        "orca_executable_sha256", "evidence_sha256"))):
+            raise ValueError
+    except (KeyError, TypeError, ValueError, AttributeError, OverflowError):
+        return "RECORD_INVALID", "Check the clock and repeat the two-worker trial."
+    if args.evidence:
+        try:
+            raw, evidence = _read_record(args.evidence, 1048576)
+        except (OSError, ValueError, RecursionError):
+            return "EVIDENCE_UNREADABLE", "Check the benchmark evidence file."
+        if (hashlib.sha256(raw).hexdigest() != row["evidence_sha256"]
+                or evidence.get("kind") != "real-coding-ab" or evidence.get("qualified") is not True
+                or evidence.get("harness") != harness
+                or evidence.get("route_sha256") != row["route_sha256"]):
+            return "EVIDENCE_MISMATCH", "Use the matching result from the same trial."
+        if args.model and args.model != evidence.get("model"):
+            return "MODEL_MISMATCH", "Choose the result for the active worker model."
+    if row["wall_time_ratio"] < 1:
+        return "SLOWER", "The parallel trial was slower. Check the host speed policy."
+    return "HOST_CHECK_REQUIRED", "Verify the signature, runtime and grant on the execution host."
+
+
+def _offline_report(args, targets, reason):
+    rows = []
+    for harness in targets:
+        code, action = _inspect(args, harness)
+        rows.append({"harness": harness, "reason": code, "action": action})
+    if args.json:
+        print(json.dumps({"status": "BLOCKED", "runtime": reason, "changed": False,
+                          "signature_verified": False, "rows": rows}, sort_keys=True))
+    else:
+        print("Orca readiness unverified.", reason)
+        print("Offline inspection cannot verify signatures or authorize dispatch.")
+        for row in rows:
+            print(row["harness"], row["reason"], row["action"])
+    return 2
+
+
 def main(argv=None, *, context_factory=build_context) -> int:
     parser = argparse.ArgumentParser(
         description="One safe front door for Orca activation and readiness.",
@@ -212,11 +307,26 @@ def main(argv=None, *, context_factory=build_context) -> int:
     parser.add_argument("--ledger", type=Path, help=argparse.SUPPRESS)
     parser.add_argument("--workspace", type=Path, help=argparse.SUPPRESS)
     parser.add_argument("--provider-catalog", type=Path, help=argparse.SUPPRESS)
+    parser.add_argument("--offline", action="store_true", help="Inspect records without runtime access.")
+    parser.add_argument("--qualification", type=Path, help="Qualification JSON for offline inspection.")
+    parser.add_argument("--evidence", type=Path, help="Matching benchmark JSON.")
+    parser.add_argument("--model", help="Expected model in benchmark evidence.")
+    parser.add_argument("--route-sha256", help="Expected model route fingerprint.")
+    parser.add_argument("--contract-sha256", help="Expected qualification contract fingerprint.")
     args = parser.parse_args(argv)
     if args.harness and args.all_harnesses:
         parser.error("--harness and --all-harnesses are mutually exclusive")
     targets = _targets(args)
-    context = context_factory(args)
+    if args.model and not args.evidence:
+        parser.error("--model requires --evidence")
+    if any((args.offline, args.qualification, args.evidence, args.route_sha256, args.contract_sha256)):
+        if args.command != "doctor":
+            parser.error("Use doctor for offline checks")
+        return _offline_report(args, targets, "OFFLINE")
+    try:
+        context = context_factory(args)
+    except (ImportError, FileNotFoundError):
+        return _offline_report(args, targets, "RUNTIME_MISSING")
     operation = None
     if args.command == "on":
         enabled = tuple(name for name in targets if name not in DEFERRED_HARNESSES)

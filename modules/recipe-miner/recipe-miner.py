@@ -20,6 +20,9 @@ import json
 import os
 import re
 import sys
+import tempfile
+import time
+from contextlib import contextmanager
 from datetime import date
 
 STAGING = os.environ.get("SKILL_STAGING", "/data/example-vault/skills-staging")
@@ -42,12 +45,60 @@ GENERIC_TOKENS = {
 MIN_RUN, MAX_RUN = 3, 6
 
 
+@contextmanager
+def ledger_lock():
+    """Serialize the read, deduplication, staging and write as one operation."""
+    # Keep a stable lock file. Replacing a locked ledger would change its inode.
+    with open(LEDGER + ".lock", "a+b") as lock:
+        if os.name == "nt":
+            import msvcrt
+            lock.seek(0)
+            msvcrt.locking(lock.fileno(), msvcrt.LK_LOCK, 1)
+        else:
+            import fcntl
+            deadline = time.monotonic() + 10
+            while True:
+                try:
+                    fcntl.lockf(lock, fcntl.LOCK_EX | fcntl.LOCK_NB, 1, 0)
+                    break
+                except BlockingIOError:
+                    if time.monotonic() >= deadline:
+                        raise
+                    time.sleep(0.05)
+        try:
+            yield
+        finally:
+            if os.name == "nt":
+                lock.seek(0)
+                msvcrt.locking(lock.fileno(), msvcrt.LK_UNLCK, 1)
+            # Closing the file releases the POSIX lock, including on errors.
+
+
 def load_ledger():
     try:
         with open(LEDGER, encoding="utf-8") as f:
-            return json.load(f)
-    except Exception:
+            result = json.load(f)
+    except FileNotFoundError:
         return {}
+    if not isinstance(result, dict) or any(not isinstance(v, dict) for v in result.values()):
+        raise ValueError("Invalid recipe history")
+    return result
+
+
+def save_ledger(ledger):
+    name = None
+    try:
+        with tempfile.NamedTemporaryFile(mode="w", encoding="utf-8", dir=STAGING,
+                                         prefix=".mined-", delete=False) as f:
+            name = f.name
+            json.dump(ledger, f, indent=1)
+            f.flush()
+            os.fsync(f.fileno())
+        os.replace(name, LEDGER)
+        name = None
+    finally:
+        if name is not None:
+            os.unlink(name)
 
 
 def extract_commands(transcript_path):
@@ -125,8 +176,10 @@ def stage(token, run, source, ledger):
         ledger[seq_hash] = {"status": "skipped-existing", "skill": covered, "token": token}
         return None
     slug = "%s-%s" % (re.sub(r"[^a-z0-9]+", "-", token)[:30], date.today().strftime("%m%d"))
+    # Same theme and date can describe two different procedures.
+    slug += "-" + seq_hash
     cdir = os.path.join(STAGING, slug)
-    os.makedirs(cdir, exist_ok=True)
+    os.mkdir(cdir)
     lines = [
         "# CANDIDATE (mined draft — NOT an installed skill)",
         "",
@@ -148,7 +201,7 @@ def stage(token, run, source, ledger):
         "- [ ] Rewrite as a proper SKILL.md with When-to-use + failure notes",
         "- [ ] Reject: move this entry to status 'rejected' with a reason in _mined-ledger.json",
     ]
-    with open(os.path.join(cdir, "CANDIDATE.md"), "w", encoding="utf-8") as f:
+    with open(os.path.join(cdir, "CANDIDATE.md"), "x", encoding="utf-8") as f:
         f.write("\n".join(lines))
     ledger[seq_hash] = {"status": "staged", "slug": slug, "token": token}
     return slug
@@ -168,15 +221,27 @@ def main():
     if not os.path.isdir(os.path.dirname(STAGING)):
         sys.exit(0)  # staging volume unmounted — silent no-op, never an error
 
-    os.makedirs(STAGING, exist_ok=True)
-    ledger = load_ledger()
     staged = []
-    for token, run in mine(extract_commands(transcript)):
-        slug = stage(token, run, transcript, ledger)
-        if slug:
-            staged.append(slug)
-    with open(LEDGER, "w", encoding="utf-8") as f:
-        json.dump(ledger, f, indent=1)
+    try:
+        candidates = mine(extract_commands(transcript))
+        os.makedirs(STAGING, exist_ok=True)
+        with ledger_lock():
+            ledger = load_ledger()
+            prior_count = len(ledger)
+            for token, run in candidates:
+                slug = stage(token, run, transcript, ledger)
+                if slug:
+                    staged.append(slug)
+            if len(ledger) != prior_count:
+                save_ledger(ledger)
+    except ValueError:
+        print("Recipe Miner stopped. Check the transcript and _mined-ledger.json. "
+              "Restore damaged history from a backup before retrying.", file=sys.stderr)
+        sys.exit(1)
+    except OSError:
+        print("Recipe Miner could not finish. Check the staging folder, lock and any "
+              "unrecorded drafts before retrying.", file=sys.stderr)
+        sys.exit(1)
     if staged:
         print("recipe-miner: staged %s -> %s" % (", ".join(staged), STAGING))
     sys.exit(0)

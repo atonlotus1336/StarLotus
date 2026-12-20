@@ -29,7 +29,7 @@
     "state": "HISTORICAL_IMMUTABLE"
   },
   "source_hashes": {
-    "CHANGELOG.md": "62e3cb55eb502c080d6c9573f6f26b26ed770475426be7129fff3fe8fc0f9f7b",
+    "CHANGELOG.md": "50e89c4995e51b58727445f1a538884af9368c02df3b0af1f0d4139d483b66c4",
     "LICENSE": "3972dc9744f6499f0f9b2dbf76696f2ae7ad8af9b23dde66d6af86c9dfb36986",
     "PRIVATE-DISTRIBUTION.md": "d1a3b418ab5c24ec9a212bee33ce52e02f1ce5f5f7fa42854a3a938da9febd98",
     "README.md": "a834267b38f9d87b1f5311a66d77521827734600515fb62c7b10b49bdba05670",
@@ -73,7 +73,7 @@
     "modules/additive-parallel/career-shadow.schema.json": "7839de63c46a2c8782f1628dcff3e5950c034764f05eee2d414a750c7b6247ad",
     "modules/additive-parallel/manage-adaptive-v2.py": "da74ff1d70272257b824115ded00189c32a8ea98e73c5e0ff020bbd585ff3f37",
     "modules/additive-parallel/parallel-profile.schema.json": "70c5f1426d641133d48408cb554662aeea2a44b8869d891b8b89c32890e6041a",
-    "modules/additive-parallel/source-hashes.json": "07f72849c1f2fce0f67997304fe5136cd814946a7db254bd5121a522d4abb198",
+    "modules/additive-parallel/source-hashes.json": "67aa5f5a0dea1842deb5afccccdb485883d4264dc4e5aa22a99fda12da94715d",
     "modules/additive-parallel/source-projection.json": "107d67b60754681975a37d9b554b0c1c1069bbec07114d36e05f00b938978f13",
     "modules/additive-parallel/verify-adaptive-v2.py": "6ae39fffd1cc8c35e2ce37f09c3dca94eb38bb55abad9cf9b33417affff9883d",
     "modules/additive-parallel/verify-additive-parallel.py": "5f09ab2e3fd01b2b12cd506289d2d3ffa640b380b8622da57c418bd11294a015",

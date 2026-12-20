@@ -4,6 +4,12 @@
 
 - Licensed original StarLotus materials in this version under GNU GPL version 3. See the [license](LICENSE), [distribution guide](PRIVATE-DISTRIBUTION.md) and [third-party notices](THIRD-PARTY-NOTICES.md).
 
+## Reliability and runtime compatibility
+
+- [Recipe Miner](docs/parts/recipe-miner/README.md) protects existing history and keeps concurrent drafts separate.
+- [Memory Digest](docs/parts/memory-digest/README.md) can refresh on startup when the snapshot is stale. The option defaults to off.
+- [Orca diagnostics](docs/parts/orca/README.md) now explain missing runtime components and mismatched trial records without starting workers.
+
 ## Local MARM retrieval
 
 - The optional [MARM pack](docs/parts/marm/README.md) now includes a Python utility, an example project and a missing-link check. Existing projects keep their settings until they choose to integrate the update.

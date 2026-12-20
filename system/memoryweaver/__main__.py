@@ -277,6 +277,8 @@ def _cmd_harvest(args) -> None:
 def _cmd_digest(args) -> None:
     from .digest import write_recent_digest, DIGEST_PATH
     payload = write_recent_digest(n=getattr(args, "n", 8))
+    if payload.get("error"):
+        raise SystemExit("Digest refresh failed. Check the local store and snapshot permissions.")
     print(f"Digest: {payload['count']} stubs -> {DIGEST_PATH}")
 
 

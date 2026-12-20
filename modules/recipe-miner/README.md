@@ -3,7 +3,7 @@
 **Recipe Miner** · [Understand](../../docs/parts/recipe-miner/README.md#understand) · [Install](../../docs/parts/recipe-miner/README.md#install) · [Configure](../../docs/parts/recipe-miner/README.md#configure)
 
 **What it is:** a script that reads a finished agent session transcript and looks
-for repeatable procedures — sequences of 3–6 meaningful commands that worked. When
+for repeatable procedures — sequences of 3–6 related shell commands. When
 it finds one, it drafts a *candidate* skill file into a staging folder.
 
 **Why you'd want it:** you solve the same classes of problem repeatedly. Without
@@ -33,3 +33,17 @@ this one can only *suggest*.
 
 Review staged candidates on your own schedule; a candidate is just a markdown
 draft until *you* decide it becomes a skill.
+
+## When two sessions finish together
+
+Use one staging directory on a filesystem that supports file locks and atomic
+replacement. Each writer takes a lock while checking for duplicates, creating
+drafts and replacing the ledger. A busy writer waits up to about ten seconds.
+The small lock file can remain after the process exits. The operating system
+releases the lock when the file closes.
+
+Draft names include a sequence hash so two different procedures on the same
+topic can coexist. If a write is interrupted after a draft is created, review
+that folder before retrying. Keep the old ledger and any rejection decisions.
+If the ledger cannot be read, the miner stops with exit code 1. Restore a
+verified backup before trying again. The miner never installs a draft.
