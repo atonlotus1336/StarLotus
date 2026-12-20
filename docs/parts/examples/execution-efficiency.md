@@ -1,0 +1,23 @@
+# Execution Efficiency exercise
+
+## Fit a source document beside a required policy
+
+Suppose you have 100 tokens. Reserve 20 for the answer. The policy needs 50, so only 30 remain. A 40-token note has to wait. A 30-token source still fits.
+
+Save the following as `budget.json` in a temporary folder. The host supplies the counts, including any overhead. A larger priority goes first among optional items. Ties keep input order.
+
+```json
+{"window":100,"reply":20,"items":[
+  {"id":"policy","tokens":50,"required":true,"priority":0},
+  {"id":"notes","tokens":40,"required":false,"priority":1},
+  {"id":"source","tokens":30,"required":false,"priority":2}
+]}
+```
+
+From the pack root, replace the sample path with your temporary file.
+
+[PowerShell or bash]
+
+    python -B modules/execution-efficiency/efficiency.py "../budget.json"
+
+Expect policy and source under `include`, notes under `defer` and zero remaining. Lower the window to 60 and the request must stop. A connected client must use the plan when assembling the prompt. The tool never sends text or measures a provider's actual usage.

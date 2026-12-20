@@ -6,6 +6,16 @@
 
 <a name="understand"></a>
 
+## Give connected assistants a consistent writing policy
+
+**What it is**
+
+The Adaptive Communication Layer is a set of tools and writing guides for choosing how an assistant should respond on each turn. It combines a style selector with your preferences and guidance for concise replies, procedures and prose.
+
+**How it upgrades your harness**
+
+You can move from a quick status check to a detailed manual without repeating your style preferences. A connected host can apply the selection automatically. An instruction-only host needs to read and follow the supplied guidance.
+
 ## Same incident, three very different replies
 
 An import stopped because the spreadsheet was missing a header row. Consider how the same assistant could respond over the next minute.

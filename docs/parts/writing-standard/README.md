@@ -6,6 +6,16 @@
 
 <a name="understand"></a>
 
+## Make technical instructions consistent and usable
+
+**What it is**
+
+The Writing Standard is a guide for technical prose, especially manuals and procedures. It covers vocabulary, the order of actions and how to describe a result the reader can verify. An optional linter can flag selected issues.
+
+**How it upgrades your harness**
+
+Different agents can write instructions that use the same names for controls and give readers a clear starting point. This helps when people need to follow a procedure without asking the author for clarification.
+
 ## Could someone follow these directions while the screen is frozen?
 
 > “After ensuring the appropriate recovery options have been configured, the application may be restarted as necessary.”

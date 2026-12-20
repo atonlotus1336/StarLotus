@@ -6,6 +6,16 @@
 
 <a name="understand"></a>
 
+## Turn a successful session into a reusable procedure
+
+**What it is**
+
+Recipe Miner is a local tool that extracts a draft procedure from a completed transcript. A person reviews the steps before adding them to the skills an agent can use.
+
+**How it upgrades your harness**
+
+An assistant can reuse a proven sequence without reconstructing it from a long conversation each time. Reviewing the draft lets you remove one-off details and check that the steps still apply.
+
 ## Turn last week's successful repair into a reusable checklist
 
 Every time a spreadsheet import goes wrong, you work through the same sequence. Inspect the header, check the delimiter, parse a sample and compare the row counts. The useful procedure lives inside a long chat full of unrelated details.

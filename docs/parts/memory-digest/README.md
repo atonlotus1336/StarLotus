@@ -6,6 +6,16 @@
 
 <a name="understand"></a>
 
+## Start a session with a short briefing
+
+**What it is**
+
+Memory Digest is a startup hook that prepares a compact selection of recent saved context for a new chat. MemoryWeaver holds the records. The digest decides what to put in front of the assistant at the start.
+
+**How it upgrades your harness**
+
+You spend less time repeating recent decisions and the model has more room for the current request. A digest is selective and can go stale. Check the source when a detail affects an important decision.
+
 ## What should be waiting when a new chat opens?
 
 A project may have hundreds of saved notes. Reading them all at the start of every conversation would use space you need for the task itself.

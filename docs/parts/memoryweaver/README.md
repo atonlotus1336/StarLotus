@@ -6,6 +6,16 @@
 
 <a name="understand"></a>
 
+## Keep decisions and their evidence between sessions
+
+**What it is**
+
+MemoryWeaver is a local store for selected facts, decisions and references to the material behind them. It lets a connected assistant recover project history after a chat ends.
+
+**How it upgrades your harness**
+
+You can carry forward why a decision was made and check the original source before reusing it. This helps when different assistants revisit the same issue. The store needs records you choose to save and a client that can retrieve them.
+
 ## Will the next chat remember why we chose CSV?
 
 On Monday, you explain that a partner imports orders through a spreadsheet. On Friday, a new chat proposes switching to another format. The original decision is buried in a closed conversation.

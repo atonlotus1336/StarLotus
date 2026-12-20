@@ -1,6 +1,6 @@
 # Turn packs on or off
 
-[Understand the 39 parts](parts/README.md) · [Install](UNIVERSAL-INSTALL.md) · [Configure](PACK-CONTROLS.md)
+[Understand the 43 parts](parts/README.md) · [Install](UNIVERSAL-INSTALL.md) · [Configure](PACK-CONTROLS.md)
 
 **Installing into a project?** Use [the universal installer](UNIVERSAL-INSTALL.md) for all compatible packs, a profile or individual parts. It previews project changes and includes rollback.
 
@@ -61,7 +61,7 @@ for key in result.watching:
     host.show_status(key)
 ```
 
-The default bridge selects relevant instructions for Constitution, Methodology, Master Index, ICM, MARM, Retrieval Playbook, Reasoning Effort, Reasoning Shapes and Guards. These are concise prompts. They do not execute tools. Pass `guides={"constitution", "methodology"}` to limit selection or `guides=()` to omit them. Use `communication=False` to omit style routing. Only accepted user messages supply context. If the host already consumes `result.pack_context` and `result.reply_hint`, omit the callback.
+The default bridge selects relevant instructions for Constitution, Methodology, Master Index, ICM, MARM, Retrieval Playbook, Reasoning Effort, Reasoning Shapes, Guards, Execution Efficiency, Verified Execution, Change Preview and Project Review. These are concise prompts. They do not execute tools. Pass `guides={"constitution", "methodology"}` to limit selection or `guides=()` to omit them. Use `communication=False` to omit style routing. Only accepted user messages supply context. If the host already consumes `result.pack_context` and `result.reply_hint`, omit the callback.
 
 For other integrations, wrap the authorized host action at its actual event. This example runs an already configured local digest reader at session start. One binding is enough. No second activation flag is required.
 

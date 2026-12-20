@@ -2,15 +2,15 @@
 
 StarLotus is a collection of parts for AI assistants. Use a single guide in a chat, assemble a pack for your project or connect several coding clients to the same rules for work and review.
 
-[All 39 parts](docs/parts/README.md) · [How the parts work together](docs/ARCHITECTURE.md) · [Get started](GETTING-STARTED.md) · [Compatibility](COMPATIBILITY.md) · [Attribution](ATTRIBUTION.md)
+[All 43 parts](docs/parts/README.md) · [How the parts work together](docs/ARCHITECTURE.md) · [Get started](GETTING-STARTED.md) · [Compatibility](COMPATIBILITY.md) · [Attribution](ATTRIBUTION.md)
 
 > **Open source under GNU GPL version 3.** You may use StarLotus commercially, modify it, and redistribute it under the terms of the license. Read the [license](LICENSE), [distribution guide](PRIVATE-DISTRIBUTION.md) and [third-party notices](THIRD-PARTY-NOTICES.md).
 
 ## What do you want to improve?
 
-Choose **Understand** for a plain-language explanation and a worked example. **Install** shows what you can use, including examples and dependencies. **Configure** explains the choices for that part.
+A harness is the software around an AI model that supplies instructions, context and tools. Choose **Understand** to learn what each part is, what it adds to that software and when it helps. A worked example follows. **Install** shows what you can use, including examples and dependencies. **Configure** explains the choices for that part.
 
-[Browse all 39 guides by category](docs/parts/README.md) · [Install with your agent](#install-with-your-agent) · [Change modes](docs/PACK-CONTROLS.md)
+[Browse all 43 guides by category](docs/parts/README.md) · [Install with your agent](#install-with-your-agent) · [Change modes](docs/PACK-CONTROLS.md)
 
 | I want my agent to… | Part | What you get | Guide |
 |---|---|---|---|
@@ -27,10 +27,50 @@ Choose **Understand** for a plain-language explanation and a worked example. **I
 | Know when a long task is finished | [Goals and Goalposts](docs/parts/goalposts/README.md) | An agreed endpoint and a record of remaining work  | [Understand](docs/parts/goalposts/README.md#understand) · [Install](docs/parts/goalposts/README.md#install) · [Configure](docs/parts/goalposts/README.md#configure) |
 | Control resource usage | [Token and Compute Controls](docs/parts/token-compute/README.md) | An optional full-kit integration  | [Understand](docs/parts/token-compute/README.md#understand) · [Install](docs/parts/token-compute/README.md#install) · [Configure](docs/parts/token-compute/README.md#configure) |
 | Schedule a blog draft | [n8n](docs/parts/n8n/README.md) | A connection template, API checks and an example to build | [Understand](docs/parts/n8n/README.md#understand) · [Install](docs/parts/n8n/README.md#install) · [Configure](docs/parts/n8n/README.md#configure) |
+| Fit essential context into a request | [Execution Efficiency](docs/parts/execution-efficiency/README.md) | A planner for measured token counts | [Understand](docs/parts/execution-efficiency/README.md#understand) · [Install](docs/parts/execution-efficiency/README.md#install) · [Configure](docs/parts/execution-efficiency/README.md#configure) |
+| Catch a bad draft before writing | [Verified Execution](docs/parts/verified-execution/README.md) | Read-only checks against trusted text rules | [Understand](docs/parts/verified-execution/README.md#understand) · [Install](docs/parts/verified-execution/README.md#install) · [Configure](docs/parts/verified-execution/README.md#configure) |
+| See what would change | [Change Preview](docs/parts/change-preview/README.md) | A single-file comparison with a freshness check | [Understand](docs/parts/change-preview/README.md#understand) · [Install](docs/parts/change-preview/README.md#install) · [Configure](docs/parts/change-preview/README.md#configure) |
+| Approve or undo an edit | [Project Review](docs/parts/project-review/README.md) | Interactive local review and recovery | [Understand](docs/parts/project-review/README.md#understand) · [Install](docs/parts/project-review/README.md#install) · [Configure](docs/parts/project-review/README.md#configure) |
 
 The catalog identifies which parts are file packs, full-kit features, outside services or examples.
 
 [Browse every part by category](docs/parts/README.md) · [Compare execution and review](docs/ARCHITECTURE.md#read-the-decision-before-trusting-the-outcome)
+
+**Want all four new tools?** Ask for the `performance` profile or [choose one tool](docs/parts/README.md#performance-tools). Each installs its own guidance. A human confirms each write or undo made through Project Review.
+
+<details>
+<summary>Browse the other 26 parts</summary>
+
+| Part | What it adds | Guide |
+|---|---|---|
+| [Methodology Charter](docs/parts/methodology/README.md) | Set a repeatable process for planning, checking work and reporting gaps. | [Understand](docs/parts/methodology/README.md#understand) · [Install](docs/parts/methodology/README.md#install) · [Configure](docs/parts/methodology/README.md#configure) |
+| [Retrieval Playbook](docs/parts/retrieval-playbook/README.md) | Decide when to look in a skill index, memory, a document or a relationship graph. | [Understand](docs/parts/retrieval-playbook/README.md#understand) · [Install](docs/parts/retrieval-playbook/README.md#install) · [Configure](docs/parts/retrieval-playbook/README.md#configure) |
+| [Memory Digest](docs/parts/memory-digest/README.md) | Give a new session a short summary of recent memory. | [Understand](docs/parts/memory-digest/README.md#understand) · [Install](docs/parts/memory-digest/README.md#install) · [Configure](docs/parts/memory-digest/README.md#configure) |
+| [RAG Orchestrator](docs/parts/rag-orchestrator/README.md) | Ask several knowledge sources through one retrieval interface. | [Understand](docs/parts/rag-orchestrator/README.md#understand) · [Install](docs/parts/rag-orchestrator/README.md#install) · [Configure](docs/parts/rag-orchestrator/README.md#configure) |
+| [Ontology Sidecar](docs/parts/ontology/README.md) | Trace links between people, projects, decisions and documents without creating a second authority for facts. | [Understand](docs/parts/ontology/README.md#understand) · [Install](docs/parts/ontology/README.md#install) · [Configure](docs/parts/ontology/README.md#configure) |
+| [Reasoning Effort](docs/parts/reasoning-effort/README.md) | Match the amount of analysis to uncertainty and risk. | [Understand](docs/parts/reasoning-effort/README.md#understand) · [Install](docs/parts/reasoning-effort/README.md#install) · [Configure](docs/parts/reasoning-effort/README.md#configure) |
+| [Recipe Miner](docs/parts/recipe-miner/README.md) | Turn recurring successful work into draft skills for review. | [Understand](docs/parts/recipe-miner/README.md#understand) · [Install](docs/parts/recipe-miner/README.md#install) · [Configure](docs/parts/recipe-miner/README.md#configure) |
+| [Practice Loop](docs/parts/practice-loop/README.md) | Convert useful material into a practice task for a person to accept or skip. | [Understand](docs/parts/practice-loop/README.md#understand) · [Install](docs/parts/practice-loop/README.md#install) · [Configure](docs/parts/practice-loop/README.md#configure) |
+| [Writing Standard](docs/parts/writing-standard/README.md) | Apply consistent technical writing rules and optionally check them with a linter. | [Understand](docs/parts/writing-standard/README.md#understand) · [Install](docs/parts/writing-standard/README.md#install) · [Configure](docs/parts/writing-standard/README.md#configure) |
+| [Orchestration Core](docs/parts/orchestration-core/README.md) | Apply one set of authority, capability and execution rules across connected clients. | [Understand](docs/parts/orchestration-core/README.md#understand) · [Install](docs/parts/orchestration-core/README.md#install) · [Configure](docs/parts/orchestration-core/README.md#configure) |
+| [Prime + OMP](docs/parts/prime-omp/README.md) | Coordinate a coding proposal while the host controls final changes. | [Understand](docs/parts/prime-omp/README.md#understand) · [Install](docs/parts/prime-omp/README.md#install) · [Configure](docs/parts/prime-omp/README.md#configure) |
+| [Adaptive Parallelism](docs/parts/parallel/README.md) | Split independent work into bounded jobs and return results to one parent. | [Understand](docs/parts/parallel/README.md#understand) · [Install](docs/parts/parallel/README.md#install) · [Configure](docs/parts/parallel/README.md#configure) |
+| [Orca Workers](docs/parts/orca/README.md) | Run eligible independent coding tasks using a qualified execution provider. | [Understand](docs/parts/orca/README.md#understand) · [Install](docs/parts/orca/README.md#install) · [Configure](docs/parts/orca/README.md#configure) |
+| [Herdr Review Host](docs/parts/herdr/README.md) | Host isolated reviewers while the parent evaluator retains the verdict. | [Understand](docs/parts/herdr/README.md#understand) · [Install](docs/parts/herdr/README.md#install) · [Configure](docs/parts/herdr/README.md#configure) |
+| [Worker Identity and Reconnect](docs/parts/worker-transport/README.md) | Reconnect to a job without confusing worktrees or recording duplicate events. | [Understand](docs/parts/worker-transport/README.md#understand) · [Install](docs/parts/worker-transport/README.md#install) · [Configure](docs/parts/worker-transport/README.md#configure) |
+| [Messaging Bridge](docs/parts/messaging/README.md) | Connect a chat platform to an existing agent endpoint. | [Understand](docs/parts/messaging/README.md#understand) · [Install](docs/parts/messaging/README.md#install) · [Configure](docs/parts/messaging/README.md#configure) |
+| [Machine Roles](docs/parts/topology/README.md) | Choose which machine owns data, which runs jobs and which serves as a gateway. | [Understand](docs/parts/topology/README.md#understand) · [Install](docs/parts/topology/README.md#install) · [Configure](docs/parts/topology/README.md#configure) |
+| [Verified Maintenance](docs/parts/maintenance/README.md) | Gate periodic improvement work on a successful backup and human review. | [Understand](docs/parts/maintenance/README.md#understand) · [Install](docs/parts/maintenance/README.md#install) · [Configure](docs/parts/maintenance/README.md#configure) |
+| [Installer and Rollback](docs/parts/installer/README.md) | Preview an installation, verify managed files and recover an earlier version. | [Understand](docs/parts/installer/README.md#understand) · [Install](docs/parts/installer/README.md#install) · [Configure](docs/parts/installer/README.md#configure) |
+| [Orchestration Protocol](docs/parts/protocol/README.md) | Give clients and the core one versioned format for requests and results. | [Understand](docs/parts/protocol/README.md#understand) · [Install](docs/parts/protocol/README.md#install) · [Configure](docs/parts/protocol/README.md#configure) |
+| [Adapter SDK](docs/parts/adapter-sdk/README.md) | Connect a new harness by translating events and declaring capabilities. | [Understand](docs/parts/adapter-sdk/README.md#understand) · [Install](docs/parts/adapter-sdk/README.md#install) · [Configure](docs/parts/adapter-sdk/README.md#configure) |
+| [Harness Adapters](docs/parts/adapters/README.md) | Connect one supported client to shared services using its own event format. | [Understand](docs/parts/adapters/README.md#understand) · [Install](docs/parts/adapters/README.md#install) · [Configure](docs/parts/adapters/README.md#configure) |
+| [Adapter Conformance Tests](docs/parts/conformance/README.md) | Check that a client follows the shared protocol without contacting a model provider. | [Understand](docs/parts/conformance/README.md#understand) · [Install](docs/parts/conformance/README.md#install) · [Configure](docs/parts/conformance/README.md#configure) |
+| [Reply Register Router](docs/parts/reply-register/README.md) | Select a concise answer, explanation, procedure, document or editing style. | [Understand](docs/parts/reply-register/README.md#understand) · [Install](docs/parts/reply-register/README.md#install) · [Configure](docs/parts/reply-register/README.md#configure) |
+| [Caveman](docs/parts/caveman/README.md) | Shorten replies with Lite, Full or Ultra while preserving warnings. | [Understand](docs/parts/caveman/README.md#understand) · [Install](docs/parts/caveman/README.md#install) · [Configure](docs/parts/caveman/README.md#configure) |
+| [Humanizer](docs/parts/humanizer/README.md) | Edit prose for natural voice without changing facts or certainty. | [Understand](docs/parts/humanizer/README.md#understand) · [Install](docs/parts/humanizer/README.md#install) · [Configure](docs/parts/humanizer/README.md#configure) |
+
+</details>
 
 ## See one change without installing anything
 
@@ -48,7 +88,7 @@ Paste the GitHub repository link alongside this request.
 
 > Install StarLotus from the linked repository for my current project. Follow docs/UNIVERSAL-INSTALL.md, preview all compatible packs, preserve my settings, apply the approved changes and verify the result.
 
-**Want less?** Replace "all compatible packs" with "only the reasoning profile" or "only constitution and icm". [Universal installer and controls](docs/UNIVERSAL-INSTALL.md) | [Browse 39 parts](docs/parts/README.md)
+**Want less?** Replace "all compatible packs" with "only the reasoning profile" or "only constitution and icm". [Universal installer and controls](docs/UNIVERSAL-INSTALL.md) | [Browse 43 parts](docs/parts/README.md)
 
 From a separate trusted checkout with Python 3.11+, preview your choice. Substitute your actual project path.
 
@@ -66,7 +106,7 @@ Review the output, then repeat with `--apply --yes`. Reopen the project to load 
 
 Read the [Constitution example](docs/parts/examples/constitution.md) in any chat client. No setup is required for that exercise.
 
-For a portable file pack, open the extracted kit folder in a terminal. Use Python 3.11 or newer. [Step-by-step instructions](GETTING-STARTED.md) include the eight profiles, Windows setup and individual selections.
+For a portable file pack, open the extracted kit folder in a terminal. Use Python 3.11 or newer. [Step-by-step instructions](GETTING-STARTED.md) include the nine profiles, Windows setup and individual selections.
 
 [PowerShell] Preview the four introductory examples. The second command creates a new archive in the parent folder.
 
@@ -75,7 +115,7 @@ python -B installer/parts.py --profile explore
 python -B installer/parts.py --profile explore --output ../explore.zip --apply --yes
 ```
 
-Open `starlotus-parts/START.md` inside the selection. Review each file before linking it to your agent. The [catalog](docs/parts/README.md) explains **39 capabilities**. You can select **24** as file packs. These include examples, templates and contracts. The selector leaves host settings and services untouched. Core features such as S0–S4 share the full installation. External services need separate setup.
+Open `starlotus-parts/START.md` inside the selection. Review each file before linking it to your agent. The [catalog](docs/parts/README.md) explains **43 capabilities**. You can select **28** as file packs. These include examples, templates and contracts. The selector leaves host settings and services untouched. Core features such as S0–S4 share the full installation. External services need separate setup.
 
 ## Connect a client
 

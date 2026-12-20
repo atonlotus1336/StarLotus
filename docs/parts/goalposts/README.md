@@ -6,6 +6,16 @@
 
 <a name="understand"></a>
 
+## Know when a long task is really finished
+
+**What it is**
+
+Goals and Goalposts is the core's way to turn an open-ended request into a finite outcome, intermediate checks and stopping conditions. Each check compares observed results with the agreed goal.
+
+**How it upgrades your harness**
+
+You can distinguish activity from usable progress, catch regressions and resume an interrupted job with its original success criteria. This is especially helpful when multiple agents hand work to one another.
+
 ## A file with twelve rows can still be a failed export
 
 Your goal was to open twelve customer records in a spreadsheet. The agent counts twelve lines in the output file and declares success. The spreadsheet refuses to open it.

@@ -6,6 +6,16 @@
 
 <a name="understand"></a>
 
+## Separate the context for each stage of a project
+
+**What it is**
+
+ICM Workspace is a folder and handoff convention. It separates project-wide instructions from the material needed for a particular stage, such as drafting, review or delivery.
+
+**How it upgrades your harness**
+
+A fresh agent can tell what it should read, what it should produce and who takes over next. This reduces repeated background reading and keeps abandoned drafts out of later decisions. The supplied pilot shows a layout you can adapt.
+
 ## Give the reviewer a smaller desk
 
 An author needs drafts, background notes and a brief. A reviewer may need just one paragraph and the evidence behind it. Loading both sets of instructions can leave the assistant rewriting a draft it was only asked to check.

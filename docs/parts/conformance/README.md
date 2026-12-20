@@ -6,6 +6,16 @@
 
 <a name="understand"></a>
 
+## Check a connector before relying on it
+
+**What it is**
+
+Adapter Conformance Tests are offline checks for how a connector handles requests, responses and unsupported features. They use known inputs and expected outcomes.
+
+**How it upgrades your harness**
+
+A maintainer can catch a broken translation after an update without paying for a model call. Passing the suite gives you evidence about the message contract. Check credentials and live delivery separately.
+
 ## An echo test passed. What else could be wrong?
 
 An adapter sends “hello” and receives “hello.” It might still return the reply to the wrong session or lose the error details when an operation fails.

@@ -4,6 +4,11 @@
 
 - Licensed original StarLotus materials in this version under GNU GPL version 3. See the [license](LICENSE), [distribution guide](PRIVATE-DISTRIBUTION.md) and [third-party notices](THIRD-PARTY-NOTICES.md).
 
+## Performance and verification
+
+- Each of the 43 Understand links opens with a definition and what the part adds to a harness. The 28 selectable packs carry the explanations offline.
+- Choose `execution-efficiency`, `verified-execution`, `change-preview` or `project-review` individually or use the `performance` profile. The tools run locally. Installing guidance starts no service and grants no write access.
+
 ## Execution safety and shared memory
 
 - [Machine Roles](docs/parts/topology/README.md) includes an offline Execution Inspector for one run and checks storage ownership across machines.

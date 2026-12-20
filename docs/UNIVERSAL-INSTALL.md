@@ -1,6 +1,6 @@
 # Install StarLotus in your project
 
-[Understand the 39 parts](parts/README.md) · [Install](UNIVERSAL-INSTALL.md) · [Configure](PACK-CONTROLS.md)
+[Understand the 43 parts](parts/README.md) · [Install](UNIVERSAL-INSTALL.md) · [Configure](PACK-CONTROLS.md)
 
 Use a trusted checkout or extract the GitHub ZIP. Keep that folder separate from the project you want to improve. Python 3.11 or newer is required. No package manager, paid model or provider key is required for setup.
 
@@ -24,7 +24,8 @@ Read the proposed file names, modes and instruction text. Choose **one** scope. 
 
 | Goal | Arguments to put after the project path |
 |---|---|
-| All 24 selectable packs plus the managed core | `--all` |
+| All 28 selectable packs plus the managed core | `--all` |
+| Context planning, draft checks, previews and interactive review | `--profile performance` |
 | One profile | `--profile foundation` |
 | Two profiles together | `--profile context --profile reasoning` |
 | Individual parts | `--part constitution --part icm` |
@@ -35,7 +36,7 @@ Read the proposed file names, modes and instruction text. Choose **one** scope. 
     python -B installer/integrate.py --project "../my-project" --all --apply --yes
     python -B installer/integrate.py --project "../my-project" --verify
 
-To see every ID and profile, run `python -B installer/parts.py --list`. The profiles are **foundation**, **context**, **memory**, **reasoning**, **safety**, **learning**, **communication** and **explore**. A modular install copies only selected packs, their required files, notices and instructions. For instance, memory-digest brings MemoryWeaver. It does not pull in the core. Later selections add to the existing installation unless you specify `--only`.
+To see every ID and profile, run `python -B installer/parts.py --list`. The profiles are **foundation**, **context**, **memory**, **reasoning**, **safety**, **learning**, **communication**, **performance** and **explore**. A modular install copies only selected packs, their required files, notices and instructions. For instance, memory-digest brings MemoryWeaver. It does not pull in the core. Later selections add to the existing installation unless you specify `--only`.
 
 ## Instructions for a small model
 

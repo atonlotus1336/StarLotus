@@ -6,6 +6,16 @@
 
 <a name="understand"></a>
 
+## Add or remove parts without losing track of local changes
+
+**What it is**
+
+Installer and Rollback is the kit's deployment tool. It previews a selection, tracks the files it manages and records what it needs to restore a previous installation.
+
+**How it upgrades your harness**
+
+You can try a small upgrade, verify what landed and recover a prior setup without reconstructing every change by hand. Its recovery scope is the managed installation. Use separate backups for project data.
+
 ## I only want better reviews. What will change on my computer?
 
 Imagine you want help judging claims in a draft. You can read the Constitution in a chat, add its project instructions or install the entire shared system. Those choices leave very different footprints.

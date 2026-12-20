@@ -6,6 +6,16 @@
 
 <a name="understand"></a>
 
+## Turn saved material into something you can practice
+
+**What it is**
+
+Practice Loop is a learning tool that proposes a small exercise from material you select. It is intended for the person learning a skill, who decides whether to try the suggestion.
+
+**How it upgrades your harness**
+
+A harness can help you apply a lesson and check the result during a later session. Choose it when your collection of useful transcripts is growing faster than your opportunities to practice.
+
 ## One experiment worth trying this week
 
 You save a tutorial about checking a document for unsupported promises. The following week you find the link again, but you still haven't tried the technique.

@@ -6,6 +6,16 @@
 
 <a name="understand"></a>
 
+## Match review depth to the risk of a change
+
+**What it is**
+
+The Review Evaluator is a built-in decision in the orchestration core. Its S0 through S4 levels describe the review a proposed change needs, independently of which tools or workers produced it.
+
+**How it upgrades your harness**
+
+A short edit with serious consequences can receive independent scrutiny, while a routine change can take a lighter path. A chosen level tells you which checks to expect. Look for the actual review results before treating a change as cleared.
+
 ## Why can a tiny change need a serious review?
 
 A developer changes the default visibility of a new document from private to shared. The edit fits on one line. The important question is whether a guest can now read something they shouldn't.

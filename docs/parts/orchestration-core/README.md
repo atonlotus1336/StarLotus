@@ -6,6 +6,16 @@
 
 <a name="understand"></a>
 
+## Share execution decisions across several clients
+
+**What it is**
+
+The Orchestration Core is the library that applies shared rules for authority, available capabilities and execution to requests from connected clients. It gives those clients one place to evaluate what a task may do.
+
+**How it upgrades your harness**
+
+When you switch interfaces, the same policy can govern a request even if each app exposes different tools. A client needs a working adapter and accurate capability declarations for this protection to apply.
+
 ## One decision about access, even when you switch apps
 
 You give a desktop assistant permission to read project notes. Later, you open the same project in a chat client. Should that client also be able to edit the notes?

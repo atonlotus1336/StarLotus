@@ -6,6 +6,16 @@
 
 <a name="understand"></a>
 
+## Select a way to carry out each task
+
+**What it is**
+
+The Execution Router is a core decision that selects an execution tier from T0 through T4. The choices range from using a tool directly to coordinating workers under an authorized plan.
+
+**How it upgrades your harness**
+
+The harness can avoid starting a team for a simple request and identify work that needs stronger coordination. Compare the recommended route with the actual route to see what the host was able and allowed to run.
+
 ## The router chose T3. Is anyone working yet?
 
 A task can be assigned a route before a single worker starts. The **Execution Router** weighs the task's scope, risk and available checks to decide who should handle it. Your host, the app running the assistant, then has to start the work.

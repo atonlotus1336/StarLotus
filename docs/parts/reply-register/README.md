@@ -6,6 +6,16 @@
 
 <a name="understand"></a>
 
+## Choose the right reply style for the current request
+
+**What it is**
+
+The Reply Register Router is the selector inside the communication layer. It interprets a request and your settings to recommend a style such as a short update, explanation, procedure or document.
+
+**How it upgrades your harness**
+
+A harness can adapt the amount and organization of detail to the reader's task. Use this part alone if you want a style decision for each turn and already have your own writing guides.
+
 ## Which wins when I ask for a report with a checklist?
 
 A **register** is the style of one reply. In Auto, the built-in router scans the first 2,048 characters of the trimmed request for English patterns. The first matching rule wins.

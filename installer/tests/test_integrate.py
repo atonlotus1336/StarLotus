@@ -37,7 +37,7 @@ def run(project, capsys):
 
 def test_preview_and_invalid_selections(project, run):
     report = run("--all", apply=False)
-    assert report["status"] == "DRY-RUN" and len(report["selected"]) == 24
+    assert report["status"] == "DRY-RUN" and len(report["selected"]) == 28
     assert report["manual_attach"] == ["generic"]
     assert len(report["other_components"]) == 15
     assert not list(project.iterdir()) and not list(Path.home().iterdir())

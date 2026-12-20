@@ -6,6 +6,16 @@
 
 <a name="understand"></a>
 
+## Check a command at the moment it could run
+
+**What it is**
+
+Command Guards is a Python check that compatible clients can place between a proposed command and its execution. The check can allow the request, require confirmation or deny it.
+
+**How it upgrades your harness**
+
+A connected harness gets a second decision point before a destructive operation. The model can overlook a risky target and the gate can still stop it. Only commands routed through the registered hook receive that protection.
+
 ## Reading a cleanup command and running it are different events
 
 An assistant is preparing a maintenance guide. It must be able to describe what deleting a folder would do. Later, someone asks it to perform the cleanup. That second request is where **Command Guards** belong.

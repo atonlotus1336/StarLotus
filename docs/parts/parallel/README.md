@@ -6,6 +6,16 @@
 
 <a name="understand"></a>
 
+## Decide which tasks can safely run together
+
+**What it is**
+
+Adaptive Parallelism is a scheduling library for splitting independent work into bounded jobs. It considers dependencies and capacity while keeping one parent responsible for the combined result.
+
+**How it upgrades your harness**
+
+A harness can run unrelated checks together and keep dependent edits in order. This can reduce waiting without letting two workers overwrite the same work. A serial fallback remains useful when capacity or independence is uncertain.
+
 ## Which parts of a book can three editors work on today?
 
 Three chapters need proofreading. Each editor can check a different chapter. The index, however, depends on the final page numbers.

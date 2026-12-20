@@ -6,6 +6,16 @@
 
 <a name="understand"></a>
 
+## Connect agent work to scheduled or event-driven workflows
+
+**What it is**
+
+The n8n pack supplies integration templates and connection checks for a separate workflow service. A workflow can collect data, call an agent for one step and pass its output to a later step for review.
+
+**How it upgrades your harness**
+
+You can turn a recurring manual handoff into a repeatable process with visible inputs and outputs. The templates let you test the connection and inspect a draft before you enable a schedule or delivery. You supply the n8n service.
+
 ## How does an idea become a blog draft at 8 a.m.?
 
 At 8 a.m. you want a blog draft ready for review. You could open a chat, ask for a draft, copy it into your editor and send yourself a reminder. **n8n can do those handoffs on a schedule.** The agent writes the article. You still decide whether to publish it.

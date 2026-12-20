@@ -6,6 +6,16 @@
 
 <a name="understand"></a>
 
+## Give reviewers separate working sessions
+
+**What it is**
+
+Herdr Review Host is an external environment for running eligible reviewers in separate sessions. It provides a place to inspect the work while the parent evaluator retains the final decision.
+
+**How it upgrades your harness**
+
+A harness can collect an independent assessment without requiring the original author to review its own assumptions. Use it when you need separate review sessions and can supervise the host on the operating system doing the work.
+
 ## Who gets to review the change?
 
 A reviewer finds that a new importer drops the last row of a file. The reviewer needs the proposed change, a small sample and the test result. Giving that reviewer permission to rewrite the live importer would change the job entirely.

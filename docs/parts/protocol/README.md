@@ -6,6 +6,16 @@
 
 <a name="understand"></a>
 
+## Give clients and services a shared message format
+
+**What it is**
+
+The Orchestration Protocol defines how a connected client describes a request, identifies the session and receives a result. A versioned format lets both sides check what they understand.
+
+**How it upgrades your harness**
+
+An agent can move between compatible clients without each pair of applications inventing a separate message format. Session identity and explicit capabilities make mismatched replies and unsupported operations easier to detect.
+
 ## How does a reply find its way back to the right chat?
 
 Two chats ask “Is it ready?” at the same time. One is about the cover design and the other is about a software release. The words alone cannot tell the system which conversation should get which answer.

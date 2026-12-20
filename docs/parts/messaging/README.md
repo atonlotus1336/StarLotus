@@ -6,6 +6,16 @@
 
 <a name="understand"></a>
 
+## Let a chat channel reach an existing assistant
+
+**What it is**
+
+The Messaging Bridge translates messages from a supported chat platform into requests for an existing agent endpoint. Its routing information identifies the sender and where the reply belongs.
+
+**How it upgrades your harness**
+
+Your harness can serve a second interface while keeping access and reply destinations explicit. Use it when the agent already works locally and you want to reach it through chat. You configure the endpoint, platform credentials and sender permissions.
+
 ## A private question lands in the team chat
 
 You ask an agent about an invoice in a direct message. At the same time, someone in a group asks for the lunch menu. Both messages reach the same agent. Where should each reply go?

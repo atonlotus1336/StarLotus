@@ -6,6 +6,16 @@
 
 <a name="understand"></a>
 
+## Which instructions the assistant should follow
+
+**What it is**
+
+The Constitution is a written policy for resolving conflicting instructions and judging evidence. It gives a harness a consistent way to distinguish a request, a permission and a claim about what happened.
+
+**How it upgrades your harness**
+
+Your assistant has a reason to pause when a new message conflicts with an existing restriction. It can explain whose decision is needed and what evidence would settle a disputed result. This guide needs a host that reads it. Enforcing a command block requires a separate guard.
+
 ## The tests passed. Who said we could publish?
 
 > **You** — Review the release notes. Leave the draft untouched.

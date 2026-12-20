@@ -6,6 +6,16 @@
 
 <a name="understand"></a>
 
+## Edit a draft for the person who will read it
+
+**What it is**
+
+Humanizer is a prose editing guide. It helps an agent replace generic phrases with concrete language, choose a voice that suits the audience and preserve the author's meaning.
+
+**How it upgrades your harness**
+
+You get a revision that sounds appropriate for its reader while keeping dates, facts and uncertainty intact. Choose it when a draft is accurate but sounds mechanical, especially if softening the tone might accidentally create a promise.
+
 ## Make a delay sound human without promising a delivery date
 
 A customer asks when a replacement part will arrive. Here is the draft.

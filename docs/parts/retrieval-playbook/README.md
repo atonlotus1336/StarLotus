@@ -6,6 +6,16 @@
 
 <a name="understand"></a>
 
+## Choose the source that can answer the question
+
+**What it is**
+
+The Retrieval Playbook is a decision guide for agents that have several places to look. It distinguishes questions about instructions, past decisions, current documents and relationships.
+
+**How it upgrades your harness**
+
+The harness can spend fewer searches on irrelevant sources and explain why a particular record supports an answer. It also gives the agent a next step when a source is missing. You still supply access to the sources.
+
 ## Three questions about one export need three different sources
 
 | Question | Start with | Why |

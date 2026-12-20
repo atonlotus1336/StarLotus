@@ -1,6 +1,6 @@
 # Choose your upgrades
 
-Select a name or **Understand** for the purpose and a worked example. **Install** shows what is available. **Configure** explains the choices you control.
+Select a name or **Understand** to learn what a part is and how it upgrades your harness before trying the example. **Install** shows what is available. **Configure** explains the choices you control.
 
 Start with one problem. Open the card for the smallest part that solves it. The numbers suggest a reading order. The shared integration layer works across these categories.
 
@@ -21,7 +21,7 @@ The guides cover different decisions. Follow [a draft through an n8n workflow](n
 
 **How to read delivery labels**
 
-- **Pack, index template, pilot example, templates or contract only** — 24 selections can be exported. Read the description to see whether the files contain executable tools, instructions or an example.
+- **Pack, index template, pilot example, templates or contract only** — 28 selections can be exported. Read the description to see whether the files contain executable tools, instructions or an example.
 - **Full kit or included in core** — keep shared libraries together. A host is the application that supplies events, permissions and live services.
 - **External host, external service or design only** — the guide describes the requirements. Obtain or build the runtime separately.
 
@@ -76,10 +76,16 @@ The guides cover different decisions. Follow [a draft through an n8n workflow](n
 | [Execution Router · T0–T4](execution-router/README.md) | Choose direct tools, a native agent, a bounded worker, coordinated workers or authorized autonomy. | Included in core | [Understand](execution-router/README.md#understand) · [Install](execution-router/README.md#install) · [Configure](execution-router/README.md#configure) |
 | [Prime + OMP](prime-omp/README.md) | Coordinate a coding proposal while the host controls final changes. | Contract only | [Understand](prime-omp/README.md#understand) · [Install](prime-omp/README.md#install) · [Configure](prime-omp/README.md#configure) |
 
+<a name="performance-tools"></a>
+
 ## 07 · Performance and scaling
 
 | Part | What changes | Delivery | Guide |
 |---|---|---|---|
+| [Execution Efficiency](execution-efficiency/README.md) | Fit high-priority context and a reply into a known budget. | Pack | [Understand](execution-efficiency/README.md#understand) · [Install](execution-efficiency/README.md#install) · [Configure](execution-efficiency/README.md#configure) |
+| [Verified Execution](verified-execution/README.md) | Check a draft against independent text requirements before a write. | Pack | [Understand](verified-execution/README.md#understand) · [Install](verified-execution/README.md#install) · [Configure](verified-execution/README.md#configure) |
+| [Change Preview](change-preview/README.md) | Show exactly what one proposed edit would replace and detect stale inputs. | Pack | [Understand](change-preview/README.md#understand) · [Install](change-preview/README.md#install) · [Configure](change-preview/README.md#configure) |
+| [Project Review](project-review/README.md) | Require a human decision and preserve a verified backup for a text change. | Pack | [Understand](project-review/README.md#understand) · [Install](project-review/README.md#install) · [Configure](project-review/README.md#configure) |
 | [Token and Compute Controls](token-compute/README.md) | Set request budgets, reuse context and track resource use across adapters. | Full kit | [Understand](token-compute/README.md#understand) · [Install](token-compute/README.md#install) · [Configure](token-compute/README.md#configure) |
 | [Adaptive Parallelism](parallel/README.md) | Split independent work into bounded jobs and return results to one parent. | Full kit | [Understand](parallel/README.md#understand) · [Install](parallel/README.md#install) · [Configure](parallel/README.md#configure) |
 | [Orca Workers](orca/README.md) | Run eligible independent coding tasks using a qualified execution provider. | Full kit + host | [Understand](orca/README.md#understand) · [Install](orca/README.md#install) · [Configure](orca/README.md#configure) |

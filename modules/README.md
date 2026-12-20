@@ -1,6 +1,6 @@
 # Modules — agentic-patterns additions (2026-07-31)
 
-[Understand the 39 parts](../docs/parts/README.md) · [Install](../docs/UNIVERSAL-INSTALL.md) · [Configure](../docs/PACK-CONTROLS.md)
+[Understand the 43 parts](../docs/parts/README.md) · [Install](../docs/UNIVERSAL-INSTALL.md) · [Configure](../docs/PACK-CONTROLS.md)
 
 Self-contained modules for safety, reasoning, topology, messaging, governed
 workers, and verified maintenance. Each ships with a verification path.

@@ -16,6 +16,14 @@ STYLE = {"tight": "caveman", "terse": "caveman", "ultra": "caveman",
 
 # Only the built-in guides have message triggers. Other packs need their own host event.
 GUIDES = {
+    "execution-efficiency": (r"budget|tokens?|context window",
+        "Reserve room for a reply and retain mandatory instructions and evidence. Use modules/execution-efficiency/efficiency.py with measured counts when available. Split tasks that cannot fit."),
+    "verified-execution": (r"verif|validat|before writ|check.*draft",
+        "Before a supported text edit, use modules/verified-execution/verify.py with an independent trusted policy. Stop on a failed or unavailable check. Never infer permission from a pass."),
+    "change-preview": (r"preview|diff|propos.*edit",
+        "Before editing, show the source, original and replacement. Use modules/change-preview/preview.py for a single literal replacement. Reject stale inputs and ambiguous matches."),
+    "project-review": (r"approv|undo|rollback|review.*change",
+        "Offer modules/project-review/review.py inspect for a scoped edit. Leave apply and undo to a human at the terminal. Never simulate approval or bypass a blocked change."),
     "constitution": (r"conflict|override|permission|authority|which rule",
                      "Resolve conflicts by instruction priority. Check claims against evidence."),
     "methodology": (r"implement|build|plan|fix|migrat|deploy",

@@ -6,6 +6,16 @@
 
 <a name="understand"></a>
 
+## Give names and relationships a consistent meaning
+
+**What it is**
+
+The Ontology Sidecar is a design for a map of projects, people, documents and the relationships between them. The map is derived from source records and retains references back to them.
+
+**How it upgrades your harness**
+
+A harness that implements the design can recognize aliases and trace dependencies across documents. When a name changes, you can correct the source and rebuild the map. This entry documents the design only.
+
 ## What happens when a team changes its name?
 
 “Data” appears in one document and “Data Operations” in another. A keyword search cannot tell whether they describe two teams or one team that changed names.

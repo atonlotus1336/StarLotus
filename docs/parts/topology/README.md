@@ -6,6 +6,16 @@
 
 <a name="understand"></a>
 
+## Assign each machine a clear responsibility
+
+**What it is**
+
+Machine Roles is a local configuration tool for describing where data lives, where jobs run and which machine accepts connections. Its inspector can also summarize an existing run trace.
+
+**How it upgrades your harness**
+
+The harness can distinguish the machine responsible for storage from a machine that only performs work. This helps you spot conflicting ownership before moving a task between computers. A role file alone does not start a service or grant access.
+
 ## Can I close my laptop and leave the job running?
 
 Yes, if another machine already runs the job and can reach everything it needs. Moving just the chat window leaves the work on the laptop.

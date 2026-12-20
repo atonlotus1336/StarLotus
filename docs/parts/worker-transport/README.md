@@ -6,6 +6,16 @@
 
 <a name="understand"></a>
 
+## Reconnect to the right job after a connection drops
+
+**What it is**
+
+Worker Identity and Reconnect is a library that associates a job with its worker and working directory. It checks those identities when a client returns after an interruption.
+
+**How it upgrades your harness**
+
+A reconnecting assistant can tell whether a status update belongs to the work you started and avoid counting the same event twice. This reduces the risk of relaunching an unfinished task or attaching results to the wrong checkout.
+
 ## The connection dropped. Should I press Start again?
 
 A failing network can hide a running job. Starting a second copy may spend the same resources twice or overwrite the first result.

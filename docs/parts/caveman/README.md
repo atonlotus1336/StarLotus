@@ -6,6 +6,16 @@
 
 <a name="understand"></a>
 
+## Shorten routine replies without hiding important details
+
+**What it is**
+
+Caveman is a writing guide with Lite, Full and Ultra levels of compression. It targets filler and repeated explanations while preserving the result, constraints and warnings.
+
+**How it upgrades your harness**
+
+You can scan frequent updates faster and reduce the amount of text an assistant generates. The levels give you a way to request more compression for routine exchanges while keeping safety warnings and consequential decisions explicit.
+
 ## How short can a status update get before it loses the point?
 
 The export completed, two rows failed validation and the file is still private. Here are three ways Caveman could condense the same update.

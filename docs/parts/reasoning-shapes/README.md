@@ -6,6 +6,16 @@
 
 <a name="understand"></a>
 
+## Choose how to work through a difficult decision
+
+**What it is**
+
+Reasoning Shapes is a collection of four problem-solving methods. It gives an assistant ways to compare options, test assumptions and check a proposed answer.
+
+**How it upgrades your harness**
+
+You can ask the assistant to judge alternatives against the same criteria and expose the assumption that could change its conclusion. Pair it with Reasoning Effort when you need to choose both the method and the depth of the work.
+
 ## Four ways to check a travel plan
 
 You need to reach a station by 9 a.m. The bus is cheap, the train is faster and a taxi is expensive. “Think harder” gives the assistant little direction. A **reasoning shape** specifies how to look for a mistake.

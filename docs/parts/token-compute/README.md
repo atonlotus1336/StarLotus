@@ -6,6 +6,16 @@
 
 <a name="understand"></a>
 
+## Control how much work a request can consume
+
+**What it is**
+
+Token and Compute Controls is a shared library for budgeting model requests, planning how much context to reuse and recording resource use across adapters.
+
+**How it upgrades your harness**
+
+A connected harness can recognize a request that exceeds its budget before spending more resources. Usage records help you separate the cost of repeated input from the cost of generating an answer. Enforcement depends on the adapter passing accurate measurements.
+
 ## Why was a two-word answer expensive?
 
 An agent replies “All clear.” Before writing those words, it may have read a long document three times and requested two independent reviews. Shortening the reply saves very little in that situation.

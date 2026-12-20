@@ -6,6 +6,16 @@
 
 <a name="understand"></a>
 
+## Make routine upkeep conditional on recovery
+
+**What it is**
+
+Verified Maintenance is a tool for scheduling improvement reviews around a successful backup and a human decision. It defines when analysis may begin and when maintenance should stop.
+
+**How it upgrades your harness**
+
+Your harness can skip a risky maintenance cycle if recovery is uncertain. You get an opportunity to inspect the proposed work before it changes your setup. A working backup process remains a prerequisite.
+
 ## The backup failed at 1:58 a.m. What happens at 2?
 
 At 2 a.m. a maintenance job is due to inspect an agent's recent performance and propose improvements. Without a usable recovery point, even a good suggestion could be hard to undo.

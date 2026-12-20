@@ -6,6 +6,16 @@
 
 <a name="understand"></a>
 
+## Connect the interface you already use
+
+**What it is**
+
+Harness Adapters are the client-specific connectors that translate native events and responses for the shared core. Each connector can expose only the features its host actually supports.
+
+**How it upgrades your harness**
+
+You can keep a familiar interface while sharing selected decisions and checks with other clients. The compatibility information helps you identify which events need manual handling. A connector must be enabled and tested in its host.
+
 ## My app is on the list. Why isn't it connected yet?
 
 An **adapter** translates events from one application into requests StarLotus understands. For example, pressing Enter in a terminal and tapping Send in a chat app can both mean “submit this message.”

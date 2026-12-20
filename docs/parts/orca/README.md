@@ -6,6 +6,16 @@
 
 <a name="understand"></a>
 
+## Give independent coding jobs a qualified place to run
+
+**What it is**
+
+Orca Workers is an execution provider for batches of independent coding tasks. The parent harness supplies the scope and decides whether a particular worker environment qualifies.
+
+**How it upgrades your harness**
+
+You can delegate separate changes and inspect the results of each job individually. If a launch response is lost, the parent can hold the batch for reconciliation instead of creating a second worker for the same job. The provider must be available and qualified.
+
 ## Three jobs are ready. Where can they run?
 
 A team wants to update three examples in separate folders. Each example has its own tests and nobody needs the same output file. The coordinator has already worked out which jobs can run independently. **Orca** is one possible place to run those jobs.

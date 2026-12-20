@@ -6,6 +6,16 @@
 
 <a name="understand"></a>
 
+## Separate coding assignments from permission to apply them
+
+**What it is**
+
+Prime + OMP is a contract between a coordinator and a coding worker. It describes the scope the worker receives and the proposed changes and evidence the coordinator should get back.
+
+**How it upgrades your harness**
+
+A parent harness can check whether a worker stayed within scope before accepting its work. Use this when delegating code changes to another runtime. The pack supplies the agreement and requires a separately configured worker.
+
 ## A worker fixed the bug and changed a second file
 
 You authorize a repair to `import.py`. The worker returns a patch that changes both `import.py` and `settings.py`. Every test passes. Do you accept the patch?

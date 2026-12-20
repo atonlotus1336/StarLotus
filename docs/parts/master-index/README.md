@@ -6,6 +6,16 @@
 
 <a name="understand"></a>
 
+## One directory for skills and reference material
+
+**What it is**
+
+The Master Index is a directory you maintain for the tools, skills and documents an assistant can use. Each entry names the task it helps with and points to the authoritative copy.
+
+**How it upgrades your harness**
+
+An agent can start in the right place without reading a whole workspace or choosing among outdated duplicates. Populate the template with your own locations. It cannot discover a moved file until you update its entry.
+
 ## Where does the assistant look first?
 
 Imagine a folder with three old checklists, a current review policy and a deployment manual. Searching everything for “release” brings back all five. A **Master Index** gives the assistant a short list of destinations to consult first.

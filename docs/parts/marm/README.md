@@ -6,6 +6,16 @@
 
 <a name="understand"></a>
 
+## Find evidence even when the answer spans several records
+
+**What it is**
+
+MARM is a retrieval tool that chooses how to look for an answer in supplied project records. It supports exact identifiers, words and aliases, document sections and short chains of recorded relationships. A host can also supply a semantic ranker.
+
+**How it upgrades your harness**
+
+An agent can answer questions that a single keyword match would miss and show the source for each link. If one link is absent, you can see where the evidence ends. Use MARM when you already have records and need better ways to query them.
+
 ## Who owns the service that Fern depends on?
 
 No single note answers the question. One record says the Fern project uses the Import service. Another says the Data team owns Import. You have to follow both links.

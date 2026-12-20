@@ -6,6 +6,16 @@
 
 <a name="understand"></a>
 
+## A repeatable way to finish work
+
+**What it is**
+
+The Methodology Charter is a working agreement for how an assistant takes a task from a request to a checked result. It sets expectations for planning, scope, verification and handoff.
+
+**How it upgrades your harness**
+
+When you switch models or pick up a task tomorrow, you can see what the previous agent tried, what passed and what remains uncertain. Use it when an answer that says “fixed” often leaves you doing the verification yourself.
+
 ## What counts as proof that a bug is fixed?
 
 A customer called Zoë opens a spreadsheet and sees “ZoÃ«”. You ask your agent to fix the export. It replies, “I updated the exporter.” You still don't know what Zoë will see.

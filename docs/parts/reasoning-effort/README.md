@@ -6,6 +6,16 @@
 
 <a name="understand"></a>
 
+## Decide how much investigation a task deserves
+
+**What it is**
+
+Reasoning Effort is a guide for scaling investigation to uncertainty, consequences and the cost of reversing a mistake. It helps an agent decide when to answer directly and when to gather more evidence.
+
+**How it upgrades your harness**
+
+Routine edits take fewer unnecessary steps, while risky or ambiguous work gets more scrutiny. This is useful when one assistant handles both quick questions and changes to important systems. It does not set a provider's billing limits.
+
 ## How much investigation does a one-line change deserve?
 
 “Rename the Save button” and “change the default sharing permission” might each take one line of code. The second change can expose documents to the wrong people. Counting lines gives you a poor estimate of how carefully to proceed.

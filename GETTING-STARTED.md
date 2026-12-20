@@ -1,6 +1,6 @@
 # Try one upgrade
 
-[Understand the 39 parts](docs/parts/README.md) · [Install](docs/UNIVERSAL-INSTALL.md) · [Configure](docs/PACK-CONTROLS.md)
+[Understand the 43 parts](docs/parts/README.md) · [Install](docs/UNIVERSAL-INSTALL.md) · [Configure](docs/PACK-CONTROLS.md)
 
 **Installing into a project?** Use [the universal installer](docs/UNIVERSAL-INSTALL.md) for all compatible packs, a profile or individual parts. It previews project changes and includes rollback.
 
@@ -58,6 +58,7 @@ Open the new ZIP in the parent folder, extract it, then open `starlotus-parts/ST
 | safety | Constitution and Command Guards |
 | learning | Recipe Miner and Practice Loop |
 | communication | Reply Register Router, Caveman, Humanizer and Writing Standard |
+| performance | Execution Efficiency, Verified Execution, Change Preview and Project Review |
 | explore | The four introductory examples plus the Constitution guide |
 
 For [Adaptive Communication](modules/adaptive-communication/README.md), use the same pack command above with `--profile communication`. Auto is the default. With the kit SDK, use the returned reply hint on the first turn. For standalone use, follow the guide to connect your host.
