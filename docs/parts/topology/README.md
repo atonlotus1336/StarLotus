@@ -21,6 +21,46 @@ Walk the path with the laptop asleep. Can the always-on computer still open the 
 
 For one computer, all three roles can live together. Split them only when you need a practical benefit such as overnight work. These templates help assign responsibilities. You arrange the storage and network access.
 
+### Check the handoff with Execution Inspector
+
+From the root of the full kit or the Machine Roles pack, try the built-in example.
+
+[PowerShell or bash]
+
+    python -B modules/topology/inspect-runs.py --demo
+
+The first worker starts. The second is refused. The inspector returns `HOLD` and exit code 1. Find the first worker's result or confirm that it stopped before trying again. This report cannot authorize a retry.
+
+To check two role files without contacting either machine, run these commands in a scratch folder containing the pack. Use fresh output names.
+
+[PowerShell or bash]
+
+    python -B modules/topology/configure-topology.py --role solo --machine-id studio --output studio.json
+    python -B modules/topology/configure-topology.py --role second-pc --machine-id helper --output helper.json
+    python -B modules/topology/inspect-runs.py --machine studio.json --machine helper.json
+
+Expect two machines, one storage owner and zero enabled profiles. Duplicate names, missing owners, two owners and policy changes such as turning off gateway authentication fail the check. A layout check leaves the files untouched. Verify connectivity and access separately from each machine.
+
+### Inspect one run from your host
+
+Save one run as UTF-8 JSON Lines, one event per line, in `run.jsonl`. Keep prompts, file paths, credentials and user text out of this export. The host must provide the events. The inspector never connects to a running assistant.
+
+```jsonl
+{"ms":0,"event":"model","machine":"studio","tokens_in":120,"tokens_out":16}
+{"ms":45,"event":"tool","machine":"helper"}
+{"ms":80,"event":"review","machine":"studio"}
+```
+
+[PowerShell or bash]
+
+    python -B modules/topology/inspect-runs.py --events run.jsonl --machine studio.json --machine helper.json
+
+Expect three events over 80 ms, one tool call and one review. Omit the machine flags for a timeline alone. Use nondecreasing whole milliseconds. Machine aliases are optional. When role files are supplied each event alias must match a declared machine. Use letters, digits, underscores or hyphens for aliases and worker IDs, up to 64 characters.
+
+- Use `model`, `tool`, `review` or `error`. Only model events take optional nonnegative integer token counts. Missing counts contribute zero.
+- For worker events include a unique `worker` alias per attempt. Record `request`, then `deny` or `start`. After a start record `finish`. Use `unknown` when a request or running worker loses contact.
+- The report shows totals and the latest 20 event types and times. Exit 0 means the report contains no hold, including the case where every request was denied before starting. Exit 1 means a partial, pending, uncertain or errored run needs attention. Exit 2 means invalid input. Check the event order, unexpected fields, the 10,000-event limit and the 2 MB limit per file.
+
 ## Install
 
 Generate the disabled solo profile first. Compare the proposed roles with your diagram. Add a second machine only when you can verify access, ownership and a return to the original setup.

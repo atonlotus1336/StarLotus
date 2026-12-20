@@ -24,6 +24,12 @@ Ask a fresh session connected to the same store why the order feed uses CSV. Loo
 
 You choose which material to save. The separate Memory Digest can surface recent entries at the start of a session.
 
+### Two sessions editing one decision
+
+On the computer that owns the store, one session can update a decision's room while a second session updates its tags. The portable SQLite adapter now reads and writes each metadata batch inside one transaction. Send only the fields that changed. Other fields survive. If one edit fails, the whole batch rolls back. Re-read the record after a lock error before trying again.
+
+For two computers, keep the database on one local disk. Connect the other computer through an authenticated host service. Never let two machines open the database through a shared folder. Check the connection with a fictional decision, then retrieve it from the second session by its unique phrase. A list of available tools alone cannot prove the store can answer.
+
 ## Install
 
 Follow the system README for a local installation. Choose a test data directory outside the kit. Add the Model Context Protocol (MCP) connection only if your client needs to call the store as a tool.

@@ -4,6 +4,12 @@
 
 - Licensed original StarLotus materials in this version under GNU GPL version 3. See the [license](LICENSE), [distribution guide](PRIVATE-DISTRIBUTION.md) and [third-party notices](THIRD-PARTY-NOTICES.md).
 
+## Execution safety and shared memory
+
+- [Machine Roles](docs/parts/topology/README.md) includes an offline Execution Inspector for one run and checks storage ownership across machines.
+- [MemoryWeaver](docs/parts/memoryweaver/README.md) applies local SQLite metadata batches atomically and preserves unrelated fields across sessions.
+- [Orca Workers](docs/parts/orca/README.md) explains safe retries. The client tests simulate rejected launches, lost responses and failed stops without starting workers.
+
 ## Reliability and runtime compatibility
 
 - [Recipe Miner](docs/parts/recipe-miner/README.md) protects existing history and keeps concurrent drafts separate.

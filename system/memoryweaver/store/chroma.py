@@ -12,6 +12,7 @@ import json
 import math
 import re
 import sqlite3
+from contextlib import contextmanager
 from pathlib import Path
 from typing import Any, Iterable, Optional
 
@@ -54,16 +55,28 @@ class _Collection:
         }
 
     def update(self, ids, metadatas, documents=None):
-        for index, identity_key in enumerate(ids):
-            current = self.adapter.fetch_by_id(identity_key)
-            if current is None:
-                continue
-            doc = {
-                "id": identity_key,
-                "document": (documents or [current.text])[index],
-                "metadata": metadatas[index],
-            }
-            self.adapter.upsert(MemoryRecord.from_chroma_result(doc))
+        if len(ids) != len(metadatas) or (documents is not None and len(ids) != len(documents)):
+            raise ValueError("One metadata entry and optional document per id required")
+        # Read within the write transaction. Partial metadata must not erase a peer's edits.
+        with self.adapter._transaction(write=True) as db:
+            for index, key in enumerate(ids):
+                current = self.adapter._fetch(db, key)
+                if current is None:
+                    continue
+                metadata = current.to_chroma_doc()["metadata"]
+                metadata.update(metadatas[index])
+                # A stale metadata snapshot must not bring a retired decision back.
+                if current.superseded:
+                    metadata.update(superseded="true", superseded_by=current.superseded_by or "")
+                if current.revoked:
+                    metadata.update(revoked="true")
+                if documents is not None:
+                    metadata.pop("content_hash", None)
+                else:
+                    metadata["content_hash"] = current.content_hash
+                doc = {"id": key, "document": current.text if documents is None else documents[index],
+                       "metadata": metadata}
+                self.adapter._put(db, MemoryRecord.from_chroma_result(doc))
 
 
 class ChromaDBAdapter:
@@ -78,7 +91,7 @@ class ChromaDBAdapter:
         self._get_client()
 
     def _get_client(self):
-        with self._connect() as db:
+        with self._transaction() as db:
             db.execute(
                 "CREATE TABLE IF NOT EXISTS memories ("
                 "identity_key TEXT PRIMARY KEY, confidence TEXT NOT NULL, "
@@ -91,31 +104,50 @@ class ChromaDBAdapter:
         db.row_factory = sqlite3.Row
         return db
 
-    def upsert(self, record: MemoryRecord) -> None:
+    @contextmanager
+    def _transaction(self, *, write=False):
+        db = self._connect()
+        try:
+            with db:
+                if write:
+                    db.execute("BEGIN IMMEDIATE")
+                yield db
+        finally:
+            db.close()
+
+    @staticmethod
+    def _put(db, record):
         doc = record.to_chroma_doc()
-        with self._connect() as db:
-            db.execute(
-                "INSERT INTO memories(identity_key, confidence, document, metadata) "
-                "VALUES(?, ?, ?, ?) ON CONFLICT(identity_key) DO UPDATE SET "
-                "confidence=excluded.confidence, document=excluded.document, metadata=excluded.metadata",
-                (record.identity_key, record.confidence, record.text, json.dumps(doc["metadata"], sort_keys=True)),
-            )
+        db.execute(
+            "INSERT INTO memories(identity_key, confidence, document, metadata) "
+            "VALUES(?, ?, ?, ?) ON CONFLICT(identity_key) DO UPDATE SET "
+            "confidence=excluded.confidence, document=excluded.document, metadata=excluded.metadata",
+            (record.identity_key, record.confidence, record.text, json.dumps(doc["metadata"], sort_keys=True)),
+        )
+
+    def upsert(self, record: MemoryRecord) -> None:
+        with self._transaction(write=True) as db:
+            self._put(db, record)
+
+    def _fetch(self, db, identity_key):
+        row = db.execute(
+            "SELECT identity_key, document, metadata FROM memories WHERE identity_key=?", (identity_key,)
+        ).fetchone()
+        return self._row_record(row) if row is not None else None
 
     def fetch_by_id(self, identity_key: str) -> Optional[MemoryRecord]:
-        with self._connect() as db:
-            row = db.execute(
-                "SELECT identity_key, document, metadata FROM memories WHERE identity_key=?", (identity_key,)
-            ).fetchone()
-        return self._row_record(row) if row else None
+        with self._transaction() as db:
+            return self._fetch(db, identity_key)
 
     def delete_soft(self, identity_key: str, superseded_by: Optional[str] = None, revoked: bool = False) -> None:
-        record = self.fetch_by_id(identity_key)
-        if record is None:
-            return
-        record.superseded = True
-        record.superseded_by = superseded_by
-        record.revoked = revoked
-        self.upsert(record)
+        with self._transaction(write=True) as db:
+            record = self._fetch(db, identity_key)
+            if record is None:
+                return
+            record.superseded = True
+            record.superseded_by = superseded_by
+            record.revoked = record.revoked or revoked
+            self._put(db, record)
 
     def count(self, collection: str, include_superseded: bool = False) -> int:
         confidence = "inferred" if collection.startswith("inferred") else "explicit"
@@ -177,7 +209,7 @@ class ChromaDBAdapter:
             return semantic[:top_k]
 
     def _records(self, confidence: str, include_superseded: bool) -> list[MemoryRecord]:
-        with self._connect() as db:
+        with self._transaction() as db:
             rows = db.execute(
                 "SELECT identity_key, document, metadata FROM memories WHERE confidence=?", (confidence,)
             ).fetchall()
