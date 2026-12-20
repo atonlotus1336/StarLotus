@@ -293,6 +293,65 @@ def apply_changes(project, store, receipt, before, after, changes):
     return str(backup)
 
 
+PROBES = {
+    "project-review": "modules/project-review/desk.py",
+    "verified-execution": "modules/verified-execution/worker.py",
+    "marm": "modules/marm/connect.py",
+    "topology": "modules/topology/operations.py",
+    "change-preview": "modules/change-preview/preview.py",
+    "execution-efficiency": "modules/execution-efficiency/efficiency.py",
+}
+
+
+def integration_checks(state, catalog, project, observed):
+    """Run trusted reference bytes only. Never execute from the project or receipt."""
+    from datetime import datetime, timezone
+    import time
+
+    hosts, probes = {}, {}
+    entries = {p["id"]: p for p in catalog["parts"]}
+    files = state["files"]
+    for host in state["hosts"]:
+        name = next(iter(destinations([host], project)))
+        target = state["targets"].get(name)
+        if not target:
+            continue
+        modes = target["modes"]
+        code = digest(encoded(modes))[:12]
+        confirmed = host in observed
+        if confirmed:
+            require(observed[host] == code, "Guidance code mismatch for " + host)
+        rows = {}
+        for part, mode in modes.items():
+            require(part in entries and mode in MODES, "Unknown pack or mode")
+            enabled = mode in ("auto", "on")
+            result = "files" if enabled else "skipped"
+            if enabled and part in PROBES:
+                script = PROBES[part]
+                payload = entries[part]["pack_files"]
+                if not all(files.get(f) == catalog["sha256"][f] for f in payload):
+                    result = "different version"
+                elif part not in probes:
+                    for f in payload:
+                        require(digest(parts.read_file(ROOT, f)) == catalog["sha256"][f],
+                                "Untrusted probe source " + f)
+                    start = time.monotonic()
+                    test = subprocess.run([sys.executable, "-I", "-B", str(ROOT / script), "--self-test"],
+                                          cwd=ROOT, capture_output=True, timeout=30)
+                    require(test.returncode == 0, "Offline self-test failed for " + part)
+                    probes[part] = {"ms": round((time.monotonic()-start)*1000)}
+                if part in probes:
+                    result = "self-test passed"
+            connection = ("disabled" if mode == "off" else "observe only" if mode == "watch"
+                          else "host required" if part in NEED_HOST else
+                          "guidance observed" if confirmed else "unconfirmed")
+            rows[part] = dict(mode=mode, result=result, connection=connection)
+        hosts[host] = dict(file=name, guidance_observed=confirmed, parts=rows)
+    require(set(observed) <= set(hosts), "Unknown observation host")
+    return dict(scope="local", time=datetime.now(timezone.utc).isoformat(timespec="seconds"),
+                probes=probes, hosts=hosts)
+
+
 def execute(args, project, store):
     catalog = parts.catalog()
     receipt = store / "project.json"
@@ -335,6 +394,13 @@ def execute(args, project, store):
                   changed_files=[name for name, (a, b) in changes.items() if a != b],
                   guidance_check={k: digest(encoded(v["modes"]))[:12] for k, v in state["targets"].items()},
                   live_host="unverified")
+    if args.verify:
+        observations = {}
+        for item in args.observed:
+            host, sep, code = item.partition("=")
+            require(sep and host not in observations, "Use one HOST=CODE per harness")
+            observations[host] = code
+        report["integration_checks"] = integration_checks(state, catalog, project, observations)
     if args.status or args.verify:
         return dict(report, status="PASS", checked="instructions, files and selected core" if args.verify
                     else "instruction blocks only")
@@ -345,6 +411,7 @@ def execute(args, project, store):
         verify_files(store, state)
     else:
         stage(store, state, files)
+    report["integration_checks"] = integration_checks(state, catalog, project, {})
     if state == current and not report["changed_files"]:
         return dict(report, status="PASS", result="unchanged")
     after = encoded({"current": state, "previous": current})
@@ -362,12 +429,15 @@ def main(argv=None):
     action = parser.add_mutually_exclusive_group()
     for name in ("all", "status", "verify", "remove", "detach", "rollback", "refresh", "only"):
         action.add_argument("--" + name, action="store_true")
+    parser.add_argument("--observed", action="append", default=[], metavar="HOST=CODE",
+                        help="Compare a host-reported guidance code during verification")
     action.add_argument("--mode", choices=[*MODES, "reset"])
     parser.add_argument("--apply", action="store_true")
     parser.add_argument("--yes", action="store_true")
     args = parser.parse_args(argv)
     try:
         require(sys.version_info >= (3, 11), "Python 3.11 or later required.")
+        require(not args.observed or args.verify, "Observed codes require --verify")
         only = args.status or args.verify or args.detach or args.rollback
         require(args.apply == args.yes and not (args.apply and (args.verify or args.status)),
                 "Use both --apply and --yes for writes. Status and verify are read-only.")

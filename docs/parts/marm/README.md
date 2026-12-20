@@ -39,6 +39,8 @@ Run the [five questions](../examples/marm.md) locally. The included tool reads a
 
 ## Install
 
+For changing text and Markdown files, connect.py refreshes approved records on each question and cites source lines. Explicit @link entries connect related facts. Try [a two-step search](../../CONNECTED.md#2-search-current-notes).
+
 Choose just MARM from the StarLotus checkout. Preview in PowerShell or bash and append `--apply --yes` to install. Use `python3` on systems where that is your Python command.
 
 [PowerShell or bash]

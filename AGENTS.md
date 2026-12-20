@@ -66,6 +66,8 @@ behavior that only works with a frontier model driving.
 
 ## Current roadmap (update this list when you change it)
 
+- [Connected tools](docs/CONNECTED.md) extend four existing packs. Run installer/tests/test_connected.py on disposable files. Keep decisions local, host probes explicit and external services unverified until checked.
+
 - **Role-aware topology (v2 portable core built):** `modules/topology` makes
   solo single-PC the default role and provides opt-in VPS/second-PC profiles,
   with Tailscale as recommended

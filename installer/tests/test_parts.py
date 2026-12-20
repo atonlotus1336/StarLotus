@@ -54,7 +54,7 @@ class PackTests(unittest.TestCase):
         files = self.pack(["marm", "icm"])
         self.assertIn("docs/parts/examples/icm-demo/START.md", files)
         self.assertIn("docs/parts/examples/marm.md", files)
-        self.assertEqual({"modules/marm/marm.py"}, {f for f in files if f.endswith(".py")})
+        self.assertEqual({"modules/marm/marm.py", "modules/marm/connect.py"}, {f for f in files if f.endswith(".py")})
         self.assertIn("modules/marm/example.json", files)
 
     def test_invalid_selection_does_not_fall_back(self):

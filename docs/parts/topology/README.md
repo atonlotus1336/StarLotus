@@ -73,6 +73,8 @@ Expect three events over 80 ms, one tool call and one review. Omit the machine f
 
 ## Install
 
+Build an [offline operations snapshot](../../CONNECTED.md#5-read-an-operations-snapshot) from project verification reports to compare modes, local checks and elapsed times by host.
+
 Generate the disabled solo profile first. Compare the proposed roles with your diagram. Add a second machine only when you can verify access, ownership and a return to the original setup.
 
 ### Add to your project

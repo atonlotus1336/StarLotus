@@ -104,9 +104,14 @@ def pack_rule(key):
     if key == "marm":
         return ("For retrieval, use authorized project evidence. With tool access and a "
                 "configured data file, use modules/marm/marm.py in the selected pack. "
-                "Cite each step and report missing links. Never use sample data as project evidence.")
+                "For approved document lists use modules/marm/connect.py. Cite each step and report missing links. Never use sample data as project evidence.")
     from starlotus_adapter.packs import RULES
-    return RULES[key]
+    extra = {
+        "project-review": " Use desk.py submit for a pending edit when configured. Only the operator may decide locally.",
+        "verified-execution": " Use worker.py for repeated checks with one trusted policy.",
+        "topology": " Use operations.py to compare private installation reports.",
+    }
+    return RULES[key] + extra.get(key, "")
 
 
 def instructions(chosen):

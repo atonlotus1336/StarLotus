@@ -66,13 +66,16 @@ def preview(root, change):
 
 
 def verify(change, updated, policy):
-    require(set(policy) == {"file", "required", "forbidden"} and
+    require(set(policy) - {"validators"} == {"file", "required", "forbidden"} and
             policy["file"] == change["file"], "Policy target mismatch")
     for key in ("required", "forbidden"):
         items = policy[key]
         require(type(items) is list and all(type(x) is str and x for x in items),
                 "Use arrays of nonempty literal strings")
-    require(policy["required"] or policy["forbidden"], "Supply at least one independent check")
+    require(policy["required"] or policy["forbidden"] or policy.get("validators"), "Supply at least one independent check")
+    if "validators" in policy:
+        from validators import DEFAULT
+        DEFAULT.validate(updated, policy["validators"])
     text = updated.decode()
     require(all(x in text for x in policy["required"]), "Missing required text")
     require(not any(x in text for x in policy["forbidden"]), "Forbidden text remains")

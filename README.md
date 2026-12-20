@@ -158,6 +158,8 @@ Choose the `performance` profile for Execution Efficiency, Verified Execution, C
 
 [Set modes for one part, a profile or a harness](docs/PACK-CONTROLS.md). Connected optional integrations start in Auto.
 
+[Connect the tools](docs/CONNECTED.md) to search selected documents, validate drafts, review a queue or check a project installation.
+
 ## See one change without installing anything
 
 A release note says “The import tool accepts CSV and PDF.” Only CSV has been verified. Ask an assistant to review that sentence without editing it.

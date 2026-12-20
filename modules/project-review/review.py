@@ -55,11 +55,11 @@ def swap(path, current, replacement, backup, expected):
         tmp.unlink(missing_ok=True)
 
 
-def apply(root, change_path, policy_path, state):
+def apply(root, change_path, policy_path, state, *, confirm=None):
     def inspect():
         return checked(root, load(change_path), load(policy_path))
     path, original, new, report = inspect()
-    if not approve("apply", report):
+    if not (confirm or approve)("apply", report):
         return "Cancelled"
     require(inspect() == (path, original, new, report), "Request or inputs changed")
     folder = state / report["id"]
@@ -73,7 +73,7 @@ def apply(root, change_path, policy_path, state):
     return "Applied " + report["id"]
 
 
-def undo(root, key, state):
+def undo(root, key, state, *, confirm=None):
     require(re.fullmatch("[0-9a-f]{64}", key), "Use the full review ID")
     folder = state / key
     receipt = load(folder / "receipt.json")
@@ -84,7 +84,7 @@ def undo(root, key, state):
     old, current = read(folder / "original"), read(path)
     require(digest(current) == receipt["result"] and digest(old) == receipt["source"],
             "Current file or backup changed")
-    if not approve("undo", dict(receipt, current=current.decode(), restore=old.decode())):
+    if not (confirm or approve)("undo", dict(receipt, current=current.decode(), restore=old.decode())):
         return "Cancelled"
     save(folder / "before-undo", current)
     swap(path, current, old, folder / "original", old)

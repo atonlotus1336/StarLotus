@@ -42,6 +42,8 @@ The valid draft passes. Change only the replacement in the request to `waiting`.
 
 ## Install
 
+The reusable worker checks up to three drafts per request. Python, JSON field and local label validators can reject a draft before review. Try the [worker](../../CONNECTED.md#3-check-multiple-proposals-without-applying-them) and [validator SDK](../../CONNECTED.md#4-write-project-validators).
+
 Choose this pack from the StarLotus checkout. From the directory containing installer, preview the project change.
 
 [PowerShell or bash]
