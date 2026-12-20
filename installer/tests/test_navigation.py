@@ -81,3 +81,23 @@ def test_changed_guide_blocks_export():
     data["sha256"][chosen[0]["card"]] = "0" * 64
     with pytest.raises(ValueError, match="Guide source changed"):
         parts.assemble(ROOT, data, chosen)
+
+
+def test_home_shows_the_full_catalog_by_category():
+    home = (ROOT / "README.md").read_text(encoding="utf-8")
+    index = (ROOT / "docs/parts/README.md").read_text(encoding="utf-8")
+    catalog = home.split("## Upgrade catalog\n", 1)[1].split("\n## ", 1)[0]
+    assert not re.search(r"<details\b", home, re.I)
+    headings = re.findall(r"^## (?:\d+|Shared) · (.+)$", index, re.M)
+    assert headings and re.findall(r"^### (.+)$", catalog, re.M) == headings
+    expected = []
+    for name in headings:
+        slug = name.lower().replace(" ", "-")
+        assert f"](#{slug})" in catalog.split("\n### ", 1)[0]
+        section = index.split(f" · {name}\n", 1)[1].split("\n## ", 1)[0]
+        visible = catalog.split(f"### {name}\n", 1)[1].split("\n### ", 1)[0]
+        rows = [line.replace("](", "](docs/parts/") for line in section.splitlines()
+                if line.startswith("| [")]
+        assert rows and rows == [line for line in visible.splitlines() if line.startswith("| [")]
+        expected.extend(rows)
+    assert len(expected) == len(parts.catalog()["parts"])
