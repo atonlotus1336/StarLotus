@@ -35,7 +35,7 @@ HOSTS = {
 TARGETS = {"AGENTS.md", "AGENTS.override.md", "CLAUDE.md", "STARLOTUS.md"}
 BEGIN = "<!-- StarLotus managed guidance -->"
 END = "<!-- End StarLotus managed guidance -->"
-NEED_HOST = {"learning-hooks", "profile-manager", "session-continuity", "execution-providers", "memoryweaver", "memory-digest", "guards", "worker-transport", "messaging",
+NEED_HOST = {"execution-inspector", "learning-hooks", "profile-manager", "session-continuity", "execution-providers", "memoryweaver", "memory-digest", "guards", "worker-transport", "messaging",
              "n8n", "maintenance", "prime-omp", "recipe-miner", "practice-loop", "adaptive-communication"}
 
 
@@ -300,6 +300,7 @@ def apply_changes(project, store, receipt, before, after, changes):
 
 
 PROBES = {
+    "execution-inspector": "modules/execution-inspector/inspector.py",
     "performance-runtime": "modules/performance-runtime/runtime.py",
     "project-extensions": "modules/project-extensions/extensions.py",
     "learning-hooks": "modules/learning-hooks/lessons.py",

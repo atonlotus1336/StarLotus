@@ -2,7 +2,7 @@
 
 StarLotus gives AI assistants tools and instructions for remembering decisions, coordinating work, checking edits and communicating clearly. Choose the upgrades you need for one assistant or share them across several coding clients.
 
-[**51 parts**](#choose-your-upgrades) · [36 selectable packs](#start-with-one-part) · [9 installation profiles](GETTING-STARTED.md) · [Install with your agent](#install-with-your-agent) · [How the parts work together](docs/ARCHITECTURE.md)
+[**52 parts**](#choose-your-upgrades) · [37 selectable packs](#start-with-one-part) · [9 installation profiles](GETTING-STARTED.md) · [Install with your agent](#install-with-your-agent) · [How the parts work together](docs/ARCHITECTURE.md)
 
 <a href="assets/starlotus-map.png">
   <picture>
@@ -39,7 +39,7 @@ The guides cover different decisions. Follow [a draft through an n8n workflow](d
 
 **How to read delivery labels**
 
-- **Pack, index template, pilot example, templates or contract only** — 36 selections can be exported. Read the description to see whether the files contain executable tools, instructions or an example.
+- **Pack, index template, pilot example, templates or contract only** — 37 selections can be exported. Read the description to see whether the files contain executable tools, instructions or an example.
 - **Full kit or included in core** — keep shared libraries together. A host is the application that supplies events, permissions and live services.
 - **External host, external service or design only** — the guide describes the requirements. Obtain or build the runtime separately.
 
@@ -122,6 +122,7 @@ The guides cover different decisions. Follow [a draft through an n8n workflow](d
 | [Execution Efficiency](docs/parts/execution-efficiency/README.md) | Fit high-priority context and a reply into a known budget. | Pack | [Understand](docs/parts/execution-efficiency/README.md#understand) · [Install](docs/parts/execution-efficiency/README.md#install) · [Configure](docs/parts/execution-efficiency/README.md#configure) |
 | [Verified Execution](docs/parts/verified-execution/README.md) | Check a draft against independent text requirements before a write. | Pack | [Understand](docs/parts/verified-execution/README.md#understand) · [Install](docs/parts/verified-execution/README.md#install) · [Configure](docs/parts/verified-execution/README.md#configure) |
 | [Performance Runtime](docs/parts/performance-runtime/README.md) | Reuse a checker across drafts and stop it when inputs change or a check stalls. | Pack | [Understand](docs/parts/performance-runtime/README.md#understand) · [Install](docs/parts/performance-runtime/README.md#install) · [Configure](docs/parts/performance-runtime/README.md#configure) |
+| [Execution Inspector](docs/parts/execution-inspector/README.md) | Compare two runs in a local timeline to find slow steps, retries and token use. | Pack | [Understand](docs/parts/execution-inspector/README.md#understand) · [Install](docs/parts/execution-inspector/README.md#install) · [Configure](docs/parts/execution-inspector/README.md#configure) |
 | [Change Preview](docs/parts/change-preview/README.md) | Show exactly what one proposed edit would replace and detect stale inputs. | Pack | [Understand](docs/parts/change-preview/README.md#understand) · [Install](docs/parts/change-preview/README.md#install) · [Configure](docs/parts/change-preview/README.md#configure) |
 | [Project Review](docs/parts/project-review/README.md) | Require a human decision and preserve a verified backup for a text change. | Pack | [Understand](docs/parts/project-review/README.md#understand) · [Install](docs/parts/project-review/README.md#install) · [Configure](docs/parts/project-review/README.md#configure) |
 | [Token and Compute Controls](docs/parts/token-compute/README.md) | Set request budgets, reuse context and track resource use across adapters. | Full kit | [Understand](docs/parts/token-compute/README.md#understand) · [Install](docs/parts/token-compute/README.md#install) · [Configure](docs/parts/token-compute/README.md#configure) |
@@ -193,7 +194,7 @@ Paste the GitHub repository link alongside this request.
 
 > Install StarLotus from the linked repository for my current project. Follow docs/UNIVERSAL-INSTALL.md, preview all compatible packs, preserve my settings, apply the approved changes and verify the result.
 
-**Want less?** Replace "all compatible packs" with "only the reasoning profile" or "only constitution and icm". [Universal installer and controls](docs/UNIVERSAL-INSTALL.md) | [Browse 51 parts](docs/parts/README.md)
+**Want less?** Replace "all compatible packs" with "only the reasoning profile" or "only constitution and icm". [Universal installer and controls](docs/UNIVERSAL-INSTALL.md) | [Browse 52 parts](docs/parts/README.md)
 
 From a separate trusted checkout with Python 3.11+, preview your choice. Substitute your actual project path.
 
@@ -220,7 +221,7 @@ python -B installer/parts.py --profile explore
 python -B installer/parts.py --profile explore --output ../explore.zip --apply --yes
 ```
 
-Open `starlotus-parts/START.md` inside the selection. Review each file before linking it to your agent. The [catalog](docs/parts/README.md) explains **51 capabilities**. You can select **36** as file packs. These include examples, templates and contracts. The selector leaves host settings and services untouched. Core features such as S0–S4 share the full installation. External services need separate setup.
+Open `starlotus-parts/START.md` inside the selection. Review each file before linking it to your agent. The [catalog](docs/parts/README.md) explains **52 capabilities**. You can select **37** as file packs. These include examples, templates and contracts. The selector leaves host settings and services untouched. Core features such as S0–S4 share the full installation. External services need separate setup.
 
 ## Connect a client
 

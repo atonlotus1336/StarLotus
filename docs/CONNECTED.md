@@ -138,3 +138,7 @@ Project Extensions gives an enrolled project three read-only checks. Use modules
 ## 13. Reuse a checker for several drafts
 
 Performance Runtime supervises the Verified Execution worker for one file and policy. Read modules/performance-runtime/README.md for the local benchmark, batch command and host API. Close the session before changing users or projects. A timed-out check needs a fresh decision before another submission.
+
+## 14. Compare execution timelines
+
+Execution Inspector accepts measurements from the shared adapter bridge and local host callbacks. See modules/execution-inspector/README.md to bind an enrolled root and one profile. Use the standalone offline demo first. Keep event stores and reports private.

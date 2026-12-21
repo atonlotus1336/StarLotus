@@ -47,6 +47,8 @@ Expect policy and source under `include`, notes under `defer` and zero remaining
 
 ## Install
 
+Use [Execution Inspector](../execution-inspector/README.md#understand) to compare actual token counts reported by your host against the budget you planned.
+
 Choose this pack from the StarLotus checkout. From the directory containing installer, preview the project change.
 
 [PowerShell or bash]

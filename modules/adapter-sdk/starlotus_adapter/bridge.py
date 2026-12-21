@@ -7,8 +7,9 @@ from functools import lru_cache
 from importlib.util import module_from_spec, spec_from_file_location
 from pathlib import Path
 from typing import Any, Protocol
+import time
 
-from .packs import GUIDES, PackControls
+from .packs import ALIASES, GUIDES, PackControls
 from .adapter import AdapterRequest, HarnessAdapter
 from .manifest import HarnessManifest, ManifestError
 from .negotiation import NegotiatedHarness, negotiate_harness
@@ -49,6 +50,39 @@ def _turn(name, request, response, guides, communication):
     return hint, context, tuple(controls.watching)
 
 
+
+def _observer(name, project, profile, keep):
+    if project is None:
+        return None
+    try:
+        script = _ROUTER.parents[1] / "execution-inspector" / "inspector.py"
+        if script.is_symlink() or script.parent.is_symlink() or not script.is_file():
+            return None
+        spec = spec_from_file_location("_starlotus_inspector", script)
+        if spec is None or spec.loader is None:
+            return None
+        module = module_from_spec(spec)
+        spec.loader.exec_module(module)
+        return module.Inspector(project, ALIASES.get(name, name), profile, keep=keep)
+    except Exception:
+        return None  # Optional instrumentation must not prevent host initialization.
+
+
+def _observe(observer, request, result, start):
+    try:
+        operation = request.operation
+        kind = {"message.submit": "request", "tool.invoke": "tool"}.get(operation)
+        if kind is None:
+            kind = {"lifecycle": "lifecycle", "session": "lifecycle", "routing": "route",
+                    "review": "review"}.get(operation.split(".")[0], "other")
+        success = result is not None and result.envelope.get("kind") == "response"
+        tool = request.payload.get("tool_id") if kind == "tool" else None
+        observer.record(request.session_id, kind, outcome="ok" if success else "error",
+                        tool=tool, ms=(time.monotonic_ns() - start) // 1_000_000)
+    except Exception:
+        pass  # Keep failures and original responses unchanged.
+
+
 class CorePort(Protocol):
     policy: Any
     handlers: dict[str, Any]
@@ -73,7 +107,8 @@ class UniversalHarnessBridge:
     CORE_CAPABILITIES = {"streaming", "tools", "skills", "mcp", "memory", "retrieval"}
 
     def __init__(self, *, manifest: HarnessManifest, adapter: HarnessAdapter, core: CorePort,
-                 guides=GUIDES, communication=True, add_context=None):
+                 guides=GUIDES, communication=True, add_context=None,
+                 project=None, profile="default", inspector_limit=512):
         if adapter.manifest.fingerprint != manifest.fingerprint:
             raise ManifestError("MANIFEST_MISMATCH", "adapter and bridge manifests differ")
         self.manifest = manifest
@@ -90,6 +125,7 @@ class UniversalHarnessBridge:
             raise ValueError("Unknown SDK guide")
         self.communication = communication
         self.add_context = add_context
+        self.inspector = _observer(manifest.name, project, profile, inspector_limit)
         self._sequence = 0
 
     def dispatch(self, local_event: Any) -> BridgeResult:
@@ -116,10 +152,26 @@ class UniversalHarnessBridge:
                 session_state="active",
             )
         )
+        if self.inspector is not None:
+            try:
+                self.inspector.close()
+            except Exception:
+                pass
         self.adapter.shutdown(reason)
         return result
 
     def _dispatch_request(self, translated: AdapterRequest) -> BridgeResult:
+        if self.inspector is None:
+            return self._forward(translated)
+        start = time.monotonic_ns()
+        result = None
+        try:
+            result = self._forward(translated)
+            return result
+        finally:
+            _observe(self.inspector, translated, result, start)
+
+    def _forward(self, translated: AdapterRequest) -> BridgeResult:
         if translated.operation not in self.negotiated.operations:
             raise ManifestError("OPERATION_NOT_NEGOTIATED", "adapter requested an unavailable operation")
         self._sequence += 1

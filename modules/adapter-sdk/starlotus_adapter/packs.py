@@ -62,6 +62,7 @@ GUIDES = {
 
 # A concise fallback for instruction-only hosts. It never claims to run a tool.
 RULES = {
+    "execution-inspector": "Use a connected local Inspector for reported timing, retry and token questions. Keep reports private. Never infer usage from missing data.",
     "learning-hooks": "Use the connected Learning Hooks renderer only on eligible final prose. Respect skips. Preserve structured or exact output. Never invent or duplicate a lesson.",
     "memoryweaver": "Recall relevant decisions from the connected store with their sources.",
     "memory-digest": "At session start use a short authorized digest if available.",

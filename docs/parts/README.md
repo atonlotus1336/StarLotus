@@ -28,7 +28,7 @@ The guides cover different decisions. Follow [a draft through an n8n workflow](n
 
 **How to read delivery labels**
 
-- **Pack, index template, pilot example, templates or contract only** — 36 selections can be exported. Read the description to see whether the files contain executable tools, instructions or an example.
+- **Pack, index template, pilot example, templates or contract only** — 37 selections can be exported. Read the description to see whether the files contain executable tools, instructions or an example.
 - **Full kit or included in core** — keep shared libraries together. A host is the application that supplies events, permissions and live services.
 - **External host, external service or design only** — the guide describes the requirements. Obtain or build the runtime separately.
 
@@ -96,6 +96,7 @@ The guides cover different decisions. Follow [a draft through an n8n workflow](n
 | [Execution Efficiency](execution-efficiency/README.md) | Fit high-priority context and a reply into a known budget. | Pack | [Understand](execution-efficiency/README.md#understand) · [Install](execution-efficiency/README.md#install) · [Configure](execution-efficiency/README.md#configure) |
 | [Verified Execution](verified-execution/README.md) | Check a draft against independent text requirements before a write. | Pack | [Understand](verified-execution/README.md#understand) · [Install](verified-execution/README.md#install) · [Configure](verified-execution/README.md#configure) |
 | [Performance Runtime](performance-runtime/README.md) | Reuse a checker across drafts and stop it when inputs change or a check stalls. | Pack | [Understand](performance-runtime/README.md#understand) · [Install](performance-runtime/README.md#install) · [Configure](performance-runtime/README.md#configure) |
+| [Execution Inspector](execution-inspector/README.md) | Compare two runs in a local timeline to find slow steps, retries and token use. | Pack | [Understand](execution-inspector/README.md#understand) · [Install](execution-inspector/README.md#install) · [Configure](execution-inspector/README.md#configure) |
 | [Change Preview](change-preview/README.md) | Show exactly what one proposed edit would replace and detect stale inputs. | Pack | [Understand](change-preview/README.md#understand) · [Install](change-preview/README.md#install) · [Configure](change-preview/README.md#configure) |
 | [Project Review](project-review/README.md) | Require a human decision and preserve a verified backup for a text change. | Pack | [Understand](project-review/README.md#understand) · [Install](project-review/README.md#install) · [Configure](project-review/README.md#configure) |
 | [Token and Compute Controls](token-compute/README.md) | Set request budgets, reuse context and track resource use across adapters. | Full kit | [Understand](token-compute/README.md#understand) · [Install](token-compute/README.md#install) · [Configure](token-compute/README.md#configure) |

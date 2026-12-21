@@ -1,0 +1,174 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<meta http-equiv="Content-Security-Policy" content="default-src 'none'; style-src 'unsafe-inline'; script-src 'unsafe-inline'; base-uri 'none'; form-action 'none'">
+<title>Execution Inspector · StarLotus</title>
+<style>
+:root{--paper:#f5f4ef;--ink:#102d35;--soft:#496369;--rule:#ced7d3;--mint:#007366;--rust:#ac4319}
+*{box-sizing:border-box}
+body{margin:0;background:var(--paper);color:var(--ink);font:16px/1.5 "Segoe UI",sans-serif}
+main{max-width:1130px;margin:auto;padding:0 4% 48px}
+header,.top,.metric,.row,.controls{display:flex;align-items:center;gap:14px;justify-content:space-between}
+header{padding:22px 0;border-bottom:1px solid var(--rule);flex-wrap:wrap}
+small,.num,.status,header,time{font:600 13px/1.5 "Cascadia Mono",Consolas,monospace;letter-spacing:.025em}
+small,header{letter-spacing:.09em;text-transform:uppercase}
+header span:first-child{display:flex;gap:12px;align-items:center}
+header span:first-child:before{content:"";width:27px;height:18px;background:repeating-linear-gradient(90deg,var(--mint) 0 4px,transparent 4px 7px);clip-path:polygon(0 40%,23% 40%,23% 0,46% 0,46% 60%,70% 60%,70% 25%,100% 25%,100% 100%,0 100%)}
+header span+span{color:var(--mint)}
+h1,h2{font-family:Georgia,serif;font-weight:normal;letter-spacing:-.045em;margin:0;line-height:1.1}
+h1{font-size:clamp(36px,6vw,64px);margin:32px 0 8px}
+h2{font-size:32px}
+p{color:var(--soft);margin:6px 0 18px;max-width:78ch}
+#compare{background:var(--ink);color:white;border-radius:4px;padding:22px 26px;margin:24px 0 32px}
+#compare small{color:#bfd7d6}
+select,button{font:inherit;color:inherit;border:1px solid #acbcb9;border-radius:4px;background:transparent;padding:8px 12px;max-width:100%;cursor:pointer}
+select{background:#fff;color:var(--ink);font-weight:600;font-size:15px}
+button:hover{border-color:var(--mint)}
+:focus-visible{outline:3px solid #db850c;outline-offset:3px}
+.controls{flex-wrap:wrap;margin:18px 0}
+#filters{display:flex;flex-wrap:wrap;gap:6px}
+button{font-size:14px}
+button[aria-pressed=true]{background:var(--ink);border-color:var(--ink);color:white}
+.metric{margin:16px 0 4px;display:grid;grid-template-columns:minmax(125px,1fr) 3fr 98px 128px}
+.metric strong{font:normal 24px Georgia,serif;text-align:right}
+.metric .num{text-align:right}
+.track{height:15px;background:#27454c}
+.track i{display:block;background:#7adac1;height:100%}
+.metric:first-of-type .track i{background:#ffbc81}
+.metric .track{background:repeating-linear-gradient(90deg,#314d53 0 1px,transparent 1px 25%),#244249}
+#caption{display:block;margin-top:16px;color:#d5e3de;font-size:14px}
+#stats{color:var(--soft);margin-bottom:10px;font-size:14px}
+.row{display:grid;grid-template-columns:36px 145px 1fr 80px minmax(142px, auto) 110px;padding:13px 0;border-top:1px solid var(--rule)}
+.row .track{height:10px;background:#dce5df}
+.row .track i{background:var(--mint)}
+.row.issue .track i{background:var(--rust)}
+.row strong{font-weight:600}
+.status{overflow-wrap:anywhere;color:var(--mint);text-align:right}
+.issue .status{color:var(--rust)}
+.num,time{font-weight:normal;color:var(--soft);overflow-wrap:anywhere}
+.metric .num{color:#e8f2ef}
+.row .num{text-align:right}
+.row time{grid-column:2/5;font-size:12px}
+#log{border-bottom:1px solid var(--rule)}
+details{margin:22px 0;color:var(--soft);font-size:14px}
+summary{cursor:pointer;color:var(--mint);font-weight:600}
+[hidden]{display:none!important}
+@media(max-width:790px){
+main{padding:0 5% 25px}#compare{padding:18px}header{font-size:11px}
+.metric{grid-template-columns:1fr auto;gap:6px}
+.metric .track{grid-row:2;grid-column:1/-1}
+.metric .num{grid-column:1/-1;text-align:left}
+.row{grid-template-columns:24px 1fr auto;gap:6px 10px}
+.row .track{grid-row:2;grid-column:2/-1}
+.row .tokens{grid-column:2;text-align:left}
+.row time{grid-column:2/-1}
+h2{font-size:26px}
+.top{flex-wrap:wrap}
+}
+</style>
+</head>
+<body>
+<main>
+<header><span>StarLotus / Performance</span><span id="source"></span></header>
+<h1>Execution Inspector</h1>
+<p id="intro"></p>
+<div id="panel">
+<section id="compare" aria-label="Run comparison">
+<div class="top"><small>Recorded time by run</small><select id="reference" aria-label="Compare with"></select></div>
+<div id="bars"></div>
+<span id="caption"></span>
+</section>
+<div class="top"><h2>Event timeline</h2><select id="selected" aria-label="Timeline run"></select></div>
+<div class="controls"><div id="filters">
+<button aria-pressed="true">All events</button><button aria-pressed="false">Errors &amp; reviews</button><button aria-pressed="false">Retries</button>
+</div><span class="num" id="count" role="status"></span></div>
+<div id="stats"></div>
+<div id="log"></div>
+</div>
+<details><summary>How to read these measurements</summary>
+<p>Bars show the sum of reported durations. Overlapping events can double count time. These totals measure recorded activity, not wall-clock time. The timeline lists events in the order received. A dash means the host did not supply that value. A plus sign after a total means some data is missing.</p>
+<p>Token counts come from model events. A retry is host-reported. A possible retry means the previous tool failed and the same tool category appeared next. Check whether a retry was necessary and whether the result was correct. History rotation can leave an incomplete run. Run numbers apply to this snapshot only.</p>
+<p>Reports contain fixed categories, timings and counts. Keep the HTML private. It works offline and does not update until you export a new snapshot.</p></details>
+</main>
+<script>
+"use strict";
+const data=__TRACE_DATA__;
+const $=id=>document.getElementById(id);
+const groups=new Map();
+for(const row of data.rows){
+ if(!groups.has(row[0]))groups.set(row[0],[]);
+ groups.get(row[0]).push(row);
+}
+const keys=[...groups.keys()];
+const label=n=>data.demo?(n===1?"First run":"Revised run"):"Run "+n;
+const duration=v=>v==null?"—":v<1000?v+" ms":+(v/1000).toFixed(3)+" s";
+const amount=v=>v==null?"—":v.toLocaleString("en-US");
+const total=(rows,col)=>rows.reduce((sum,r)=>sum+(r[col]??0),0);
+const missing=(a,col)=>a.some(r=>r[col]==null);
+function measure(rows){
+ const models=rows.filter(r=>r[2]==="model");
+ const ms=total(rows,5),tokens=total(rows,6)+total(rows,7);
+ return {ms,time:rows.every(r=>r[5]==null)?"—":duration(ms)+(missing(rows,5)?"+":""),
+ token:models.every(r=>r[6]==null&&r[7]==null)?"—":amount(tokens)+(missing(models,6)||missing(models,7)?"+":"")};
+}
+$("source").textContent=data.demo?"Illustrative data":"Local snapshot";
+$("intro").textContent=data.demo?"The same task, two ways. Find the failed read and see what changed on the next run.":"Recorded activity for one project, harness and profile. Select a run to inspect each step.";
+let filter=0;
+function draw(){
+ const focus=Number($("selected").value),other=Number($("reference").value);
+ const rows=groups.get(focus);
+ const ids=focus===other?[focus]:[focus,other];
+ const maxTime=Math.max(1,...ids.map(n=>measure(groups.get(n)).ms));
+ $("bars").innerHTML=ids.map(n=>{
+  const m=measure(groups.get(n));
+  return '<div class="metric"><b>'+label(n)+'</b><div class="track"><i style="width:'+m.ms/maxTime*100+'%"></i></div><strong>'+m.time+'</strong><span class="num">'+m.token+' tokens</span></div>';
+ }).join("");
+ $("caption").textContent=data.demo?"The revised example used one fewer model call and avoided a retry. These numbers are simulated.":"Compare totals for similar work. Missing measurements and partial runs can affect the comparison.";
+ const issues=rows.filter(r=>r[3]!=="ok"||r[2]==="review").length;
+ const possible=new Set();
+ let last=null;
+ for(const row of rows){
+  if(row[2]!=="tool")continue;
+  if(!row[8]&&last&&last[3]==="error"&&last[4]===row[4]&&row[4]!=="other")possible.add(row);
+  last=row;
+ }
+ const retries=rows.filter(r=>r[8]).length;
+ const calls=rows.filter(r=>r[2]==="model").length,tools=rows.filter(r=>r[2]==="tool").length;
+ $("stats").textContent=calls+(calls===1?" model call":" model calls")+" · "+tools+(tools===1?" tool":" tools")+" · "+issues+" flagged · "+retries+(retries===1?" retry":" retries")+(possible.size?" · "+possible.size+" possible":"");
+ const peak=Math.max(1,...rows.map(r=>r[5]||0));
+ let count=0;
+ $("log").innerHTML=rows.map((r,i)=>{
+  const [,stamp,kind,state,tool,ms,inp,out,retry]=r;
+  const issue=state!=="ok"||kind==="review";
+  if((filter===1&&!issue)||(filter===2&&!retry&&!possible.has(r)))return "";
+  count++;
+  const name=kind==="tool"&&tool!=="other"?tool:kind;
+  return '<div class="row '+(issue?'issue':'')+'"><span class="num">'+String(i+1).padStart(2,'0')+'</span><strong>'+name[0].toUpperCase()+name.slice(1)+'</strong><div class="track"><i style="width:'+(ms||0)/peak*100+'%"></i></div><span class="num">'+duration(ms)+'</span><span class="num tokens">'+(kind==="model"?amount(inp)+' in / '+amount(out)+' out':'—')+'</span><span class="status">'+(retry?'retry · ':possible.has(r)?'possible retry · ':'')+state+'</span>'+(data.demo?'':'<time>'+new Date(stamp).toLocaleString()+'</time>')+'</div>';
+ }).join("") || "<p>No matching events in this run.</p>";
+ $("count").textContent=count+" of "+rows.length+" events";
+}
+if(keys.length){
+ for(const id of ["selected","reference"]){
+  for(const n of [...keys].reverse())$(id).add(new Option((id==="reference"?"Compare with ":"")+label(n),n));
+  $(id).onchange=()=>{
+   if(keys.length>1&&$("selected").value===$("reference").value){
+    $(id==="reference"?"selected":"reference").value=keys.find(n=>n!==Number($(id).value));
+   }
+   draw();
+  };
+ }
+ $("selected").value=data.demo?1:data.rows[data.rows.length-1][0];
+ $("reference").value=keys.filter(n=>n!==Number($("selected").value)).pop()||keys[0];
+ $("reference").hidden=keys.length<2;
+ const buttons=[...document.querySelectorAll("button")];
+ buttons.forEach((b,i)=>b.onclick=()=>{filter=i;buttons.forEach((el,k)=>el.setAttribute("aria-pressed",String(i===k)));draw()});
+ draw();
+}else{
+ $("panel").hidden=true;
+ $("intro").textContent="No recorded events for this selection. Check the host connection and mode, run one task, then export again.";
+}
+</script>
+</body>
+</html>

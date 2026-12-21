@@ -44,6 +44,8 @@ The test uses temporary files. It runs the same checks with a fresh process each
 
 ## Install
 
+Use [Execution Inspector](../execution-inspector/README.md#understand) to compare timings supplied by a host before and after changing how workers are reused.
+
 Replace the example path with your project folder and preview the proposed instructions.
 
 [PowerShell or bash]

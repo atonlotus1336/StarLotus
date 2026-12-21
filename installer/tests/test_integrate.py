@@ -37,7 +37,7 @@ def run(project, capsys):
 
 def test_preview_and_invalid_selections(project, run):
     report = run("--all", apply=False)
-    assert report["status"] == "DRY-RUN" and len(report["selected"]) == 36
+    assert report["status"] == "DRY-RUN" and len(report["selected"]) == 37
     assert report["manual_attach"] == ["generic"]
     assert len(report["other_components"]) == 15
     assert not list(project.iterdir()) and not list(Path.home().iterdir())
@@ -319,6 +319,25 @@ def test_performance_runtime_mixed_install(project, run):
         assert "performance-runtime" not in result["integration_checks"]["probes"]
     run("--part", "verified-execution", "--mode", "reset")
     run("--part", "performance-runtime", "--remove")
+    assert guide.read_bytes() == original
+    run("--detach")
+    assert not guide.exists()
+
+
+def test_inspector_mixed_install(project, run):
+    run("--harness", "codex", "--harness", "hermes", "--part", "execution-providers",
+        "--part", "live-operations", "--part", "knowledge-graph", "--part", "session-continuity",
+        "--part", "profile-manager", "--part", "learning-hooks", "--part", "project-extensions",
+        "--part", "performance-runtime")
+    guide = project / "AGENTS.md"
+    original = guide.read_bytes()
+    result = run("--part", "execution-inspector")
+    assert "execution-inspector" in result["integration_checks"]["probes"]
+    assert "execution-inspector [auto]" in guide.read_text()
+    for mode in ("watch", "off"):
+        result = run("--part", "execution-inspector", "--mode", mode)
+        assert "execution-inspector" not in result["integration_checks"]["probes"]
+    run("--part", "execution-inspector", "--remove")
     assert guide.read_bytes() == original
     run("--detach")
     assert not guide.exists()
