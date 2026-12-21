@@ -15,19 +15,21 @@ StarLotus gives AI assistants tools and instructions for remembering decisions, 
 
 > **Open source under GNU GPL version 3.** You may use StarLotus commercially, modify it, and redistribute it under the terms of the license. Read the [license](LICENSE), [distribution guide](PRIVATE-DISTRIBUTION.md) and [third-party notices](THIRD-PARTY-NOTICES.md).
 
-## How many layers should a local model start with?
+<a name="how-many-layers-should-a-local-model-start-with"></a>
 
-For a local coding assistant, count one selectable pack as one layer. Each row includes the rows above it. **B** means billion parameters. These are starting points. A short context window or limited tools can make a smaller setup a better fit.
+## Choose a level for your local LLM
 
-| Model size | Total layers | What to add |
-|---|---:|---|
-| [Up to 3B](docs/LOCAL-MODELS.md#size-3b) | 3 | Constitution, ICM Workspace and Caveman |
-| [Over 3B to 8B](docs/LOCAL-MODELS.md#size-8b) | 5 | Execution Efficiency and Verified Execution |
-| [Over 8B to 14B](docs/LOCAL-MODELS.md#size-14b) | 7 | Master Index and MARM Retrieval |
-| [Over 14B to 32B](docs/LOCAL-MODELS.md#size-32b) | 9 | Change Preview and Project Review |
-| [Over 32B](docs/LOCAL-MODELS.md#size-large) | 11 | Reasoning Effort and Reasoning Shapes |
+**Download StarLotus once. Pick one level.** Find your model size in billions of parameters (B), then open the matching instructions. Each level includes the earlier packs. A 7B coding assistant can start directly at **Level 2** with five packs.
 
-[**Choose a local build and copy its instructions**](docs/LOCAL-MODELS.md) · See how much guidance each adds, test it on one task and scale back if needed.
+| Model size | Setup instructions | Total packs | What you gain |
+|---|---|---:|---|
+| Up to 3B | [Level 1 · Focus](docs/LOCAL-MODELS.md#size-3b) | 3 | Keep one task in focus |
+| Over 3B to 8B | [Level 2 · Checks](docs/LOCAL-MODELS.md#size-8b) | 5 | Check a small edit |
+| Over 8B to 14B | [Level 3 · Retrieval](docs/LOCAL-MODELS.md#size-14b) | 7 | Find the right source |
+| Over 14B to 32B | [Level 4 · Review](docs/LOCAL-MODELS.md#size-32b) | 9 | Review edits before writing |
+| Over 32B | [Level 5 · Reasoning](docs/LOCAL-MODELS.md#size-large) | 11 | Compare competing options |
+
+[**Compare all five levels and get the installer commands**](docs/LOCAL-MODELS.md) · These are suggested starting points. Choose a lower level if your client has limited tools or context.
 
 <a name="upgrade-catalog"></a>
 
