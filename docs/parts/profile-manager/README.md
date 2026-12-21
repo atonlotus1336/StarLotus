@@ -48,6 +48,8 @@ Look at the three steps in the output. The reviewer gets `tool_denied` on an edi
 
 ## Install
 
+The optional [Learning Hooks pack](../learning-hooks/README.md#understand) can add a practice card after an eligible reply. Each profile can use its own deck and counter.
+
 On the repository home page choose **Code**, then **Download ZIP**. Extract it and open a terminal in the folder containing `installer`. Change the example project path and preview the installation.
 
 [PowerShell or bash]

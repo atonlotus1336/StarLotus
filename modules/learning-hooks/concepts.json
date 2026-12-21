@@ -1,0 +1,35 @@
+{
+  "version": 1,
+  "every": 2,
+  "style": "full",
+  "cards": [
+    {
+      "topic": "Computing",
+      "term": "Idempotence",
+      "details": [
+        [
+          "Meaning",
+          "Repeating an operation has the same effect as doing it once."
+        ],
+        [
+          "Example",
+          "Set the volume to 40%. Repeating the command leaves it at 40%."
+        ]
+      ]
+    },
+    {
+      "topic": "Computing",
+      "term": "Cache",
+      "details": [
+        [
+          "Meaning",
+          "A saved copy of data that can make the next request faster."
+        ],
+        [
+          "Try it",
+          "Change the original. How will the program know to refresh its copy?"
+        ]
+      ]
+    }
+  ]
+}

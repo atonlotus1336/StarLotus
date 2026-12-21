@@ -1,0 +1,67 @@
+{
+  "version": 1,
+  "every": 1,
+  "style": "full",
+  "cards": [
+    {
+      "topic": "Japanese",
+      "term": "本 (book)",
+      "details": [
+        [
+          "Reading",
+          "ほん (hon)"
+        ],
+        [
+          "Japanese",
+          "本を読みます。"
+        ],
+        [
+          "Furigana",
+          "ほん を よみます。"
+        ],
+        [
+          "Romaji",
+          "Hon o yomimasu."
+        ],
+        [
+          "WORD BY WORD",
+          "hon 本 (book) · o を (direct object) · yomimasu 読みます (read)"
+        ],
+        [
+          "Meaning",
+          "I read a book."
+        ]
+      ]
+    },
+    {
+      "topic": "Japanese",
+      "term": "水 (water)",
+      "details": [
+        [
+          "Reading",
+          "みず (mizu)"
+        ],
+        [
+          "Japanese",
+          "水を飲みます。"
+        ],
+        [
+          "Furigana",
+          "みず を のみます。"
+        ],
+        [
+          "Romaji",
+          "Mizu o nomimasu."
+        ],
+        [
+          "WORD BY WORD",
+          "mizu 水 (water) · o を (direct object) · nomimasu 飲みます (drink)"
+        ],
+        [
+          "Meaning",
+          "I drink water."
+        ]
+      ]
+    }
+  ]
+}

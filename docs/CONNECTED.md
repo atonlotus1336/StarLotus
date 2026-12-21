@@ -126,3 +126,7 @@ Session Continuity can prepare a short summary at pause and verify the draft at 
 ## 10. Switch working roles
 
 Profile Manager lets the host preview a change in tools, separate session notes and restore the previous role. Follow the sample in modules/profile-manager/README.md. A role may restrict existing host permissions. The host still checks the exact request.
+
+## 11. Add a practice card
+
+Learning Hooks can append a local lesson to a completed prose answer. See modules/learning-hooks/README.md for the SDK callback and standalone filter. The host supplies the format, skip decision and turn number. Keep tool results, exact answers and structured data outside this step.

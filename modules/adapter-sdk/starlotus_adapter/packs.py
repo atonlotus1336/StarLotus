@@ -1,6 +1,8 @@
 """Local controls for optional host integrations. No plugin discovery or service startup."""
 from __future__ import annotations
 
+from functools import lru_cache
+from importlib.util import module_from_spec, spec_from_file_location
 import json
 import os
 from pathlib import Path
@@ -56,6 +58,7 @@ GUIDES = {
 
 # A concise fallback for instruction-only hosts. It never claims to run a tool.
 RULES = {
+    "learning-hooks": "Use the connected Learning Hooks renderer only on eligible final prose. Respect skips. Preserve structured or exact output. Never invent or duplicate a lesson.",
     "memoryweaver": "Recall relevant decisions from the connected store with their sources.",
     "memory-digest": "At session start use a short authorized digest if available.",
     "recipe-miner": "Suggest a draft recipe for repeated successful work. Wait for review.",
@@ -123,6 +126,16 @@ def save_settings(modes):
         Path(tmp).unlink(missing_ok=True)
 
 
+@lru_cache(maxsize=1)
+def _lesson_renderer(source):
+    spec = spec_from_file_location("_starlotus_learning_hooks", source)
+    if spec is None or spec.loader is None:
+        raise ImportError("Learning Hooks unavailable")
+    module = module_from_spec(spec)
+    spec.loader.exec_module(module)
+    return module.extend
+
+
 class PackControls:
     """One consistent snapshot per event. Re-read for the next event."""
 
@@ -149,6 +162,32 @@ class PackControls:
         if self.allows(key, relevant=relevant):
             return callback()
         return None
+
+    def final_reply(self, selected, reply, *, kind=None, final=False, turn=None,
+                    suppress=False, project_mode="auto", config=None):
+        """Optional display step. Keep protocol and tool responses outside this path."""
+        key = "learning-hooks"
+        if (not isinstance(selected, (tuple, list, set, frozenset, dict)) or key not in selected
+                or project_mode not in MODES or project_mode == "off"
+                or kind != "prose" or final is not True or suppress is not False
+                or type(turn) is not int or turn < 1 or type(reply) not in (str, bytes)):
+            return reply
+        mode = self.effective(key)[0]
+        if mode == "off":
+            return reply
+        if "watch" in (mode, project_mode):
+            if key not in self.watching:
+                self.watching.append(key)
+            return reply
+        # Only import the installed sibling module. Never use a project path.
+        source = Path(__file__).resolve().parents[2] / key / "lessons.py"
+        try:
+            if source.parent.is_symlink() or source.is_symlink() or not source.is_file():
+                return reply
+            return _lesson_renderer(source)(reply, kind=kind, final=final, turn=turn,
+                                            suppress=suppress, mode=mode, config=config)
+        except (ImportError, OSError, SyntaxError, ValueError, AttributeError):
+            return reply
 
     def allows_style(self, register):
         return register not in STYLE or self.allows(STYLE[register])

@@ -14,6 +14,6 @@
     "modules/adapter-sdk/templates/adapter.py": "bc8910ded99845f0982f1b6acc2532abff2671f2c9013fd44ed23ab28cd5d84a",
     "modules/adapter-sdk/templates/harness-manifest.json": "06b9d9b2b7b6eb38219b1651aa478b18e048127845a8aaa28d222c3440b91142",
     "modules/adapter-sdk/verify-adapter-sdk.py": "3641c32e25c48a3ca2e5fa05c88dc77aaa93a5a8194825c547eafec6e78ebddf",
-    "modules/adapter-sdk/starlotus_adapter/packs.py": "983592ecee8ff2fa4042f4bc26dc9003e72ffa1ace67ac44c707430c1e136130"
+    "modules/adapter-sdk/starlotus_adapter/packs.py": "214d582cc0044857298da93755b8048aa428e44155133cfd49d73ca88594d8dd"
   }
 }

@@ -28,7 +28,7 @@ The guides cover different decisions. Follow [a draft through an n8n workflow](n
 
 **How to read delivery labels**
 
-- **Pack, index template, pilot example, templates or contract only** — 33 selections can be exported. Read the description to see whether the files contain executable tools, instructions or an example.
+- **Pack, index template, pilot example, templates or contract only** — 34 selections can be exported. Read the description to see whether the files contain executable tools, instructions or an example.
 - **Full kit or included in core** — keep shared libraries together. A host is the application that supplies events, permissions and live services.
 - **External host, external service or design only** — the guide describes the requirements. Obtain or build the runtime separately.
 
@@ -118,6 +118,7 @@ The guides cover different decisions. Follow [a draft through an n8n workflow](n
 | Part | What changes | Delivery | Guide |
 |---|---|---|---|
 | [Adaptive Communication Layer](adaptive-communication/README.md) | Select a reply style per turn and share preferences across hosts. | Pack | [Understand](adaptive-communication/README.md#understand) · [Install](adaptive-communication/README.md#install) · [Configure](adaptive-communication/README.md#configure) |
+| [Learning Hooks](learning-hooks/README.md) | Practice with a short lesson after eligible chat replies while keeping code and data unchanged. | Pack | [Understand](learning-hooks/README.md#understand) · [Install](learning-hooks/README.md#install) · [Configure](learning-hooks/README.md#configure) |
 | [Reply Register Router](reply-register/README.md) | Select a concise answer, explanation, procedure, document or editing style. | Pack | [Understand](reply-register/README.md#understand) · [Install](reply-register/README.md#install) · [Configure](reply-register/README.md#configure) |
 | [Caveman](caveman/README.md) | Shorten replies with Lite, Full or Ultra while preserving warnings. | Pack | [Understand](caveman/README.md#understand) · [Install](caveman/README.md#install) · [Configure](caveman/README.md#configure) |
 | [Humanizer](humanizer/README.md) | Edit prose for natural voice without changing facts or certainty. | Pack | [Understand](humanizer/README.md#understand) · [Install](humanizer/README.md#install) · [Configure](humanizer/README.md#configure) |

@@ -51,6 +51,8 @@ A connected host passes a short style instruction to the model. For automatic sw
 
 ## Install
 
+The optional [Learning Hooks pack](../learning-hooks/README.md#understand) can add a practice card after an eligible reply. Each profile can use its own deck and counter.
+
 Choose the communication profile for all four components. With the SDK installed alongside the router, consume `reply_hint` once per reply. A standalone client must provide its own prompt hook or wrapper.
 
 Included dependencies — [Reply Register Router](../reply-register/README.md), [Caveman](../caveman/README.md), [Humanizer](../humanizer/README.md), [Writing Standard](../writing-standard/README.md).
