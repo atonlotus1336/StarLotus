@@ -1,6 +1,6 @@
 # Modules — agentic-patterns additions (2026-07-31)
 
-[Understand the 43 parts](../docs/parts/README.md) · [Install](../docs/UNIVERSAL-INSTALL.md) · [Configure](../docs/PACK-CONTROLS.md)
+[Understand the 44 parts](../docs/parts/README.md) · [Install](../docs/UNIVERSAL-INSTALL.md) · [Configure](../docs/PACK-CONTROLS.md)
 
 <a href="../docs/parts/figures/catalog.png">
   <picture>

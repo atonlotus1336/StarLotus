@@ -28,7 +28,7 @@ The guides cover different decisions. Follow [a draft through an n8n workflow](n
 
 **How to read delivery labels**
 
-- **Pack, index template, pilot example, templates or contract only** — 28 selections can be exported. Read the description to see whether the files contain executable tools, instructions or an example.
+- **Pack, index template, pilot example, templates or contract only** — 29 selections can be exported. Read the description to see whether the files contain executable tools, instructions or an example.
 - **Full kit or included in core** — keep shared libraries together. A host is the application that supplies events, permissions and live services.
 - **External host, external service or design only** — the guide describes the requirements. Obtain or build the runtime separately.
 
@@ -106,6 +106,7 @@ The guides cover different decisions. Follow [a draft through an n8n workflow](n
 | [Messaging Bridge](messaging/README.md) | Connect a chat platform to an existing agent endpoint. | Pack | [Understand](messaging/README.md#understand) · [Install](messaging/README.md#install) · [Configure](messaging/README.md#configure) |
 | [n8n Workflows](n8n/README.md) | Check access to your n8n server and see how to schedule a draft for review. | Templates | [Understand](n8n/README.md#understand) · [Install](n8n/README.md#install) · [Configure](n8n/README.md#configure) |
 | [Machine Roles](topology/README.md) | Choose which machine owns data, which runs jobs and which serves as a gateway. | Pack | [Understand](topology/README.md#understand) · [Install](topology/README.md#install) · [Configure](topology/README.md#configure) |
+| [Live Operations](live-operations/README.md) | Detect an outage, retry the connection and report when the service responds again. | Pack | [Understand](live-operations/README.md#understand) · [Install](live-operations/README.md#install) · [Configure](live-operations/README.md#configure) |
 | [Verified Maintenance](maintenance/README.md) | Gate periodic improvement work on a successful backup and human review. | Pack | [Understand](maintenance/README.md#understand) · [Install](maintenance/README.md#install) · [Configure](maintenance/README.md#configure) |
 
 ## 09 · Adaptive communication

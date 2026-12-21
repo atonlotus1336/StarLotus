@@ -99,6 +99,8 @@ Only literal True passes. Unregistered names fail closed. The standalone reviewe
 
 Open the new HTML file locally. The report shows per-host modes, checked files, failed checks and local probe timings. To compare runs supply multiple report paths in time order with a fresh output name. Keep raw reports private. They can contain paths. A blocked check leaves the selection unverified.
 
+For ongoing local health checks, the separate Live Operations pack has a foreground monitor. See modules/live-operations/README.md in the full checkout. A saved installation report alone cannot establish current availability.
+
 ## 6. Confirm host guidance and remove a trial
 
 Start a new conversation in the installed host and ask for the StarLotus guidance check. Without showing it the expected value, compare the code returned against the installation report. A generic host needs its STARLOTUS.md attached. Use the actual harness name and returned code in the following command.

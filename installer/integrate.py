@@ -298,6 +298,7 @@ PROBES = {
     "verified-execution": "modules/verified-execution/worker.py",
     "marm": "modules/marm/connect.py",
     "topology": "modules/topology/operations.py",
+    "live-operations": "modules/live-operations/monitor.py",
     "change-preview": "modules/change-preview/preview.py",
     "execution-efficiency": "modules/execution-efficiency/efficiency.py",
 }

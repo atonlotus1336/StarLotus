@@ -37,7 +37,7 @@ def run(project, capsys):
 
 def test_preview_and_invalid_selections(project, run):
     report = run("--all", apply=False)
-    assert report["status"] == "DRY-RUN" and len(report["selected"]) == 28
+    assert report["status"] == "DRY-RUN" and len(report["selected"]) == 29
     assert report["manual_attach"] == ["generic"]
     assert len(report["other_components"]) == 15
     assert not list(project.iterdir()) and not list(Path.home().iterdir())
@@ -178,3 +178,13 @@ def test_reconnect_keeps_custom_descriptor(project, run, monkeypatch):
     assert calls.count("connect") == 1 and descriptor.read_text() == custom
     descriptor.unlink()
     run("--verify", apply=False, blocked=True)
+
+
+def test_live_operations_guidance_and_offline_probe(project, run):
+    report = run("--harness", "generic", "--part", "live-operations")
+    assert set(report["integration_checks"]["probes"]) == {"live-operations"}
+    assert "live-operations [auto]" in (project / "STARLOTUS.md").read_text()
+    off = run("--part", "live-operations", "--mode", "off")
+    assert not off["integration_checks"]["probes"]
+    run("--detach")
+    assert not (project / "STARLOTUS.md").exists()

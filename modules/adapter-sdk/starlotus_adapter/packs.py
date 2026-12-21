@@ -16,6 +16,8 @@ STYLE = {"tight": "caveman", "terse": "caveman", "ultra": "caveman",
 
 # Only the built-in guides have message triggers. Other packs need their own host event.
 GUIDES = {
+    "live-operations": (r"outage|service health|reconnect|service unavailable|connection (?:error|failed|lost)",
+        "Check an authorized Live Operations snapshot with monitor.py status. Report stale or missing evidence. Never restart a service or retry a job based on health alone."),
     "execution-efficiency": (r"budget|tokens?|context window",
         "Reserve room for a reply and retain mandatory instructions and evidence. Use modules/execution-efficiency/efficiency.py with measured counts when available. Split tasks that cannot fit."),
     "verified-execution": (r"verif|validat|before writ|check.*draft",

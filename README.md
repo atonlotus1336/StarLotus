@@ -2,7 +2,7 @@
 
 StarLotus gives AI assistants tools and instructions for remembering decisions, coordinating work, checking edits and communicating clearly. Choose the upgrades you need for one assistant or share them across several coding clients.
 
-[**43 parts**](#choose-your-upgrades) · [28 selectable packs](#start-with-one-part) · [9 installation profiles](GETTING-STARTED.md) · [Install with your agent](#install-with-your-agent) · [How the parts work together](docs/ARCHITECTURE.md)
+[**44 parts**](#choose-your-upgrades) · [29 selectable packs](#start-with-one-part) · [9 installation profiles](GETTING-STARTED.md) · [Install with your agent](#install-with-your-agent) · [How the parts work together](docs/ARCHITECTURE.md)
 
 <a href="assets/starlotus-map.png">
   <picture>
@@ -39,7 +39,7 @@ The guides cover different decisions. Follow [a draft through an n8n workflow](d
 
 **How to read delivery labels**
 
-- **Pack, index template, pilot example, templates or contract only** — 28 selections can be exported. Read the description to see whether the files contain executable tools, instructions or an example.
+- **Pack, index template, pilot example, templates or contract only** — 29 selections can be exported. Read the description to see whether the files contain executable tools, instructions or an example.
 - **Full kit or included in core** — keep shared libraries together. A host is the application that supplies events, permissions and live services.
 - **External host, external service or design only** — the guide describes the requirements. Obtain or build the runtime separately.
 
@@ -136,6 +136,7 @@ Choose the `performance` profile for Execution Efficiency, Verified Execution, C
 | [Messaging Bridge](docs/parts/messaging/README.md) | Connect a chat platform to an existing agent endpoint. | Pack | [Understand](docs/parts/messaging/README.md#understand) · [Install](docs/parts/messaging/README.md#install) · [Configure](docs/parts/messaging/README.md#configure) |
 | [n8n Workflows](docs/parts/n8n/README.md) | Check access to your n8n server and see how to schedule a draft for review. | Templates | [Understand](docs/parts/n8n/README.md#understand) · [Install](docs/parts/n8n/README.md#install) · [Configure](docs/parts/n8n/README.md#configure) |
 | [Machine Roles](docs/parts/topology/README.md) | Choose which machine owns data, which runs jobs and which serves as a gateway. | Pack | [Understand](docs/parts/topology/README.md#understand) · [Install](docs/parts/topology/README.md#install) · [Configure](docs/parts/topology/README.md#configure) |
+| [Live Operations](docs/parts/live-operations/README.md) | Detect an outage, retry the connection and report when the service responds again. | Pack | [Understand](docs/parts/live-operations/README.md#understand) · [Install](docs/parts/live-operations/README.md#install) · [Configure](docs/parts/live-operations/README.md#configure) |
 | [Verified Maintenance](docs/parts/maintenance/README.md) | Gate periodic improvement work on a successful backup and human review. | Pack | [Understand](docs/parts/maintenance/README.md#understand) · [Install](docs/parts/maintenance/README.md#install) · [Configure](docs/parts/maintenance/README.md#configure) |
 
 <a name="adaptive-communication"></a>
@@ -185,7 +186,7 @@ Paste the GitHub repository link alongside this request.
 
 > Install StarLotus from the linked repository for my current project. Follow docs/UNIVERSAL-INSTALL.md, preview all compatible packs, preserve my settings, apply the approved changes and verify the result.
 
-**Want less?** Replace "all compatible packs" with "only the reasoning profile" or "only constitution and icm". [Universal installer and controls](docs/UNIVERSAL-INSTALL.md) | [Browse 43 parts](docs/parts/README.md)
+**Want less?** Replace "all compatible packs" with "only the reasoning profile" or "only constitution and icm". [Universal installer and controls](docs/UNIVERSAL-INSTALL.md) | [Browse 44 parts](docs/parts/README.md)
 
 From a separate trusted checkout with Python 3.11+, preview your choice. Substitute your actual project path.
 
@@ -212,7 +213,7 @@ python -B installer/parts.py --profile explore
 python -B installer/parts.py --profile explore --output ../explore.zip --apply --yes
 ```
 
-Open `starlotus-parts/START.md` inside the selection. Review each file before linking it to your agent. The [catalog](docs/parts/README.md) explains **43 capabilities**. You can select **28** as file packs. These include examples, templates and contracts. The selector leaves host settings and services untouched. Core features such as S0–S4 share the full installation. External services need separate setup.
+Open `starlotus-parts/START.md` inside the selection. Review each file before linking it to your agent. The [catalog](docs/parts/README.md) explains **44 capabilities**. You can select **29** as file packs. These include examples, templates and contracts. The selector leaves host settings and services untouched. Core features such as S0–S4 share the full installation. External services need separate setup.
 
 ## Connect a client
 

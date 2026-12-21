@@ -1,6 +1,6 @@
 # docs — the operating doctrine and the install guide
 
-[Understand the 43 parts](parts/README.md) · [Install](UNIVERSAL-INSTALL.md) · [Configure](PACK-CONTROLS.md)
+[Understand the 44 parts](parts/README.md) · [Install](UNIVERSAL-INSTALL.md) · [Configure](PACK-CONTROLS.md)
 
 <a href="parts/figures/catalog.png">
   <picture>
