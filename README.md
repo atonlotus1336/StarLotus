@@ -68,7 +68,7 @@ The guides cover different decisions. Follow [a draft through an n8n workflow](d
 | Can I use these ideas in an ordinary chat? | Try [Constitution](docs/parts/constitution/README.md), [Master Index](docs/parts/master-index/README.md) or [ICM](docs/parts/icm/README.md) with sample text. |
 | Which parts handle memory? | [MemoryWeaver](docs/parts/memoryweaver/README.md) stores records. [Memory Digest](docs/parts/memory-digest/README.md) brings recent pointers into a session. [Session Continuity](docs/parts/session-continuity/README.md) carries one unfinished task to another assistant. [MARM](docs/parts/marm/README.md) searches local records and follows cited links. |
 | Who does the work and who checks it? | Compare [T0–T4](docs/parts/execution-router/README.md) with [S0–S4](docs/parts/review/README.md). Try the [two-job walkthrough](docs/ARCHITECTURE.md). |
-| Can I change how the agent writes? | Choose the [communication bundle](docs/parts/adaptive-communication/README.md) or just [Caveman](docs/parts/caveman/README.md), [Humanizer](docs/parts/humanizer/README.md) or [technical writing](docs/parts/writing-standard/README.md). |
+| Can I change how the agent writes? | Choose the [Adaptive Communication Layer](docs/parts/adaptive-communication/README.md) or [choose one of its components](#adaptive-communication-components). |
 
 **How to read delivery labels**
 
@@ -119,7 +119,8 @@ The guides cover different decisions. Follow [a draft through an n8n workflow](d
 | [Reasoning Shapes](docs/parts/reasoning-shapes/README.md) | Choose one of four reasoning methods for comparing alternatives or checking an answer. | Pack | [Understand](docs/parts/reasoning-shapes/README.md#understand) · [Install](docs/parts/reasoning-shapes/README.md#install) · [Configure](docs/parts/reasoning-shapes/README.md#configure) |
 | [Recipe Miner](docs/parts/recipe-miner/README.md) | Turn recurring successful work into draft skills for review. | Pack | [Understand](docs/parts/recipe-miner/README.md#understand) · [Install](docs/parts/recipe-miner/README.md#install) · [Configure](docs/parts/recipe-miner/README.md#configure) |
 | [Practice Loop](docs/parts/practice-loop/README.md) | Convert useful material into a practice task for a person to accept or skip. | Pack | [Understand](docs/parts/practice-loop/README.md#understand) · [Install](docs/parts/practice-loop/README.md#install) · [Configure](docs/parts/practice-loop/README.md#configure) |
-| [Writing Standard](docs/parts/writing-standard/README.md) | Apply consistent technical writing rules and optionally check them with a linter. | Pack | [Understand](docs/parts/writing-standard/README.md#understand) · [Install](docs/parts/writing-standard/README.md#install) · [Configure](docs/parts/writing-standard/README.md#configure) |
+
+For technical prose and procedures, see [Writing Standard](#adaptive-communication-components) under Adaptive Communication Layer.
 
 <a name="05--safety-and-governance"></a>
 
@@ -185,11 +186,21 @@ Choose the `performance` profile for Execution Efficiency, Verified Execution, C
 
 | Part | What changes | Delivery | Guide |
 |---|---|---|---|
-| [Adaptive Communication Layer](docs/parts/adaptive-communication/README.md) | Select a reply style per turn and share preferences across hosts. | Pack | [Understand](docs/parts/adaptive-communication/README.md#understand) · [Install](docs/parts/adaptive-communication/README.md#install) · [Configure](docs/parts/adaptive-communication/README.md#configure) |
+| [Adaptive Communication Layer](docs/parts/adaptive-communication/README.md) | Choose a reply style per turn with one router, three writing guides and shared preferences. | Pack | [Understand](docs/parts/adaptive-communication/README.md#understand) · [Install](docs/parts/adaptive-communication/README.md#install) · [Configure](docs/parts/adaptive-communication/README.md#configure) |
 | [Learning Hooks](docs/parts/learning-hooks/README.md) | Practice with a short lesson after eligible chat replies while keeping code and data unchanged. | Pack | [Understand](docs/parts/learning-hooks/README.md#understand) · [Install](docs/parts/learning-hooks/README.md#install) · [Configure](docs/parts/learning-hooks/README.md#configure) |
-| [Reply Register Router](docs/parts/reply-register/README.md) | Select a concise answer, explanation, procedure, document or editing style. | Pack | [Understand](docs/parts/reply-register/README.md#understand) · [Install](docs/parts/reply-register/README.md#install) · [Configure](docs/parts/reply-register/README.md#configure) |
-| [Caveman](docs/parts/caveman/README.md) | Shorten replies with Lite, Full or Ultra while preserving warnings. | Pack | [Understand](docs/parts/caveman/README.md#understand) · [Install](docs/parts/caveman/README.md#install) · [Configure](docs/parts/caveman/README.md#configure) |
-| [Humanizer](docs/parts/humanizer/README.md) | Edit prose for natural voice without changing facts or certainty. | Pack | [Understand](docs/parts/humanizer/README.md#understand) · [Install](docs/parts/humanizer/README.md#install) · [Configure](docs/parts/humanizer/README.md#configure) |
+
+<a name="adaptive-communication-components"></a>
+
+#### Adaptive Communication Layer components
+
+The layer includes all four components below. Choose the layer for the complete setup, or use a component's **Install** link to select it individually. The Reply Register Router chooses one style hint per turn. The three writing guides describe how to apply that style.
+
+| Component | What it does | Delivery | Guide |
+|---|---|---|---|
+| [Reply Register Router](docs/parts/reply-register/README.md) | Select a concise answer, explanation, procedure, document or editing style. | Included · selectable | [Understand](docs/parts/reply-register/README.md#understand) · [Install](docs/parts/reply-register/README.md#install) · [Configure](docs/parts/reply-register/README.md#configure) |
+| [Caveman](docs/parts/caveman/README.md) | Shorten replies with Lite, Full or Ultra while preserving warnings. | Included · selectable | [Understand](docs/parts/caveman/README.md#understand) · [Install](docs/parts/caveman/README.md#install) · [Configure](docs/parts/caveman/README.md#configure) |
+| [Humanizer](docs/parts/humanizer/README.md) | Edit prose for natural voice without changing facts or certainty. | Included · selectable | [Understand](docs/parts/humanizer/README.md#understand) · [Install](docs/parts/humanizer/README.md#install) · [Configure](docs/parts/humanizer/README.md#configure) |
+| [Writing Standard](docs/parts/writing-standard/README.md) | Apply consistent technical writing rules and optionally check them with a linter. | Included · selectable | [Understand](docs/parts/writing-standard/README.md#understand) · [Install](docs/parts/writing-standard/README.md#install) · [Configure](docs/parts/writing-standard/README.md#configure) |
 
 <a name="shared--harness-interoperability"></a>
 

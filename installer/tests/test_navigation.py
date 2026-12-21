@@ -109,6 +109,18 @@ def test_home_shows_the_full_catalog_by_category():
         rows = [line.replace("](", "](docs/parts/") for line in section.splitlines()
                 if line.startswith("| [")]
         assert rows and rows == [line for line in visible.splitlines() if line.startswith("| [")]
+        if heading == "Adaptive communication":
+            title = "Adaptive Communication Layer components"
+            bundle = next(row for row in parts.catalog()["parts"] if row["id"] == "adaptive-communication")
+            cards = {row["id"]: row["name"] for row in parts.catalog()["parts"]}
+            for page, marker in ((section, f"### {title}\n"), (visible, f"#### {title}\n")):
+                main, components = page.split(marker, 1)
+                assert re.findall(r"^\| \[([^\]]+)\]\(", main, re.M) == [
+                    "Adaptive Communication Layer", "Learning Hooks",
+                ]
+                assert re.findall(r"^\| \[([^\]]+)\]\(", components, re.M) == [
+                    cards[part_id] for part_id in bundle["pack_requires"]
+                ]
         expected.extend(rows)
     assert len(expected) == len(parts.catalog()["parts"])
 

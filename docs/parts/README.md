@@ -32,7 +32,7 @@ The guides cover different decisions. Follow [a draft through an n8n workflow](n
 | Can I use these ideas in an ordinary chat? | Try [Constitution](constitution/README.md), [Master Index](master-index/README.md) or [ICM](icm/README.md) with sample text. |
 | Which parts handle memory? | [MemoryWeaver](memoryweaver/README.md) stores records. [Memory Digest](memory-digest/README.md) brings recent pointers into a session. [Session Continuity](session-continuity/README.md) carries one unfinished task to another assistant. [MARM](marm/README.md) searches local records and follows cited links. |
 | Who does the work and who checks it? | Compare [T0–T4](execution-router/README.md) with [S0–S4](review/README.md). Try the [two-job walkthrough](../ARCHITECTURE.md). |
-| Can I change how the agent writes? | Choose the [communication bundle](adaptive-communication/README.md) or just [Caveman](caveman/README.md), [Humanizer](humanizer/README.md) or [technical writing](writing-standard/README.md). |
+| Can I change how the agent writes? | Choose the [Adaptive Communication Layer](adaptive-communication/README.md) or [choose one of its components](#adaptive-communication-components). |
 
 **How to read delivery labels**
 
@@ -90,7 +90,8 @@ The guides cover different decisions. Follow [a draft through an n8n workflow](n
 | [Reasoning Shapes](reasoning-shapes/README.md) | Choose one of four reasoning methods for comparing alternatives or checking an answer. | Pack | [Understand](reasoning-shapes/README.md#understand) · [Install](reasoning-shapes/README.md#install) · [Configure](reasoning-shapes/README.md#configure) |
 | [Recipe Miner](recipe-miner/README.md) | Turn recurring successful work into draft skills for review. | Pack | [Understand](recipe-miner/README.md#understand) · [Install](recipe-miner/README.md#install) · [Configure](recipe-miner/README.md#configure) |
 | [Practice Loop](practice-loop/README.md) | Convert useful material into a practice task for a person to accept or skip. | Pack | [Understand](practice-loop/README.md#understand) · [Install](practice-loop/README.md#install) · [Configure](practice-loop/README.md#configure) |
-| [Writing Standard](writing-standard/README.md) | Apply consistent technical writing rules and optionally check them with a linter. | Pack | [Understand](writing-standard/README.md#understand) · [Install](writing-standard/README.md#install) · [Configure](writing-standard/README.md#configure) |
+
+For technical prose and procedures, see [Writing Standard](#adaptive-communication-components) under Adaptive Communication Layer.
 
 <a name="05--safety-and-governance"></a>
 
@@ -153,11 +154,21 @@ The guides cover different decisions. Follow [a draft through an n8n workflow](n
 
 | Part | What changes | Delivery | Guide |
 |---|---|---|---|
-| [Adaptive Communication Layer](adaptive-communication/README.md) | Select a reply style per turn and share preferences across hosts. | Pack | [Understand](adaptive-communication/README.md#understand) · [Install](adaptive-communication/README.md#install) · [Configure](adaptive-communication/README.md#configure) |
+| [Adaptive Communication Layer](adaptive-communication/README.md) | Choose a reply style per turn with one router, three writing guides and shared preferences. | Pack | [Understand](adaptive-communication/README.md#understand) · [Install](adaptive-communication/README.md#install) · [Configure](adaptive-communication/README.md#configure) |
 | [Learning Hooks](learning-hooks/README.md) | Practice with a short lesson after eligible chat replies while keeping code and data unchanged. | Pack | [Understand](learning-hooks/README.md#understand) · [Install](learning-hooks/README.md#install) · [Configure](learning-hooks/README.md#configure) |
-| [Reply Register Router](reply-register/README.md) | Select a concise answer, explanation, procedure, document or editing style. | Pack | [Understand](reply-register/README.md#understand) · [Install](reply-register/README.md#install) · [Configure](reply-register/README.md#configure) |
-| [Caveman](caveman/README.md) | Shorten replies with Lite, Full or Ultra while preserving warnings. | Pack | [Understand](caveman/README.md#understand) · [Install](caveman/README.md#install) · [Configure](caveman/README.md#configure) |
-| [Humanizer](humanizer/README.md) | Edit prose for natural voice without changing facts or certainty. | Pack | [Understand](humanizer/README.md#understand) · [Install](humanizer/README.md#install) · [Configure](humanizer/README.md#configure) |
+
+<a name="adaptive-communication-components"></a>
+
+### Adaptive Communication Layer components
+
+The layer includes all four components below. Choose the layer for the complete setup, or use a component's **Install** link to select it individually. The Reply Register Router chooses one style hint per turn. The three writing guides describe how to apply that style.
+
+| Component | What it does | Delivery | Guide |
+|---|---|---|---|
+| [Reply Register Router](reply-register/README.md) | Select a concise answer, explanation, procedure, document or editing style. | Included · selectable | [Understand](reply-register/README.md#understand) · [Install](reply-register/README.md#install) · [Configure](reply-register/README.md#configure) |
+| [Caveman](caveman/README.md) | Shorten replies with Lite, Full or Ultra while preserving warnings. | Included · selectable | [Understand](caveman/README.md#understand) · [Install](caveman/README.md#install) · [Configure](caveman/README.md#configure) |
+| [Humanizer](humanizer/README.md) | Edit prose for natural voice without changing facts or certainty. | Included · selectable | [Understand](humanizer/README.md#understand) · [Install](humanizer/README.md#install) · [Configure](humanizer/README.md#configure) |
+| [Writing Standard](writing-standard/README.md) | Apply consistent technical writing rules and optionally check them with a linter. | Included · selectable | [Understand](writing-standard/README.md#understand) · [Install](writing-standard/README.md#install) · [Configure](writing-standard/README.md#configure) |
 
 <a name="shared--harness-interoperability"></a>
 
