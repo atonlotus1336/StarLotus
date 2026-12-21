@@ -43,3 +43,17 @@ Container and language-package dependencies retain their own licenses. Consult
 the SBOM and package metadata shipped with the relevant artifact. This notice
 records the directly identified components; it is not a representation that a
 built image or dependency bundle has completed legal clearance.
+
+## Optional Japanese learning deck
+
+The Japanese vocabulary deck uses material from the JMdict dictionary by James
+William Breen and the Electronic Dictionary Research and Development Group
+(EDRDG), under [CC BY-SA 4.0](https://creativecommons.org/licenses/by-sa/4.0/).
+[EDRDG license statement](https://www.edrdg.org/edrdg/licence.html)
+
+Example sentences and translations retain their Tatoeba and Tanaka Corpus
+credits. The Tatoeba export uses
+[CC BY 2.0 France](https://creativecommons.org/licenses/by/2.0/fr/).
+The Japanese ZIP contains `ATTRIBUTION.md` and `sources.jsonl` with
+per-card sources, contributor credits and notes on adaptations. This data has
+its own terms. The StarLotus application license guides distribution of the code.

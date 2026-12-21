@@ -1353,11 +1353,14 @@
         "modules/learning-hooks/example.json",
         "modules/learning-hooks/concepts.json",
         "docs/parts/figures/learning-hooks.png",
-        "docs/parts/figures/learning-hooks-mobile.png"
+        "docs/parts/figures/learning-hooks-mobile.png",
+        "modules/learning-hooks/decks/japanese.zip",
+        "modules/learning-hooks/decks/esperanto.zip",
+        "modules/learning-hooks/decks/portuguese.zip"
       ],
       "pack_requires": [],
       "card": "docs/parts/learning-hooks/README.md",
-      "setup": "Preview both lesson files and connect one renderer to the final prose display step."
+      "setup": "Extract a premade language ZIP or use a small sample. Validate one deck file and connect a renderer for completed prose."
     },
     {
       "id": "reply-register",
@@ -1652,7 +1655,7 @@
   "sha256": {
     "LICENSE": "3972dc9744f6499f0f9b2dbf76696f2ae7ad8af9b23dde66d6af86c9dfb36986",
     "PRIVATE-DISTRIBUTION.md": "d1a3b418ab5c24ec9a212bee33ce52e02f1ce5f5f7fa42854a3a938da9febd98",
-    "THIRD-PARTY-NOTICES.md": "1d0d39d2176154c3b729d4806f98c3b8e97c95faa61ff35edac736f3d07d2a18",
+    "THIRD-PARTY-NOTICES.md": "3c492cbea2541b3f113a39b4d4c599ce9c03a2e0793ae02278b94b5df043a843",
     "docs/AUTHORITY-CONSTITUTION.md": "b0e53837ea11eece70600b10468557c9e5c94806cc9a81458c56092ab95b0372",
     "docs/CONNECTED.md": "f3dffb6f62a6721dc09593eca55c99562c23dbdac2cccda366ee8903e92bf46d",
     "docs/METHODOLOGY-CHARTER.md": "924f7ab15be8d2a5c64d6a76e03f2bd570d37991667c58aa3b37c075637eb1b9",
@@ -1761,7 +1764,7 @@
     "docs/parts/icm/README.md": "74890e364a73a63d1571568fd321584b5ed870e799c8766139da1bbdf6e70288",
     "docs/parts/installer/README.md": "a03ea0e88a351a815421a8ec1ecb3e00adb19c41a2c417f9989e0fe6f9caef94",
     "docs/parts/knowledge-graph/README.md": "888d617f415128bf98afb0e5dcce66a8a6c0472451f28dd920b2d882a8f0020d",
-    "docs/parts/learning-hooks/README.md": "c0c81372a40374b365d37469a60cd56b4fc6b9fac3827c44fcf6f370ad3f3351",
+    "docs/parts/learning-hooks/README.md": "db5ab8d3d503e41d82156dfd97c5a5519f53084577ec6b3c663c2c2bbf473cc4",
     "docs/parts/live-operations/README.md": "0afdce0ea386605bae3fedff00bcd03848209443947dd9dbe5dd7675c5acdbdc",
     "docs/parts/maintenance/README.md": "413a0c0ec314bbd85c62c59cb9dcbc14739a83128ffbbbf03a9683b064f7c68c",
     "docs/parts/marm/README.md": "b313a7c2975f2079c2e3a50e8ca00780dfbc272b7d50fbe5207bd4a45e1a11b8",
@@ -1823,8 +1826,11 @@
     "modules/knowledge-graph/graph.py": "b35769dc179edb3faa63389048f3dc5c345691897b8cb3c96b2fbf38b6078d48",
     "modules/knowledge-graph/handbook.md": "dd3418d9584b620d77e22ebc7fce730d00ba1ce620e8143da406b294fe57c8e0",
     "modules/knowledge-graph/ontology.json": "ef29534b0d778a0911542b9309fd1d64ca5efa16c1b0742b4b18d44880ab1534",
-    "modules/learning-hooks/README.md": "0fe99110a857275bf9c92940e39658491efb98f97c772a6ed509c6a135d407db",
+    "modules/learning-hooks/README.md": "03a3fb450391cd659b74bff9b3e148714b5f546a66d4793d4b10539b37ba644b",
     "modules/learning-hooks/concepts.json": "528e28498e352cd1d3cc7ea3521a278e04e4b19eb71552abd22866e3c08d0564",
+    "modules/learning-hooks/decks/esperanto.zip": "0eede3bc3c16290766b825ff65cedc26ce4050cd5e2a100d1f8892e6b1c51149",
+    "modules/learning-hooks/decks/japanese.zip": "480de5d35d58812f6fc509ab42063af105048098d4997db23b418f7879cb723e",
+    "modules/learning-hooks/decks/portuguese.zip": "9f427bf5e6ef8d1646855c42abe63dfc28613e70a76456ca38d50bd6047a09b5",
     "modules/learning-hooks/example.json": "84303096fcc53b7a245da9d492297c87c3db9ae12f5de104e8a86c4093d4c1ff",
     "modules/learning-hooks/lessons.py": "7afa34d4db681e4b47fab4d4f779732ccca717ca7cf2ffe871eeb0af78f667da",
     "modules/live-operations/README.md": "9449c2066bdb9467cdf43fddcc9c08db2c57ff7dc105230b18bb5258f7250ee5",

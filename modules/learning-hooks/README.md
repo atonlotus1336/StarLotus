@@ -23,6 +23,24 @@ From the extracted folder containing `modules`, run the following commands.
 
 Expect `PASS`, then two cards with an interval of two, then the demonstration using the default Japanese deck. A failed configuration check exits with code 2. Correct it before connecting the hook.
 
+## Use a premade language deck
+
+| Language | Download | Cards | Deck files |
+|---|---|---:|---:|
+| Japanese | [Japanese ZIP](./decks/japanese.zip) | 3,055 | 38 |
+| Esperanto | [Esperanto ZIP](./decks/esperanto.zip) | 1,000 | 10 |
+| Brazilian Portuguese | [Brazilian Portuguese ZIP](./decks/portuguese.zip) | 1,000 | 10 |
+
+Open or download one ZIP. On Windows, right-click it in File Explorer and choose **Extract All**. In the extracted language folder, use `01.json` first. Keep the ZIP's README and any attribution files with the decks.
+
+From the StarLotus folder that contains `modules`, check your selected file. Replace the example path with your extracted file's path.
+
+[PowerShell or bash]
+
+    python -B modules/learning-hooks/lessons.py --check --config "../japanese/01.json"
+
+Use the checked file with the command-line filter or as the host's `config` bytes. Each numbered file has its own practice sequence. When you finish a file, select the next one and start a fresh counter for it. Both original samples still work. The Japanese pool includes automatically generated reading and gloss aids. Its attribution files identify the underlying sources.
+
 ## Make your own cards
 
 Copy [example.json](example.json) or [concepts.json](concepts.json) to a trusted location. Leave the original examples intact for verification. Here is a complete one-card deck.

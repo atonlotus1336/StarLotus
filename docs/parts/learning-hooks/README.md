@@ -58,6 +58,19 @@ Compare `lesson`, `next_card`, `skipped` and `structured`. The demonstration use
 
 ## Install
 
+### Download a language
+
+| Language | Download | Cards | Deck files |
+|---|---|---:|---:|
+| Japanese | [Japanese ZIP](../../../modules/learning-hooks/decks/japanese.zip) | 3,055 | 38 |
+| Esperanto | [Esperanto ZIP](../../../modules/learning-hooks/decks/esperanto.zip) | 1,000 | 10 |
+| Brazilian Portuguese | [Brazilian Portuguese ZIP](../../../modules/learning-hooks/decks/portuguese.zip) | 1,000 | 10 |
+
+From the StarLotus repository, select a ZIP and choose **Download raw file**. In an extracted kit, open the ZIP from the `modules/learning-hooks/decks` folder. Extract it and start with `01.json`. Each ZIP includes its own instructions. The numbered files fit the hook's deck limits. Each file defaults to one card every third eligible prose reply.
+
+The Japanese ZIP includes dictionary and sentence credits. Some cards have vocabulary and readings only where the example pair could not be verified against the source export.
+
+
 On the repository home page choose **Code**, then **Download ZIP**. Extract it and open a terminal in the folder containing `installer`. Replace the project path to preview the change.
 
 [PowerShell or bash]
@@ -68,7 +81,7 @@ Review the proposed files. Repeat with `--apply --yes` to install. Guidance defa
 
 ## Configure
 
-Copy the [Japanese deck](../../../modules/learning-hooks/example.json) or [computing deck](../../../modules/learning-hooks/concepts.json) to a trusted location. Set `every` to 1 for each eligible reply or 3 for turns 1, 4, 7 and so on. Select `compact` or `full`. Follow the [host setup guide](../../../modules/learning-hooks/README.md) to check the file and bind the callback.
+Choose a file from a [premade language ZIP](#download-a-language) or start with the [Japanese sample](../../../modules/learning-hooks/example.json) or [computing sample](../../../modules/learning-hooks/concepts.json). Keep your chosen deck in a location that your host can read. Set `every` to 1 for each eligible reply or 3 for turns 1, 4, 7 and so on. Select `compact` or `full`. Follow the [host setup guide](../../../modules/learning-hooks/README.md) to check the file and bind the callback.
 
 Use `--mode watch` on the installation command to observe eligible events without adding text or `--mode off` to disable the hook. Send the chosen mode to your host. For a one-time skip use the host's skip control or the filter's `--skip` flag.
 

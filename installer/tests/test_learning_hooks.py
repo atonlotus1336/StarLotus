@@ -1,5 +1,6 @@
 """Offline lesson selection, final display boundary and independent pack checks."""
 import importlib.util
+import io
 import json
 from pathlib import Path
 import subprocess
@@ -132,3 +133,53 @@ def test_export_and_byte_preservation(tmp_path):
     assert subprocess.check_output(base + ["--kind", "prose"] + invalid, input=b"Hello",
                                    cwd=folder) == b"Hello"
     assert subprocess.run(cmd + ["--check"] + invalid, cwd=folder).returncode == 2
+
+@pytest.mark.parametrize(
+    "language,topic,deck_count,card_count",
+    [
+        ("japanese", "Japanese", 38, 3055),
+        ("esperanto", "Esperanto", 10, 1000),
+        ("portuguese", "Brazilian Portuguese", 10, 1000),
+    ],
+)
+def test_downloadable_decks(language, topic, deck_count, card_count):
+    relative = f"modules/learning-hooks/decks/{language}.zip"
+    data = parts.catalog()
+    files = parts.assemble(ROOT, data, parts.select(data, [PACK]))
+    assert files[relative] == (ROOT / relative).read_bytes()
+    with zipfile.ZipFile(io.BytesIO(files[relative])) as archive:
+        paths = [f"{language}/{i:02d}.json" for i in range(1, deck_count + 1)]
+        expected_members = set(paths) | {f"{language}/README.md"}
+        if language == "japanese":
+            expected_members |= {"japanese/ATTRIBUTION.md", "japanese/sources.jsonl"}
+        assert len(archive.namelist()) == len(expected_members)
+        assert set(archive.namelist()) == expected_members
+        assert archive.testzip() is None
+        all_cards = []
+        for path in paths:
+            raw = archive.read(path)
+            deck = api.parse(raw)
+            assert deck["every"] == 3
+            assert all(card["topic"] == topic for card in deck["cards"])
+            all_cards.extend(deck["cards"])
+            assert topic in api.extend(TEXT, config=raw, **FINAL)
+            assert api.extend(TEXT, config=raw, **dict(FINAL, turn=2)) is TEXT
+            payload = b'{"a":1}\r\n'
+            assert api.extend(payload, config=raw, **dict(FINAL, kind="json")) == payload
+        assert len(all_cards) == len({card["term"] for card in all_cards}) == card_count
+        if language == "japanese":
+            attribution = archive.read("japanese/ATTRIBUTION.md")
+            assert b"CC BY-SA 4.0" in attribution and b"CC BY 2.0 France" in attribution
+            sources = [json.loads(line) for line in archive.read("japanese/sources.jsonl").splitlines()]
+            assert len(sources) == card_count
+            assert sum("japanese_source" in source for source in sources) == 3009
+            for source, card in zip(sources, all_cards):
+                assert source["jmdict_entry"].isdigit()
+                labels = {label for label, _ in card["details"]}
+                if "example_status" in source:
+                    assert labels == {"Meaning", "Reading"}
+                    continue
+                assert {"Japanese", "Translation"} <= labels
+                for lang in ("japanese", "english"):
+                    assert source[f"{lang}_credit"].strip()
+                    assert source[f"{lang}_source"].startswith("https://tatoeba.org/en/sentences/show/")
