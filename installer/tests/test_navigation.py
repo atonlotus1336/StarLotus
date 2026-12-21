@@ -40,7 +40,7 @@ def test_each_catalog_entry_identifies_its_own_explanation():
     titles = set()
     index = (ROOT / "docs/parts/README.md").read_text(encoding="utf-8")
     home = (ROOT / "README.md").read_text(encoding="utf-8")
-    assert home.index("[Understand]") < home.index("## Install with your agent")
+    assert home.index("## Install StarLotus") < home.index("[Understand]")
     for row in parts.catalog()["parts"]:
         guide = row["card"]
         text = (ROOT / guide).read_text(encoding="utf-8")
@@ -86,20 +86,24 @@ def test_changed_guide_blocks_export():
 def test_home_shows_the_full_catalog_by_category():
     home = (ROOT / "README.md").read_text(encoding="utf-8")
     index = (ROOT / "docs/parts/README.md").read_text(encoding="utf-8")
-    catalog = home.split("## Choose your upgrades\n", 1)[1].split("\n## ", 1)[0]
+    catalog = home.split("## Module catalogue\n", 1)[1].split("\n## ", 1)[0]
     assert not re.search(r"<details\b", home, re.I)
     assert "### How to choose" in catalog and "**How to read delivery labels**" in catalog
-    headings = re.findall(r"^## ((?:[0-9]+|Shared) · .+)$", index, re.M)
-    assert [h.split(" · ")[0] for h in headings] == [
-        "01", "02", "03", "04", "05", "06", "07", "08", "09", "Shared"
+    headings = [
+        "Foundation", "Context management", "Memory and knowledge",
+        "Cognitive enhancement", "Safety and governance", "Agent orchestration",
+        "Performance and scaling", "Infrastructure and automation",
+        "Adaptive communication", "Harness interoperability",
     ]
+    assert re.findall(r"^## (.+)$", index, re.M) == ["How to choose", *headings]
     assert re.findall(r"^### (.+)$", catalog, re.M) == ["How to choose", *headings]
     expected = []
-    for heading in headings:
-        number, name = heading.split(" · ", 1)
-        slug = name.lower().replace(" ", "-")
-        assert re.search(rf"\[{number} [^\]]+\]\(#{slug}\)", catalog.split("\n### ", 1)[0])
-        assert f'<a name="{slug}"></a>\n\n### {heading}' in catalog
+    for position, heading in enumerate(headings, 1):
+        slug = heading.lower().replace(" ", "-")
+        legacy = "shared" if position == len(headings) else f"{position:02d}"
+        for page in (catalog, index):
+            assert f"](#{slug})" in page.split("How to choose", 1)[0]
+            assert f'<a name="{legacy}--{slug}"></a>' in page
         section = index.split(f"## {heading}\n", 1)[1].split("\n## ", 1)[0]
         visible = catalog.split(f"### {heading}\n", 1)[1].split("\n### ", 1)[0]
         rows = [line.replace("](", "](docs/parts/") for line in section.splitlines()
@@ -107,3 +111,39 @@ def test_home_shows_the_full_catalog_by_category():
         assert rows and rows == [line for line in visible.splitlines() if line.startswith("| [")]
         expected.extend(rows)
     assert len(expected) == len(parts.catalog()["parts"])
+
+
+def test_project_installs_share_one_guide_and_levels_keep_their_pack_counts():
+    home = (ROOT / "README.md").read_text(encoding="utf-8")
+    guide = (ROOT / "docs/UNIVERSAL-INSTALL.md").read_text(encoding="utf-8")
+    levels = (ROOT / "docs/LOCAL-MODELS.md").read_text(encoding="utf-8")
+    assert re.findall(r"^## (.+)$", home, re.M)[:5] == [
+        "Install StarLotus", "Recommended builds", "Module catalogue",
+        "Configuration and removal", "Advanced documentation",
+    ]
+    for page in (home, guide):
+        assert re.findall(r"^\| \[?\*\*(Recommended|Custom|Full)\*\*", page, re.M) == [
+            "Recommended", "Custom", "Full",
+        ]
+    assert "installer/integrate.py" not in home
+    assert guide.count("## Apply and verify\n") == 1
+    assert guide.index("### Full\n") < guide.index(" --all\n")
+    assert guide.index("## Advanced profiles") > guide.index("## Apply and verify")
+    assert re.findall(r"^### (.+)$", guide, re.M) == ["Recommended", "Custom", "Full"]
+    expected = []
+    for number, (anchor, additions) in enumerate([
+        ("3b", ["constitution", "icm", "caveman"]),
+        ("8b", ["execution-efficiency", "verified-execution"]),
+        ("14b", ["master-index", "marm"]),
+        ("32b", ["change-preview", "project-review"]),
+        ("large", ["reasoning-effort", "reasoning-shapes"]),
+    ], 1):
+        expected.extend(additions)
+        section = levels.split(f'<a name="size-{anchor}"></a>', 1)[1].split("<a name=", 1)[0]
+        label = section.strip().splitlines()[0].removeprefix("## ")
+        assert label.startswith(f"Level {number} ")
+        for page, path in ((home, "docs/LOCAL-MODELS.md"), (levels, "")):
+            assert f"[{label}]({path}#size-{anchor}) | {len(expected)} |" in page
+        command, = [line for line in section.splitlines() if "installer/integrate.py" in line]
+        assert re.findall(r"--part ([\w-]+)", command) == expected
+        assert "--all" not in command and "--apply" not in command

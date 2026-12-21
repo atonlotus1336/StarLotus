@@ -1,8 +1,8 @@
-# Try one upgrade
+<a name="try-one-upgrade"></a>
 
-[Understand the 52 parts](docs/parts/README.md) · [Install](docs/UNIVERSAL-INSTALL.md) · [Configure](docs/PACK-CONTROLS.md) · [Local model sizes](docs/LOCAL-MODELS.md)
+# Try an example or export a portable ZIP
 
-**Installing into a project?** Use [the universal installer](docs/UNIVERSAL-INSTALL.md) for all compatible packs, a profile or individual parts. It previews project changes and includes rollback.
+**Installing into a project?** Choose [Recommended, Custom or Full](docs/UNIVERSAL-INSTALL.md). This page is for trying examples and making standalone archives. Exporting a ZIP leaves your project unchanged.
 
 StarLotus is licensed under GNU GPL version 3. Read the [license](LICENSE) and [third-party notices](THIRD-PARTY-NOTICES.md). The [catalog](docs/parts/README.md) shows which capabilities are available as files and which require a host.
 
@@ -49,6 +49,10 @@ python3 -B installer/parts.py constitution guards --output ../my-parts.zip --app
 
 Open the new ZIP in the parent folder, extract it, then open `starlotus-parts/START.md`. Review the included files. Attach `STARLOTUS.md` as project instructions. Each selected rule starts in Auto. [Change modes or disable a rule](docs/PACK-CONTROLS.md). For hooks and services, follow the selected component guide and test in a disposable workspace. Creating an archive does not register hooks, edit your settings, activate providers or overwrite an archive.
 
+## Profile contents
+
+These shortcuts work with [Custom installs](docs/UNIVERSAL-INSTALL.md#advanced-profiles) and portable archives.
+
 | Profile | Includes |
 |---|---|
 | foundation | Constitution, Methodology Charter, Master Index template |
@@ -63,7 +67,7 @@ Open the new ZIP in the parent folder, extract it, then open `starlotus-parts/ST
 
 For [Adaptive Communication](modules/adaptive-communication/README.md), use the same pack command above with `--profile communication`. Auto is the default. With the kit SDK, use the returned reply hint on the first turn. For standalone use, follow the guide to connect your host.
 
-Combine a profile with individual IDs. The selector includes required files once. For example, choosing `memory-digest` brings MemoryWeaver with it. Choosing `marm` gives you an exercise only. Unsupported standalone requests stop with a link to the relevant card. For the full SDK use [the existing setup and rollback workflow](docs/QUICK-START.md).
+Combine a profile with individual IDs. The selector includes required files once. For example, choosing `memory-digest` brings MemoryWeaver with it. Choosing `marm` includes a local search tool and example records. Unsupported standalone requests stop with a link to the relevant card. For the full SDK use [the existing setup and rollback workflow](docs/QUICK-START.md).
 
 ## Installing alongside an earlier kit
 

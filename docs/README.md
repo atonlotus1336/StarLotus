@@ -1,46 +1,37 @@
-# docs — the operating doctrine and the install guide
+# StarLotus documentation
 
-[Understand the 52 parts](parts/README.md) · [Install](UNIVERSAL-INSTALL.md) · [Configure](PACK-CONTROLS.md)
+Start with [Install StarLotus](UNIVERSAL-INSTALL.md). Choose **Recommended** for a local model, **Custom** for selected features or **Full** for every selectable pack and the core. Use the same installer for all three.
 
-<a href="parts/figures/catalog.png">
+| I want to… | Open |
+|---|---|
+| Choose a starting level for my model | [Recommended builds](LOCAL-MODELS.md) |
+| Understand a feature before installing it | [Module catalogue](parts/README.md) |
+| Change a pack's mode or remove it | [Project controls](UNIVERSAL-INSTALL.md#change-your-mind) · [Pack settings](PACK-CONTROLS.md) |
+| Tell a coding agent exactly what to install | [Copy the setup request](UNIVERSAL-INSTALL.md#give-this-to-a-coding-agent) |
+| Try examples or export a portable pack | [Examples and standalone ZIPs](../GETTING-STARTED.md) |
+| Trace a request through the harness | [Architecture](ARCHITECTURE.md) |
+
+<a href="../assets/starlotus-map.png">
   <picture>
-    <source media="(max-width: 740px)" srcset="parts/figures/catalog-mobile.png">
-    <img src="parts/figures/catalog.png" alt="The nine categories cover foundation, context, memory, reasoning, safety, orchestration, performance, automation and communication. Shared tools connect clients." width="100%">
+    <source media="(max-width: 740px)" srcset="../assets/starlotus-map-mobile.png">
+    <img src="../assets/starlotus-map.png" alt="Eight clients can connect to a shared core. It selects who can work and how to review the result. The client runs permitted work and reports evidence or gaps." width="100%">
   </picture>
 </a>
 
-**What this is:** the written rules that make a multi-agent setup behave
-consistently — the part of the stack that isn't code at all. Load them into any
-harness (via CLAUDE.md / AGENTS.md pointers) and every agent you run inherits the
-same discipline.
+## Operating guidance
 
-Small local open-source models should begin with
-[`SMALL-MODEL-START.md`](SMALL-MODEL-START.md). It reduces installation to one
-command and one pass/fail flag at a time.
+Read [Authority Constitution](AUTHORITY-CONSTITUTION.md) to resolve conflicting instructions, [Retrieval Playbook](RETRIEVAL-PLAYBOOK.md) to choose sources, [Methodology Charter](METHODOLOGY-CHARTER.md) to plan and check work, and [Reasoning Effort](REASONING-EFFORT.md) to adjust analysis to the task.
 
-Owners restoring the complete recent implementation should also read
-[`PRIVATE-SYSTEM-SNAPSHOT.md`](PRIVATE-SYSTEM-SNAPSHOT.md). It documents the real
-Prime/OMP, Telegram, and auto-improvement source snapshot and its exclusions.
+<a name="reading-order-for-newcomers"></a>
 
-## Reading order for newcomers
+## Advanced references
 
-1. **`REPLICATION-GUIDE.md`** — the full-stack install, start here if you're setting up.
-2. **`AUTHORITY-CONSTITUTION.md`** — the crown jewel. How an agent should resolve
-   conflicts between what it's told, what it remembers, and what it observes.
-   One line captures it: *memory is a lead, not proof; evidence outranks narration.*
-3. **`RETRIEVAL-PLAYBOOK.md`** — route before reading: how to answer questions from
-   the cheapest sufficient source, plus the KEEP/DROP chunk-grading protocol that
-   stops RAG from polluting answers with almost-relevant text.
-4. **`METHODOLOGY-CHARTER.md`** — how agents should plan, build, and verify.
-5. **`REASONING-EFFORT.md`** — when to think hard vs. answer fast, per harness.
-6. **`LLM-OPS-RUNBOOK.md`** + **`ORCHESTRATION-LAYER.md`** + **`CONNECTOR.md`** —
-   operations references for the full stack: recovery procedures, architecture,
-   and MCP wiring details. Consult when things break, not bedtime reading.
+- [Managed core](QUICK-START.md) · [Upgrades and removal](UPDATE-AND-REMOVE.md) · [Step-by-step core setup](SMALL-MODEL-START.md)
+- [Replication guide](REPLICATION-GUIDE.md) · [Maintainer snapshot boundaries](PRIVATE-SYSTEM-SNAPSHOT.md)
+- [Operations](LLM-OPS-RUNBOOK.md) · [Orchestration](ORCHESTRATION-LAYER.md) · [Connectors](CONNECTOR.md)
 
-## Install just this part
+<a name="install-just-this-part"></a>
 
-There's nothing to run. Copy the docs somewhere stable, then point your harness at
-them — e.g. in your `CLAUDE.md` or `AGENTS.md`: "For conflict resolution follow
-AUTHORITY-CONSTITUTION.md; for retrieval follow RETRIEVAL-PLAYBOOK.md." Agents
-read them on demand. Even adopting the constitution alone measurably changes how
-an agent handles stale memories and confident-but-wrong recall.
+## Use written guidance by itself
+
+From your project folder, open the instruction file your client reads, such as `AGENTS.md` or `CLAUDE.md`. Point it to the specific document you want it to consult. For a chat client, paste the relevant section into a new conversation.

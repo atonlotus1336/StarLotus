@@ -1,19 +1,27 @@
-# Choose your upgrades
+<a name="choose-your-upgrades"></a>
 
-Select a name or **Understand** to learn what a part is and how it upgrades your harness before trying the example. **Install** shows what is available. **Configure** explains the choices you control.
+# Module catalogue
 
-Start with one problem. Open the card for the smallest part that solves it. The numbers suggest a reading order. The shared integration layer works across these categories.
+[Choose an installation](../UNIVERSAL-INSTALL.md) · [Recommended builds](../LOCAL-MODELS.md) · [Configure packs](../PACK-CONTROLS.md) · [Compatibility](../../COMPATIBILITY.md) · [Inventory](parts.json) · [Attribution](../../ATTRIBUTION.md)
 
-[Get started](../../GETTING-STARTED.md) · [Compatibility](../../COMPATIBILITY.md) · [Machine-readable inventory](parts.json) · [Attribution](../../ATTRIBUTION.md)
+The **52 parts** are grouped by what they do. Browse the nine categories in any order. The shared interoperability tools connect clients across categories.
 
-[Set modes for one part, a profile or a harness](../PACK-CONTROLS.md). Connected optional integrations start in Auto.
+For a [Custom install](../UNIVERSAL-INSTALL.md#custom), choose the parts you need across any categories. For example, **Level 1** combines Constitution from Foundation, ICM Workspace from Context management and Caveman from Adaptive communication. You can also select just one of them.
 
-<a href="figures/catalog.png">
-  <picture>
-    <source media="(max-width: 740px)" srcset="figures/catalog-mobile.png">
-    <img src="figures/catalog.png" alt="The nine categories cover foundation, context, memory, reasoning, safety, orchestration, performance, automation and communication. Shared tools connect clients." width="100%">
-  </picture>
-</a>
+Select a name or **Understand** to learn how a part helps. **Install** explains what ships with it. **Configure** shows which settings you can change.
+
+| What do you need? | Browse |
+|---|---|
+| Resolve conflicting instructions | [Foundation](#foundation) |
+| Load only relevant files | [Context management](#context-management) |
+| Find a past decision or its source | [Memory and knowledge](#memory-and-knowledge) |
+| Compare options and learn from previous work | [Cognitive enhancement](#cognitive-enhancement) |
+| Check permissions and review risky changes | [Safety and governance](#safety-and-governance) |
+| Assign work to agents | [Agent orchestration](#agent-orchestration) |
+| Check edits and measure performance | [Performance and scaling](#performance-and-scaling) |
+| Connect a service or workflow | [Infrastructure and automation](#infrastructure-and-automation) |
+| Adjust the length and style of replies | [Adaptive communication](#adaptive-communication) |
+| Connect a client across categories | [Shared harness tools](#harness-interoperability) |
 
 ## How to choose
 
@@ -32,7 +40,16 @@ The guides cover different decisions. Follow [a draft through an n8n workflow](n
 - **Full kit or included in core** — keep shared libraries together. A host is the application that supplies events, permissions and live services.
 - **External host, external service or design only** — the guide describes the requirements. Obtain or build the runtime separately.
 
-## 01 · Foundation
+<a href="figures/installer.png">
+  <picture>
+    <source media="(max-width: 740px)" srcset="figures/installer-mobile.png">
+    <img src="figures/installer.png" alt="What changes on your computer? Choose the smallest installation that covers your task. Preview first. Detach guidance and remove the managed core separately if needed." width="100%">
+  </picture>
+</a>
+
+<a name="01--foundation"></a>
+
+## Foundation
 
 | Part | What changes | Delivery | Guide |
 |---|---|---|---|
@@ -40,14 +57,18 @@ The guides cover different decisions. Follow [a draft through an n8n workflow](n
 | [Methodology Charter](methodology/README.md) | Set a repeatable process for planning, checking work and reporting gaps. | Pack | [Understand](methodology/README.md#understand) · [Install](methodology/README.md#install) · [Configure](methodology/README.md#configure) |
 | [Master Index](master-index/README.md) | Find the right skill or reference by name and task. Keep a single canonical path per entry. | Index template | [Understand](master-index/README.md#understand) · [Install](master-index/README.md#install) · [Configure](master-index/README.md#configure) |
 
-## 02 · Context management
+<a name="02--context-management"></a>
+
+## Context management
 
 | Part | What changes | Delivery | Guide |
 |---|---|---|---|
 | [ICM Workspace](icm/README.md) | Organize a project into stages so an agent opens only the context needed for the current step. | Pilot example | [Understand](icm/README.md#understand) · [Install](icm/README.md#install) · [Configure](icm/README.md#configure) |
 | [Retrieval Playbook](retrieval-playbook/README.md) | Decide when to look in a skill index, memory, a document or a relationship graph. | Pack | [Understand](retrieval-playbook/README.md#understand) · [Install](retrieval-playbook/README.md#install) · [Configure](retrieval-playbook/README.md#configure) |
 
-## 03 · Memory and knowledge
+<a name="03--memory-and-knowledge"></a>
+
+## Memory and knowledge
 
 | Part | What changes | Delivery | Guide |
 |---|---|---|---|
@@ -59,7 +80,9 @@ The guides cover different decisions. Follow [a draft through an n8n workflow](n
 | [Knowledge Graph](knowledge-graph/README.md) | Join a document to linked records, cite each step and show where the evidence ends. | Pack | [Understand](knowledge-graph/README.md#understand) · [Install](knowledge-graph/README.md#install) · [Configure](knowledge-graph/README.md#configure) |
 | [Ontology Sidecar](ontology/README.md) | Trace links between people, projects, decisions and documents without creating a second authority for facts. | Design only | [Understand](ontology/README.md#understand) · [Install](ontology/README.md#install) · [Configure](ontology/README.md#configure) |
 
-## 04 · Cognitive enhancement
+<a name="04--cognitive-enhancement"></a>
+
+## Cognitive enhancement
 
 | Part | What changes | Delivery | Guide |
 |---|---|---|---|
@@ -69,7 +92,9 @@ The guides cover different decisions. Follow [a draft through an n8n workflow](n
 | [Practice Loop](practice-loop/README.md) | Convert useful material into a practice task for a person to accept or skip. | Pack | [Understand](practice-loop/README.md#understand) · [Install](practice-loop/README.md#install) · [Configure](practice-loop/README.md#configure) |
 | [Writing Standard](writing-standard/README.md) | Apply consistent technical writing rules and optionally check them with a linter. | Pack | [Understand](writing-standard/README.md#understand) · [Install](writing-standard/README.md#install) · [Configure](writing-standard/README.md#configure) |
 
-## 05 · Safety and governance
+<a name="05--safety-and-governance"></a>
+
+## Safety and governance
 
 | Part | What changes | Delivery | Guide |
 |---|---|---|---|
@@ -77,7 +102,9 @@ The guides cover different decisions. Follow [a draft through an n8n workflow](n
 | [Review Evaluator · S0–S4](review/README.md) | Set review depth independently from the execution tier. | Included in core | [Understand](review/README.md#understand) · [Install](review/README.md#install) · [Configure](review/README.md#configure) |
 | [Goals and Goalposts](goalposts/README.md) | Give long jobs a finite endpoint, evidence checks and a stopping rule. | Included in core | [Understand](goalposts/README.md#understand) · [Install](goalposts/README.md#install) · [Configure](goalposts/README.md#configure) |
 
-## 06 · Agent orchestration
+<a name="06--agent-orchestration"></a>
+
+## Agent orchestration
 
 | Part | What changes | Delivery | Guide |
 |---|---|---|---|
@@ -89,7 +116,9 @@ The guides cover different decisions. Follow [a draft through an n8n workflow](n
 
 <a name="performance-tools"></a>
 
-## 07 · Performance and scaling
+<a name="07--performance-and-scaling"></a>
+
+## Performance and scaling
 
 | Part | What changes | Delivery | Guide |
 |---|---|---|---|
@@ -105,7 +134,9 @@ The guides cover different decisions. Follow [a draft through an n8n workflow](n
 | [Herdr Review Host](herdr/README.md) | Host isolated reviewers while the parent evaluator retains the verdict. | External host | [Understand](herdr/README.md#understand) · [Install](herdr/README.md#install) · [Configure](herdr/README.md#configure) |
 | [Worker Identity and Reconnect](worker-transport/README.md) | Reconnect to a job without confusing worktrees or recording duplicate events. | Pack | [Understand](worker-transport/README.md#understand) · [Install](worker-transport/README.md#install) · [Configure](worker-transport/README.md#configure) |
 
-## 08 · Infrastructure and automation
+<a name="08--infrastructure-and-automation"></a>
+
+## Infrastructure and automation
 
 | Part | What changes | Delivery | Guide |
 |---|---|---|---|
@@ -116,7 +147,9 @@ The guides cover different decisions. Follow [a draft through an n8n workflow](n
 | [Project Extensions](project-extensions/README.md) | Catch missing comic pages, unresolved Ren’Py jumps and JSON errors in one selected project. | Pack | [Understand](project-extensions/README.md#understand) · [Install](project-extensions/README.md#install) · [Configure](project-extensions/README.md#configure) |
 | [Verified Maintenance](maintenance/README.md) | Gate periodic improvement work on a successful backup and human review. | Pack | [Understand](maintenance/README.md#understand) · [Install](maintenance/README.md#install) · [Configure](maintenance/README.md#configure) |
 
-## 09 · Adaptive communication
+<a name="09--adaptive-communication"></a>
+
+## Adaptive communication
 
 | Part | What changes | Delivery | Guide |
 |---|---|---|---|
@@ -126,7 +159,9 @@ The guides cover different decisions. Follow [a draft through an n8n workflow](n
 | [Caveman](caveman/README.md) | Shorten replies with Lite, Full or Ultra while preserving warnings. | Pack | [Understand](caveman/README.md#understand) · [Install](caveman/README.md#install) · [Configure](caveman/README.md#configure) |
 | [Humanizer](humanizer/README.md) | Edit prose for natural voice without changing facts or certainty. | Pack | [Understand](humanizer/README.md#understand) · [Install](humanizer/README.md#install) · [Configure](humanizer/README.md#configure) |
 
-## Shared · Harness interoperability
+<a name="shared--harness-interoperability"></a>
+
+## Harness interoperability
 
 | Part | What changes | Delivery | Guide |
 |---|---|---|---|

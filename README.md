@@ -1,8 +1,8 @@
 # StarLotus
 
-StarLotus gives AI assistants tools and instructions for remembering decisions, coordinating work, checking edits and communicating clearly. Choose the upgrades you need for one assistant or share them across several coding clients.
+StarLotus gives an AI assistant project instructions and tools for finding evidence, checking edits and coordinating work. Use it with one coding assistant or share the same project rules across several clients.
 
-[**52 parts**](#choose-your-upgrades) · [37 selectable packs](#start-with-one-part) · [9 installation profiles](GETTING-STARTED.md) · [Install with your agent](#install-with-your-agent) · [How the parts work together](docs/ARCHITECTURE.md)
+[**Install StarLotus**](#install-starlotus) · [Recommended builds](#recommended-builds) · [Module catalogue](#module-catalogue) · [Configuration and removal](#configuration-and-removal) · [Advanced documentation](#advanced-documentation)
 
 <a href="assets/starlotus-map.png">
   <picture>
@@ -11,15 +11,28 @@ StarLotus gives AI assistants tools and instructions for remembering decisions, 
   </picture>
 </a>
 
-[Open the full diagram](assets/starlotus-map.png) · [Walk through a task](docs/ARCHITECTURE.md#when-is-the-task-done) · [Browse the upgrades](#choose-your-upgrades)
+[Open the full diagram](assets/starlotus-map.png) · [Walk through a task](docs/ARCHITECTURE.md#when-is-the-task-done)
 
-> **Open source under GNU GPL version 3.** You may use StarLotus commercially, modify it, and redistribute it under the terms of the license. Read the [license](LICENSE), [distribution guide](PRIVATE-DISTRIBUTION.md) and [third-party notices](THIRD-PARTY-NOTICES.md).
+<a name="install-with-your-agent"></a>
+
+## Install StarLotus
+
+**Download once. Choose one setup.** All three use the [same project installer](docs/UNIVERSAL-INSTALL.md). You can preview the changes before anything is written.
+
+| Choose | When to use it | What you get |
+|---|---|---|
+| [**Recommended**](#recommended-builds) | I want a starting point for my local model. | One level with 3 to 11 packs. |
+| [**Custom**](docs/UNIVERSAL-INSTALL.md#custom) | I know which features I want. | Individual packs and their required files. |
+| [**Full**](docs/UNIVERSAL-INSTALL.md#full) | I want every selectable pack and the shared core. | All 37 packs plus the managed core. External services need separate setup. |
+
+[Give the task to a coding agent](docs/UNIVERSAL-INSTALL.md#give-this-to-a-coding-agent) · [Run it yourself](docs/UNIVERSAL-INSTALL.md#run-it-yourself) · [Try an example without installing](#see-one-change-without-installing-anything)
 
 <a name="how-many-layers-should-a-local-model-start-with"></a>
+<a name="choose-a-level-for-your-local-llm"></a>
 
-## Choose a level for your local LLM
+## Recommended builds
 
-**Download StarLotus once. Pick one level.** Find your model size in billions of parameters (B), then open the matching instructions. Each level includes the earlier packs. A 7B coding assistant can start directly at **Level 2** with five packs.
+Find the parameter count in your model name. **B** means billion parameters. Each level includes the earlier packs, so a 7B coding assistant can go straight to **Level 2**. Run only the command for your chosen level.
 
 | Model size | Setup instructions | Total packs | What you gain |
 |---|---|---:|---|
@@ -29,18 +42,22 @@ StarLotus gives AI assistants tools and instructions for remembering decisions, 
 | Over 14B to 32B | [Level 4 · Review](docs/LOCAL-MODELS.md#size-32b) | 9 | Review edits before writing |
 | Over 32B | [Level 5 · Reasoning](docs/LOCAL-MODELS.md#size-large) | 11 | Compare competing options |
 
-[**Compare all five levels and get the installer commands**](docs/LOCAL-MODELS.md) · These are suggested starting points. Choose a lower level if your client has limited tools or context.
+[Compare levels and copy a command](docs/LOCAL-MODELS.md) · These are suggestions for coding tasks. Choose a smaller setup if your client has limited tools or context. **Level 5** includes 11 packs. Choose **Full** for all 37 and the core.
 
 <a name="upgrade-catalog"></a>
+<a name="choose-your-upgrades"></a>
+<a name="start-with-one-part"></a>
 
-## Choose your upgrades
+## Module catalogue
 
-A harness is the software around a model that supplies instructions, context and tools. Select a name or **Understand** to learn what a part is and how it upgrades your harness before trying the example. **Install** shows what is available. **Configure** explains the choices you control.
+The **52 parts** are grouped by what they do. Browse the nine categories in any order. The shared interoperability tools connect clients across categories.
 
-Start with one problem. Open the card for the smallest part that solves it. The numbers suggest a reading order. The shared integration layer works across these categories.
+For a [Custom install](docs/UNIVERSAL-INSTALL.md#custom), choose the parts you need across any categories. For example, **Level 1** combines Constitution from Foundation, ICM Workspace from Context management and Caveman from Adaptive communication. You can also select just one of them.
 
-[01 Foundation](#foundation) · [02 Context](#context-management) · [03 Memory](#memory-and-knowledge) · [04 Reasoning](#cognitive-enhancement) · [05 Safety](#safety-and-governance)<br>
-[06 Orchestration](#agent-orchestration) · [07 Performance](#performance-and-scaling) · [08 Automation](#infrastructure-and-automation) · [09 Communication](#adaptive-communication) · [Shared Interoperability](#harness-interoperability)
+Select a name or **Understand** to learn how a part helps. **Install** explains what ships with it. **Configure** shows which settings you can change.
+
+[Foundation](#foundation) · [Context](#context-management) · [Memory](#memory-and-knowledge) · [Reasoning](#cognitive-enhancement) · [Safety](#safety-and-governance)<br>
+[Orchestration](#agent-orchestration) · [Performance](#performance-and-scaling) · [Automation](#infrastructure-and-automation) · [Communication](#adaptive-communication) · [Shared tools](#harness-interoperability)
 
 ### How to choose
 
@@ -59,9 +76,9 @@ The guides cover different decisions. Follow [a draft through an n8n workflow](d
 - **Full kit or included in core** — keep shared libraries together. A host is the application that supplies events, permissions and live services.
 - **External host, external service or design only** — the guide describes the requirements. Obtain or build the runtime separately.
 
-<a name="foundation"></a>
+<a name="01--foundation"></a>
 
-### 01 · Foundation
+### Foundation
 
 | Part | What changes | Delivery | Guide |
 |---|---|---|---|
@@ -69,18 +86,18 @@ The guides cover different decisions. Follow [a draft through an n8n workflow](d
 | [Methodology Charter](docs/parts/methodology/README.md) | Set a repeatable process for planning, checking work and reporting gaps. | Pack | [Understand](docs/parts/methodology/README.md#understand) · [Install](docs/parts/methodology/README.md#install) · [Configure](docs/parts/methodology/README.md#configure) |
 | [Master Index](docs/parts/master-index/README.md) | Find the right skill or reference by name and task. Keep a single canonical path per entry. | Index template | [Understand](docs/parts/master-index/README.md#understand) · [Install](docs/parts/master-index/README.md#install) · [Configure](docs/parts/master-index/README.md#configure) |
 
-<a name="context-management"></a>
+<a name="02--context-management"></a>
 
-### 02 · Context management
+### Context management
 
 | Part | What changes | Delivery | Guide |
 |---|---|---|---|
 | [ICM Workspace](docs/parts/icm/README.md) | Organize a project into stages so an agent opens only the context needed for the current step. | Pilot example | [Understand](docs/parts/icm/README.md#understand) · [Install](docs/parts/icm/README.md#install) · [Configure](docs/parts/icm/README.md#configure) |
 | [Retrieval Playbook](docs/parts/retrieval-playbook/README.md) | Decide when to look in a skill index, memory, a document or a relationship graph. | Pack | [Understand](docs/parts/retrieval-playbook/README.md#understand) · [Install](docs/parts/retrieval-playbook/README.md#install) · [Configure](docs/parts/retrieval-playbook/README.md#configure) |
 
-<a name="memory-and-knowledge"></a>
+<a name="03--memory-and-knowledge"></a>
 
-### 03 · Memory and knowledge
+### Memory and knowledge
 
 | Part | What changes | Delivery | Guide |
 |---|---|---|---|
@@ -92,9 +109,9 @@ The guides cover different decisions. Follow [a draft through an n8n workflow](d
 | [Knowledge Graph](docs/parts/knowledge-graph/README.md) | Join a document to linked records, cite each step and show where the evidence ends. | Pack | [Understand](docs/parts/knowledge-graph/README.md#understand) · [Install](docs/parts/knowledge-graph/README.md#install) · [Configure](docs/parts/knowledge-graph/README.md#configure) |
 | [Ontology Sidecar](docs/parts/ontology/README.md) | Trace links between people, projects, decisions and documents without creating a second authority for facts. | Design only | [Understand](docs/parts/ontology/README.md#understand) · [Install](docs/parts/ontology/README.md#install) · [Configure](docs/parts/ontology/README.md#configure) |
 
-<a name="cognitive-enhancement"></a>
+<a name="04--cognitive-enhancement"></a>
 
-### 04 · Cognitive enhancement
+### Cognitive enhancement
 
 | Part | What changes | Delivery | Guide |
 |---|---|---|---|
@@ -104,9 +121,9 @@ The guides cover different decisions. Follow [a draft through an n8n workflow](d
 | [Practice Loop](docs/parts/practice-loop/README.md) | Convert useful material into a practice task for a person to accept or skip. | Pack | [Understand](docs/parts/practice-loop/README.md#understand) · [Install](docs/parts/practice-loop/README.md#install) · [Configure](docs/parts/practice-loop/README.md#configure) |
 | [Writing Standard](docs/parts/writing-standard/README.md) | Apply consistent technical writing rules and optionally check them with a linter. | Pack | [Understand](docs/parts/writing-standard/README.md#understand) · [Install](docs/parts/writing-standard/README.md#install) · [Configure](docs/parts/writing-standard/README.md#configure) |
 
-<a name="safety-and-governance"></a>
+<a name="05--safety-and-governance"></a>
 
-### 05 · Safety and governance
+### Safety and governance
 
 | Part | What changes | Delivery | Guide |
 |---|---|---|---|
@@ -116,9 +133,9 @@ The guides cover different decisions. Follow [a draft through an n8n workflow](d
 
 [Back to Choose your upgrades](#choose-your-upgrades) · [Install with your agent](#install-with-your-agent)
 
-<a name="agent-orchestration"></a>
+<a name="06--agent-orchestration"></a>
 
-### 06 · Agent orchestration
+### Agent orchestration
 
 | Part | What changes | Delivery | Guide |
 |---|---|---|---|
@@ -129,9 +146,9 @@ The guides cover different decisions. Follow [a draft through an n8n workflow](d
 | [Profile Manager](docs/parts/profile-manager/README.md) | Switch working roles with separate session notes and tool rules, then restore the previous role. | Pack | [Understand](docs/parts/profile-manager/README.md#understand) · [Install](docs/parts/profile-manager/README.md#install) · [Configure](docs/parts/profile-manager/README.md#configure) |
 
 <a name="performance-tools"></a>
-<a name="performance-and-scaling"></a>
+<a name="07--performance-and-scaling"></a>
 
-### 07 · Performance and scaling
+### Performance and scaling
 
 | Part | What changes | Delivery | Guide |
 |---|---|---|---|
@@ -149,9 +166,9 @@ The guides cover different decisions. Follow [a draft through an n8n workflow](d
 
 Choose the `performance` profile for Execution Efficiency, Verified Execution, Change Preview and Project Review. You can also install each separately. Project Review requires human confirmation to apply or undo a change.
 
-<a name="infrastructure-and-automation"></a>
+<a name="08--infrastructure-and-automation"></a>
 
-### 08 · Infrastructure and automation
+### Infrastructure and automation
 
 | Part | What changes | Delivery | Guide |
 |---|---|---|---|
@@ -162,9 +179,9 @@ Choose the `performance` profile for Execution Efficiency, Verified Execution, C
 | [Project Extensions](docs/parts/project-extensions/README.md) | Catch missing comic pages, unresolved Ren’Py jumps and JSON errors in one selected project. | Pack | [Understand](docs/parts/project-extensions/README.md#understand) · [Install](docs/parts/project-extensions/README.md#install) · [Configure](docs/parts/project-extensions/README.md#configure) |
 | [Verified Maintenance](docs/parts/maintenance/README.md) | Gate periodic improvement work on a successful backup and human review. | Pack | [Understand](docs/parts/maintenance/README.md#understand) · [Install](docs/parts/maintenance/README.md#install) · [Configure](docs/parts/maintenance/README.md#configure) |
 
-<a name="adaptive-communication"></a>
+<a name="09--adaptive-communication"></a>
 
-### 09 · Adaptive communication
+### Adaptive communication
 
 | Part | What changes | Delivery | Guide |
 |---|---|---|---|
@@ -174,9 +191,9 @@ Choose the `performance` profile for Execution Efficiency, Verified Execution, C
 | [Caveman](docs/parts/caveman/README.md) | Shorten replies with Lite, Full or Ultra while preserving warnings. | Pack | [Understand](docs/parts/caveman/README.md#understand) · [Install](docs/parts/caveman/README.md#install) · [Configure](docs/parts/caveman/README.md#configure) |
 | [Humanizer](docs/parts/humanizer/README.md) | Edit prose for natural voice without changing facts or certainty. | Pack | [Understand](docs/parts/humanizer/README.md#understand) · [Install](docs/parts/humanizer/README.md#install) · [Configure](docs/parts/humanizer/README.md#configure) |
 
-<a name="harness-interoperability"></a>
+<a name="shared--harness-interoperability"></a>
 
-### Shared · Harness interoperability
+### Harness interoperability
 
 | Part | What changes | Delivery | Guide |
 |---|---|---|---|
@@ -194,6 +211,22 @@ Choose the `performance` profile for Execution Efficiency, Verified Execution, C
 
 [Connect the tools](docs/CONNECTED.md) to search selected documents, validate drafts, review a queue or check a project installation.
 
+## Configuration and removal
+
+Reopen your project after installation. For a generic client, attach `STARLOTUS.md` as project instructions. [Check which rules loaded](docs/UNIVERSAL-INSTALL.md#what-the-host-reads) in a new session.
+
+| I want to… | Where to go |
+|---|---|
+| Change how often a pack runs | [Auto, On, Watch and Off](docs/PACK-CONTROLS.md). New packs start in Auto. |
+| Add or remove a pack, undo a selection or detach the project | [Project controls](docs/UNIVERSAL-INSTALL.md#change-your-mind) |
+| Recover a project or remove the managed core | [Recovery and storage](docs/UNIVERSAL-INSTALL.md#recovery-and-storage) · [Core lifecycle](docs/UPDATE-AND-REMOVE.md) |
+
+## Advanced documentation
+
+- [Advanced profiles](docs/UNIVERSAL-INSTALL.md#advanced-profiles) group packs for a Custom install. [Export a portable ZIP](GETTING-STARTED.md) to share a selection without changing a project.
+- [Architecture](docs/ARCHITECTURE.md) explains how requests reach workers and reviewers. [Client adapters](modules/adapters/README.md) describe what each host can connect.
+- [Managed core setup](docs/QUICK-START.md) covers a separate runtime installation. [Installing alongside an earlier kit](GETTING-STARTED.md#installing-alongside-an-earlier-kit) explains how to keep its data separate.
+
 ## See one change without installing anything
 
 A release note says “The import tool accepts CSV and PDF.” Only CSV has been verified. Ask an assistant to review that sentence without editing it.
@@ -203,41 +236,6 @@ A release note says “The import tool accepts CSV and PDF.” Only CSV has been
 3. A useful response flags PDF as unverified, suggests “The import tool accepts CSV” and leaves the file alone.
 
 [ICM](docs/parts/icm/README.md) limits what the reviewer reads. The [Constitution](docs/parts/constitution/README.md) explains why a suggestion stays separate from permission to edit. [Follow the same project through a coding change](docs/ARCHITECTURE.md) to see when workers and reviewers become useful.
-
-## Install with your agent
-
-Paste the GitHub repository link alongside this request.
-
-> Install StarLotus from the linked repository for my current project. Follow docs/UNIVERSAL-INSTALL.md, preview all compatible packs, preserve my settings, apply the approved changes and verify the result.
-
-**Want less?** Replace "all compatible packs" with "only the reasoning profile" or "only constitution and icm". [Universal installer and controls](docs/UNIVERSAL-INSTALL.md) | [Browse 52 parts](docs/parts/README.md)
-
-From a separate trusted checkout with Python 3.11+, preview your choice. Substitute your actual project path.
-
-[PowerShell or bash]
-
-    python -B installer/integrate.py --project "../my-project" --all
-
-Review the output, then repeat with `--apply --yes`. Reopen the project to load its instructions. Hooks, accounts and services still need their own setup.
-
-**First StarLotus installation?** Choose new program and data directories. StarLotus uses its own package names, settings and connection records. See [the setup guide](GETTING-STARTED.md#installing-alongside-an-earlier-kit) before bringing over an existing project.
-
-**Packs start in Auto when connected.** [Control each pack](docs/PACK-CONTROLS.md) across hosts or for one harness. Choose **Auto**, **On**, **Watch** or **Off**. For a standalone ZIP, attach the included `STARLOTUS.md` as project instructions. Services and enforcement hooks need their own connections.
-
-## Start with one part
-
-Read the [Constitution example](docs/parts/examples/constitution.md) in any chat client. No setup is required for that exercise.
-
-For a portable file pack, open the extracted kit folder in a terminal. Use Python 3.11 or newer. [Step-by-step instructions](GETTING-STARTED.md) include the nine profiles, Windows setup and individual selections.
-
-[PowerShell] Preview the four introductory examples. The second command creates a new archive in the parent folder.
-
-```powershell
-python -B installer/parts.py --profile explore
-python -B installer/parts.py --profile explore --output ../explore.zip --apply --yes
-```
-
-Open `starlotus-parts/START.md` inside the selection. Review each file before linking it to your agent. The [catalog](docs/parts/README.md) explains **52 capabilities**. You can select **37** as file packs. These include examples, templates and contracts. The selector leaves host settings and services untouched. Core features such as S0–S4 share the full installation. External services need separate setup.
 
 ## Connect a client
 
@@ -264,5 +262,7 @@ python -B modules/guards/test-dry-run-gate.py
 - The portable [Prime + OMP contract](docs/parts/prime-omp/README.md) requires a separate live bridge. Parallel workers and reviewer processes require host qualification.
 - [MARM](docs/parts/marm/README.md) includes a standalone local search tool. Connect your own ranker for semantic search beyond aliases and keywords.
 - Review the [release sequence](docs/parts/ROADMAP.md) to see how the next packages fit together.
+
+> **Open source under GNU GPL version 3.** You may use StarLotus commercially, modify it, and redistribute it under the terms of the license. Read the [license](LICENSE), [distribution guide](PRIVATE-DISTRIBUTION.md) and [third-party notices](THIRD-PARTY-NOTICES.md).
 
 Maintainers should read [AGENTS.md](AGENTS.md) and the Git-only file `KIT-MAINTENANCE.md` before changing the distribution.

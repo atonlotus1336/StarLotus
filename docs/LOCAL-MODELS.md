@@ -4,7 +4,7 @@
 
 [Front page](../README.md) · [All parts](parts/README.md) · [Installer](UNIVERSAL-INSTALL.md) · [Pack controls](PACK-CONTROLS.md)
 
-**One download, five setups.** Each level is a suggested group of StarLotus packs for a local coding assistant. One pack adds one layer of guidance or tooling. You supply the model and the app that runs it.
+**Recommended install.** Choose one level. Each is a suggested group of StarLotus packs for a local coding assistant. One pack adds one layer of guidance or tooling. You supply the model and the app that runs it.
 
 1. Find the parameter count in your model name or model card. **7B** means seven billion parameters. Use that number even if the filename also says Q4 or lists a size in GB.
 2. Pick the matching level below. For a 7B coding assistant, choose **Level 2**. Its five packs already include all three from Level 1.
@@ -30,15 +30,11 @@
 
 <a name="use-one-recipe"></a>
 
-## Download once and preview your level
+<a name="download-once-and-preview-your-level"></a>
 
-On the StarLotus repository home page on GitHub, select **Code → Download ZIP**. Extract the ZIP outside the project you want to improve. If you already have a trusted checkout, use it directly. The level names are guide labels. The commands use the installer's existing `--part` option.
+## Preview a Recommended build
 
-**With a coding agent**, open the project in your client and start a new chat. Paste the following request with the command for your level. Provide the location of your trusted StarLotus checkout.
-
-> Use the attached command as a preview. Replace the example project path with the absolute path of my open project. Follow docs/UNIVERSAL-INSTALL.md from the separate StarLotus folder. Show the selected packs, destination files and any manual steps. Wait for my approval before applying. Verify afterward and tell me how to attach the guidance. Stop if the preview is blocked or would replace existing client settings.
-
-**By hand**, start at the Windows desktop. Open File Explorer, open the extracted StarLotus folder containing `installer`, type `powershell` in the address bar and press Enter. On Linux or macOS, open a terminal in that folder. Use Python 3.11 or newer and substitute `python3` if needed. Replace `"../my-project"` with the quoted path of an existing project outside the kit.
+Use [the project installer](UNIVERSAL-INSTALL.md#run-it-yourself) from the extracted StarLotus folder. Replace `"../my-project"` with the quoted path to your project. If an agent is installing for you, use [the setup request](UNIVERSAL-INSTALL.md#give-this-to-a-coding-agent) with your level.
 
 The examples choose a generic client so you can attach the rules yourself. For a [supported client](UNIVERSAL-INSTALL.md), use its harness ID instead of `generic`. On an existing install, omit `--harness generic` to keep the current clients. Selections add to earlier packs, so check the preview for the actual total. You can omit any unwanted `--part NAME` pair.
 
@@ -134,16 +130,11 @@ Try this on a larger model, including a 70B model, when a decision has real trad
 
 <a name="apply-and-test"></a>
 
-## Apply, attach and test
+<a name="apply-attach-and-test"></a>
 
-1. Check for `DRY-RUN` and read the selected packs, hosts and file paths. For `BLOCKED`, stop and read `next_step`.
-2. If you approve, repeat your exact preview command with ` --apply --yes` at the end. After `PASS`, run the verification command below with the same project path.
-3. For a generic client, open the project folder and attach `STARLOTUS.md` as project instructions. If the client only accepts text, paste the contents. Open a new chat and ask for the **StarLotus guidance check**. Compare the code and rule IDs with the file. Verification checks installation. The chat check tells you whether the model can see the rules.
-4. Repeat the trial for your level with the same input you used before installation. Check the result, missed instructions and time to finish. Keep a layer if it solves the intended problem without losing an important constraint. Add further packs individually.
+## Test your selection
 
-[PowerShell or bash]
-
-    python -B installer/integrate.py --project "../my-project" --verify
+Follow [Apply and verify](UNIVERSAL-INSTALL.md#apply-and-verify) with the preview you chose. After attaching the instructions, start a new session and repeat the trial for your level. Check the result, missed instructions and time to finish. Add further packs individually with a [Custom install](UNIVERSAL-INSTALL.md#custom).
 
 ## Scale back
 
