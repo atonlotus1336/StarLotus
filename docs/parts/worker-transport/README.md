@@ -41,6 +41,8 @@ These labels illustrate the comparison. A repeated event adds no progress. A cha
 
 ## Install
 
+For local draft checks, [Performance Runtime](../performance-runtime/README.md#understand) manages process reuse and cancellation. This transport handles identity and reconnects across jobs.
+
 Follow the transport README with a test ledger. Run the supplied verification before connecting status events. Keep the existing scheduler and completion rules in place.
 
 ### Add to your project

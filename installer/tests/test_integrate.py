@@ -37,7 +37,7 @@ def run(project, capsys):
 
 def test_preview_and_invalid_selections(project, run):
     report = run("--all", apply=False)
-    assert report["status"] == "DRY-RUN" and len(report["selected"]) == 35
+    assert report["status"] == "DRY-RUN" and len(report["selected"]) == 36
     assert report["manual_attach"] == ["generic"]
     assert len(report["other_components"]) == 15
     assert not list(project.iterdir()) and not list(Path.home().iterdir())
@@ -300,6 +300,25 @@ def test_extensions_mixed_install(project, run):
         result = run("--part", "project-extensions", "--mode", mode)
         assert "project-extensions" not in result["integration_checks"]["probes"]
     run("--part", "project-extensions", "--remove")
+    assert guide.read_bytes() == original
+    run("--detach")
+    assert not guide.exists()
+
+
+def test_performance_runtime_mixed_install(project, run):
+    run("--harness", "codex", "--harness", "hermes", "--part", "execution-providers",
+        "--part", "live-operations", "--part", "knowledge-graph", "--part", "session-continuity",
+        "--part", "profile-manager", "--part", "learning-hooks", "--part", "project-extensions")
+    guide = project / "AGENTS.md"
+    original = guide.read_bytes()
+    result = run("--part", "performance-runtime")
+    assert "performance-runtime" in result["integration_checks"]["probes"]
+    assert "performance-runtime [auto]" in guide.read_text()
+    for mode in ("watch", "off"):
+        result = run("--part", "verified-execution", "--mode", mode)
+        assert "performance-runtime" not in result["integration_checks"]["probes"]
+    run("--part", "verified-execution", "--mode", "reset")
+    run("--part", "performance-runtime", "--remove")
     assert guide.read_bytes() == original
     run("--detach")
     assert not guide.exists()

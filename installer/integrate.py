@@ -126,6 +126,9 @@ def block(rows, hosts, modes):
         if key in modes:
             values.append(modes[key])
         effective[key] = min(values, key=levels.index) if values else "auto"
+    if "performance-runtime" in effective and effective["verified-execution"] in ("watch", "off"):
+        effective["performance-runtime"] = min(effective["performance-runtime"],
+                                               effective["verified-execution"], key=levels.index)
     if "knowledge-graph" in effective and effective["marm"] in ("watch", "off"):
         effective["knowledge-graph"] = min(effective["knowledge-graph"], effective["marm"],
                                            key=levels.index)
@@ -297,6 +300,7 @@ def apply_changes(project, store, receipt, before, after, changes):
 
 
 PROBES = {
+    "performance-runtime": "modules/performance-runtime/runtime.py",
     "project-extensions": "modules/project-extensions/extensions.py",
     "learning-hooks": "modules/learning-hooks/lessons.py",
     "profile-manager": "modules/profile-manager/profiles.py",

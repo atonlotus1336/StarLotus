@@ -134,3 +134,7 @@ Learning Hooks can append a local lesson to a completed prose answer. See module
 ## 12. Check a creative or development project
 
 Project Extensions gives an enrolled project three read-only checks. Use modules/project-extensions/README.md to connect one local command for a selected export folder, Ren’Py scripts or JSON files. Present findings for review before suggesting edits.
+
+## 13. Reuse a checker for several drafts
+
+Performance Runtime supervises the Verified Execution worker for one file and policy. Read modules/performance-runtime/README.md for the local benchmark, batch command and host API. Close the session before changing users or projects. A timed-out check needs a fresh decision before another submission.

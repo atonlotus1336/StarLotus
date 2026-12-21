@@ -1,5 +1,5 @@
 {
-  "catalog_version": "0.11.0",
+  "catalog_version": "0.12.0",
   "baseline": "v2.2.0",
   "revision": "a6b0275040663f36fb1fba4012296cb8d4937263",
   "zip_sha256": "023f9595f4b0e2c2e55f1d5acaffb2b875d1765a9b26f3779c69c991edf211d5",
@@ -1511,6 +1511,41 @@
       "card": "docs/parts/verified-execution/README.md"
     },
     {
+      "id": "performance-runtime",
+      "name": "Performance Runtime",
+      "category": "Performance and scaling",
+      "kind": "Tool",
+      "benefit": "Reuse a checker across drafts and stop it when inputs change or a check stalls.",
+      "exchange": "Drafts and a trusted policy to scoped read-only verification results.",
+      "requires": [
+        "verified-execution"
+      ],
+      "host": "Python 3.11 or later with local child processes enabled.",
+      "reference": "modules/performance-runtime/README.md",
+      "reference_in_zip": true,
+      "acceptance": "Match single-use decisions, stop stalled jobs and reject stale inputs.",
+      "detach": "Close the worker session and remove this selection.",
+      "optional": [
+        "worker-transport"
+      ],
+      "origin": "StarLotus kit component.",
+      "example": null,
+      "availability": "zip",
+      "delivery": "Pack",
+      "pack_files": [
+        "modules/performance-runtime/README.md",
+        "modules/performance-runtime/runtime.py",
+        "modules/performance-runtime/benchmark.py",
+        "docs/parts/figures/performance-runtime.png",
+        "docs/parts/figures/performance-runtime-mobile.png"
+      ],
+      "pack_requires": [
+        "verified-execution"
+      ],
+      "card": "docs/parts/performance-runtime/README.md",
+      "setup": "Run the local benchmark. Use the supervisor for repeated checks only after reviewing the measurements."
+    },
+    {
       "id": "change-preview",
       "name": "Change Preview",
       "category": "Performance and scaling",
@@ -1587,7 +1622,7 @@
     "PRIVATE-DISTRIBUTION.md": "d1a3b418ab5c24ec9a212bee33ce52e02f1ce5f5f7fa42854a3a938da9febd98",
     "THIRD-PARTY-NOTICES.md": "1d0d39d2176154c3b729d4806f98c3b8e97c95faa61ff35edac736f3d07d2a18",
     "docs/AUTHORITY-CONSTITUTION.md": "b0e53837ea11eece70600b10468557c9e5c94806cc9a81458c56092ab95b0372",
-    "docs/CONNECTED.md": "46939085a0672470a41ca2c9d3f0828575348d9faf5351330abfb6b86aa1342d",
+    "docs/CONNECTED.md": "c6f767a32d88176a11dfa847f84f62d20bafb2108d0556ed40e1d837d3b07fd0",
     "docs/METHODOLOGY-CHARTER.md": "924f7ab15be8d2a5c64d6a76e03f2bd570d37991667c58aa3b37c075637eb1b9",
     "docs/REASONING-EFFORT.md": "38c5b8462065f1dc221f1dc5b11421b8e63dcc933729a67c0d613334122d8229",
     "docs/RETRIEVAL-PLAYBOOK.md": "7b64b3a25996baa45e5daf469c9a90a32fa0400a8542649172c8ecd7c2759b15",
@@ -1652,6 +1687,8 @@
     "docs/parts/figures/methodology.png": "e81c8067460708dd474fb1c5a4a7f2125428d3bf438d1c7d20da13002d5a88e9",
     "docs/parts/figures/n8n-mobile.png": "f6c39b1bee7a2fdd042b408570898cd0c38fd8028aa28a26657a79de329e8f1f",
     "docs/parts/figures/n8n.png": "f2357339fa47a8ae0ee63e4113a5aa14a5dc6a9d239e908164a1dc096ce1559f",
+    "docs/parts/figures/performance-runtime-mobile.png": "c741156cc0ec0180301ac7d57ce3764a2eeca16f96c8e5b27b2591fa5ffee04f",
+    "docs/parts/figures/performance-runtime.png": "655ff5aa53838c849f29c1f5333da464a260cdf4ecf65d99773c7ad8227b9f10",
     "docs/parts/figures/practice-loop-mobile.png": "cf8e260cd79dcee0106edd693c4bbbbc61956a63699514f49f9b67352abe7b81",
     "docs/parts/figures/practice-loop.png": "be7eb90c36f0fe983c18fb9babb4a82fe350a598389d251f70c80781ea089bf4",
     "docs/parts/figures/prime-omp-mobile.png": "3fa7dda6dde507c7101242ec0c73e7d4199a578361ed5822aad60a5935425539",
@@ -1703,6 +1740,7 @@
     "docs/parts/orca/README.md": "0bb450871d226ad36e122da16f7d8fefe5b2c732148e54438f87826e79f5af5d",
     "docs/parts/orchestration-core/README.md": "5c7d0177485444ba94441f3d083c44e2bdb57bf5da12a50b88dfaee5c60e3135",
     "docs/parts/parallel/README.md": "9bd09e55dc7e8518663c3b1042bfaf2b8113e1c92bdd4a627cba7adc7373daa0",
+    "docs/parts/performance-runtime/README.md": "27fe31f28453cbeaec17e989d9522f18ac51e9c043bc0f47357c286a801c23cf",
     "docs/parts/practice-loop/README.md": "6614edeb0a0581ea680f4f56a9b818887a67b3b39126439d9a3252fa8c0c7b15",
     "docs/parts/prime-omp/README.md": "41e8af47bd2a8cd95548a05f24784e34db8ee6f1f295e83fe0a795f2d8d552d6",
     "docs/parts/profile-manager/README.md": "d0d03d506f855607dfdb1611b0849ae27c87edf6b8a9bef50b69a3737c9ef452",
@@ -1719,12 +1757,12 @@
     "docs/parts/session-continuity/README.md": "1a78b591657987c804de704eca213dacd3c270ab8c460ff6999d4ccf331c21fa",
     "docs/parts/token-compute/README.md": "3976d3b45310fae6a5e13106a93a549fb6f27d8499d7ecc1aad8dd8b75b818fc",
     "docs/parts/topology/README.md": "2f1aec25f1598f715f9578896b71638dca019e18c6476556d5e836ad25b793af",
-    "docs/parts/verified-execution/README.md": "3177a56fb58c054bbbf68379f9111a2d31a4b381dd9d29490e97de24a9da66d9",
-    "docs/parts/worker-transport/README.md": "9059324e784842d1fe288ba84819a6ff4659d3b1ea39b642f00f56cc00aee540",
+    "docs/parts/verified-execution/README.md": "0e02fe2d822f10b9e6e911eaaf70b53c2ba098ff122cde39c523251b8d502ceb",
+    "docs/parts/worker-transport/README.md": "08d3393205748370fd4d8a1a5c95849bac6656f5808d0693eb61e513dc9a72bc",
     "docs/parts/writing-standard/README.md": "6c71d2a406d02c6dcca02dafa5b871300e8846e37062f0261b1298539cd4f33e",
     "hooks/memory-digest-write.sh": "83f8aaa8dc952db070bb64fd7487085b8e4eb47c7a5180b7a25d655127452962",
     "hooks/memory-digest.py": "d9c6902642836ee5ba7f8def186cf28c9d89ceeff54f452525bc7b44ed41d2ae",
-    "modules/adapter-sdk/starlotus_adapter/packs.py": "18aab18f2b4de049bd63c32d30cbccba6094783ae9a05087d003672015c48a97",
+    "modules/adapter-sdk/starlotus_adapter/packs.py": "e19670b0f870070a80fbd48c1c19b0e8dbcc0e11205d82854e6df672aae406e0",
     "modules/adaptive-communication/README.md": "2d778a8d65263a3184cceb0dd5d7a17140f46c508174e087019813307b283465",
     "modules/adaptive-communication/adapter.py": "c0e8d196e935326c27ca45797eb6aa52580dc210f7357478ab7e104491c5392b",
     "modules/adaptive-communication/caveman/SKILL.md": "9803f292aa1805a1c04a8f2a2cc1869a69e8b26a2bb66c20ca5eaf79fca6a5da",
@@ -1763,6 +1801,9 @@
     "modules/messaging/generic-adapter.py": "8d73073d9148f5c70d83d41230cd1a8c6f0943cac887661df181640338528fc0",
     "modules/messaging/n8n-adapter-template.json": "ff9aa6a7e6d6bf8f77d86a86070021644d46140bd02f9d123c8eb72ed876d756",
     "modules/messaging/telegram-adapter.py": "98b047ef144d50ae8af6f1c00752cec3c8ea3cc0f2b1ca31c9a2eb3ad1fae919",
+    "modules/performance-runtime/README.md": "078381ccf8549e05c4efb21711e301a87004d332b3ce3d8ef9133cccd2ad533c",
+    "modules/performance-runtime/benchmark.py": "aa5914adf984b7efc70b72da50b50f726d1d8ccf01946a4b367f015411a45148",
+    "modules/performance-runtime/runtime.py": "54e6d8b1c0e2b74b04a5a0903ec8d946d6e5caca6203de261496f656bc1c2ed2",
     "modules/prime-omp/README.md": "2cb78b753292aa2648097a1f8376aa92b9cb98216362ca0329952190b859fd39",
     "modules/prime-omp/diagnose-prime-omp.py": "2a46b92ffb8d1bcbd7f23e1ec20af61d8c43c6f8f51610be94935b62077a585a",
     "modules/prime-omp/prepare-prime-omp.py": "cf53a5e1631a248e0cf6b21948b24eb62c6b38df1a8765fd8862cc951c580b99",

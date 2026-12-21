@@ -18,6 +18,8 @@ STYLE = {"tight": "caveman", "terse": "caveman", "ultra": "caveman",
 
 # Only the built-in guides have message triggers. Other packs need their own host event.
 GUIDES = {
+    "performance-runtime": (r"performance runtime|(?:warm|persistent|reuse a|reuse the) worker|(?:multiple|several|repeated) drafts|batch verif",
+        "For repeated checks on one file with trusted rules, offer modules/performance-runtime/runtime.py. Respect the host and verification modes. Stop on stale input, failure or cancellation. Never apply or automatically retry a draft."),
     "project-extensions": (r"comic pages?|page sequence|missing pages?|ren['’]?py|(?:check|validate|lint) json|duplicate (?:json )?keys?",
         "Use python -IB modules/project-extensions/extensions.py --project ROOT with --pages FOLDER, --renpy FILES or --json FILES only for explicitly selected inputs. Report findings without edits. Never scan other projects."),
     "profile-manager": (r"switch (role|profile)|change (role|profile)|profile manager|revert (role|profile)|reviewer mode",
@@ -198,5 +200,6 @@ class PackControls:
         text = prompt[:2048].lower()
         return tuple(rule for key, (pattern, rule) in GUIDES.items()
                      if key in selected
+                     and (key != "performance-runtime" or self.effective("verified-execution")[0] not in ("off", "watch"))
                      and (key != "knowledge-graph" or self.effective("marm")[0] not in ("off", "watch"))
                      and self.allows(key, relevant=bool(re.search(pattern, text))))
