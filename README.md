@@ -15,6 +15,20 @@ StarLotus gives AI assistants tools and instructions for remembering decisions, 
 
 > **Open source under GNU GPL version 3.** You may use StarLotus commercially, modify it, and redistribute it under the terms of the license. Read the [license](LICENSE), [distribution guide](PRIVATE-DISTRIBUTION.md) and [third-party notices](THIRD-PARTY-NOTICES.md).
 
+## How many layers should a local model start with?
+
+For a local coding assistant, count one selectable pack as one layer. Each row includes the rows above it. **B** means billion parameters. These are starting points. A short context window or limited tools can make a smaller setup a better fit.
+
+| Model size | Total layers | What to add |
+|---|---:|---|
+| [Up to 3B](docs/LOCAL-MODELS.md#size-3b) | 3 | Constitution, ICM Workspace and Caveman |
+| [Over 3B to 8B](docs/LOCAL-MODELS.md#size-8b) | 5 | Execution Efficiency and Verified Execution |
+| [Over 8B to 14B](docs/LOCAL-MODELS.md#size-14b) | 7 | Master Index and MARM Retrieval |
+| [Over 14B to 32B](docs/LOCAL-MODELS.md#size-32b) | 9 | Change Preview and Project Review |
+| [Over 32B](docs/LOCAL-MODELS.md#size-large) | 11 | Reasoning Effort and Reasoning Shapes |
+
+[**Choose a local build and copy its instructions**](docs/LOCAL-MODELS.md) · See how much guidance each adds, test it on one task and scale back if needed.
+
 <a name="upgrade-catalog"></a>
 
 ## Choose your upgrades

@@ -1,6 +1,6 @@
 # Install StarLotus in your project
 
-[Understand the 52 parts](parts/README.md) · [Install](UNIVERSAL-INSTALL.md) · [Configure](PACK-CONTROLS.md)
+[Understand the 52 parts](parts/README.md) · [Install](UNIVERSAL-INSTALL.md) · [Configure](PACK-CONTROLS.md) · [Local model sizes](LOCAL-MODELS.md)
 
 Use a trusted checkout or extract the GitHub ZIP. Keep that folder separate from the project you want to improve. Python 3.11 or newer is required. No package manager, paid model or provider key is required for setup.
 
