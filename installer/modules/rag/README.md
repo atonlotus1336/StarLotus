@@ -9,4 +9,4 @@
   </picture>
 </a>
 
-This stage installs the shareable RAG orchestrator code and asks the recipient to bind their own corpus and database paths through local capability bindings.
+The portable client includes guidance for a separate retrieval gateway. The [Knowledge Graph pack](../../../docs/parts/knowledge-graph/README.md#understand) can consume its authorized results or work offline. You supply the service and set access to each collection.

@@ -21,8 +21,8 @@ class PackTests(unittest.TestCase):
         return parts.assemble(parts.ROOT, self.data, parts.select(self.data, ids))
 
     def test_catalog_and_profiles(self):
-        self.assertEqual(44, len(self.ids))
-        self.assertEqual(29, sum(bool(p["pack_files"]) for p in self.ids.values()))
+        self.assertEqual(45, len(self.ids))
+        self.assertEqual(30, sum(bool(p["pack_files"]) for p in self.ids.values()))
         self.assertEqual(9, len(self.data["profiles"]))
         for key, part in self.ids.items():
             with self.subTest(part=key):

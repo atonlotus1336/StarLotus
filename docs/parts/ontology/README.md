@@ -39,7 +39,7 @@ Team T-04
 
 The stable ID lets a reader follow older references through a rename. If a different team takes ownership, update the service register first and rebuild the index from that evidence. Guessing from similar names could merge unrelated teams.
 
-StarLotus supplies a design to evaluate. You would need to build or connect the index yourself. MARM shows how a reader could follow its links.
+The separate [Knowledge Graph pack](../knowledge-graph/README.md#understand) implements stable IDs, aliases, relation types and source checks locally. The persistent sidecar described here remains a design.
 
 ## Install
 

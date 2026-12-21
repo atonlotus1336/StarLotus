@@ -44,6 +44,8 @@ Fern ──uses──▶ Import service ──owned by──▶ Data team
 
 Run the [five questions](../examples/marm.md) locally. The included tool reads a project file and returns the records supporting each answer. Remove G2 from a copy and the ownership path disappears. That tells you exactly which fact needs checking.
 
+To connect a document match to typed relationships and aliases, select the additional Knowledge Graph pack. It includes MARM.
+
 ## Install
 
 For changing text and Markdown files, connect.py refreshes approved records on each question and cites source lines. Explicit @link entries connect related facts. Try [a two-step search](../../CONNECTED.md#2-search-current-notes).

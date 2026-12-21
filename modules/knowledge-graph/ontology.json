@@ -1,0 +1,43 @@
+{
+  "project": "Fern",
+  "entities": [
+    {
+      "id": "P-17",
+      "type": "project",
+      "name": "Fern",
+      "source": "Project register P-17"
+    },
+    {
+      "id": "S-03",
+      "type": "service",
+      "name": "Import service",
+      "source": "Service inventory S-03"
+    },
+    {
+      "id": "T-04",
+      "type": "team",
+      "name": "Data Operations",
+      "aliases": [
+        "Data team"
+      ],
+      "source": "Team directory T-04"
+    }
+  ],
+  "relations": [
+    {
+      "predicate": "uses",
+      "from": "project",
+      "to": "service",
+      "source": "Service catalogue rule R1"
+    },
+    {
+      "predicate": "owned_by",
+      "from": "service",
+      "to": "team",
+      "source": "Ownership rule R2"
+    }
+  ],
+  "documents": {
+    "handbook.md": "P-17"
+  }
+}

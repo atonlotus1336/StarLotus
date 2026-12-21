@@ -2,7 +2,7 @@
 
 StarLotus gives AI assistants tools and instructions for remembering decisions, coordinating work, checking edits and communicating clearly. Choose the upgrades you need for one assistant or share them across several coding clients.
 
-[**44 parts**](#choose-your-upgrades) · [29 selectable packs](#start-with-one-part) · [9 installation profiles](GETTING-STARTED.md) · [Install with your agent](#install-with-your-agent) · [How the parts work together](docs/ARCHITECTURE.md)
+[**45 parts**](#choose-your-upgrades) · [30 selectable packs](#start-with-one-part) · [9 installation profiles](GETTING-STARTED.md) · [Install with your agent](#install-with-your-agent) · [How the parts work together](docs/ARCHITECTURE.md)
 
 <a href="assets/starlotus-map.png">
   <picture>
@@ -39,7 +39,7 @@ The guides cover different decisions. Follow [a draft through an n8n workflow](d
 
 **How to read delivery labels**
 
-- **Pack, index template, pilot example, templates or contract only** — 29 selections can be exported. Read the description to see whether the files contain executable tools, instructions or an example.
+- **Pack, index template, pilot example, templates or contract only** — 30 selections can be exported. Read the description to see whether the files contain executable tools, instructions or an example.
 - **Full kit or included in core** — keep shared libraries together. A host is the application that supplies events, permissions and live services.
 - **External host, external service or design only** — the guide describes the requirements. Obtain or build the runtime separately.
 
@@ -72,6 +72,7 @@ The guides cover different decisions. Follow [a draft through an n8n workflow](d
 | [Memory Digest](docs/parts/memory-digest/README.md) | Give a new session a short summary of recent memory. | Pack | [Understand](docs/parts/memory-digest/README.md#understand) · [Install](docs/parts/memory-digest/README.md#install) · [Configure](docs/parts/memory-digest/README.md#configure) |
 | [RAG Orchestrator](docs/parts/rag-orchestrator/README.md) | Ask several knowledge sources through one retrieval interface. | External service | [Understand](docs/parts/rag-orchestrator/README.md#understand) · [Install](docs/parts/rag-orchestrator/README.md#install) · [Configure](docs/parts/rag-orchestrator/README.md#configure) |
 | [MARM Retrieval](docs/parts/marm/README.md) | Search scoped records, find documents and follow up to three explicit links with a citation for each step. | Pack | [Understand](docs/parts/marm/README.md#understand) · [Install](docs/parts/marm/README.md#install) · [Configure](docs/parts/marm/README.md#configure) |
+| [Knowledge Graph](docs/parts/knowledge-graph/README.md) | Join a document to linked records, cite each step and show where the evidence ends. | Pack | [Understand](docs/parts/knowledge-graph/README.md#understand) · [Install](docs/parts/knowledge-graph/README.md#install) · [Configure](docs/parts/knowledge-graph/README.md#configure) |
 | [Ontology Sidecar](docs/parts/ontology/README.md) | Trace links between people, projects, decisions and documents without creating a second authority for facts. | Design only | [Understand](docs/parts/ontology/README.md#understand) · [Install](docs/parts/ontology/README.md#install) · [Configure](docs/parts/ontology/README.md#configure) |
 
 <a name="cognitive-enhancement"></a>
@@ -186,7 +187,7 @@ Paste the GitHub repository link alongside this request.
 
 > Install StarLotus from the linked repository for my current project. Follow docs/UNIVERSAL-INSTALL.md, preview all compatible packs, preserve my settings, apply the approved changes and verify the result.
 
-**Want less?** Replace "all compatible packs" with "only the reasoning profile" or "only constitution and icm". [Universal installer and controls](docs/UNIVERSAL-INSTALL.md) | [Browse 44 parts](docs/parts/README.md)
+**Want less?** Replace "all compatible packs" with "only the reasoning profile" or "only constitution and icm". [Universal installer and controls](docs/UNIVERSAL-INSTALL.md) | [Browse 45 parts](docs/parts/README.md)
 
 From a separate trusted checkout with Python 3.11+, preview your choice. Substitute your actual project path.
 
@@ -213,7 +214,7 @@ python -B installer/parts.py --profile explore
 python -B installer/parts.py --profile explore --output ../explore.zip --apply --yes
 ```
 
-Open `starlotus-parts/START.md` inside the selection. Review each file before linking it to your agent. The [catalog](docs/parts/README.md) explains **44 capabilities**. You can select **29** as file packs. These include examples, templates and contracts. The selector leaves host settings and services untouched. Core features such as S0–S4 share the full installation. External services need separate setup.
+Open `starlotus-parts/START.md` inside the selection. Review each file before linking it to your agent. The [catalog](docs/parts/README.md) explains **45 capabilities**. You can select **30** as file packs. These include examples, templates and contracts. The selector leaves host settings and services untouched. Core features such as S0–S4 share the full installation. External services need separate setup.
 
 ## Connect a client
 

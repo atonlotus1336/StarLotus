@@ -16,6 +16,8 @@ STYLE = {"tight": "caveman", "terse": "caveman", "ultra": "caveman",
 
 # Only the built-in guides have message triggers. Other packs need their own host event.
 GUIDES = {
+    "knowledge-graph": (r"knowledge graph|who owns|trace.*(?:link|source)|relationship|dependenc",
+        "Use modules/knowledge-graph/graph.py only with approved evidence. Cite the passage, each record and the entity source. State gaps or conflicts. Never use the demo as project evidence."),
     "live-operations": (r"outage|service health|reconnect|service unavailable|connection (?:error|failed|lost)",
         "Check an authorized Live Operations snapshot with monitor.py status. Report stale or missing evidence. Never restart a service or retry a job based on health alone."),
     "execution-efficiency": (r"budget|tokens?|context window",
@@ -148,4 +150,6 @@ class PackControls:
     def guidance(self, selected, prompt):
         text = prompt[:2048].lower()
         return tuple(rule for key, (pattern, rule) in GUIDES.items()
-                     if key in selected and self.allows(key, relevant=bool(re.search(pattern, text))))
+                     if key in selected
+                     and (key != "knowledge-graph" or self.effective("marm")[0] not in ("off", "watch"))
+                     and self.allows(key, relevant=bool(re.search(pattern, text))))

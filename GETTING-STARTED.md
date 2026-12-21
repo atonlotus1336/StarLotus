@@ -1,6 +1,6 @@
 # Try one upgrade
 
-[Understand the 44 parts](docs/parts/README.md) · [Install](docs/UNIVERSAL-INSTALL.md) · [Configure](docs/PACK-CONTROLS.md)
+[Understand the 45 parts](docs/parts/README.md) · [Install](docs/UNIVERSAL-INSTALL.md) · [Configure](docs/PACK-CONTROLS.md)
 
 **Installing into a project?** Use [the universal installer](docs/UNIVERSAL-INSTALL.md) for all compatible packs, a profile or individual parts. It previews project changes and includes rollback.
 

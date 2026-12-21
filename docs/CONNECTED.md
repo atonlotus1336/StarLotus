@@ -110,3 +110,7 @@ Start a new conversation in the installed host and ask for the StarLotus guidanc
     python -B installer/integrate.py --project ../sample --verify --observed generic=REPLACE_WITH_CODE
 
 A code mismatch blocks verification. A matching code confirms the reported guidance only. It cannot confirm that a hook intercepted a real action or that an external service authenticated. Run service-specific checks independently. To remove one pack, preview `--part marm --remove` on this project. For the entire disposable selection use `--detach`. Review and repeat with `--apply --yes`. Close any manually started workers first.
+
+## 7. Trace a passage to a cited owner
+
+The Knowledge Graph pack includes MARM. Run the two offline demos in modules/knowledge-graph/README.md from that selection or a full checkout. For a host retrieval service, supply a project-scoped response with a citation and an entity for each passage. Report incomplete coverage even when some passages match.

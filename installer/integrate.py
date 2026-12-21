@@ -126,6 +126,9 @@ def block(rows, hosts, modes):
         if key in modes:
             values.append(modes[key])
         effective[key] = min(values, key=levels.index) if values else "auto"
+    if "knowledge-graph" in effective and effective["marm"] in ("watch", "off"):
+        effective["knowledge-graph"] = min(effective["knowledge-graph"], effective["marm"],
+                                           key=levels.index)
     lines = [BEGIN, "## StarLotus project rules",
              "Keep project requirements, explicit user choices and safety checks in force.",
              "Apply auto rules when relevant and on rules on every eligible turn.",
@@ -297,6 +300,7 @@ PROBES = {
     "project-review": "modules/project-review/desk.py",
     "verified-execution": "modules/verified-execution/worker.py",
     "marm": "modules/marm/connect.py",
+    "knowledge-graph": "modules/knowledge-graph/graph.py",
     "topology": "modules/topology/operations.py",
     "live-operations": "modules/live-operations/monitor.py",
     "change-preview": "modules/change-preview/preview.py",
@@ -329,7 +333,8 @@ def integration_checks(state, catalog, project, observed):
             result = "files" if enabled else "skipped"
             if enabled and part in PROBES:
                 script = PROBES[part]
-                payload = entries[part]["pack_files"]
+                payload = [name for row in parts.select(catalog, [part])
+                           for name in row["pack_files"]]
                 if not all(files.get(f) == catalog["sha256"][f] for f in payload):
                     result = "different version"
                 elif part not in probes:

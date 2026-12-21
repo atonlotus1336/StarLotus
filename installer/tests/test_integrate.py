@@ -37,7 +37,7 @@ def run(project, capsys):
 
 def test_preview_and_invalid_selections(project, run):
     report = run("--all", apply=False)
-    assert report["status"] == "DRY-RUN" and len(report["selected"]) == 29
+    assert report["status"] == "DRY-RUN" and len(report["selected"]) == 30
     assert report["manual_attach"] == ["generic"]
     assert len(report["other_components"]) == 15
     assert not list(project.iterdir()) and not list(Path.home().iterdir())
@@ -188,3 +188,21 @@ def test_live_operations_guidance_and_offline_probe(project, run):
     assert not off["integration_checks"]["probes"]
     run("--detach")
     assert not (project / "STARLOTUS.md").exists()
+
+
+def test_graph_with_monitor_and_independent_marm(project, run):
+    run("--harness", "generic", "--part", "marm", "--part", "live-operations")
+    report = run("--part", "knowledge-graph")
+    assert set(report["integration_checks"]["probes"]) == {"knowledge-graph", "marm", "live-operations"}
+    file = project / "STARLOTUS.md"
+    assert "knowledge-graph [auto]" in file.read_text()
+    run("--part", "marm", "--mode", "off")
+    assert "knowledge-graph" not in file.read_text()
+    run("--part", "marm", "--mode", "reset")
+    run("--part", "knowledge-graph", "--mode", "watch")
+    assert "knowledge-graph [watch]" in file.read_text()
+    run("--part", "knowledge-graph", "--remove")
+    assert "knowledge-graph" not in file.read_text()
+    assert "marm [auto]" in file.read_text() and "live-operations [auto]" in file.read_text()
+    run("--detach")
+    assert not file.exists()

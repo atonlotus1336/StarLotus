@@ -38,6 +38,8 @@ A careful answer gives you the export steps and says the reason remains unknown 
 
 This guide describes an external service. StarLotus includes the integration guidance. Running a combined search requires your own service, access to each source and a client that reports partial results.
 
+The [Knowledge Graph pack](../knowledge-graph/README.md#understand) accepts scoped passages from your own service and can run offline with selected documents.
+
 ## Install
 
 This component runs outside StarLotus. There is no standalone installer in this kit. Check [host requirements](#what-connects) before connecting your own service.
