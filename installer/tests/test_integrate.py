@@ -37,7 +37,7 @@ def run(project, capsys):
 
 def test_preview_and_invalid_selections(project, run):
     report = run("--all", apply=False)
-    assert report["status"] == "DRY-RUN" and len(report["selected"]) == 34
+    assert report["status"] == "DRY-RUN" and len(report["selected"]) == 35
     assert report["manual_attach"] == ["generic"]
     assert len(report["other_components"]) == 15
     assert not list(project.iterdir()) and not list(Path.home().iterdir())
@@ -282,6 +282,24 @@ def test_learning_hooks_mixed_install(project, run):
         result = run("--part", "learning-hooks", "--mode", mode)
         assert "learning-hooks" not in result["integration_checks"]["probes"]
     run("--part", "learning-hooks", "--remove")
+    assert guide.read_bytes() == original
+    run("--detach")
+    assert not guide.exists()
+
+
+def test_extensions_mixed_install(project, run):
+    run("--harness", "codex", "--harness", "hermes", "--part", "execution-providers",
+        "--part", "live-operations", "--part", "knowledge-graph", "--part", "session-continuity",
+        "--part", "profile-manager", "--part", "learning-hooks")
+    guide = project / "AGENTS.md"
+    original = guide.read_bytes()
+    result = run("--part", "project-extensions")
+    assert "project-extensions" in result["integration_checks"]["probes"]
+    assert "project-extensions [auto]" in guide.read_text()
+    for mode in ("watch", "off"):
+        result = run("--part", "project-extensions", "--mode", mode)
+        assert "project-extensions" not in result["integration_checks"]["probes"]
+    run("--part", "project-extensions", "--remove")
     assert guide.read_bytes() == original
     run("--detach")
     assert not guide.exists()

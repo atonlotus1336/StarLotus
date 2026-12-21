@@ -51,6 +51,8 @@ Close other editors first. A concurrent writer can still race the final check. U
 
 ## Install
 
+Before proposing an edit, use [Project Extensions](../project-extensions/README.md#understand) to find missing pages, unresolved jumps or duplicate JSON keys.
+
 Use desk.py for a persistent queue with local Apply, Dismiss and Undo controls. The optional Hermes web sidebar shows pending proposals and cannot approve them. Try the [queue walkthrough](../../CONNECTED.md#1-review-a-real-proposal-on-a-test-file).
 
 Choose this pack from the StarLotus checkout. From the directory containing installer, preview the project change.

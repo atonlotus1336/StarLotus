@@ -130,3 +130,7 @@ Profile Manager lets the host preview a change in tools, separate session notes 
 ## 11. Add a practice card
 
 Learning Hooks can append a local lesson to a completed prose answer. See modules/learning-hooks/README.md for the SDK callback and standalone filter. The host supplies the format, skip decision and turn number. Keep tool results, exact answers and structured data outside this step.
+
+## 12. Check a creative or development project
+
+Project Extensions gives an enrolled project three read-only checks. Use modules/project-extensions/README.md to connect one local command for a selected export folder, Ren’Py scripts or JSON files. Present findings for review before suggesting edits.

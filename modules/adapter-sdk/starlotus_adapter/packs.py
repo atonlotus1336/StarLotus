@@ -18,6 +18,8 @@ STYLE = {"tight": "caveman", "terse": "caveman", "ultra": "caveman",
 
 # Only the built-in guides have message triggers. Other packs need their own host event.
 GUIDES = {
+    "project-extensions": (r"comic pages?|page sequence|missing pages?|ren['’]?py|(?:check|validate|lint) json|duplicate (?:json )?keys?",
+        "Use python -IB modules/project-extensions/extensions.py --project ROOT with --pages FOLDER, --renpy FILES or --json FILES only for explicitly selected inputs. Report findings without edits. Never scan other projects."),
     "profile-manager": (r"switch (role|profile)|change (role|profile)|profile manager|revert (role|profile)|reviewer mode",
         "Preview the target role and its tool changes. Require host approval before switching or reverting. Keep each role's notes separate and stop requests from a previous role."),
     "session-continuity": (r"resume|pick up|handoff|hand off|continue (the|this|my)|switch assistant",

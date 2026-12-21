@@ -1,6 +1,6 @@
 # Install StarLotus in your project
 
-[Understand the 49 parts](parts/README.md) · [Install](UNIVERSAL-INSTALL.md) · [Configure](PACK-CONTROLS.md)
+[Understand the 50 parts](parts/README.md) · [Install](UNIVERSAL-INSTALL.md) · [Configure](PACK-CONTROLS.md)
 
 Use a trusted checkout or extract the GitHub ZIP. Keep that folder separate from the project you want to improve. Python 3.11 or newer is required. No package manager, paid model or provider key is required for setup.
 
@@ -24,7 +24,7 @@ Read the proposed file names, modes and instruction text. Choose **one** scope. 
 
 | Goal | Arguments to put after the project path |
 |---|---|
-| All 34 selectable packs plus the managed core | `--all` |
+| All 35 selectable packs plus the managed core | `--all` |
 | Context planning, draft checks, previews and interactive review | `--profile performance` |
 | One profile | `--profile foundation` |
 | Two profiles together | `--profile context --profile reasoning` |

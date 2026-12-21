@@ -297,6 +297,7 @@ def apply_changes(project, store, receipt, before, after, changes):
 
 
 PROBES = {
+    "project-extensions": "modules/project-extensions/extensions.py",
     "learning-hooks": "modules/learning-hooks/lessons.py",
     "profile-manager": "modules/profile-manager/profiles.py",
     "session-continuity": "modules/session-continuity/continuity.py",
