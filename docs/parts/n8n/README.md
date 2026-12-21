@@ -16,6 +16,13 @@ The n8n pack supplies integration templates and connection checks for a separate
 
 You can turn a recurring manual handoff into a repeatable process with visible inputs and outputs. The templates let you test the connection and inspect a draft before you enable a schedule or delivery. You supply the n8n service.
 
+<a href="../figures/n8n.png">
+  <picture>
+    <source media="(max-width: 740px)" srcset="../figures/n8n-mobile.png">
+    <img src="../figures/n8n.png" alt="Should the editor get a notification? At 8 a.m. a workflow requests a blog draft and checks the article body. Test with a manual trigger before enabling a schedule. Publishing is separate." width="100%">
+  </picture>
+</a>
+
 ## How does an idea become a blog draft at 8 a.m.?
 
 At 8 a.m. you want a blog draft ready for review. You could open a chat, ask for a draft, copy it into your editor and send yourself a reminder. **n8n can do those handoffs on a schedule.** The agent writes the article. You still decide whether to publish it.

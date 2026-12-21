@@ -16,6 +16,13 @@ Execution Efficiency is a small context planner. It works from token counts your
 
 An agent can see which documents fit and which it should defer. If the instructions and other essential material alone exceed the limit, the planner asks for a smaller task. You can use it on one request without installing the shared compute library.
 
+<a href="../figures/execution-efficiency.png">
+  <picture>
+    <source media="(max-width: 740px)" srcset="../figures/execution-efficiency-mobile.png">
+    <img src="../figures/execution-efficiency.png" alt="A 100-token window holds 50 tokens of policy, 30 of source text and 20 for a reply. A 40-token note does not fit." width="100%">
+  </picture>
+</a>
+
 ## Fit a source document beside a required policy
 
 Suppose you have 100 tokens. Reserve 20 for the answer. The policy needs 50, so only 30 remain. A 40-token note has to wait. A 30-token source still fits.

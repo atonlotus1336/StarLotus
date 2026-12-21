@@ -16,6 +16,13 @@ The Retrieval Playbook is a decision guide for agents that have several places t
 
 The harness can spend fewer searches on irrelevant sources and explain why a particular record supports an answer. It also gives the agent a next step when a source is missing. You still supply access to the sources.
 
+<a href="../figures/retrieval-playbook.png">
+  <picture>
+    <source media="(max-width: 740px)" srcset="../figures/retrieval-playbook-mobile.png">
+    <img src="../figures/retrieval-playbook.png" alt="Which source can answer this question? One export feature raises three different questions. If the source is unavailable, say which question remains open." width="100%">
+  </picture>
+</a>
+
 ## Three questions about one export need three different sources
 
 | Question | Start with | Why |

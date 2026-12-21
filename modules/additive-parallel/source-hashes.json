@@ -2,7 +2,7 @@
   "activation": "inactive",
   "algorithm": "sha256",
   "files": {
-    "modules/additive-parallel/README.md": "02a75b062346e9bdb5188306ba3ae4402448669f531a2ee2f6ab7123ad2a7ab7",
+    "modules/additive-parallel/README.md": "b6663a11f6c590e9662dacc34d49731c7002cda773b55103b6ae8d10d38997c2",
     "modules/additive-parallel/adaptive-switch.py": "7efb342eb28c02833543df24d6a7b1e4c8973d7e5a4c4c85eea133b0be34a557",
     "modules/additive-parallel/adaptive-v2-policy.schema.json": "75b829bca335a5a7396f54c6d3a31f52cc910f54d1e6e023fd5dad14113b905e",
     "modules/additive-parallel/adaptive-v2.adapter.example.json": "a281f09c448d08fb30f7b766bcb8a1ddabef163a3b3376fc405f1b50ed0e9cb3",

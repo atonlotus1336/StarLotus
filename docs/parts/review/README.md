@@ -16,6 +16,13 @@ The Review Evaluator is a built-in decision in the orchestration core. Its S0 th
 
 A short edit with serious consequences can receive independent scrutiny, while a routine change can take a lighter path. A chosen level tells you which checks to expect. Look for the actual review results before treating a change as cleared.
 
+<a href="../figures/review.png">
+  <picture>
+    <source media="(max-width: 740px)" srcset="../figures/review-mobile.png">
+    <img src="../figures/review.png" alt="How much review does a change need? Risk and evidence can outweigh the number of lines changed. A worker’s success message cannot replace the required checks." width="100%">
+  </picture>
+</a>
+
 ## Why can a tiny change need a serious review?
 
 A developer changes the default visibility of a new document from private to shared. The edit fits on one line. The important question is whether a guest can now read something they shouldn't.

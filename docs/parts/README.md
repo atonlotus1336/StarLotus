@@ -8,6 +8,13 @@ Start with one problem. Open the card for the smallest part that solves it. The 
 
 [Set modes for one part, a profile or a harness](../PACK-CONTROLS.md). Connected optional integrations start in Auto.
 
+<a href="figures/catalog.png">
+  <picture>
+    <source media="(max-width: 740px)" srcset="figures/catalog-mobile.png">
+    <img src="figures/catalog.png" alt="The nine categories cover foundation, context, memory, reasoning, safety, orchestration, performance, automation and communication. Shared tools connect clients." width="100%">
+  </picture>
+</a>
+
 ## How to choose
 
 The guides cover different decisions. Follow [a draft through an n8n workflow](n8n/README.md#understand), [trace a missing source in MARM](marm/README.md#understand) or [compare three versions of one status update](caveman/README.md#understand). If a name is unfamiliar, see [the glossary](../ARCHITECTURE.md#terms-you-will-see).

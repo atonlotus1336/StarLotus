@@ -2,6 +2,13 @@
 
 **Recipe Miner** · [Understand](../../docs/parts/recipe-miner/README.md#understand) · [Install](../../docs/parts/recipe-miner/README.md#install) · [Configure](../../docs/parts/recipe-miner/README.md#configure)
 
+<a href="../../docs/parts/figures/recipe-miner.png">
+  <picture>
+    <source media="(max-width: 740px)" srcset="../../docs/parts/figures/recipe-miner-mobile.png">
+    <img src="../../docs/parts/figures/recipe-miner.png" alt="How does a repair become a checklist? Several successful spreadsheet repairs used the same sequence. The proposed skill stays inactive until someone reviews and accepts it." width="100%">
+  </picture>
+</a>
+
 **What it is:** a script that reads a finished agent session transcript and looks
 for repeatable procedures — sequences of 3–6 related shell commands. When
 it finds one, it drafts a *candidate* skill file into a staging folder.

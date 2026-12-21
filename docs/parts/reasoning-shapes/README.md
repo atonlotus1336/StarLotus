@@ -16,6 +16,13 @@ Reasoning Shapes is a collection of four problem-solving methods. It gives an as
 
 You can ask the assistant to judge alternatives against the same criteria and expose the assumption that could change its conclusion. Pair it with Reasoning Effort when you need to choose both the method and the depth of the work.
 
+<a href="../figures/reasoning-shapes.png">
+  <picture>
+    <source media="(max-width: 740px)" srcset="../figures/reasoning-shapes-mobile.png">
+    <img src="../figures/reasoning-shapes.png" alt="Can we reach the station by nine? Four ways to examine the same travel plan. Even unanimous answers need a current timetable." width="100%">
+  </picture>
+</a>
+
 ## Four ways to check a travel plan
 
 You need to reach a station by 9 a.m. The bus is cheap, the train is faster and a taxi is expensive. “Think harder” gives the assistant little direction. A **reasoning shape** specifies how to look for a mistake.

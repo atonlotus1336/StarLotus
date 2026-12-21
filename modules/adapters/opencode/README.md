@@ -2,6 +2,13 @@
 
 **Harness Adapters** · [Understand](../../../docs/parts/adapters/README.md#understand) · [Install](../../../docs/parts/adapters/README.md#install) · [Configure](../../../docs/parts/adapters/README.md#configure)
 
+<a href="../../../docs/parts/figures/client-opencode.png">
+  <picture>
+    <source media="(max-width: 740px)" srcset="../../../docs/parts/figures/client-opencode-mobile.png">
+    <img src="../../../docs/parts/figures/client-opencode.png" alt="How does an OpenCode hook return a result? Start with a plugin event and keep its session identity attached. The shared core selects tools and applies policy. The plugin translates events." width="100%">
+  </picture>
+</a>
+
 This adapter maps OpenCode plugin hooks to the universal orchestration protocol.
 It replaces the earlier request-projection design as the v2 integration target:
 classification, tool selection, token-compute optimization, routing, safety, and

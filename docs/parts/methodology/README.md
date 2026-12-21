@@ -16,6 +16,13 @@ The Methodology Charter is a working agreement for how an assistant takes a task
 
 When you switch models or pick up a task tomorrow, you can see what the previous agent tried, what passed and what remains uncertain. Use it when an answer that says “fixed” often leaves you doing the verification yourself.
 
+<a href="../figures/methodology.png">
+  <picture>
+    <source media="(max-width: 740px)" srcset="../figures/methodology-mobile.png">
+    <img src="../figures/methodology.png" alt="How do you prove a bug is fixed? A customer’s name looks wrong after a CSV export. Report the observed result and identify any apps you did not test." width="100%">
+  </picture>
+</a>
+
 ## What counts as proof that a bug is fixed?
 
 A customer called Zoë opens a spreadsheet and sees “ZoÃ«”. You ask your agent to fix the export. It replies, “I updated the exporter.” You still don't know what Zoë will see.

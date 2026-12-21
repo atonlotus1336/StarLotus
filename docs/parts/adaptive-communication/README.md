@@ -16,6 +16,13 @@ The Adaptive Communication Layer is a set of tools and writing guides for choosi
 
 You can move from a quick status check to a detailed manual without repeating your style preferences. A connected host can apply the selection automatically. An instruction-only host needs to read and follow the supplied guidance.
 
+<a href="../figures/adaptive-communication.png">
+  <picture>
+    <source media="(max-width: 740px)" srcset="../figures/adaptive-communication-mobile.png">
+    <img src="../figures/adaptive-communication.png" alt="One incident, three useful replies A spreadsheet import stopped because its header row is missing. The wording changes with the question. The facts stay the same." width="100%">
+  </picture>
+</a>
+
 ## Same incident, three very different replies
 
 An import stopped because the spreadsheet was missing a header row. Consider how the same assistant could respond over the next minute.

@@ -16,6 +16,13 @@ Command Guards is a Python check that compatible clients can place between a pro
 
 A connected harness gets a second decision point before a destructive operation. The model can overlook a risky target and the gate can still stop it. Only commands routed through the registered hook receive that protection.
 
+<a href="../figures/guards.png">
+  <picture>
+    <source media="(max-width: 740px)" srcset="../figures/guards-mobile.png">
+    <img src="../figures/guards.png" alt="When should a command be stopped? The guard checks an action before a connected tool runs it. Verify that the host actually prevents a denied command from running." width="100%">
+  </picture>
+</a>
+
 ## Reading a cleanup command and running it are different events
 
 An assistant is preparing a maintenance guide. It must be able to describe what deleting a folder would do. Later, someone asks it to perform the cleanup. That second request is where **Command Guards** belong.

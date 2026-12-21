@@ -16,6 +16,13 @@ Installer and Rollback is the kit's deployment tool. It previews a selection, tr
 
 You can try a small upgrade, verify what landed and recover a prior setup without reconstructing every change by hand. Its recovery scope is the managed installation. Use separate backups for project data.
 
+<a href="../figures/installer.png">
+  <picture>
+    <source media="(max-width: 740px)" srcset="../figures/installer-mobile.png">
+    <img src="../figures/installer.png" alt="What changes on your computer? Choose the smallest installation that covers your task. Preview first. Detach guidance and remove the managed core separately if needed." width="100%">
+  </picture>
+</a>
+
 ## I only want better reviews. What will change on my computer?
 
 Imagine you want help judging claims in a draft. You can read the Constitution in a chat, add its project instructions or install the entire shared system. Those choices leave very different footprints.

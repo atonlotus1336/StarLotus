@@ -2,6 +2,13 @@
 
 [Understand](../../docs/parts/verified-execution/README.md#understand) · [Install](../../docs/parts/verified-execution/README.md#install) · [Configure](../../docs/parts/verified-execution/README.md#configure)
 
+<a href="../../docs/parts/figures/verified-execution.png">
+  <picture>
+    <source media="(max-width: 740px)" srcset="../../docs/parts/figures/verified-execution-mobile.png">
+    <img src="../../docs/parts/figures/verified-execution.png" alt="Would this edit pass the rules? The trusted rule requires “Status: ready” and forbids “draft”. Both drafts are checked in memory. The original file stays untouched." width="100%">
+  </picture>
+</a>
+
 Check a draft against independent text requirements before a write. From the selected pack folder, run `python -B modules/verified-execution/verify.py --self-test` with Python 3.11 or newer.
 
 ## Catch a missing status before approval

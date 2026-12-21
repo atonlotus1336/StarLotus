@@ -4,6 +4,13 @@ This directory records the public design and release guidance for the v2 SDK.
 The SDK keeps policy and orchestration in a shared core while harness-specific
 adapters translate local capabilities into one versioned protocol.
 
+<a href="../parts/figures/protocol.png">
+  <picture>
+    <source media="(max-width: 740px)" srcset="../parts/figures/protocol-mobile.png">
+    <img src="../parts/figures/protocol.png" alt="Two chats ask “Is it ready?” The same words can refer to two different jobs. Carry the session and message ID through the full exchange." width="100%">
+  </picture>
+</a>
+
 Baseline [2.2.0](RELEASE-NOTES-2.2.0.md). The shared core and eight thin adapters include the portable
 lifecycle. Each release requires fresh Windows/Linux qualification bound to
 its source. Check GitHub for publication status; source files are not proof

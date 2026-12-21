@@ -16,6 +16,13 @@ Harness Adapters are the client-specific connectors that translate native events
 
 You can keep a familiar interface while sharing selected decisions and checks with other clients. The compatibility information helps you identify which events need manual handling. A connector must be enabled and tested in its host.
 
+<a href="../figures/adapters.png">
+  <picture>
+    <source media="(max-width: 740px)" srcset="../figures/adapters-mobile.png">
+    <img src="../figures/adapters.png" alt="Is your assistant connected yet? A reference adapter is the starting point for a working connection. A downloaded adapter alone cannot confirm that a live hook ran." width="100%">
+  </picture>
+</a>
+
 ## My app is on the list. Why isn't it connected yet?
 
 An **adapter** translates events from one application into requests StarLotus understands. For example, pressing Enter in a terminal and tapping Send in a chat app can both mean “submit this message.”

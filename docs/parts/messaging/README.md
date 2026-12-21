@@ -16,6 +16,13 @@ The Messaging Bridge translates messages from a supported chat platform into req
 
 Your harness can serve a second interface while keeping access and reply destinations explicit. Use it when the agent already works locally and you want to reach it through chat. You configure the endpoint, platform credentials and sender permissions.
 
+<a href="../figures/messaging.png">
+  <picture>
+    <source media="(max-width: 740px)" srcset="../figures/messaging-mobile.png">
+    <img src="../figures/messaging.png" alt="Which chat gets the reply? Two messages arrive at the same agent. Keep the sender and chat together. Keep each reply in the authorized conversation where the request began." width="100%">
+  </picture>
+</a>
+
 ## A private question lands in the team chat
 
 You ask an agent about an invoice in a direct message. At the same time, someone in a group asks for the lunch menu. Both messages reach the same agent. Where should each reply go?

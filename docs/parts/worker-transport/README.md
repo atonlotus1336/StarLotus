@@ -16,6 +16,13 @@ Worker Identity and Reconnect is a library that associates a job with its worker
 
 A reconnecting assistant can tell whether a status update belongs to the work you started and avoid counting the same event twice. This reduces the risk of relaunching an unfinished task or attaching results to the wrong checkout.
 
+<a href="../figures/worker-transport.png">
+  <picture>
+    <source media="(max-width: 740px)" srcset="../figures/worker-transport-mobile.png">
+    <img src="../figures/worker-transport.png" alt="The connection dropped. Start again? Look for the original job and its exact project checkout first. A lost connection alone is no reason to launch a second copy." width="100%">
+  </picture>
+</a>
+
 ## The connection dropped. Should I press Start again?
 
 A failing network can hide a running job. Starting a second copy may spend the same resources twice or overwrite the first result.

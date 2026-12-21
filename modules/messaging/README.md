@@ -2,6 +2,13 @@
 
 **Messaging Bridge** · [Understand](../../docs/parts/messaging/README.md#understand) · [Install](../../docs/parts/messaging/README.md#install) · [Configure](../../docs/parts/messaging/README.md#configure)
 
+<a href="../../docs/parts/figures/messaging.png">
+  <picture>
+    <source media="(max-width: 740px)" srcset="../../docs/parts/figures/messaging-mobile.png">
+    <img src="../../docs/parts/figures/messaging.png" alt="Which chat gets the reply? Two messages arrive at the same agent. Keep the sender and chat together. Keep each reply in the authorized conversation where the request began." width="100%">
+  </picture>
+</a>
+
 **What it is:** a tiny contract plus a reference implementation that connects ANY
 messaging platform (Telegram, Discord, Slack, WhatsApp, SMS, email…) to your AI
 agent. The design principle: **ship the port, not the plug** — the kit defines the

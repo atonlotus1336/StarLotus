@@ -2,6 +2,13 @@
 
 [Understand](../../docs/parts/project-review/README.md#understand) · [Install](../../docs/parts/project-review/README.md#install) · [Configure](../../docs/parts/project-review/README.md#configure)
 
+<a href="../../docs/parts/figures/project-review.png">
+  <picture>
+    <source media="(max-width: 740px)" srcset="../../docs/parts/figures/project-review-mobile.png">
+    <img src="../../docs/parts/figures/project-review.png" alt="Can I undo a change safely? Start with a proposal to change one status line from draft to ready. A later edit blocks undo so that someone else’s work is preserved." width="100%">
+  </picture>
+</a>
+
 Require a human decision and preserve a verified backup for a text change. From the selected pack folder, run `python -B modules/project-review/review.py --self-test` with Python 3.11 or newer.
 
 ## Inspect a small edit and restore it

@@ -4,6 +4,15 @@ StarLotus gives AI assistants tools and instructions for remembering decisions, 
 
 [**43 parts**](#choose-your-upgrades) · [28 selectable packs](#start-with-one-part) · [9 installation profiles](GETTING-STARTED.md) · [Install with your agent](#install-with-your-agent) · [How the parts work together](docs/ARCHITECTURE.md)
 
+<a href="assets/starlotus-map.png">
+  <picture>
+    <source media="(max-width: 740px)" srcset="assets/starlotus-map-mobile.png">
+    <img src="assets/starlotus-map.png" alt="Eight clients can connect to a shared core. It selects who can work and how to review the result. The client runs permitted work and reports evidence or gaps." width="100%">
+  </picture>
+</a>
+
+[Open the full diagram](assets/starlotus-map.png) · [Walk through a task](docs/ARCHITECTURE.md#when-is-the-task-done) · [Browse the upgrades](#choose-your-upgrades)
+
 > **Open source under GNU GPL version 3.** You may use StarLotus commercially, modify it, and redistribute it under the terms of the license. Read the [license](LICENSE), [distribution guide](PRIVATE-DISTRIBUTION.md) and [third-party notices](THIRD-PARTY-NOTICES.md).
 
 <a name="upgrade-catalog"></a>
@@ -216,7 +225,7 @@ For the complete managed installation, follow the [full quick start](docs/QUICK-
 | Harness adapters | Eight [reference adapters](docs/parts/adapters/README.md) translate native events into the [protocol](docs/parts/protocol/README.md). |
 | Shared core | The [core](docs/parts/orchestration-core/README.md) selects how to execute work and how to review it. The host verifies live capabilities. |
 
-![Harnesses connect to a common authority, execution and review layer](assets/harness-fusion-hierarchy.png)
+See [how a request moves through the shared core](docs/ARCHITECTURE.md#how-the-harness-works) and [what each adapter supports](modules/adapters/README.md).
 
 [PowerShell] Check Command Guards with its own 67 tests before connecting it. In its self-test, 67 cases exercise the included policy. Test enforcement separately on your host.
 

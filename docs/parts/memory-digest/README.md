@@ -16,6 +16,13 @@ Memory Digest is a startup hook that prepares a compact selection of recent save
 
 You spend less time repeating recent decisions and the model has more room for the current request. A digest is selective and can go stale. Check the source when a detail affects an important decision.
 
+<a href="../figures/memory-digest.png">
+  <picture>
+    <source media="(max-width: 740px)" srcset="../figures/memory-digest-mobile.png">
+    <img src="../figures/memory-digest.png" alt="What belongs in a new session? The startup hook looks for a recent summary of saved decisions. For a consequential decision, follow the pointer to the original evidence." width="100%">
+  </picture>
+</a>
+
 ## What should be waiting when a new chat opens?
 
 A project may have hundreds of saved notes. Reading them all at the start of every conversation would use space you need for the task itself.

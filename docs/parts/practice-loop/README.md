@@ -16,6 +16,13 @@ Practice Loop is a learning tool that proposes a small exercise from material yo
 
 A harness can help you apply a lesson and check the result during a later session. Choose it when your collection of useful transcripts is growing faster than your opportunities to practice.
 
+<a href="../figures/practice-loop.png">
+  <picture>
+    <source media="(max-width: 740px)" srcset="../figures/practice-loop-mobile.png">
+    <img src="../figures/practice-loop.png" alt="Can a saved tutorial change a habit? Try a ten-minute exercise before adopting a new review routine. Keep the exercise, revise it or skip it. A suggestion never enables itself." width="100%">
+  </picture>
+</a>
+
 ## One experiment worth trying this week
 
 You save a tutorial about checking a document for unsupported promises. The following week you find the link again, but you still haven't tried the technique.

@@ -4,6 +4,14 @@
 
 **What changes when you add a part?** Follow one request from a reader’s question to a verified outcome. You can try the first example using only Markdown. The second shows where a coding client and the shared core enter the picture.
 
+## How the harness works
+
+1. You choose a client, explain the goal and set limits. An [adapter](../modules/adapters/README.md) translates the request for the shared core.
+2. The core considers the rules, relevant context and available tools. It makes two separate choices. [Execution levels T0 to T4](parts/execution-router/README.md) describe who can do the work. [Review levels S0 to S4](parts/review/README.md) describe which checks the result needs.
+3. The client runs permitted actions and compares the evidence with your goal. It can report a verified result, try again within the agreed limits or pause and explain what is missing.
+
+[Open the overview](../assets/starlotus-map.png) or [go straight to the example](#when-is-the-task-done).
+
 ## One request, two possible jobs
 
 > The release notes say we accept CSV and PDF. Check that claim. Do not edit the draft.
@@ -27,23 +35,18 @@ Now imagine a different request.
 
 > Add a warning when a user chooses an unverified format. Keep CSV imports working. Show the checks you ran.
 
-This request changes software. It calls for a testable outcome, permission to edit a defined scope and evidence about behavior. The diagram shows how responsibilities can be divided in a connected host.
+## When is the task done?
 
-```mermaid
-flowchart TD
-    User["User request and permissions"] --> Host["Host application"]
-    Host --> Adapter["Adapter translates the event"]
-    Adapter --> Core["Shared core checks policy and capabilities"]
-    Core --> T["T0–T4 execution decision"]
-    Core --> S["S0–S4 review requirements"]
-    T --> Work["Host authorizes and runs permitted work"]
-    Work --> Evidence["Changed files and test results"]
-    S --> Verify["Host evaluates evidence and required reviews"]
-    Evidence --> Verify
-    Verify --> Goal{"Acceptance conditions met?"}
-    Goal -->|Yes| Done["Report verified results"]
-    Goal -->|No| Open["Report gaps or continue within limits"]
-```
+Suppose the client has permission to edit the importer and its test. It must demonstrate two things. CSV still works and an unverified file type triggers the warning.
+
+<a href="../assets/task-example.png">
+  <picture>
+    <source media="(max-width: 740px)" srcset="../assets/task-example-mobile.png">
+    <img src="../assets/task-example.png" alt="An import warning needs two checks. The sample CSV still loads, but nobody tested an unverified file type. Keep the task open and report the missing check." width="100%">
+  </picture>
+</a>
+
+[Open the full example](../assets/task-example.png)
 
 The two branches answer independent questions. Selecting a worker does not choose a reviewer. The host must authorize execution, collect evidence and check the outcome. Individual guidance files also work outside this diagram.
 

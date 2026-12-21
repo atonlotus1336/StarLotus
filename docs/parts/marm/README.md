@@ -16,6 +16,13 @@ MARM is a retrieval tool that chooses how to look for an answer in supplied proj
 
 An agent can answer questions that a single keyword match would miss and show the source for each link. If one link is absent, you can see where the evidence ends. Use MARM when you already have records and need better ways to query them.
 
+<a href="../figures/marm.png">
+  <picture>
+    <source media="(max-width: 740px)" srcset="../figures/marm-mobile.png">
+    <img src="../figures/marm.png" alt="Fern uses the Import service according to G1. G2 names the Data team as its owner. Both records are needed to support the answer." width="100%">
+  </picture>
+</a>
+
 ## Who owns the service that Fern depends on?
 
 No single note answers the question. One record says the Fern project uses the Import service. Another says the Data team owns Import. You have to follow both links.

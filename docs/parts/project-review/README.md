@@ -16,6 +16,13 @@ Project Review is an interactive local tool for inspecting, approving and undoin
 
 You can separate drafting from approval and recover the previous version if the result is wrong. The tool refuses an undo over later edits. This is useful when you want an explicit checkpoint before an agent's suggestion becomes a real change.
 
+<a href="../figures/project-review.png">
+  <picture>
+    <source media="(max-width: 740px)" srcset="../figures/project-review-mobile.png">
+    <img src="../figures/project-review.png" alt="Can I undo a change safely? Start with a proposal to change one status line from draft to ready. A later edit blocks undo so that someone else’s work is preserved." width="100%">
+  </picture>
+</a>
+
 ## Inspect a small edit and restore it
 
 In a temporary folder named `trial` beside the pack root, create `note.txt` containing exactly `Status: draft` followed by a single LF newline. Use UTF-8 without a byte order mark. Save this request there as `change.json`. Its SHA-256 identifies those exact bytes.

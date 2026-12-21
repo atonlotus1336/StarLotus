@@ -16,6 +16,13 @@ Reasoning Effort is a guide for scaling investigation to uncertainty, consequenc
 
 Routine edits take fewer unnecessary steps, while risky or ambiguous work gets more scrutiny. This is useful when one assistant handles both quick questions and changes to important systems. It does not set a provider's billing limits.
 
+<a href="../figures/reasoning-effort.png">
+  <picture>
+    <source media="(max-width: 740px)" srcset="../figures/reasoning-effort-mobile.png">
+    <img src="../figures/reasoning-effort.png" alt="How much investigation is enough? Two changes take one line each. The consequences differ. Spend more time where a mistake could expose someone’s work." width="100%">
+  </picture>
+</a>
+
 ## How much investigation does a one-line change deserve?
 
 “Rename the Save button” and “change the default sharing permission” might each take one line of code. The second change can expose documents to the wrong people. Counting lines gives you a poor estimate of how carefully to proceed.

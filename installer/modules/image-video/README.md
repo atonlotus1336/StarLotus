@@ -2,6 +2,13 @@
 
 **Installer and Rollback** · [Understand](../../../docs/parts/installer/README.md#understand) · [Install](../../../docs/parts/installer/README.md#install) · [Configure](../../../docs/parts/installer/README.md#configure)
 
+<a href="../../../docs/parts/figures/install-image-video.png">
+  <picture>
+    <source media="(max-width: 740px)" srcset="../../../docs/parts/figures/install-image-video-mobile.png">
+    <img src="../../../docs/parts/figures/install-image-video.png" alt="Should image generation be installed? This optional setup checks for a compatible NVIDIA GPU. A successful skip does not mean that generation is available." width="100%">
+  </picture>
+</a>
+
 Adds ComfyUI-based image/video generation to the orchestration stack. This module is
 **optional and GPU-gated**: the installer runs only when the M11 preflight (or its own
 check) finds an NVIDIA GPU; on a no-GPU machine it **skips with a note and exit 0** —

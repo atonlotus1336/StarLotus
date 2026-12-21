@@ -2,6 +2,13 @@
 
 **Adaptive Parallelism** · [Understand](../../docs/parts/parallel/README.md#understand) · [Install](../../docs/parts/parallel/README.md#install) · [Configure](../../docs/parts/parallel/README.md#configure)
 
+<a href="../../docs/parts/figures/parallel.png">
+  <picture>
+    <source media="(max-width: 740px)" srcset="../../docs/parts/figures/parallel-mobile.png">
+    <img src="../../docs/parts/figures/parallel.png" alt="Which edits can happen together? Three editors are working on one book. The parent checks all returned edits against the same book revision." width="100%">
+  </picture>
+</a>
+
 ### Simple switches
 
 `adaptive_switch.py` is the portable transaction coordinator;

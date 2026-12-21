@@ -16,6 +16,13 @@ ICM Workspace is a folder and handoff convention. It separates project-wide inst
 
 A fresh agent can tell what it should read, what it should produce and who takes over next. This reduces repeated background reading and keeps abandoned drafts out of later decisions. The supplied pilot shows a layout you can adapt.
 
+<a href="../figures/icm.png">
+  <picture>
+    <source media="(max-width: 740px)" srcset="../figures/icm-mobile.png">
+    <img src="../figures/icm.png" alt="How much should a reviewer read? The same project contains research, drafts and review notes. Leave unrelated research closed. Return a suggestion without editing." width="100%">
+  </picture>
+</a>
+
 ## Give the reviewer a smaller desk
 
 An author needs drafts, background notes and a brief. A reviewer may need just one paragraph and the evidence behind it. Loading both sets of instructions can leave the assistant rewriting a draft it was only asked to check.

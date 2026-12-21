@@ -2,6 +2,13 @@
 
 **Harness Adapters** · [Understand](../../../docs/parts/adapters/README.md#understand) · [Install](../../../docs/parts/adapters/README.md#install) · [Configure](../../../docs/parts/adapters/README.md#configure)
 
+<a href="../../../docs/parts/figures/client-antigravity.png">
+  <picture>
+    <source media="(max-width: 740px)" srcset="../../../docs/parts/figures/client-antigravity-mobile.png">
+    <img src="../../../docs/parts/figures/client-antigravity.png" alt="Who handles a command-line request? The Antigravity adapter translates a command without launching the CLI. The calling application still needs permission to run a real command." width="100%">
+  </picture>
+</a>
+
 This adapter translates Antigravity CLI invocation events into the universal
 orchestration protocol. The predecessor wrapper’s Prime-lane selection,
 execution budgets, provider accounting, safety checks, and token-compute policy

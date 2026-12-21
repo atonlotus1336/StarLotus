@@ -2,7 +2,7 @@
   "schema": "starlotus.adapter-sdk-source-hashes.v1",
   "algorithm": "sha256",
   "files": {
-    "modules/adapter-sdk/README.md": "b67fee4a90c5f445f9e4503e55836fa599ff220c7c100421531ce821f8e4d979",
+    "modules/adapter-sdk/README.md": "fb79dd4b63cf7451065c75be336f507e99565a0e2a217b2fcf9b43034790437c",
     "modules/adapter-sdk/harness-manifest.schema.json": "acd8ed4ac6eadedc8411b442d39f5a80ff0582f6b512a242d82aa4e62ffa33c2",
     "modules/adapter-sdk/starlotus_adapter/__init__.py": "81a4b77b9c36192d524be289f4ed5dc73e583fb538c2385c0baa5abb3421cac9",
     "modules/adapter-sdk/starlotus_adapter/adapter.py": "c27a08a117ca46bd118ea786ec2d9267c25a4358e8bd509f2447a3f968b3e230",
@@ -10,7 +10,7 @@
     "modules/adapter-sdk/starlotus_adapter/manifest.py": "c63a2124f6a0175df58b47e4b48b9b99cf1cc12f0f1fc93942a144d20bd24b7c",
     "modules/adapter-sdk/starlotus_adapter/negotiation.py": "30292e53734a46cbdf37f264b7380902e24e07d9e8b5e4e1edec8577c0b80ec2",
     "modules/adapter-sdk/starlotus_adapter/reference.py": "05b9919c77c1bc877e888217fee7f3552e06809d62074339a902424e4a85e375",
-    "modules/adapter-sdk/templates/README.md": "a139321f3166f535ec3bebeaa3cb0cc184bacb6dcfac19c54ba78ed5bc5f0e73",
+    "modules/adapter-sdk/templates/README.md": "3da67be818a558fc612f380e0c77f4548556b3b610a5769f9238147fed4ddd54",
     "modules/adapter-sdk/templates/adapter.py": "bc8910ded99845f0982f1b6acc2532abff2671f2c9013fd44ed23ab28cd5d84a",
     "modules/adapter-sdk/templates/harness-manifest.json": "06b9d9b2b7b6eb38219b1651aa478b18e048127845a8aaa28d222c3440b91142",
     "modules/adapter-sdk/verify-adapter-sdk.py": "3641c32e25c48a3ca2e5fa05c88dc77aaa93a5a8194825c547eafec6e78ebddf",

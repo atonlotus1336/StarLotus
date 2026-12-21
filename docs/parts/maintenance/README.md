@@ -16,6 +16,13 @@ Verified Maintenance is a tool for scheduling improvement reviews around a succe
 
 Your harness can skip a risky maintenance cycle if recovery is uncertain. You get an opportunity to inspect the proposed work before it changes your setup. A working backup process remains a prerequisite.
 
+<a href="../figures/maintenance.png">
+  <picture>
+    <source media="(max-width: 740px)" srcset="../figures/maintenance-mobile.png">
+    <img src="../figures/maintenance.png" alt="What happens when a backup fails? At 2 a.m. the maintenance job checks the 1:58 a.m. backup. A schedule can start a check. A person still decides whether to accept a change." width="100%">
+  </picture>
+</a>
+
 ## The backup failed at 1:58 a.m. What happens at 2?
 
 At 2 a.m. a maintenance job is due to inspect an agent's recent performance and propose improvements. Without a usable recovery point, even a good suggestion could be hard to undo.

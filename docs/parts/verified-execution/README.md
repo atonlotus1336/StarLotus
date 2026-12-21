@@ -16,6 +16,13 @@ Verified Execution is a read-only check for one proposed text replacement. It co
 
 Your harness can reject a bad draft while the original is intact. The agent gets a specific reason to revise it before asking for approval. These literal checks work best for precise requirements and cannot establish that a program behaves correctly.
 
+<a href="../figures/verified-execution.png">
+  <picture>
+    <source media="(max-width: 740px)" srcset="../figures/verified-execution-mobile.png">
+    <img src="../figures/verified-execution.png" alt="Would this edit pass the rules? The trusted rule requires “Status: ready” and forbids “draft”. Both drafts are checked in memory. The original file stays untouched." width="100%">
+  </picture>
+</a>
+
 ## Catch a missing status before approval
 
 In a temporary folder named `trial` beside the pack root, create `note.txt` containing exactly `Status: draft` followed by a single LF newline. Use UTF-8 without a byte order mark. Save this request there as `change.json`. Its SHA-256 identifies those exact bytes.

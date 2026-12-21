@@ -2,6 +2,13 @@
 
 **Harness Adapters** · [Understand](../../../docs/parts/adapters/README.md#understand) · [Install](../../../docs/parts/adapters/README.md#install) · [Configure](../../../docs/parts/adapters/README.md#configure)
 
+<a href="../../../docs/parts/figures/client-cursor.png">
+  <picture>
+    <source media="(max-width: 740px)" srcset="../../../docs/parts/figures/client-cursor-mobile.png">
+    <img src="../../../docs/parts/figures/client-cursor.png" alt="Which Cursor feature needs setup? Cursor can connect through an optional plugin with separate components. Installing the SDK alone leaves the Cursor plugin and its settings unchanged." width="100%">
+  </picture>
+</a>
+
 This adapter maps Cursor hook events to the Universal Orchestration SDK v2.
 It keeps authority, routing, memory, retrieval, capability discovery, token
 optimization, provider accounting, and activation policy in the shared core.

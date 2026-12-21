@@ -16,6 +16,13 @@ Goals and Goalposts is the core's way to turn an open-ended request into a finit
 
 You can distinguish activity from usable progress, catch regressions and resume an interrupted job with its original success criteria. This is especially helpful when multiple agents hand work to one another.
 
+<a href="../figures/goalposts.png">
+  <picture>
+    <source media="(max-width: 740px)" srcset="../figures/goalposts-mobile.png">
+    <img src="../figures/goalposts.png" alt="Is the export really usable? The original goal was to open twelve records in a spreadsheet. The goal stays open. Fix the file within the agreed limits or report the blocker." width="100%">
+  </picture>
+</a>
+
 ## A file with twelve rows can still be a failed export
 
 Your goal was to open twelve customer records in a spreadsheet. The agent counts twelve lines in the output file and declares success. The spreadsheet refuses to open it.

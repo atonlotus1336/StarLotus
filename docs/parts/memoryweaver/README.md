@@ -16,6 +16,13 @@ MemoryWeaver is a local store for selected facts, decisions and references to th
 
 You can carry forward why a decision was made and check the original source before reusing it. This helps when different assistants revisit the same issue. The store needs records you choose to save and a client that can retrieve them.
 
+<a href="../figures/memoryweaver.png">
+  <picture>
+    <source media="(max-width: 740px)" srcset="../figures/memoryweaver-mobile.png">
+    <img src="../figures/memoryweaver.png" alt="Why did we choose CSV? A new chat can recover the reason behind an earlier decision. A saved reason helps the next agent explain the choice or revisit it." width="100%">
+  </picture>
+</a>
+
 ## Will the next chat remember why we chose CSV?
 
 On Monday, you explain that a partner imports orders through a spreadsheet. On Friday, a new chat proposes switching to another format. The original decision is buried in a closed conversation.

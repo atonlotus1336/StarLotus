@@ -2,6 +2,13 @@
 
 **Review Evaluator · S0–S4** · [Understand](../../../../docs/parts/review/README.md#understand) · [Install](../../../../docs/parts/review/README.md#install) · [Configure](../../../../docs/parts/review/README.md#configure)
 
+<a href="../../../../docs/parts/figures/review.png">
+  <picture>
+    <source media="(max-width: 740px)" srcset="../../../../docs/parts/figures/review-mobile.png">
+    <img src="../../../../docs/parts/figures/review.png" alt="How much review does a change need? Risk and evidence can outweigh the number of lines changed. A worker’s success message cannot replace the required checks." width="100%">
+  </picture>
+</a>
+
 This package chooses how much review a change needs. Execution lanes T0-T4
 choose who does the work; review levels S0-S4 choose how to check it. There is
 no numeric mapping between them.

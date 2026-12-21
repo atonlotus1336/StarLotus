@@ -8,6 +8,8 @@
       "AGENTS.md", "CLAUDE.md", "REMOTE-ACCESS.md", "modules/**", "hooks/**",
       "GETTING-STARTED.md", "ATTRIBUTION.md", "COMPATIBILITY.md",
       "assets/harness-fusion-hierarchy.png",
+      "assets/starlotus-map.png", "assets/starlotus-map-mobile.png",
+      "assets/task-example.png", "assets/task-example-mobile.png",
       "tools/init-maintainer-policy.py", "tools/verify-prime-omp-client-path.py",
       "tools/verify-v2-provenance.py", "tools/verify-v1-compatibility.py"
     ],

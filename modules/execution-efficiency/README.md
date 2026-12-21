@@ -2,6 +2,13 @@
 
 [Understand](../../docs/parts/execution-efficiency/README.md#understand) · [Install](../../docs/parts/execution-efficiency/README.md#install) · [Configure](../../docs/parts/execution-efficiency/README.md#configure)
 
+<a href="../../docs/parts/figures/execution-efficiency.png">
+  <picture>
+    <source media="(max-width: 740px)" srcset="../../docs/parts/figures/execution-efficiency-mobile.png">
+    <img src="../../docs/parts/figures/execution-efficiency.png" alt="A 100-token window holds 50 tokens of policy, 30 of source text and 20 for a reply. A 40-token note does not fit." width="100%">
+  </picture>
+</a>
+
 Fit high-priority context and a reply into a known budget. From the selected pack folder, run `python -B modules/execution-efficiency/efficiency.py --self-test` with Python 3.11 or newer.
 
 ## Fit a source document beside a required policy

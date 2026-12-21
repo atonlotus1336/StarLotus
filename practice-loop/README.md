@@ -2,6 +2,13 @@
 
 **Practice Loop** · [Understand](../docs/parts/practice-loop/README.md#understand) · [Install](../docs/parts/practice-loop/README.md#install) · [Configure](../docs/parts/practice-loop/README.md#configure)
 
+<a href="../docs/parts/figures/practice-loop.png">
+  <picture>
+    <source media="(max-width: 740px)" srcset="../docs/parts/figures/practice-loop-mobile.png">
+    <img src="../docs/parts/figures/practice-loop.png" alt="Can a saved tutorial change a habit? Try a ten-minute exercise before adopting a new review routine. Keep the exercise, revise it or skip it. A suggestion never enables itself." width="100%">
+  </picture>
+</a>
+
 A curated weekly learning loop that SURFACES new AI tools/techniques for a human to
 adopt or skip. It is **digest-only by design**: the loop never writes memory, never
 changes routing or behavior, and ships with **no unattended auto-adopt mode** — that

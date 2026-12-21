@@ -2,6 +2,13 @@
 
 [Understand the 43 parts](../docs/parts/README.md) · [Install](../docs/UNIVERSAL-INSTALL.md) · [Configure](../docs/PACK-CONTROLS.md)
 
+<a href="../docs/parts/figures/catalog.png">
+  <picture>
+    <source media="(max-width: 740px)" srcset="../docs/parts/figures/catalog-mobile.png">
+    <img src="../docs/parts/figures/catalog.png" alt="The nine categories cover foundation, context, memory, reasoning, safety, orchestration, performance, automation and communication. Shared tools connect clients." width="100%">
+  </picture>
+</a>
+
 Self-contained modules for safety, reasoning, topology, messaging, governed
 workers, and verified maintenance. Each ships with a verification path.
 

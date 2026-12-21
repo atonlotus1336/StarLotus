@@ -2,6 +2,13 @@
 
 [Understand](../../docs/parts/marm/README.md#understand) - [Install](../../docs/parts/marm/README.md#install) - [Configure](../../docs/parts/marm/README.md#configure)
 
+<a href="../../docs/parts/figures/marm.png">
+  <picture>
+    <source media="(max-width: 740px)" srcset="../../docs/parts/figures/marm-mobile.png">
+    <img src="../../docs/parts/figures/marm.png" alt="Fern uses the Import service according to G1. G2 names the Data team as its owner. Both records are needed to support the answer." width="100%">
+  </picture>
+</a>
+
 From the folder containing this file, run the following command in PowerShell or bash. Use `python3` if that is your Python 3.11+ command.
 
     python -B marm.py example.json "Which team owns the service used by Fern?" --project Fern --start Fern --predicate uses --predicate owned_by

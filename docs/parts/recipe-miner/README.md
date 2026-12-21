@@ -16,6 +16,13 @@ Recipe Miner is a local tool that extracts a draft procedure from a completed tr
 
 An assistant can reuse a proven sequence without reconstructing it from a long conversation each time. Reviewing the draft lets you remove one-off details and check that the steps still apply.
 
+<a href="../figures/recipe-miner.png">
+  <picture>
+    <source media="(max-width: 740px)" srcset="../figures/recipe-miner-mobile.png">
+    <img src="../figures/recipe-miner.png" alt="How does a repair become a checklist? Several successful spreadsheet repairs used the same sequence. The proposed skill stays inactive until someone reviews and accepts it." width="100%">
+  </picture>
+</a>
+
 ## Turn last week's successful repair into a reusable checklist
 
 Every time a spreadsheet import goes wrong, you work through the same sequence. Inspect the header, check the delimiter, parse a sample and compare the row counts. The useful procedure lives inside a long chat full of unrelated details.

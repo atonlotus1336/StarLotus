@@ -16,6 +16,13 @@ Humanizer is a prose editing guide. It helps an agent replace generic phrases wi
 
 You get a revision that sounds appropriate for its reader while keeping dates, facts and uncertainty intact. Choose it when a draft is accurate but sounds mechanical, especially if softening the tone might accidentally create a promise.
 
+<a href="../figures/humanizer.png">
+  <picture>
+    <source media="(max-width: 740px)" srcset="../figures/humanizer-mobile.png">
+    <img src="../figures/humanizer.png" alt="Can we promise delivery on Friday? The part still needs inspection and the shipping date is uncertain. Keep the condition and uncertainty. Shipping and delivery are different events." width="100%">
+  </picture>
+</a>
+
 ## Make a delay sound human without promising a delivery date
 
 A customer asks when a replacement part will arrive. Here is the draft.

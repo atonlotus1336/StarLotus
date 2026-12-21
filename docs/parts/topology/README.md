@@ -16,6 +16,13 @@ Machine Roles is a local configuration tool for describing where data lives, whe
 
 The harness can distinguish the machine responsible for storage from a machine that only performs work. This helps you spot conflicting ownership before moving a task between computers. A role file alone does not start a service or grant access.
 
+<a href="../figures/topology.png">
+  <picture>
+    <source media="(max-width: 740px)" srcset="../figures/topology-mobile.png">
+    <img src="../figures/topology.png" alt="Can the laptop sleep during an export? Follow the job from the device that starts it to the machine that finishes it. The laptop can sleep only if the runner can still reach the files it needs." width="100%">
+  </picture>
+</a>
+
 ## Can I close my laptop and leave the job running?
 
 Yes, if another machine already runs the job and can reach everything it needs. Moving just the chat window leaves the work on the laptop.

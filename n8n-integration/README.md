@@ -2,6 +2,13 @@
 
 **n8n Workflows** · [Understand](../docs/parts/n8n/README.md#understand) · [Install](../docs/parts/n8n/README.md#install) · [Configure](../docs/parts/n8n/README.md#configure)
 
+<a href="../docs/parts/figures/n8n.png">
+  <picture>
+    <source media="(max-width: 740px)" srcset="../docs/parts/figures/n8n-mobile.png">
+    <img src="../docs/parts/figures/n8n.png" alt="Should the editor get a notification? At 8 a.m. a workflow requests a blog draft and checks the article body. Test with a manual trigger before enabling a schedule. Publishing is separate." width="100%">
+  </picture>
+</a>
+
 **Can StarLotus reach your n8n server?** This pack answers that question. To see how a scheduled job could produce a blog draft, open the [illustrated workflow](../docs/parts/n8n/README.md#understand).
 
 ## Files in the pack

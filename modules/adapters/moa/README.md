@@ -2,6 +2,13 @@
 
 **Harness Adapters** · [Understand](../../../docs/parts/adapters/README.md#understand) · [Install](../../../docs/parts/adapters/README.md#install) · [Configure](../../../docs/parts/adapters/README.md#configure)
 
+<a href="../../../docs/parts/figures/client-moa.png">
+  <picture>
+    <source media="(max-width: 740px)" srcset="../../../docs/parts/figures/client-moa-mobile.png">
+    <img src="../../../docs/parts/figures/client-moa.png" alt="Which stage produced this answer? Keep the stage of each MOA event visible through translation. The adapter carries stage events. The host supplies the models and runs the process." width="100%">
+  </picture>
+</a>
+
 This adapter translates MOA proposal, critique, aggregation, and lifecycle
 events into the universal orchestration protocol. It does not copy the Hermes
 MOA loop, aggregator, trace store, model-slot selection, or cost policy.

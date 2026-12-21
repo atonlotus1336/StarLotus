@@ -16,6 +16,13 @@ The Constitution is a written policy for resolving conflicting instructions and 
 
 Your assistant has a reason to pause when a new message conflicts with an existing restriction. It can explain whose decision is needed and what evidence would settle a disputed result. This guide needs a host that reads it. Enforcing a command block requires a separate guard.
 
+<a href="../figures/constitution.png">
+  <picture>
+    <source media="(max-width: 740px)" srcset="../figures/constitution-mobile.png">
+    <img src="../figures/constitution.png" alt="Who can authorize a release? You asked for a review only. An old note says to publish after tests pass. Ask the owner before publishing or changing the draft." width="100%">
+  </picture>
+</a>
+
 ## The tests passed. Who said we could publish?
 
 > **You** — Review the release notes. Leave the draft untouched.

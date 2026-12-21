@@ -2,6 +2,13 @@
 
 **Orchestration Protocol** · [Understand](../../docs/parts/protocol/README.md#understand) · [Install](../../docs/parts/protocol/README.md#install) · [Configure](../../docs/parts/protocol/README.md#configure)
 
+<a href="../../docs/parts/figures/protocol.png">
+  <picture>
+    <source media="(max-width: 740px)" srcset="../../docs/parts/figures/protocol-mobile.png">
+    <img src="../../docs/parts/figures/protocol.png" alt="Two chats ask “Is it ready?” The same words can refer to two different jobs. Carry the session and message ID through the full exchange." width="100%">
+  </picture>
+</a>
+
 **What it is:** the versioned language spoken between the StarLotus shared core and
 any Hermes, OpenCode, Pi, Antigravity, Codex, Claude Code, MOA, or future adapter.
 

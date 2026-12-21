@@ -2,6 +2,13 @@
 
 **MemoryWeaver** · [Understand](../docs/parts/memoryweaver/README.md#understand) · [Install](../docs/parts/memoryweaver/README.md#install) · [Configure](../docs/parts/memoryweaver/README.md#configure)
 
+<a href="../docs/parts/figures/memoryweaver.png">
+  <picture>
+    <source media="(max-width: 740px)" srcset="../docs/parts/figures/memoryweaver-mobile.png">
+    <img src="../docs/parts/figures/memoryweaver.png" alt="Why did we choose CSV? A new chat can recover the reason behind an earlier decision. A saved reason helps the next agent explain the choice or revisit it." width="100%">
+  </picture>
+</a>
+
 **What it is:** the persistent brain. Two services your agents talk to through MCP
 (the standard tool protocol all major harnesses speak):
 

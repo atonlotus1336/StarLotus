@@ -2,6 +2,13 @@
 
 [Understand the 43 parts](parts/README.md) · [Install](UNIVERSAL-INSTALL.md) · [Configure](PACK-CONTROLS.md)
 
+<a href="parts/figures/catalog.png">
+  <picture>
+    <source media="(max-width: 740px)" srcset="parts/figures/catalog-mobile.png">
+    <img src="parts/figures/catalog.png" alt="The nine categories cover foundation, context, memory, reasoning, safety, orchestration, performance, automation and communication. Shared tools connect clients." width="100%">
+  </picture>
+</a>
+
 **What this is:** the written rules that make a multi-agent setup behave
 consistently — the part of the stack that isn't code at all. Load them into any
 harness (via CLAUDE.md / AGENTS.md pointers) and every agent you run inherits the

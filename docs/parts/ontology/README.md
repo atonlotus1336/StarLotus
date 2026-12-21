@@ -16,6 +16,13 @@ The Ontology Sidecar is a design for a map of projects, people, documents and th
 
 A harness that implements the design can recognize aliases and trace dependencies across documents. When a name changes, you can correct the source and rebuild the map. This entry documents the design only.
 
+<a href="../figures/ontology.png">
+  <picture>
+    <source media="(max-width: 740px)" srcset="../figures/ontology-mobile.png">
+    <img src="../figures/ontology.png" alt="Did a rename create a second team? A proposed relationship index keeps the same team ID across names. Both records point to T-04. Keep both sources so the link can be checked." width="100%">
+  </picture>
+</a>
+
 ## What happens when a team changes its name?
 
 “Data” appears in one document and “Data Operations” in another. A keyword search cannot tell whether they describe two teams or one team that changed names.

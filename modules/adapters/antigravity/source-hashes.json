@@ -2,7 +2,7 @@
   "schema": "starlotus.adapter-module-source-hashes.v1",
   "algorithm": "sha256",
   "files": {
-    "modules/adapters/antigravity/README.md": "474e89f5462738db57afcab97c6908a27d25ebac1929da490bec7edf6048d9c0",
+    "modules/adapters/antigravity/README.md": "056ca5c5a9b3c345a43cb3a47c68130f8d99c4cb90654b6489bcabd23ed23ab1",
     "modules/adapters/antigravity/antigravity_adapter.py": "057e7dc4672b50177fe9b75fec7badae935ede21e8a313ccb0f7629ef6ea9a10",
     "modules/adapters/antigravity/conformance_driver.py": "f5546c2f4f0dd4c372afe80c3b29a2e9075124c6362dc4b4c4324d0e6c3c1e70",
     "modules/adapters/antigravity/harness-manifest.json": "acfeb0a23158e7505d1d5f08bb63d3b6ae0b5210dc45ba410f9a21add37e69d3",

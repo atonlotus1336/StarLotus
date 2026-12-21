@@ -16,6 +16,13 @@ Prime + OMP is a contract between a coordinator and a coding worker. It describe
 
 A parent harness can check whether a worker stayed within scope before accepting its work. Use this when delegating code changes to another runtime. The pack supplies the agreement and requires a separately configured worker.
 
+<a href="../figures/prime-omp.png">
+  <picture>
+    <source media="(max-width: 740px)" srcset="../figures/prime-omp-mobile.png">
+    <img src="../figures/prime-omp.png" alt="What if a patch touches an extra file? Only import.py was approved for this repair. Hold the patch. Ask for a narrower fix or explicit approval for the extra file." width="100%">
+  </picture>
+</a>
+
 ## A worker fixed the bug and changed a second file
 
 You authorize a repair to `import.py`. The worker returns a patch that changes both `import.py` and `settings.py`. Every test passes. Do you accept the patch?

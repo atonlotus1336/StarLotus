@@ -2,6 +2,13 @@
 
 **Harness Adapters** · [Understand](../../docs/parts/adapters/README.md#understand) · [Install](../../docs/parts/adapters/README.md#install) · [Configure](../../docs/parts/adapters/README.md#configure)
 
+<a href="../../docs/parts/figures/adapters.png">
+  <picture>
+    <source media="(max-width: 740px)" srcset="../../docs/parts/figures/adapters-mobile.png">
+    <img src="../../docs/parts/figures/adapters.png" alt="Is your assistant connected yet? A reference adapter is the starting point for a working connection. A downloaded adapter alone cannot confirm that a live hook ran." width="100%">
+  </picture>
+</a>
+
 Each directory contains one declarative harness manifest and a translation-only
 adapter for the Universal Orchestration SDK v2. Shared policy stays in
 `modules/orchestration-core`; these adapters only normalize harness-local events,

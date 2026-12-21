@@ -2,6 +2,13 @@
 
 **Command Guards** · [Understand](../../docs/parts/guards/README.md#understand) · [Install](../../docs/parts/guards/README.md#install) · [Configure](../../docs/parts/guards/README.md#configure)
 
+<a href="../../docs/parts/figures/guards.png">
+  <picture>
+    <source media="(max-width: 740px)" srcset="../../docs/parts/figures/guards-mobile.png">
+    <img src="../../docs/parts/figures/guards.png" alt="When should a command be stopped? The guard checks an action before a connected tool runs it. Verify that the host actually prevents a denied command from running." width="100%">
+  </picture>
+</a>
+
 **What it is:** a small Python hook that intercepts dangerous commands *before your
 AI agent runs them*. It recognizes destructive patterns (recursive deletes, disk
 formats, force-pushes, database drops…), predicts what would happen, and asks you

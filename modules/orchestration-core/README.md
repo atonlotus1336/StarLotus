@@ -2,6 +2,13 @@
 
 **Orchestration Core** · [Understand](../../docs/parts/orchestration-core/README.md#understand) · [Install](../../docs/parts/orchestration-core/README.md#install) · [Configure](../../docs/parts/orchestration-core/README.md#configure)
 
+<a href="../../docs/parts/figures/orchestration-core.png">
+  <picture>
+    <source media="(max-width: 740px)" srcset="../../docs/parts/figures/orchestration-core-mobile.png">
+    <img src="../../docs/parts/figures/orchestration-core.png" alt="Which rules follow you across apps? Two clients ask to use the same project notes. The shared core checks each action against the same read-only rule." width="100%">
+  </picture>
+</a>
+
 **What it is:** one deterministic core that applies StarLotus routing, safety,
 capability, context, provider, accounting, health, activation, and rollback policy
 for every harness adapter.

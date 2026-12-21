@@ -2,6 +2,13 @@
 
 **Verified Maintenance** · [Understand](../../docs/parts/maintenance/README.md#understand) · [Install](../../docs/parts/maintenance/README.md#install) · [Configure](../../docs/parts/maintenance/README.md#configure)
 
+<a href="../../docs/parts/figures/maintenance.png">
+  <picture>
+    <source media="(max-width: 740px)" srcset="../../docs/parts/figures/maintenance-mobile.png">
+    <img src="../../docs/parts/figures/maintenance.png" alt="What happens when a backup fails? At 2 a.m. the maintenance job checks the 1:58 a.m. backup. A schedule can start a check. A person still decides whether to accept a change." width="100%">
+  </picture>
+</a>
+
 **What it is:** a portable policy for daily, weekly, and monthly maintenance
 windows. Each window begins only after a successful backup checkpoint and is
 limited to sandbox analysis and a human-reviewed report.

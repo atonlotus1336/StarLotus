@@ -16,6 +16,13 @@ RAG Orchestrator is an external retrieval service that lets a harness ask severa
 
 Your assistant can combine evidence across collections and tell you when a collection was unreachable. This matters when a missing result might change a decision. The service and access to each collection must be provided separately.
 
+<a href="../figures/rag-orchestrator.png">
+  <picture>
+    <source media="(max-width: 740px)" srcset="../figures/rag-orchestrator-mobile.png">
+    <img src="../figures/rag-orchestrator.png" alt="What did the search actually cover? An external search service asks two sources about order exports. Report partial results. CSV is documented. The reason for choosing it is still unknown." width="100%">
+  </picture>
+</a>
+
 ## “I found no decision” and “I couldn't search the decisions” mean different things
 
 Suppose you ask, “How do we export orders, and why did we choose that format?” The handbook has the instructions. A separate memory store has the original decision.

@@ -16,6 +16,13 @@ Adapter Conformance Tests are offline checks for how a connector handles request
 
 A maintainer can catch a broken translation after an update without paying for a model call. Passing the suite gives you evidence about the message contract. Check credentials and live delivery separately.
 
+<a href="../figures/conformance.png">
+  <picture>
+    <source media="(max-width: 740px)" srcset="../figures/conformance-mobile.png">
+    <img src="../figures/conformance.png" alt="What can an echo test miss? Use a test client with known inputs and expected replies. A local test checks the agreement between programs. Live access needs its own test." width="100%">
+  </picture>
+</a>
+
 ## An echo test passed. What else could be wrong?
 
 An adapter sends “hello” and receives “hello.” It might still return the reply to the wrong session or lose the error details when an operation fails.

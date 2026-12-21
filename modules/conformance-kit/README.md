@@ -2,6 +2,13 @@
 
 **Adapter Conformance Tests** · [Understand](../../docs/parts/conformance/README.md#understand) · [Install](../../docs/parts/conformance/README.md#install) · [Configure](../../docs/parts/conformance/README.md#configure)
 
+<a href="../../docs/parts/figures/conformance.png">
+  <picture>
+    <source media="(max-width: 740px)" srcset="../../docs/parts/figures/conformance-mobile.png">
+    <img src="../../docs/parts/figures/conformance.png" alt="What can an echo test miss? Use a test client with known inputs and expected replies. A local test checks the agreement between programs. Live access needs its own test." width="100%">
+  </picture>
+</a>
+
 **What it is:** a deterministic test runner that sends every orchestration
 operation through a real thin adapter, the universal bridge, and the shared core.
 

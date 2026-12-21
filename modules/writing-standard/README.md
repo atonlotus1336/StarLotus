@@ -2,6 +2,13 @@
 
 **Writing Standard** · [Understand](../../docs/parts/writing-standard/README.md#understand) · [Install](../../docs/parts/writing-standard/README.md#install) · [Configure](../../docs/parts/writing-standard/README.md#configure)
 
+<a href="../../docs/parts/figures/writing-standard.png">
+  <picture>
+    <source media="(max-width: 740px)" srcset="../../docs/parts/figures/writing-standard-mobile.png">
+    <img src="../../docs/parts/figures/writing-standard.png" alt="Is it safe to restart the app? Turn “restart as necessary” into a procedure a reader can follow. Name the control, give one action per step and state when to stop." width="100%">
+  </picture>
+</a>
+
 **What it is:** a two-mode writing system (derived from ASD-STE100, the
 aerospace "Simplified Technical English" standard) plus a zero-cost linter
 that checks compliance mechanically. AI "slop" — hedging, synonym rotation,

@@ -16,6 +16,13 @@ Caveman is a writing guide with Lite, Full and Ultra levels of compression. It t
 
 You can scan frequent updates faster and reduce the amount of text an assistant generates. The levels give you a way to request more compression for routine exchanges while keeping safety warnings and consequential decisions explicit.
 
+<a href="../figures/caveman.png">
+  <picture>
+    <source media="(max-width: 740px)" srcset="../figures/caveman-mobile.png">
+    <img src="../figures/caveman.png" alt="How short can a useful update get? The export finished, two rows failed validation and the file is private. “Done” would hide the failed rows and the sharing status." width="100%">
+  </picture>
+</a>
+
 ## How short can a status update get before it loses the point?
 
 The export completed, two rows failed validation and the file is still private. Here are three ways Caveman could condense the same update.

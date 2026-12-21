@@ -16,6 +16,13 @@ The Orchestration Core is the library that applies shared rules for authority, a
 
 When you switch interfaces, the same policy can govern a request even if each app exposes different tools. A client needs a working adapter and accurate capability declarations for this protection to apply.
 
+<a href="../figures/orchestration-core.png">
+  <picture>
+    <source media="(max-width: 740px)" srcset="../figures/orchestration-core-mobile.png">
+    <img src="../figures/orchestration-core.png" alt="Which rules follow you across apps? Two clients ask to use the same project notes. The shared core checks each action against the same read-only rule." width="100%">
+  </picture>
+</a>
+
 ## One decision about access, even when you switch apps
 
 You give a desktop assistant permission to read project notes. Later, you open the same project in a chat client. Should that client also be able to edit the notes?

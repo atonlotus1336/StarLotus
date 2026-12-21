@@ -2,6 +2,13 @@
 
 **Adapter SDK** · [Understand](../../docs/parts/adapter-sdk/README.md#understand) · [Install](../../docs/parts/adapter-sdk/README.md#install) · [Configure](../../docs/parts/adapter-sdk/README.md#configure)
 
+<a href="../../docs/parts/figures/adapter-sdk.png">
+  <picture>
+    <source media="(max-width: 740px)" srcset="../../docs/parts/figures/adapter-sdk-mobile.png">
+    <img src="../../docs/parts/figures/adapter-sdk.png" alt="How does a new app join the system? A classroom app has a button called Send question. The app keeps its own buttons. Unsupported actions must be reported." width="100%">
+  </picture>
+</a>
+
 **What it is:** the small, public boundary between any AI harness and the shared
 StarLotus orchestration core.
 

@@ -2,6 +2,13 @@
 
 **Prime + OMP** · [Understand](../../docs/parts/prime-omp/README.md#understand) · [Install](../../docs/parts/prime-omp/README.md#install) · [Configure](../../docs/parts/prime-omp/README.md#configure)
 
+<a href="../../docs/parts/figures/prime-omp.png">
+  <picture>
+    <source media="(max-width: 740px)" srcset="../../docs/parts/figures/prime-omp-mobile.png">
+    <img src="../../docs/parts/figures/prime-omp.png" alt="What if a patch touches an extra file? Only import.py was approved for this repair. Hold the patch. Ask for a narrower fix or explicit approval for the extra file." width="100%">
+  </picture>
+</a>
+
 **What it is:** an optional integration contract for connecting Prime Agent and
 oh-my-pi (OMP) to Hermes without giving either tool control of your machine or
 your authoritative repository.
