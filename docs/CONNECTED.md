@@ -118,3 +118,7 @@ The Knowledge Graph pack includes MARM. Run the two offline demos in modules/kno
 ## 8. Check an execution provider
 
 The Execution Providers pack supplies a host interface for Prime, OMP, Orca and Herdr. Use modules/execution-providers/README.md in that pack or the full checkout. A saved report can explain a failed check. Only a live host can authorize a disposable trial or offer a real job.
+
+## 9. Resume an approved task
+
+Session Continuity can prepare a short summary at pause and verify the draft at resume. Follow the local callback example in modules/session-continuity/README.md. Pass the approved fields separately from the private session. A successful claim grants no permissions.

@@ -16,6 +16,8 @@ STYLE = {"tight": "caveman", "terse": "caveman", "ultra": "caveman",
 
 # Only the built-in guides have message triggers. Other packs need their own host event.
 GUIDES = {
+    "session-continuity": (r"resume|pick up|handoff|hand off|continue (the|this|my)|switch assistant",
+        "On pause or resume use the approved task record and recheck the evidence. Keep open decisions and scope. Never copy a private chat or transfer permissions. Stop on missing or changed evidence."),
     "execution-providers": (r"provider|qualif|worker|handoff|dispatch|orca|herdr|prime agent|\bomp\b",
         "Check the selected host and provider before handoff. Require a current role trial and permission. Hold uncertain launches for reconciliation. Never replay a job on a missing reply."),
     "knowledge-graph": (r"knowledge graph|who owns|trace.*(?:link|source)|relationship|dependenc",

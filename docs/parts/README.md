@@ -22,13 +22,13 @@ The guides cover different decisions. Follow [a draft through an n8n workflow](n
 | Your first question | Follow this path |
 |---|---|
 | Can I use these ideas in an ordinary chat? | Try [Constitution](constitution/README.md), [Master Index](master-index/README.md) or [ICM](icm/README.md) with sample text. |
-| Which parts handle memory? | [MemoryWeaver](memoryweaver/README.md) stores records. [Memory Digest](memory-digest/README.md) brings recent pointers into a session. [MARM](marm/README.md) searches local records and follows cited links. |
+| Which parts handle memory? | [MemoryWeaver](memoryweaver/README.md) stores records. [Memory Digest](memory-digest/README.md) brings recent pointers into a session. [Session Continuity](session-continuity/README.md) carries one unfinished task to another assistant. [MARM](marm/README.md) searches local records and follows cited links. |
 | Who does the work and who checks it? | Compare [T0–T4](execution-router/README.md) with [S0–S4](review/README.md). Try the [two-job walkthrough](../ARCHITECTURE.md). |
 | Can I change how the agent writes? | Choose the [communication bundle](adaptive-communication/README.md) or just [Caveman](caveman/README.md), [Humanizer](humanizer/README.md) or [technical writing](writing-standard/README.md). |
 
 **How to read delivery labels**
 
-- **Pack, index template, pilot example, templates or contract only** — 31 selections can be exported. Read the description to see whether the files contain executable tools, instructions or an example.
+- **Pack, index template, pilot example, templates or contract only** — 32 selections can be exported. Read the description to see whether the files contain executable tools, instructions or an example.
 - **Full kit or included in core** — keep shared libraries together. A host is the application that supplies events, permissions and live services.
 - **External host, external service or design only** — the guide describes the requirements. Obtain or build the runtime separately.
 
@@ -53,6 +53,7 @@ The guides cover different decisions. Follow [a draft through an n8n workflow](n
 |---|---|---|---|
 | [MemoryWeaver](memoryweaver/README.md) | Carry decisions and their sources across sessions in a local store. | Pack | [Understand](memoryweaver/README.md#understand) · [Install](memoryweaver/README.md#install) · [Configure](memoryweaver/README.md#configure) |
 | [Memory Digest](memory-digest/README.md) | Give a new session a short summary of recent memory. | Pack | [Understand](memory-digest/README.md#understand) · [Install](memory-digest/README.md#install) · [Configure](memory-digest/README.md#configure) |
+| [Session Continuity](session-continuity/README.md) | Resume one approved task in another assistant with the evidence and open questions intact. | Pack | [Understand](session-continuity/README.md#understand) · [Install](session-continuity/README.md#install) · [Configure](session-continuity/README.md#configure) |
 | [RAG Orchestrator](rag-orchestrator/README.md) | Ask several knowledge sources through one retrieval interface. | External service | [Understand](rag-orchestrator/README.md#understand) · [Install](rag-orchestrator/README.md#install) · [Configure](rag-orchestrator/README.md#configure) |
 | [MARM Retrieval](marm/README.md) | Search scoped records, find documents and follow up to three explicit links with a citation for each step. | Pack | [Understand](marm/README.md#understand) · [Install](marm/README.md#install) · [Configure](marm/README.md#configure) |
 | [Knowledge Graph](knowledge-graph/README.md) | Join a document to linked records, cite each step and show where the evidence ends. | Pack | [Understand](knowledge-graph/README.md#understand) · [Install](knowledge-graph/README.md#install) · [Configure](knowledge-graph/README.md#configure) |

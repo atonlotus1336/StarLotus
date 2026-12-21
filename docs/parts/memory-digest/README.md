@@ -39,6 +39,8 @@ The startup hook reads up to eight short entries from `recent-digest.json`. It n
 
 ## Install
 
+Use the separate [Session Continuity pack](../session-continuity/README.md#understand) to move an unfinished task between assistants while preserving its limits and open questions.
+
 Select the digest pack to include MemoryWeaver. With MemoryWeaver installed, set `MEMORYWEAVER_DATA_DIR` to your test store and refresh the snapshot.
 
 [PowerShell or bash]

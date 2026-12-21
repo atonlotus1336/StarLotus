@@ -37,7 +37,7 @@ def run(project, capsys):
 
 def test_preview_and_invalid_selections(project, run):
     report = run("--all", apply=False)
-    assert report["status"] == "DRY-RUN" and len(report["selected"]) == 31
+    assert report["status"] == "DRY-RUN" and len(report["selected"]) == 32
     assert report["manual_attach"] == ["generic"]
     assert len(report["other_components"]) == 15
     assert not list(project.iterdir()) and not list(Path.home().iterdir())
@@ -221,6 +221,26 @@ def test_provider_pack_install_does_not_enable_workers(project, run):
         result = run("--part", "execution-providers", "--mode", mode)
         assert "execution-providers" not in result["integration_checks"]["probes"]
     run("--part", "execution-providers", "--remove")
+    assert guide.read_bytes() == original
+    run("--detach")
+    assert not guide.exists()
+
+
+def test_continuity_mixed_install(project, run):
+    run("--harness", "codex", "--harness", "hermes", "--part", "execution-providers",
+        "--part", "live-operations", "--part", "knowledge-graph")
+    guide = project / "AGENTS.md"
+    original = guide.read_bytes()
+    result = run("--part", "session-continuity")
+    checks = result["integration_checks"]
+    assert "session-continuity" in checks["probes"]
+    for host in ("codex", "hermes"):
+        assert checks["hosts"][host]["parts"]["session-continuity"]["connection"] == "host required"
+    assert "session-continuity [auto]" in guide.read_text()
+    for mode in ("watch", "off"):
+        result = run("--part", "session-continuity", "--mode", mode)
+        assert "session-continuity" not in result["integration_checks"]["probes"]
+    run("--part", "session-continuity", "--remove")
     assert guide.read_bytes() == original
     run("--detach")
     assert not guide.exists()

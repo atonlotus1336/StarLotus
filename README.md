@@ -2,7 +2,7 @@
 
 StarLotus gives AI assistants tools and instructions for remembering decisions, coordinating work, checking edits and communicating clearly. Choose the upgrades you need for one assistant or share them across several coding clients.
 
-[**46 parts**](#choose-your-upgrades) · [31 selectable packs](#start-with-one-part) · [9 installation profiles](GETTING-STARTED.md) · [Install with your agent](#install-with-your-agent) · [How the parts work together](docs/ARCHITECTURE.md)
+[**47 parts**](#choose-your-upgrades) · [32 selectable packs](#start-with-one-part) · [9 installation profiles](GETTING-STARTED.md) · [Install with your agent](#install-with-your-agent) · [How the parts work together](docs/ARCHITECTURE.md)
 
 <a href="assets/starlotus-map.png">
   <picture>
@@ -33,13 +33,13 @@ The guides cover different decisions. Follow [a draft through an n8n workflow](d
 | Your first question | Follow this path |
 |---|---|
 | Can I use these ideas in an ordinary chat? | Try [Constitution](docs/parts/constitution/README.md), [Master Index](docs/parts/master-index/README.md) or [ICM](docs/parts/icm/README.md) with sample text. |
-| Which parts handle memory? | [MemoryWeaver](docs/parts/memoryweaver/README.md) stores records. [Memory Digest](docs/parts/memory-digest/README.md) brings recent pointers into a session. [MARM](docs/parts/marm/README.md) searches local records and follows cited links. |
+| Which parts handle memory? | [MemoryWeaver](docs/parts/memoryweaver/README.md) stores records. [Memory Digest](docs/parts/memory-digest/README.md) brings recent pointers into a session. [Session Continuity](docs/parts/session-continuity/README.md) carries one unfinished task to another assistant. [MARM](docs/parts/marm/README.md) searches local records and follows cited links. |
 | Who does the work and who checks it? | Compare [T0–T4](docs/parts/execution-router/README.md) with [S0–S4](docs/parts/review/README.md). Try the [two-job walkthrough](docs/ARCHITECTURE.md). |
 | Can I change how the agent writes? | Choose the [communication bundle](docs/parts/adaptive-communication/README.md) or just [Caveman](docs/parts/caveman/README.md), [Humanizer](docs/parts/humanizer/README.md) or [technical writing](docs/parts/writing-standard/README.md). |
 
 **How to read delivery labels**
 
-- **Pack, index template, pilot example, templates or contract only** — 31 selections can be exported. Read the description to see whether the files contain executable tools, instructions or an example.
+- **Pack, index template, pilot example, templates or contract only** — 32 selections can be exported. Read the description to see whether the files contain executable tools, instructions or an example.
 - **Full kit or included in core** — keep shared libraries together. A host is the application that supplies events, permissions and live services.
 - **External host, external service or design only** — the guide describes the requirements. Obtain or build the runtime separately.
 
@@ -70,6 +70,7 @@ The guides cover different decisions. Follow [a draft through an n8n workflow](d
 |---|---|---|---|
 | [MemoryWeaver](docs/parts/memoryweaver/README.md) | Carry decisions and their sources across sessions in a local store. | Pack | [Understand](docs/parts/memoryweaver/README.md#understand) · [Install](docs/parts/memoryweaver/README.md#install) · [Configure](docs/parts/memoryweaver/README.md#configure) |
 | [Memory Digest](docs/parts/memory-digest/README.md) | Give a new session a short summary of recent memory. | Pack | [Understand](docs/parts/memory-digest/README.md#understand) · [Install](docs/parts/memory-digest/README.md#install) · [Configure](docs/parts/memory-digest/README.md#configure) |
+| [Session Continuity](docs/parts/session-continuity/README.md) | Resume one approved task in another assistant with the evidence and open questions intact. | Pack | [Understand](docs/parts/session-continuity/README.md#understand) · [Install](docs/parts/session-continuity/README.md#install) · [Configure](docs/parts/session-continuity/README.md#configure) |
 | [RAG Orchestrator](docs/parts/rag-orchestrator/README.md) | Ask several knowledge sources through one retrieval interface. | External service | [Understand](docs/parts/rag-orchestrator/README.md#understand) · [Install](docs/parts/rag-orchestrator/README.md#install) · [Configure](docs/parts/rag-orchestrator/README.md#configure) |
 | [MARM Retrieval](docs/parts/marm/README.md) | Search scoped records, find documents and follow up to three explicit links with a citation for each step. | Pack | [Understand](docs/parts/marm/README.md#understand) · [Install](docs/parts/marm/README.md#install) · [Configure](docs/parts/marm/README.md#configure) |
 | [Knowledge Graph](docs/parts/knowledge-graph/README.md) | Join a document to linked records, cite each step and show where the evidence ends. | Pack | [Understand](docs/parts/knowledge-graph/README.md#understand) · [Install](docs/parts/knowledge-graph/README.md#install) · [Configure](docs/parts/knowledge-graph/README.md#configure) |
@@ -188,7 +189,7 @@ Paste the GitHub repository link alongside this request.
 
 > Install StarLotus from the linked repository for my current project. Follow docs/UNIVERSAL-INSTALL.md, preview all compatible packs, preserve my settings, apply the approved changes and verify the result.
 
-**Want less?** Replace "all compatible packs" with "only the reasoning profile" or "only constitution and icm". [Universal installer and controls](docs/UNIVERSAL-INSTALL.md) | [Browse 46 parts](docs/parts/README.md)
+**Want less?** Replace "all compatible packs" with "only the reasoning profile" or "only constitution and icm". [Universal installer and controls](docs/UNIVERSAL-INSTALL.md) | [Browse 47 parts](docs/parts/README.md)
 
 From a separate trusted checkout with Python 3.11+, preview your choice. Substitute your actual project path.
 
@@ -215,7 +216,7 @@ python -B installer/parts.py --profile explore
 python -B installer/parts.py --profile explore --output ../explore.zip --apply --yes
 ```
 
-Open `starlotus-parts/START.md` inside the selection. Review each file before linking it to your agent. The [catalog](docs/parts/README.md) explains **46 capabilities**. You can select **31** as file packs. These include examples, templates and contracts. The selector leaves host settings and services untouched. Core features such as S0–S4 share the full installation. External services need separate setup.
+Open `starlotus-parts/START.md` inside the selection. Review each file before linking it to your agent. The [catalog](docs/parts/README.md) explains **47 capabilities**. You can select **32** as file packs. These include examples, templates and contracts. The selector leaves host settings and services untouched. Core features such as S0–S4 share the full installation. External services need separate setup.
 
 ## Connect a client
 
