@@ -1,6 +1,6 @@
 # Architecture and decision systems
 
-[Home](../README.md) · [All 47 parts](parts/README.md) · [First setup](../GETTING-STARTED.md) · [Host compatibility](../COMPATIBILITY.md)
+[Home](../README.md) · [All 48 parts](parts/README.md) · [First setup](../GETTING-STARTED.md) · [Host compatibility](../COMPATIBILITY.md)
 
 **What changes when you add a part?** Follow one request from a reader’s question to a verified outcome. You can try the first example using only Markdown. The second shows where a coding client and the shared core enter the picture.
 

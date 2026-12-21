@@ -122,3 +122,7 @@ The Execution Providers pack supplies a host interface for Prime, OMP, Orca and 
 ## 9. Resume an approved task
 
 Session Continuity can prepare a short summary at pause and verify the draft at resume. Follow the local callback example in modules/session-continuity/README.md. Pass the approved fields separately from the private session. A successful claim grants no permissions.
+
+## 10. Switch working roles
+
+Profile Manager lets the host preview a change in tools, separate session notes and restore the previous role. Follow the sample in modules/profile-manager/README.md. A role may restrict existing host permissions. The host still checks the exact request.

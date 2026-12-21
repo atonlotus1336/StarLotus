@@ -45,6 +45,8 @@ The first run shows Orca refusing before any work began. The host explicitly per
 
 ## Install
 
+The optional [Profile Manager pack](../profile-manager/README.md#understand) separates session notes and available tools when the active role changes.
+
 Use the separate [Session Continuity pack](../session-continuity/README.md#understand) to move an unfinished task between assistants while preserving its limits and open questions.
 
 On the repository home page select **Code**, then **Download ZIP**. Extract it, open the folder containing `installer` and open a terminal there. Replace the example project path in this preview.

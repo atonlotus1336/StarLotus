@@ -2,7 +2,7 @@
 
 StarLotus gives AI assistants tools and instructions for remembering decisions, coordinating work, checking edits and communicating clearly. Choose the upgrades you need for one assistant or share them across several coding clients.
 
-[**47 parts**](#choose-your-upgrades) · [32 selectable packs](#start-with-one-part) · [9 installation profiles](GETTING-STARTED.md) · [Install with your agent](#install-with-your-agent) · [How the parts work together](docs/ARCHITECTURE.md)
+[**48 parts**](#choose-your-upgrades) · [33 selectable packs](#start-with-one-part) · [9 installation profiles](GETTING-STARTED.md) · [Install with your agent](#install-with-your-agent) · [How the parts work together](docs/ARCHITECTURE.md)
 
 <a href="assets/starlotus-map.png">
   <picture>
@@ -39,7 +39,7 @@ The guides cover different decisions. Follow [a draft through an n8n workflow](d
 
 **How to read delivery labels**
 
-- **Pack, index template, pilot example, templates or contract only** — 32 selections can be exported. Read the description to see whether the files contain executable tools, instructions or an example.
+- **Pack, index template, pilot example, templates or contract only** — 33 selections can be exported. Read the description to see whether the files contain executable tools, instructions or an example.
 - **Full kit or included in core** — keep shared libraries together. A host is the application that supplies events, permissions and live services.
 - **External host, external service or design only** — the guide describes the requirements. Obtain or build the runtime separately.
 
@@ -110,6 +110,7 @@ The guides cover different decisions. Follow [a draft through an n8n workflow](d
 | [Execution Router · T0–T4](docs/parts/execution-router/README.md) | Choose direct tools, a native agent, a bounded worker, coordinated workers or authorized autonomy. | Included in core | [Understand](docs/parts/execution-router/README.md#understand) · [Install](docs/parts/execution-router/README.md#install) · [Configure](docs/parts/execution-router/README.md#configure) |
 | [Prime + OMP](docs/parts/prime-omp/README.md) | Coordinate a coding proposal while the host controls final changes. | Contract only | [Understand](docs/parts/prime-omp/README.md#understand) · [Install](docs/parts/prime-omp/README.md#install) · [Configure](docs/parts/prime-omp/README.md#configure) |
 | [Execution Providers](docs/parts/execution-providers/README.md) | Test a provider before handing it work and avoid duplicate jobs when a launch reply goes missing. | Pack | [Understand](docs/parts/execution-providers/README.md#understand) · [Install](docs/parts/execution-providers/README.md#install) · [Configure](docs/parts/execution-providers/README.md#configure) |
+| [Profile Manager](docs/parts/profile-manager/README.md) | Switch working roles with separate session notes and tool rules, then restore the previous role. | Pack | [Understand](docs/parts/profile-manager/README.md#understand) · [Install](docs/parts/profile-manager/README.md#install) · [Configure](docs/parts/profile-manager/README.md#configure) |
 
 <a name="performance-tools"></a>
 <a name="performance-and-scaling"></a>
@@ -189,7 +190,7 @@ Paste the GitHub repository link alongside this request.
 
 > Install StarLotus from the linked repository for my current project. Follow docs/UNIVERSAL-INSTALL.md, preview all compatible packs, preserve my settings, apply the approved changes and verify the result.
 
-**Want less?** Replace "all compatible packs" with "only the reasoning profile" or "only constitution and icm". [Universal installer and controls](docs/UNIVERSAL-INSTALL.md) | [Browse 47 parts](docs/parts/README.md)
+**Want less?** Replace "all compatible packs" with "only the reasoning profile" or "only constitution and icm". [Universal installer and controls](docs/UNIVERSAL-INSTALL.md) | [Browse 48 parts](docs/parts/README.md)
 
 From a separate trusted checkout with Python 3.11+, preview your choice. Substitute your actual project path.
 
@@ -216,7 +217,7 @@ python -B installer/parts.py --profile explore
 python -B installer/parts.py --profile explore --output ../explore.zip --apply --yes
 ```
 
-Open `starlotus-parts/START.md` inside the selection. Review each file before linking it to your agent. The [catalog](docs/parts/README.md) explains **47 capabilities**. You can select **32** as file packs. These include examples, templates and contracts. The selector leaves host settings and services untouched. Core features such as S0–S4 share the full installation. External services need separate setup.
+Open `starlotus-parts/START.md` inside the selection. Review each file before linking it to your agent. The [catalog](docs/parts/README.md) explains **48 capabilities**. You can select **33** as file packs. These include examples, templates and contracts. The selector leaves host settings and services untouched. Core features such as S0–S4 share the full installation. External services need separate setup.
 
 ## Connect a client
 

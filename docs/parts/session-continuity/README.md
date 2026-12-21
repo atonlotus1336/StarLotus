@@ -47,6 +47,8 @@ The first result shows `claimed`, the pending publication question and an empty 
 
 ## Install
 
+The optional [Profile Manager pack](../profile-manager/README.md#understand) separates session notes and available tools when the active role changes.
+
 From the repository home page choose **Code**, then **Download ZIP**. Extract the files. Open a terminal in the folder containing `installer` and replace the project path in this preview.
 
 [PowerShell or bash]

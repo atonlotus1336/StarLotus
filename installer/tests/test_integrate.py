@@ -37,7 +37,7 @@ def run(project, capsys):
 
 def test_preview_and_invalid_selections(project, run):
     report = run("--all", apply=False)
-    assert report["status"] == "DRY-RUN" and len(report["selected"]) == 32
+    assert report["status"] == "DRY-RUN" and len(report["selected"]) == 33
     assert report["manual_attach"] == ["generic"]
     assert len(report["other_components"]) == 15
     assert not list(project.iterdir()) and not list(Path.home().iterdir())
@@ -241,6 +241,26 @@ def test_continuity_mixed_install(project, run):
         result = run("--part", "session-continuity", "--mode", mode)
         assert "session-continuity" not in result["integration_checks"]["probes"]
     run("--part", "session-continuity", "--remove")
+    assert guide.read_bytes() == original
+    run("--detach")
+    assert not guide.exists()
+
+
+def test_profile_mixed_install(project, run):
+    run("--harness", "codex", "--harness", "hermes", "--part", "execution-providers",
+        "--part", "live-operations", "--part", "knowledge-graph", "--part", "session-continuity")
+    guide = project / "AGENTS.md"
+    original = guide.read_bytes()
+    result = run("--part", "profile-manager")
+    checks = result["integration_checks"]
+    assert "profile-manager" in checks["probes"]
+    for host in ("codex", "hermes"):
+        assert checks["hosts"][host]["parts"]["profile-manager"]["connection"] == "host required"
+    assert "profile-manager [auto]" in guide.read_text()
+    for mode in ("watch", "off"):
+        result = run("--part", "profile-manager", "--mode", mode)
+        assert "profile-manager" not in result["integration_checks"]["probes"]
+    run("--part", "profile-manager", "--remove")
     assert guide.read_bytes() == original
     run("--detach")
     assert not guide.exists()

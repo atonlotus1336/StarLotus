@@ -1,5 +1,6 @@
 from __future__ import annotations
 
+import hashlib
 import json
 import os
 import subprocess
@@ -222,6 +223,37 @@ def test_maintainer_policy_initializer_selftest():
     assert json.loads(proc.stdout) == {"cases": 3, "failures": 0}
 
 
+def _catalog_scan_text(root, content):
+    # A digest can contain the digits of a retired port. Verify the file before
+    # omitting just that value. Continue to scan paths and all other fields.
+    def distinct(pairs):
+        result = dict(pairs)
+        assert len(result) == len(pairs), "duplicate catalog key"
+        return result
+
+    catalog = json.loads(content, object_pairs_hook=distinct)
+    hashes = catalog["sha256"]
+    for key, value in hashes.items():
+        source = (root / key).resolve()
+        assert source.is_relative_to(root.resolve()), "invalid catalog path"
+        assert source.is_file() and hashlib.sha256(source.read_bytes()).hexdigest() == value, key
+        hashes[key] = ""
+    return json.dumps(catalog, ensure_ascii=False).lower()
+
+
+def test_catalog_scan_preserves_ports_and_rejects_false_digests(tmp_path):
+    sample = tmp_path / "sample"
+    sample.write_bytes(b"fixture")
+    digest = hashlib.sha256(sample.read_bytes()).hexdigest()
+    port = "96" + "21"
+    catalog = {"sha256": {"sample": digest}, "endpoint": "localhost:" + port}
+    text = _catalog_scan_text(tmp_path, json.dumps(catalog))
+    assert port in text and digest not in text and "sample" in text
+    catalog["sha256"]["sample"] = "0" * 64
+    with pytest.raises(AssertionError, match="sample"):
+        _catalog_scan_text(tmp_path, json.dumps(catalog))
+
+
 def test_release_has_no_active_retired_document_backend():
     forbidden = (
         "light" + "rag",
@@ -241,7 +273,9 @@ def test_release_has_no_active_retired_document_backend():
         ):
             continue
         relative = path.relative_to(ROOT)
-        if relative == Path("system-snapshot/SNAPSHOT-MANIFEST.json"):
+        if relative == Path("docs/parts/parts.json"):
+            content = _catalog_scan_text(ROOT, path.read_text(encoding="utf-8-sig"))
+        elif relative == Path("system-snapshot/SNAPSHOT-MANIFEST.json"):
             manifest = json.loads(path.read_text(encoding="utf-8"))
             content = "\n".join(item["path"] for item in manifest["files"]).lower()
         else:

@@ -28,7 +28,7 @@ The guides cover different decisions. Follow [a draft through an n8n workflow](n
 
 **How to read delivery labels**
 
-- **Pack, index template, pilot example, templates or contract only** — 32 selections can be exported. Read the description to see whether the files contain executable tools, instructions or an example.
+- **Pack, index template, pilot example, templates or contract only** — 33 selections can be exported. Read the description to see whether the files contain executable tools, instructions or an example.
 - **Full kit or included in core** — keep shared libraries together. A host is the application that supplies events, permissions and live services.
 - **External host, external service or design only** — the guide describes the requirements. Obtain or build the runtime separately.
 
@@ -85,6 +85,7 @@ The guides cover different decisions. Follow [a draft through an n8n workflow](n
 | [Execution Router · T0–T4](execution-router/README.md) | Choose direct tools, a native agent, a bounded worker, coordinated workers or authorized autonomy. | Included in core | [Understand](execution-router/README.md#understand) · [Install](execution-router/README.md#install) · [Configure](execution-router/README.md#configure) |
 | [Prime + OMP](prime-omp/README.md) | Coordinate a coding proposal while the host controls final changes. | Contract only | [Understand](prime-omp/README.md#understand) · [Install](prime-omp/README.md#install) · [Configure](prime-omp/README.md#configure) |
 | [Execution Providers](execution-providers/README.md) | Test a provider before handing it work and avoid duplicate jobs when a launch reply goes missing. | Pack | [Understand](execution-providers/README.md#understand) · [Install](execution-providers/README.md#install) · [Configure](execution-providers/README.md#configure) |
+| [Profile Manager](profile-manager/README.md) | Switch working roles with separate session notes and tool rules, then restore the previous role. | Pack | [Understand](profile-manager/README.md#understand) · [Install](profile-manager/README.md#install) · [Configure](profile-manager/README.md#configure) |
 
 <a name="performance-tools"></a>
 

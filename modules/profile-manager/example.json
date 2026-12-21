@@ -1,0 +1,20 @@
+{
+  "version": 1,
+  "profiles": {
+    "writer": {
+      "role": "Draft and revise the page.",
+      "tools": {
+        "read": "allow",
+        "edit": "allow",
+        "comment": "allow"
+      }
+    },
+    "reviewer": {
+      "role": "Check the page and flag issues.",
+      "tools": {
+        "read": "allow",
+        "comment": "ask"
+      }
+    }
+  }
+}
