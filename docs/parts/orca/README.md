@@ -45,6 +45,8 @@ In the full kit, run `python -B modules/topology/inspect-runs.py --demo` to see 
 
 ## Install
 
+Use the separate [Execution Providers pack](../execution-providers/README.md#understand) to check readiness and test a host binding before handing it work.
+
 This capability ships with the [full kit](../../UNIVERSAL-INSTALL.md). Choose `--all` for a project installation or follow the [core quick start](../../QUICK-START.md). Separate runtime connections may still be required.
 
 ### How to use it

@@ -114,3 +114,7 @@ A code mismatch blocks verification. A matching code confirms the reported guida
 ## 7. Trace a passage to a cited owner
 
 The Knowledge Graph pack includes MARM. Run the two offline demos in modules/knowledge-graph/README.md from that selection or a full checkout. For a host retrieval service, supply a project-scoped response with a citation and an entity for each passage. Report incomplete coverage even when some passages match.
+
+## 8. Check an execution provider
+
+The Execution Providers pack supplies a host interface for Prime, OMP, Orca and Herdr. Use modules/execution-providers/README.md in that pack or the full checkout. A saved report can explain a failed check. Only a live host can authorize a disposable trial or offer a real job.

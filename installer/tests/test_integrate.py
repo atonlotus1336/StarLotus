@@ -37,7 +37,7 @@ def run(project, capsys):
 
 def test_preview_and_invalid_selections(project, run):
     report = run("--all", apply=False)
-    assert report["status"] == "DRY-RUN" and len(report["selected"]) == 30
+    assert report["status"] == "DRY-RUN" and len(report["selected"]) == 31
     assert report["manual_attach"] == ["generic"]
     assert len(report["other_components"]) == 15
     assert not list(project.iterdir()) and not list(Path.home().iterdir())
@@ -206,3 +206,21 @@ def test_graph_with_monitor_and_independent_marm(project, run):
     assert "marm [auto]" in file.read_text() and "live-operations [auto]" in file.read_text()
     run("--detach")
     assert not file.exists()
+
+
+def test_provider_pack_install_does_not_enable_workers(project, run):
+    run("--harness", "generic", "--part", "live-operations", "--part", "knowledge-graph")
+    guide = project / "STARLOTUS.md"
+    original = guide.read_bytes()
+    report = run("--part", "execution-providers")
+    checks = report["integration_checks"]
+    assert "execution-providers" in checks["probes"]
+    assert checks["hosts"]["generic"]["parts"]["execution-providers"]["connection"] == "host required"
+    assert "execution-providers [auto]" in guide.read_text()
+    for mode in ("watch", "off"):
+        result = run("--part", "execution-providers", "--mode", mode)
+        assert "execution-providers" not in result["integration_checks"]["probes"]
+    run("--part", "execution-providers", "--remove")
+    assert guide.read_bytes() == original
+    run("--detach")
+    assert not guide.exists()

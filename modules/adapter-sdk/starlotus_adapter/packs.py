@@ -16,6 +16,8 @@ STYLE = {"tight": "caveman", "terse": "caveman", "ultra": "caveman",
 
 # Only the built-in guides have message triggers. Other packs need their own host event.
 GUIDES = {
+    "execution-providers": (r"provider|qualif|worker|handoff|dispatch|orca|herdr|prime agent|\bomp\b",
+        "Check the selected host and provider before handoff. Require a current role trial and permission. Hold uncertain launches for reconciliation. Never replay a job on a missing reply."),
     "knowledge-graph": (r"knowledge graph|who owns|trace.*(?:link|source)|relationship|dependenc",
         "Use modules/knowledge-graph/graph.py only with approved evidence. Cite the passage, each record and the entity source. State gaps or conflicts. Never use the demo as project evidence."),
     "live-operations": (r"outage|service health|reconnect|service unavailable|connection (?:error|failed|lost)",

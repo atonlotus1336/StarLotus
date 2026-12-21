@@ -37,6 +37,8 @@ Herdr is an external host for eligible S1–S4 reviews. S0 needs no reviewer. Ch
 
 ## Install
 
+Use the separate [Execution Providers pack](../execution-providers/README.md#understand) to check readiness and test a host binding before handing it work.
+
 This component runs outside StarLotus. There is no standalone installer in this kit. Check [host requirements](#what-connects) before connecting your own service.
 
 ### How to use it

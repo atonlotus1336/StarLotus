@@ -1,0 +1,85 @@
+# Execution Providers
+
+[Understand](../../docs/parts/execution-providers/README.md#understand) · [Install](../../docs/parts/execution-providers/README.md#install) · [Configure](../../docs/parts/execution-providers/README.md#configure)
+
+This Python 3.11+ module helps a trusted host decide whether to offer a job to a specific provider. It carries no private runtime, account, executable path or credential.
+
+<a href="../../docs/parts/figures/execution-providers.png">
+  <picture>
+    <source media="(max-width: 740px)" srcset="../../docs/parts/figures/execution-providers-mobile.png">
+    <img src="../../docs/parts/figures/execution-providers.png" alt="If no worker started, the host can authorize a serial attempt. If the reply was lost, check the original job to avoid running it twice." width="100%">
+  </picture>
+</a>
+
+## Start offline
+
+Open the extracted folder that contains `modules`. On Windows click the address bar, enter `powershell` and press Enter. On Linux or macOS, open a terminal in that folder.
+
+[PowerShell or bash]
+
+    python -B modules/execution-providers/providers.py --self-test
+
+A pass confirms the simulated fallback and hold paths. No real provider is qualified by this command.
+
+## Inspect an existing diagnostic
+
+Save the provider's JSON diagnostic outside your project. Replace the file and harness below. No commands inside the file are executed.
+
+[PowerShell or bash]
+
+    python -B modules/execution-providers/providers.py --report orca --file ../doctor.json --harness hermes
+
+Use the same host and operating environment as the eventual job. A Windows check cannot establish WSL readiness. A saved report may be old, so this command always leaves qualification and eligibility false. Exit 0 means the selected diagnostic passed, 1 means it did not, and 2 means the input was invalid.
+
+| Option | Diagnostic the host should supply |
+| --- | --- |
+| `prime` | The Prime + OMP diagnosis with a connected MCP server and visible session tools. |
+| `omp` | The canonical controlled SDK feasibility report with a passing runtime lock, live SDK check and boundary assertions. |
+| `orca` | The orchestration doctor report with a single matching, active harness row, full mode and production qualification. |
+| `herdr` | The active runtime's pinned version and schema probe with runnable status. |
+
+## Connect through your host
+
+The host supplies a trusted Python driver for each installed provider. Keep this code outside untrusted projects. Run the callbacks with host-enforced deadlines. Keep the returned handles and reconciliation records in the host's durable job ledger. Use a single dispatcher per session and serialize calls to it.
+
+1. Import `providers.py` from the installed, verified module directory. Create one pool for the current harness and runtime, including the machine, OS and profile. Recreate it when those change.
+2. Implement the three methods below on a trusted driver. Call `connect` with a lowercase provider name. Leave missing tools unbound.
+3. Get permission for a disposable trial and check budgets before calling `qualify`. Use empty workspaces with no production data. The host must enforce isolation and verify the actual work, including that no unauthorized writes occurred. Never derive a passing reply from the prompt alone.
+4. Use the originating router's actual tier, a stable job ID and a separate authorization for each offer. Keep the host's own tool, cost, provider and approval gates active. Retain final patch application and review decisions in the parent.
+
+```python
+from providers import Providers, connect
+
+def attach(driver, harness, runtime, mode, trial_authorized):
+    pool = Providers(harness, runtime, mode=mode)
+    connect(pool, "omp", driver)
+    if trial_authorized:
+        pool.qualify("omp", approved=True)
+    return pool, pool.status("omp")
+
+def offer_patch(pool, job_id, host_authorize):
+    return pool.dispatch(job_id, "T2", "omp", authorize=host_authorize)
+```
+
+### Driver methods
+
+- `inspect()` returns a fresh dictionary. Include exact `harness` and `runtime` strings and an `identity` that changes with provider version, executable, adapter, model, policy or account. Include booleans `installed`, `reachable`, `enabled` and `admitted` plus the native `diagnostic` object. Admission must reflect the host's own current qualification and permissions. Never place secrets in the identity. If a live check cannot run, return unreachable.
+- `trial(request)` performs the named task with the specified identity and scope. Echo the fresh `challenge` field and only the evidence in the table below. The parent compares exact results. Each new attempt cancels any previous pass.
+- `submit(offer)` receives `job`, `lane`, `provider`, `role`, `harness`, `runtime` and `identity`. Resolve the job from the trusted host ledger, verify that its scope matches, then reserve the launch atomically. Deduplicate across restarts. Return the same `job`, `state` set to `accepted` and a nonempty `handle`. No final verdict or patch is accepted through this method.
+
+| Trial | Fields in addition to the challenge |
+| --- | --- |
+| Prime | `accepted` and `refused` filename lists partitioning the proposal, plus integer `workers_started` equal to zero. |
+| OMP | `replacements` mapping the single filename to the exact revised text and boolean `applied` set to false. |
+| Orca | `outputs` mapping left and right to their reversed inputs and `workers` mapping both to different worker IDs. |
+| Herdr | `findings` containing one object with the supplied `file`, integer `line` 1 and `issue` equal to `over_limit`. |
+
+A pass lasts 15 minutes by default and at most an hour. Rebinding, loss of reachability, identity change, expiry or a failed retest requires a new trial. An enabled provider still needs current admission and a positive `authorize(offer)` before dispatch. The lower-level `bind` interface is for hosts that implement equivalent native checks themselves. Modes `off` and `watch` suppress all callbacks.
+
+## Fallback and recovery
+
+Use Prime for T3 and T4 coordination. OMP accepts T2 through T4 coding offers under host control. Orca requires T3 or T4 and explicit `independent=True`. Herdr accepts S1 through S4 review assignments only. T0, T1 and S0 stay with the parent.
+
+For an independent batch the host may opt into `serial=True` on an Orca offer. Only set it when the same job has an approved serial interpretation. If Orca is unavailable before handoff or returns exactly `{"state":"refused","started":false,"job":"job-id"}` with the matching ID, the pool can offer one serial attempt to an eligible OMP worker. The host must authorize that offer independently. A denied permission never triggers fallback.
+
+A timeout, partial launch or ambiguous response returns `hold`. Stop or reconcile known workers through the host. Never create another ID to retry an uncertain job. The pool's memory covers this session only. The host ledger must prevent duplicate work after a crash or restart. Drain pending jobs before calling `unbind`.

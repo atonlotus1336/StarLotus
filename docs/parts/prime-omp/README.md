@@ -35,6 +35,8 @@ Ask for a revised patch limited to the agreed file or review the larger scope fi
 
 ## Install
 
+Use the separate [Execution Providers pack](../execution-providers/README.md#understand) to check readiness and test a host binding before handing it work.
+
 Preview the contract pack and read the boundary rules. Live use needs the named runtimes and a separately configured bridge. Start with a throwaway project and keep the authoritative copy untouched.
 
 ### Add to your project
