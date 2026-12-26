@@ -313,6 +313,13 @@ async def call_tool(name: str, arguments: dict):
 
 
 async def main():
+    # On Windows the first NumPy extension load can block while the MCP
+    # reader thread waits on stdin. Load it before opening the transport.
+    if sys.platform == "win32":
+        try:
+            import numpy
+        except ImportError:
+            pass  # Lexical mode still works without the optional extra.
     async with stdio_server() as (read, write):
         await app.run(read, write, app.create_initialization_options())
 

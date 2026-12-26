@@ -70,7 +70,7 @@
   "modules/token-compute-optimization/token-compute-policy.json": "3c55b8531cdb4602ab59274cc82ef0015843bfd084d2ce88063076cd1fd9d127",
   "modules/token-compute-optimization/verify-token-compute.py": "1dd2cbe51cc90592b55c467248c734c1f461f3c65e63e9e360224e99e99524b2",
   "modules/worker-transport/worker_port/mcp.py": "bfb3663e068040557ffc7c2afa1d973deb2a8b57ecade56630c784da7e021b9f",
-  "system/memoryweaver-mcp/server.py": "7181db2bc73a11d0cac17fac3145b10eba2bd8f3f5599d04ae45cb8e500d2730",
+  "system/memoryweaver-mcp/server.py": "7e1d8779b61814a3a458f946ea6c257100faa337a73f3e060e99c120fbb3e6b6",
   "system/memoryweaver/store/chroma.py": "5fb3f701d3a501ac890ae4f7a47f5727e7264c08b41814b4c9fdea726af4c2e7",
   "system/memoryweaver/store/embeddings.py": "8e9c9ce033e873f16678082c0e81e9cc1bd30a534a464d866eaafbf1472456f4",
   "modules/marm/context.py": "22f45da348c299182028318b3f5066ca6999bfcb8f1cb3e750b79bf730d44e9b",

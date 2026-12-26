@@ -6,6 +6,7 @@ from pathlib import Path
 import runpy
 import subprocess
 import sys
+from threading import Timer
 
 import pytest
 
@@ -107,6 +108,76 @@ def test_memory_status_distinguishes_live_and_retired(tmp_path):
     result = subprocess.check_output([sys.executable, "-B", "-S", "-m", "memoryweaver", "status"],
                                      cwd=tmp_path, env=env, text=True, timeout=30)
     assert "SQLite" in result and "1 live / 2 total" in result and "tombstones" in result
+
+
+def test_fts_releases_connections(tmp_path, monkeypatch):
+    import sqlite3
+    from memoryweaver.store.fts import FTS5Adapter
+    opened = []
+    connect = FTS5Adapter._connect
+    def track(self):
+        db = connect(self)
+        opened.append(db)
+        return db
+    monkeypatch.setattr(FTS5Adapter, "_connect", track)
+    index = FTS5Adapter(tmp_path / "index.db")
+    from memoryweaver.store.chroma import SQLiteMemoryStore
+    index.sync_from_chroma(SQLiteMemoryStore(tmp_path / "memory"))
+    assert index.count() == 0 and index.search("missing") == []
+    assert len(opened) == 4
+    for db in opened:
+        with pytest.raises(sqlite3.ProgrammingError):
+            db.execute("SELECT 1")
+
+
+def test_mcp_semantic_recall_while_stdin_remains_open(tmp_path):
+    pytest.importorskip("mcp.server")
+    pytest.importorskip("numpy")
+    from datetime import datetime, timezone
+    from memoryweaver.models import MemoryRecord
+    from memoryweaver.store.chroma import SQLiteMemoryStore
+    store = SQLiteMemoryStore(tmp_path / "chroma")
+    for text in ("engine car", "engine sedan", "fruit apple", "fruit peach", "revoked sedan"):
+        record = MemoryRecord(text=text, source_uri="fixture://" + text, memory_type="decision",
+                              confidence="explicit", timestamp=datetime.now(timezone.utc), project="Fern")
+        store.upsert(record)
+    store.delete_soft(record.identity_key, revoked=True)
+    env = dict(os.environ, MEMORYWEAVER_DATA_DIR=str(tmp_path), MEMORYWEAVER_SOURCE_DIR=str(ROOT / "system"),
+               MEMORYWEAVER_FTS_DB_PATH=str(tmp_path / "fts.db"), STARLOTUS_EMBEDDING="lexical")
+    with subprocess.Popen([sys.executable, "-B", str(ROOT / "system/memoryweaver-mcp/server.py")],
+                          cwd=tmp_path, env=env, stdin=subprocess.PIPE, stdout=subprocess.PIPE) as proc:
+        timer = Timer(45, proc.kill)
+        timer.start()
+        try:
+            def send(method, params, key=None):
+                request = dict(jsonrpc="2.0", method=method, params=params)
+                if key is not None:
+                    request["id"] = key
+                proc.stdin.write(json.dumps(request).encode() + b"\n")
+                proc.stdin.flush()
+                if key is not None:
+                    raw = proc.stdout.readline()
+                    assert raw, "no MCP reply while stdin remained open"
+                    reply = json.loads(raw)
+                    assert reply["id"] == key and not reply["result"].get("isError")
+                    return reply["result"]
+            send("initialize", dict(protocolVersion="2025-06-18", capabilities={},
+                                    clientInfo=dict(name="review", version="1")), 1)
+            send("notifications/initialized", {})
+            status = send("tools/call", dict(name="memory_status", arguments={}), 2)
+            assert "4 live / 5 total" in status["content"][0]["text"]
+            for key, mode in enumerate(("lexical", "semantic"), 3):
+                args = dict(query="sedan", project="Fern", search=mode)
+                result = send("tools/call", dict(name="memory_recall", arguments=args), key)
+                text = result["content"][0]["text"]
+                assert "engine sedan" in text and "revoked sedan" not in text
+                assert ("engine car" in text) == (mode == "semantic")
+            proc.stdin.close()
+            assert proc.wait(timeout=10) == 0
+        finally:
+            timer.cancel()
+            if proc.poll() is None:
+                proc.kill()
 
 
 def test_installed_connect_uses_target_and_restores_bytes(tmp_path, database):
