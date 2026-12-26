@@ -2,6 +2,10 @@
 
 [Understand](../../docs/parts/execution-efficiency/README.md#understand) · [Install](../../docs/parts/execution-efficiency/README.md#install) · [Configure](../../docs/parts/execution-efficiency/README.md#configure)
 
+[Count the actual item text](../../docs/LOCAL-INTEGRATIONS.md#count-real-input-tokens)
+with `efficiency.py budget.json --encoding o200k_base --benchmark 20` and the optional tiktoken package.
+The median measures local planning time. It excludes model execution and chat formatting.
+
 <a href="../../docs/parts/figures/execution-efficiency.png">
   <picture>
     <source media="(max-width: 740px)" srcset="../../docs/parts/figures/execution-efficiency-mobile.png">

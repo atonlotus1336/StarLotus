@@ -2,6 +2,10 @@
 
 [Understand](../../docs/parts/marm/README.md#understand) - [Install](../../docs/parts/marm/README.md#install) - [Configure](../../docs/parts/marm/README.md#configure)
 
+For larger collections, use [the SQLite indexer](../../docs/LOCAL-INTEGRATIONS.md#build-and-inspect-a-snapshot).
+`index.py` accepts Markdown, plain text, JSON and JSON Lines and returns ranked passages with source hashes.
+The small JSON examples below still work without an index.
+
 <a href="../../docs/parts/figures/marm.png">
   <picture>
     <source media="(max-width: 740px)" srcset="../../docs/parts/figures/marm-mobile.png">

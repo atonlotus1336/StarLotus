@@ -268,7 +268,9 @@
         "system/tests/test_revocation.py",
         "system/tests/test_stub_tier.py",
         "docs/parts/figures/memoryweaver.png",
-        "docs/parts/figures/memoryweaver-mobile.png"
+        "docs/parts/figures/memoryweaver-mobile.png",
+        "system/memoryweaver/store/embeddings.py",
+        "docs/LOCAL-INTEGRATIONS.md"
       ],
       "pack_requires": [],
       "setup": "Use the system folder in an isolated Python environment. Start with an empty test store. Add MCP only when your client needs it.",
@@ -392,7 +394,9 @@
         "modules/marm/connect.py",
         "docs/CONNECTED.md",
         "docs/parts/figures/marm.png",
-        "docs/parts/figures/marm-mobile.png"
+        "docs/parts/figures/marm-mobile.png",
+        "modules/marm/index.py",
+        "docs/LOCAL-INTEGRATIONS.md"
       ],
       "pack_requires": [],
       "setup": "From the pack root, run `python -B modules/marm/marm.py modules/marm/example.json \"What is decision D-17?\" --project Fern`. Read modules/marm/README.md to use your own evidence.",
@@ -427,7 +431,8 @@
         "modules/knowledge-graph/ontology.json",
         "modules/knowledge-graph/handbook.md",
         "docs/parts/figures/knowledge-graph.png",
-        "docs/parts/figures/knowledge-graph-mobile.png"
+        "docs/parts/figures/knowledge-graph-mobile.png",
+        "docs/LOCAL-INTEGRATIONS.md"
       ],
       "pack_requires": [
         "marm"
@@ -1485,7 +1490,8 @@
         "modules/execution-efficiency/efficiency.py",
         "docs/parts/examples/execution-efficiency.md",
         "docs/parts/figures/execution-efficiency.png",
-        "docs/parts/figures/execution-efficiency-mobile.png"
+        "docs/parts/figures/execution-efficiency-mobile.png",
+        "docs/LOCAL-INTEGRATIONS.md"
       ],
       "pack_requires": [],
       "setup": "From the selected pack folder, run `python -B modules/execution-efficiency/efficiency.py --self-test` with Python 3.11 or newer.",
@@ -1822,8 +1828,8 @@
     "modules/change-preview/preview.py": "31e77b3ba89b5e9a01c90af82b940883b968387d1317c7d8a6883e639cfd192d",
     "modules/change-tools/contract.py": "e2fad2d6fea4ba413cb1e5d379cbb1fb7936754cffb32253d7a60af964d05ae3",
     "modules/change-tools/validators.py": "e411a3591c3209f57224d15d78a15c8bf546ea9c68b3bc17dc229b1f91051521",
-    "modules/execution-efficiency/README.md": "53cbbe9a5fbcec053f39ab1a9528d1d435d4890e237a8eaccde222256344255a",
-    "modules/execution-efficiency/efficiency.py": "9a51e9801d6dcb100d3003fc946f417d8d881c2070b89fffca371f28abf60fe2",
+    "modules/execution-efficiency/README.md": "e7114ae588f3daa795f50b3ff7eaee34ae2e0d4b4104689bc550baea54f8670a",
+    "modules/execution-efficiency/efficiency.py": "35e917a88d7ceb98067c393ad5158a9b8f69cb68a25a31a2b3d653d06dfbab5d",
     "modules/execution-inspector/README.md": "d7b39128a404be2bb755c849d7420eb885c4a8da8baf525c2b4463709505df0f",
     "modules/execution-inspector/dashboard.html": "e06ed1b017277f001047cd6d855dd0bdc51b3ac4a348110a608c0188f30f759b",
     "modules/execution-inspector/inspector.py": "0a6d897077e3588fae36318a015b6fcbffac9ba1e2796feb4088d55178b2a11a",
@@ -1833,7 +1839,7 @@
     "modules/guards/destructive-patterns.json": "22359681e591967088c6f2b827a13993c9812cf8d8a96822fc17d8e82d4e6030",
     "modules/guards/dry-run-gate.py": "0cd096f2e8a547215f44d55a5092ec2bc218f91bae03a346dd03ab7cb5f73155",
     "modules/guards/test-dry-run-gate.py": "0cc153497a04637674bfd2f4b32a6a95ae60051c25a0643ac9b26690106e040c",
-    "modules/knowledge-graph/README.md": "db4776ff3514349de94ba802be3e6e48a9f30f791940d21aebd9f46942f4f750",
+    "modules/knowledge-graph/README.md": "0cde6055aa721aa7c093cfcedbeae3b58c2d16246f92ff36ca6a5e8f57a47143",
     "modules/knowledge-graph/graph.py": "b35769dc179edb3faa63389048f3dc5c345691897b8cb3c96b2fbf38b6078d48",
     "modules/knowledge-graph/handbook.md": "dd3418d9584b620d77e22ebc7fce730d00ba1ce620e8143da406b294fe57c8e0",
     "modules/knowledge-graph/ontology.json": "ef29534b0d778a0911542b9309fd1d64ca5efa16c1b0742b4b18d44880ab1534",
@@ -1846,7 +1852,7 @@
     "modules/learning-hooks/lessons.py": "7afa34d4db681e4b47fab4d4f779732ccca717ca7cf2ffe871eeb0af78f667da",
     "modules/live-operations/README.md": "9449c2066bdb9467cdf43fddcc9c08db2c57ff7dc105230b18bb5258f7250ee5",
     "modules/live-operations/monitor.py": "5a93e1c826cc7051282ab1529eba27e786321a506bc3ad8b34517efe08e11c28",
-    "modules/marm/README.md": "035aea5c9ffaf8a7cbe1ce9e0cbd7ea1c5222b36c22da886f6a7a30daea2e582",
+    "modules/marm/README.md": "af7601a090280509512f36845c39620dc10c4bf6521514729e7636a62f55a3b8",
     "modules/marm/connect.py": "986d19d62ded218c65d5b7eff687d857b4f825f8e970b9aac0cfe6d69d53925a",
     "modules/marm/example.json": "811f80d7ee28f3ca67e14de31a034caefbc578ecb2fba3880d0f41f779f7706b",
     "modules/marm/marm.py": "8b63efaad03e6ecb56ae6f81c7f6f2467c7ef916e5c09d9f19edb1d3de2cf65d",
@@ -1897,7 +1903,7 @@
     "modules/verified-maintenance/maintenance-schedule.json": "30efc218592d1b1dd0e64e37aca871415755b4f955d93540f5ef61122e1ffde5",
     "modules/verified-maintenance/run-verified-maintenance.py": "21172d1bb7d8972338c59d2f296c1814e5bece391365af6b28fd13e9a4f23e34",
     "modules/verified-maintenance/verify-maintenance-schedule.py": "388324c3de46509a5786d0d5976a58d4e89c2a0319549ccff85d1b3beec85acd",
-    "modules/worker-transport/PROVENANCE.json": "5f4e6c78eb4dc3aacb89a15b555fff9b708ac0ab860f181eab8fc31f102ac9eb",
+    "modules/worker-transport/PROVENANCE.json": "662e130615d30eb89255676c7e06a22b4080a88b42fb3c21f6b0ea87a9e33549",
     "modules/worker-transport/README.md": "d78803adf73fb6a0739fb51871667eb070ce2133a9820a5ac1022989963fc478",
     "modules/worker-transport/requirements.txt": "117bb7857e2106917057761be56b51e26df4b9c0e3ebdbcf48a992e94534c6ac",
     "modules/worker-transport/verify.py": "c1d8215a4635ac36709a0bfd123c6947182ed36b5cb6c22bf27de7a656d5bccd",
@@ -1921,8 +1927,8 @@
     "practice-loop/fixtures/injection-transcript.txt": "d4a740c197b2ed6ed3fdf49fa8a32f6e43d38b4403242916bd5f2653aa8798e0",
     "practice-loop/fixtures/real-tool-transcript.txt": "7312b9fe43a8b5ccf8f35b3c699b44a5322fa6b4fe3de110923435e606cb0717",
     "practice-loop/learning_loop.py": "fb8f0effa4bbd041bc19faf63a1f0aa459df37f241326228a59bc6ed17812e5c",
-    "system/README.md": "8ecf475a2a013ca453a5468f4db72e7975a8aca661e78553010908b2ba45023b",
-    "system/memoryweaver-mcp/server.py": "3320992fcd8774ce013bd280123ceacf92934955e690331b1b4fb6dc03570a8a",
+    "system/README.md": "e9e6ce31199fb4d3180ede8aea98b5474dea269d06f7fcd2c007adc99598d361",
+    "system/memoryweaver-mcp/server.py": "dc16d188a19125b081a405151662ecfca9a2b3e0e388190f628f29015556b301",
     "system/memoryweaver/__init__.py": "d4a40f31c10e170b34f291d21f66827a8fb1da60c9fc61e8cc49ea22ddfe9cbe",
     "system/memoryweaver/__main__.py": "769b39c7f5fd080ed15cad5eab7cce8ee7bac28724ad343d5744b24ced0b32f2",
     "system/memoryweaver/_paths.py": "b104458f3bdf59b14f0accb9fd1d0ee1e4d46b07244739a9fe2d963f009506c2",
@@ -1942,12 +1948,12 @@
     "system/memoryweaver/producer.py": "e7a7d1d0a3b8a8d2785966d051f73b976339e02b5586f01a201922cf8359a768",
     "system/memoryweaver/provenance.py": "3c7bc7a62683ebf62dba6cdf4f97e54e41f5cb28b79cce5201f25c0a7740f0de",
     "system/memoryweaver/store/__init__.py": "4ee4e647c3282e172d07b12da07023130f6678c454d79c70d564bce544ee87f2",
-    "system/memoryweaver/store/chroma.py": "cfba2855d84289c2fdde9cb637a22ce197921cafa101371b714f7aeef2f2c101",
+    "system/memoryweaver/store/chroma.py": "9132198a11abe47e0fca209b2eba7b4a2bfa5860de430ce79a71d9245c487f78",
     "system/memoryweaver/store/fts.py": "ad7f225acc58abbddb4d714c97c9c03a4ae0856555a558031ed6e2aeefa72940",
     "system/memoryweaver/store/hybrid.py": "5aa2691126d8799fb8358ee974674d45fb0d4b1a1556b53c029e6498baac2091",
     "system/memoryweaver/store/interface.py": "cd13775fa58381756f108c5be04e1407392e9c3f25ebd6d66b834431af83e4c1",
     "system/memoryweaver/stub.py": "914872d8eee59c96540d3f4817c7cbb76a3ea90a3301aa692036044350343de2",
-    "system/pyproject.toml": "01cf2078ff4849ea0833dacfae8f5265a413f4296d6aed02b4d0dc9aac1d225b",
+    "system/pyproject.toml": "c17b4cda0956f5d53d6677876856fa52ab14dc0422a31166011fe883d78a7379",
     "system/tests/__init__.py": "d3fe6d23dc666cdb088cbfaae699d285abc6a4b2c8255f1364df92487e48ed6d",
     "system/tests/test_capture_status.py": "84019fbffdb673868fb2e33e9c51cbc9dee20207277dd330e3f38422d13d5cba",
     "system/tests/test_conformance.py": "ec8e5d3b9e9798dfaf5e62c904b0d38157eff0de96b49b013641def2fc363129",
@@ -1969,7 +1975,10 @@
     "modules/worker-transport/worker_port/broker.py": "c55b21ad41eade28a55348d9c742bd3499877778b3b2b4760a13f7b88537c5f2",
     "modules/worker-transport/worker_port/verifier.py": "6d57e89a042b50310721c3f78e388f391a2899142d860638bd20604c8bc352d7",
     "modules/worker-transport/worker_port/runtime.py": "86eb65edd84932c1ad0b26d8ffbd8139be5be9f015753ec3b44932beb367323e",
-    "modules/worker-transport/worker_port/mcp.py": "5e01a697eb795da446a70107fbd71d097b315bf802859e768185c79f68763c5a",
-    "modules/worker-transport/worker_port/usage.py": "53def75b7236c258f311da27e695664a4f062839f81f14280da56c6f427666f3"
+    "modules/worker-transport/worker_port/mcp.py": "bfb3663e068040557ffc7c2afa1d973deb2a8b57ecade56630c784da7e021b9f",
+    "modules/worker-transport/worker_port/usage.py": "53def75b7236c258f311da27e695664a4f062839f81f14280da56c6f427666f3",
+    "system/memoryweaver/store/embeddings.py": "8e9c9ce033e873f16678082c0e81e9cc1bd30a534a464d866eaafbf1472456f4",
+    "modules/marm/index.py": "7cf034184807367f0e66f44c94ac1f093e038cf155736b9e33bce49dfefb3735",
+    "docs/LOCAL-INTEGRATIONS.md": "6e8e25cbd96835cf80b3c456f490b7eb82cc5489a748a6113e088ae3e883b868"
   }
 }

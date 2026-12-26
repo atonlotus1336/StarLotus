@@ -10,6 +10,7 @@ from __future__ import annotations
 
 import json
 import math
+import os
 import re
 import sqlite3
 from contextlib import contextmanager
@@ -82,7 +83,10 @@ class _Collection:
 class ChromaDBAdapter:
     """Persistent MemoryRecord store with the established adapter contract."""
 
-    def __init__(self, persist_dir: Optional[Path | str] = None) -> None:
+    def __init__(self, persist_dir: Optional[Path | str] = None, *, embedding=None) -> None:
+        self.embedding = embedding or os.environ.get("STARLOTUS_EMBEDDING", "lexical")
+        if self.embedding not in ("lexical", "lsa"):
+            raise ValueError("choose lexical or lsa")
         root = Path(persist_dir) if persist_dir else MW_DATA_DIR / "chroma"
         root.mkdir(parents=True, exist_ok=True)
         self.db_path = root / "memoryweaver.sqlite3"
@@ -165,6 +169,7 @@ class ChromaDBAdapter:
                 (not wing or r.wing == wing) and (not room or r.room == room)
                 and (not drawer or r.drawer == drawer) and (not project or r.project == project)
                 and (not thread or r.thread == thread) and (not tag or tag in r.tags)
+                and not r.revoked
             )
         records = [r for r in records if keep(r)]
         records.sort(key=lambda r: r.timestamp, reverse=True)
@@ -177,6 +182,13 @@ class ChromaDBAdapter:
         )
         query = _tokens(text)
         results = []
+        if self.embedding == "lsa" and text.strip():
+            from .embeddings import lsa_scores
+            scores = lsa_scores(text, [r.text for r in records])
+            results = [{**r.to_chroma_doc(), "score": score}
+                       for r, score in zip(records, scores) if score > 1e-8]
+            results.sort(key=lambda item: (item["score"], item["id"]), reverse=True)
+            return results[:int(top_k)]
         for record in records:
             terms = _tokens(record.text)
             overlap = len(query & terms)
@@ -199,7 +211,10 @@ class ChromaDBAdapter:
             for hit in lexical:
                 if hit["id"] not in full:
                     record = self.fetch_by_id(hit["id"])
-                    if record and (include_inferred or record.confidence == "explicit"):
+                    if (record and not record.revoked and not record.superseded
+                            and (not project or record.project == project)
+                            and (not thread or record.thread == thread)
+                            and (include_inferred or record.confidence == "explicit")):
                         full[hit["id"]] = {**record.to_chroma_doc(), "score": hit["score"]}
             lexical_full = [full[item["id"]] for item in lexical if item["id"] in full]
             return rrf_merge(semantic, lexical_full, k=rrf_k, top_k=top_k)

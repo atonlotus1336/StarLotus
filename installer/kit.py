@@ -697,7 +697,30 @@ def command_bundle(args) -> int:
         return emit("DRY-RUN", "bundle", [{"name": "reproducible-archive", "status": "PASS"}])
     with tempfile.TemporaryDirectory(prefix="orchestration-bundle-") as temp:
         stage = Path(temp) / "payload"
-        files = copy_payload(ROOT, stage)
+        if getattr(args, "essentials", False):
+            keep = {"LICENSE", "PRIVATE-DISTRIBUTION.md", "THIRD-PARTY-NOTICES.md",
+                    "docs/LOCAL-INTEGRATIONS.md", "installer/lib/native.py", "installer/lib/__init__.py",
+                    "installer/lib/versioning.py", "modules/adapters/native_server.py",
+                    "modules/adapters/native_pi.ts", "modules/marm/index.py", "modules/marm/marm.py",
+                    "modules/marm/example.json", "modules/worker-transport/worker_port/mcp.py",
+                    "modules/execution-efficiency/efficiency.py"}
+            files = []
+            for rel in selected_files(ROOT, load_contract()):
+                name = rel.as_posix()
+                if name in keep or (name.startswith("modules/orchestration-core/starlotus_core/")
+                                    and name.endswith(".py")):
+                    (stage / rel).parent.mkdir(parents=True, exist_ok=True)
+                    shutil.copyfile(ROOT / rel, stage / rel)
+                    files.append(name)
+            if keep - set(files):
+                raise ValueError("incomplete essentials selection")
+            (stage / "README.md").write_text(
+                "# StarLotus local tools\n\nStart with [project search and setup](docs/LOCAL-INTEGRATIONS.md). "
+                "Run the native installer directly with python -B installer/lib/native.py.\n", encoding="utf8",
+                newline="\n")
+            files.append("README.md")
+        else:
+            files = copy_payload(ROOT, stage)
         hits = scan_tree(stage)
         if hits:
             return emit("BLOCKED", "bundle", [{"name": "privacy-scan", "status": "BLOCKED", "hits": hits[:20]}])
@@ -740,6 +763,9 @@ def parser() -> argparse.ArgumentParser:
     privacy.add_argument("--scope", choices=["repository", "public-payload"], default="repository")
     privacy.set_defaults(func=command_privacy)
     bundle = mut("bundle", command_bundle); bundle.add_argument("--output", type=Path, required=True)
+    bundle.add_argument("--essentials", action="store_true", help="Export only project tools and native setup")
+    from installer.lib import native
+    native.arguments(mut("native", native.execute))
     return root
 
 

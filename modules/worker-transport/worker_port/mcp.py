@@ -3,8 +3,6 @@ import argparse
 import json
 import sys
 
-from .usage import report
-
 VERSION = "2025-06-18"
 TOOLS = {
     "worker_usage": "Summarize local job attempts, grants, calls and elapsed time.",
@@ -18,6 +16,22 @@ def error(key, code, message):
 
 
 class Server:
+    name = "starlotus-worker"
+
+    def tools(self):
+        return [{"name": name, "description": description,
+                 "inputSchema": {"type": "object", "properties": {}, "additionalProperties": False}}
+                for name, description in TOOLS.items()]
+
+    def invoke(self, name, arguments):
+        from .usage import report
+        data = report(self.database, self.job)
+        if name == "worker_diagnostics":
+            fields = ("failed_calls", "worker_errors", "timeouts", "unresolved_calls",
+                      "unresolved_runs", "needs_review")
+            data = {k: data[k] for k in fields}
+        return data
+
     def __init__(self, database, job):
         self.database = database
         self.job = job
@@ -49,30 +63,27 @@ class Server:
                 return error(key, -32602, "Invalid initialize parameters")
             self.phase = "waiting"
             result = {"protocolVersion": VERSION, "capabilities": {"tools": {}},
-                      "serverInfo": {"name": "starlotus-worker", "version": "1.0.0"}}
+                      "serverInfo": {"name": self.name, "version": "1.0.0"}}
         elif method == "ping":
             result = {}
         elif self.phase != "ready":
             return error(key, -32002, "Initialize first")
         elif method == "tools/list":
-            result = {"tools": [{"name": name, "description": description,
-                                 "inputSchema": {"type": "object", "properties": {},
-                                                 "additionalProperties": False}}
-                                for name, description in TOOLS.items()]}
+            result = {"tools": self.tools()}
         elif method == "tools/call":
             name = params.get("name")
-            if (not isinstance(name, str) or name not in TOOLS or params.get("arguments", {}) != {}
+            arguments = params.get("arguments", {})
+            schema = next((t["inputSchema"] for t in self.tools() if t["name"] == name), None)
+            if (schema is None or not isinstance(arguments, dict)
+                    or set(arguments) - set(schema["properties"])
+                    or set(schema.get("required", [])) - set(arguments)
                     or set(params) - {"name", "arguments", "_meta"}):
                 return error(key, -32602, "Unknown tool or invalid arguments")
             try:
-                data = report(self.database, self.job)
-                if name == "worker_diagnostics":
-                    fields = ("failed_calls", "worker_errors", "timeouts", "unresolved_calls",
-                              "unresolved_runs", "needs_review")
-                    data = {k: data[k] for k in fields}
+                data = self.invoke(name, arguments)
                 result = {"content": [{"type": "text", "text": json.dumps(data)}], "isError": False}
             except Exception:
-                result = {"content": [{"type": "text", "text": "Job report unavailable"}], "isError": True}
+                result = {"content": [{"type": "text", "text": "Tool request refused or unavailable"}], "isError": True}
         else:
             return error(key, -32601, "Method not found")
         return {"jsonrpc": "2.0", "id": key, "result": result}

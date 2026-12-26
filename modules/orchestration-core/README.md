@@ -2,6 +2,12 @@
 
 **Orchestration Core** · [Understand](../../docs/parts/orchestration-core/README.md#understand) · [Install](../../docs/parts/orchestration-core/README.md#install) · [Configure](../../docs/parts/orchestration-core/README.md#configure)
 
+Use `OrchestrationCore.for_project(database, project, memory_path=path)` to bind
+local search and durable session memory. Without a memory path, storage lasts for the
+life of the instance. Tool and worker operations without a binding report that fact.
+See [the runnable example](../../installer/lib/native_demo.py) and
+[the approved worker test](../../installer/tests/test_local_workflow.py) for real inputs and results.
+
 <a href="../../docs/parts/figures/orchestration-core.png">
   <picture>
     <source media="(max-width: 740px)" srcset="../../docs/parts/figures/orchestration-core-mobile.png">

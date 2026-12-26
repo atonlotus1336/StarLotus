@@ -488,4 +488,7 @@ def main(argv=None):
 
 
 if __name__ == "__main__":
+    if sys.argv[1:2] == ["native"]:
+        raise SystemExit(subprocess.call([sys.executable, "-B", str(Path(__file__).with_name("kit.py")),
+                                          *sys.argv[1:]]))
     raise SystemExit(main())

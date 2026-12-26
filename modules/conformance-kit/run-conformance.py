@@ -219,7 +219,10 @@ def execute(harness_dir: Path, suite_path: Path = SUITE_PATH) -> dict[str, Any]:
         "activation.transition": observations.get("activation.transition", {}).get("payload", {}).get("state") == "shadow",
         "rollback.execute": observations.get("rollback.execute", {}).get("payload", {}).get("restored_state") == "inactive",
         "provider.resolve": observations.get("provider.resolve", {}).get("payload", {}).get("route_class") == "subscription",
-        "verification.run": observations.get("verification.run", {}).get("payload", {}).get("decision") == "PASS",
+        # A list of claimed gates is insufficient without a host-owned evidence check.
+        "verification.run": observations.get("verification.run", {}).get("payload", {}).get("decision") == "HOLD",
+        "mcp.connect": observations.get("mcp.connect", {}).get("payload", {}).get("state") == "unbound",
+        "execution.omp.patch": observations.get("execution.omp.patch", {}).get("payload", {}).get("verification", {}).get("status") == "UNBOUND",
     }
     failures.extend(f"focused assertion failed: {name}" for name, passed in expected_assertions.items() if not passed)
     return {

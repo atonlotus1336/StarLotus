@@ -51,7 +51,7 @@ def _status_text() -> str:
         fts_count = FTS5Adapter().count()
     except Exception as exc:
         fts_warning = (
-            "FTS unavailable on the current data path; semantic search remains available: "
+            "FTS unavailable on the current data path; configured fallback search remains available: "
             f"{exc}"
         )
 
@@ -93,7 +93,7 @@ async def list_tools():
     return [
         types.Tool(
             name="memory_recall",
-            description="Hybrid BM25+semantic search across accumulated memories (decisions, inferred patterns, project knowledge). Use this to recall past context before starting new work.",
+            description="Search SQLite memories. Uses BM25 plus lexical overlap by default, or optional local latent semantic embeddings when configured. No hosted model.",
             inputSchema={
                 "type": "object",
                 "properties": {

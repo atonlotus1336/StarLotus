@@ -71,6 +71,14 @@ recovery report the restored state and verification result.
 
 ## Authentication and errors
 
+An unbound worker returns `accepted=false` on request. Its patch response has
+a null patch reference, an empty source hash map and exactly
+`{"status":"UNBOUND","applied":false}` for verification. This case cannot
+claim a proposal. A proposal or verification result still needs source hashes.
+An unbound MCP server returns an empty capability list and state `unbound`.
+State `probed` means a short-lived local MCP exchange succeeded. A caller's
+list of gate names alone leaves verification on HOLD.
+
 Authentication objects contain only an environment-variable, secret-store, or
 managed-identity reference. Credential values are forbidden. Errors use a stable
 code, message, retryability flag, operation, and structured details.

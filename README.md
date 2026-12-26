@@ -1,5 +1,12 @@
 # StarLotus
 
+**Try a working tool first.** [Build a local index, connect an assistant and undo the setup](docs/LOCAL-INTEGRATIONS.md).
+For a disposable test, run `python -B installer/lib/native_demo.py` from this checkout.
+It starts a local server, follows two cited links and checks that memory survives a restart.
+Use the Essentials bundle for just the search tools, host setup and context budgeting.
+The instruction packs write project guidance. The eight reference adapters exercise protocol
+contracts. Native registration is a separate opt-in step, and each host needs its own live check.
+
 StarLotus gives an AI assistant project instructions and tools for finding evidence, checking edits and coordinating work. Use it with one coding assistant or share the same project rules across several clients.
 
 [**Install StarLotus**](#install-starlotus) · [Recommended builds](#recommended-builds) · [Module catalogue](#module-catalogue) · [Configuration and removal](#configuration-and-removal) · [Advanced documentation](#advanced-documentation)

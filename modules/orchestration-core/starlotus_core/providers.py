@@ -280,6 +280,7 @@ class ProviderAccounting:
         self._input_tokens = 0
         self._output_tokens = 0
         self._route_class = "provider_free"
+        self._paid = False
 
     def record(self, *, input_tokens: int, output_tokens: int, route_class: str) -> None:
         if route_class not in {"subscription", "pay_per_token"}:
@@ -290,6 +291,7 @@ class ProviderAccounting:
         self._input_tokens += input_tokens
         self._output_tokens += output_tokens
         self._route_class = route_class
+        self._paid |= route_class == "pay_per_token"
 
     def snapshot(self) -> dict:
         return {
@@ -297,5 +299,5 @@ class ProviderAccounting:
             "input_tokens": self._input_tokens,
             "output_tokens": self._output_tokens,
             "route_class": self._route_class,
-            "pay_per_token": self._route_class == "pay_per_token",
+            "pay_per_token": self._paid,
         }

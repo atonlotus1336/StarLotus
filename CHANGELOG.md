@@ -1,5 +1,11 @@
 # Changelog
 
+## Unreleased
+
+- Add reversible host registration, an Essentials ZIP and a [local project walkthrough](docs/LOCAL-INTEGRATIONS.md).
+- Bind core operations to project tools, session storage and approved worker proposals. Missing bindings now report their limits.
+- Add indexed search, longer graph paths, optional local LSA embeddings and token measurements.
+
 ## Open-source licensing
 
 - Licensed original StarLotus materials in this version under GNU GPL version 3. See the [license](LICENSE), [distribution guide](PRIVATE-DISTRIBUTION.md) and [third-party notices](THIRD-PARTY-NOTICES.md).

@@ -10,6 +10,7 @@ requires-python = ">=3.11"
 dependencies = []
 
 [project.optional-dependencies]
+lsa = ["numpy>=1.26,<3"]
 mcp = ["mcp>=1.0,<2"]
 test = ["pytest>=8,<9"]
 

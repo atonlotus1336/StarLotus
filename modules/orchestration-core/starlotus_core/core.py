@@ -18,6 +18,7 @@ from .policy import CorePolicy
 from .providers import ProviderAccounting, ProviderRegistry
 from .routing import select_prime_lane
 from .state import CoreState
+from .local import SessionMemory
 
 
 FORBIDDEN_POLICY_KEYS = {"core_policy", "policy", "policy_override", "routing_policy"}
@@ -62,16 +63,23 @@ class OrchestrationCore:
         state: CoreState | None = None,
         tool_handlers: dict[str, Callable[[dict[str, Any]], Any]] | None = None,
         retrieval_sources: list[dict[str, str]] | None = None,
+        mcp_servers=None,
+        evidence_checks=None,
+        memory_path=None,
     ):
         self.policy = policy
         self.capabilities = capabilities or CapabilityRegistry()
         self.providers = providers or ProviderRegistry()
         self.state = state or CoreState()
         self.accounting = ProviderAccounting()
+        self.usage_by_reference = {}
+        self.memory_store = SessionMemory(memory_path)
         self.tool_handlers = dict(tool_handlers or {})
         self.retrieval_sources = list(retrieval_sources or [])
         self.context_selections: dict[str, dict[str, Any]] = {}
         self.omp_jobs: dict[str, dict[str, Any]] = {}
+        self.mcp_servers = dict(mcp_servers or {})
+        self.evidence_checks = dict(evidence_checks or {})
         try:
             catalog = json.loads(catalog_path.read_text(encoding="utf-8"))
         except (OSError, UnicodeError, json.JSONDecodeError) as exc:
@@ -129,12 +137,33 @@ class OrchestrationCore:
             **kwargs,
         )
 
+    @classmethod
+    def for_project(cls, database, project, *, memory_path=None):
+        from .stdio import ProjectTools
+        from .capabilities import Capability
+        server = ProjectTools(database, project)
+        entries = [Capability("project", "mcp", "Approved local index", {})]
+        entries.extend(Capability(name, "tool", name, {}) for name in server.names)
+        core = cls.from_module(Path(__file__).resolve().parents[1], memory_path=memory_path,
+                               capabilities=CapabilityRegistry(entries), mcp_servers={"project": server})
+        def invoke(name, arguments):
+            if "project" not in core.state.mcp_connections:
+                raise CoreError("MCP_NOT_PROBED", "Connect the project server before invoking tools.")
+            return server.call(name, arguments)
+        core.tool_handlers.update({k: (lambda args, name=k: invoke(name, args)) for k in server.names})
+        return core
+
+    def close(self):
+        self.memory_store.db.close()
+
     def handle(self, envelope: dict[str, Any]) -> dict[str, Any]:
         operation = envelope.get("operation") if isinstance(envelope, dict) else "unknown"
         try:
             payload = self._validate_request(envelope)
             if operation == "message.submit":
                 result = self._message_submit(payload, envelope["session"]["id"])
+            elif operation in ("execution.omp.request", "execution.omp.patch", "memory.read", "memory.write"):
+                result = self.handlers[operation](payload, envelope["session"]["id"])
             else:
                 result = self.handlers[operation](payload)
             return self._response(envelope, result)
@@ -335,9 +364,17 @@ class OrchestrationCore:
         decision = decide_authority(action="write_external", resource=payload["server_id"], risk="medium", approval_reference=payload["approval_reference"], policy=self.policy)
         if decision["decision"] != "allow":
             raise CoreError("APPROVAL_REQUIRED", "MCP connection requires approval.")
-        loaded = self.capabilities.load(payload["server_id"], "mcp")
-        self.state.mcp_connections.add(payload["server_id"])
-        return {"state": "connected", "capabilities": loaded["details"].get("capabilities", [])}
+        server_id = payload["server_id"]
+        self.capabilities.load(server_id, "mcp")
+        self.state.mcp_connections.discard(server_id)
+        if server_id not in self.mcp_servers:
+            return {"state": "unbound", "capabilities": []}
+        server = self.mcp_servers[server_id]
+        if server.reference != payload["config_reference"]:
+            raise CoreError("MCP_REFERENCE_INVALID", "MCP configuration does not match the host binding.")
+        names = server.discover()
+        self.state.mcp_connections.add(server_id)
+        return {"state": "probed", "capabilities": names}
 
     def _tool_invoke(self, payload: dict[str, Any]) -> dict[str, Any]:
         decision = decide_authority(action="write_external", resource=payload["tool_id"], risk="medium", approval_reference=payload["approval_reference"], policy=self.policy)
@@ -356,20 +393,25 @@ class OrchestrationCore:
         content = loaded["details"].get("content", "")
         return {"skill_id": payload["skill_id"], "instructions_hash": loaded["details_sha256"], "content": content}
 
-    def _memory_read(self, payload: dict[str, Any]) -> dict[str, Any]:
+    def _memory_read(self, payload: dict[str, Any], session_id) -> dict[str, Any]:
         scope = str(payload["scope"])
         query = str(payload["query"]).casefold()
-        records = [row for row in self.state.memory[scope] if query in json.dumps(row, sort_keys=True).casefold()]
+        records = self.memory_store.search(session_id, scope, query)
         return {"records": records, "boundary": scope}
 
-    def _memory_write(self, payload: dict[str, Any]) -> dict[str, Any]:
+    def _memory_write(self, payload: dict[str, Any], session_id) -> dict[str, Any]:
         if not isinstance(payload["records"], list):
             raise CoreError("MEMORY_RECORDS_INVALID", "Memory records must be a list.")
         scope = str(payload["scope"])
-        self.state.memory[scope].extend(payload["records"])
+        self.memory_store.write(session_id, scope, payload["records"])
         return {"accepted": len(payload["records"]), "receipt": self.state.receipt(payload)}
 
     def _retrieval_query(self, payload: dict[str, Any]) -> dict[str, Any]:
+        if "project" in self.mcp_servers:
+            hits = self.tool_handlers["star_search"]({"query": payload["query"]})
+            return {"sources": [{"source_reference": h["id"], "uri": h["input"],
+                                 "title": h["source"], "content_hash": h["sha256"]} for h in hits],
+                    "answer_context": [h["excerpt"] for h in hits]}
         query = str(payload["query"]).casefold()
         sources = [row for row in self.retrieval_sources if query in (row.get("title", "") + " " + row.get("content", "")).casefold()]
         attributed = [
@@ -386,20 +428,44 @@ class OrchestrationCore:
         )
         return result
 
-    def _omp_request(self, payload: dict[str, Any]) -> dict[str, Any]:
+    def bind_worker(self, session_id, request, proposal):
+        """Trusted host registers one exact task and an already approved worker."""
+        reference = "worker-" + request["job_reference"]
+        if not session_id or reference in self.omp_jobs:
+            raise CoreError("OMP_DUPLICATE", "Expected a new job and session.")
+        self.omp_jobs[reference] = dict(session=session_id, proposal=proposal, state="approved",
+                                        contract=json.dumps(request, sort_keys=True, allow_nan=False))
+
+    def _omp_request(self, payload: dict[str, Any], session_id=None) -> dict[str, Any]:
         limits = payload["capability_limits"]
         if not isinstance(limits, dict) or limits.get("apply_changes") is not False:
             raise CoreError("OMP_LIMITS_INVALID", "OMP must return proposals without applying changes.")
         reference = f"worker-{payload['job_reference']}"
-        self.omp_jobs[reference] = {"request": dict(payload), "patch": None}
+        job = self.omp_jobs.get(reference)
+        if not job:
+            return {"accepted": False, "worker_reference": reference, "state": "unbound"}
+        if (job["session"] != session_id or job["state"] != "approved"
+                or job["contract"] != json.dumps(payload, sort_keys=True, allow_nan=False)):
+            raise CoreError("OMP_REFUSED", "Worker grant does not match or was consumed.")
+        job["state"] = "attempted"
+        try:
+            job["proposal"].run()
+        except Exception:
+            raise CoreError("OMP_EXECUTION_FAILED", "Inspect the preserved worker checkout.") from None
+        job["state"] = "collected"
         return {"accepted": True, "worker_reference": reference}
 
-    def _omp_patch(self, payload: dict[str, Any]) -> dict[str, Any]:
+    def _omp_patch(self, payload: dict[str, Any], session_id=None) -> dict[str, Any]:
         job = self.omp_jobs.get(payload["worker_reference"])
         if job is None:
-            raise CoreError("OMP_JOB_NOT_FOUND", "OMP job is not registered.")
-        digest = hashlib.sha256(json.dumps(job["request"], sort_keys=True, separators=(",", ":")).encode()).hexdigest()
-        return {"patch_reference": f"proposal-{digest[:16]}", "source_hashes": {"request": digest}, "verification": {"status": "PASS", "applied": False}}
+            return {"patch_reference": None, "source_hashes": {},
+                    "verification": {"status": "UNBOUND", "applied": False}}
+        if job["session"] != session_id or job["state"] != "collected":
+            raise CoreError("OMP_REFUSED", "No collected proposal for this session.")
+        try:
+            return job["proposal"].inspect()
+        except Exception:
+            raise CoreError("OMP_EVIDENCE_INVALID", "Worker evidence failed independent checks.") from None
 
     def _authority_decide(self, payload: dict[str, Any]) -> dict[str, Any]:
         return decide_authority(action=payload["action"], resource=payload["resource"], risk=payload["risk"], approval_reference=payload.get("approval_reference"), policy=self.policy)
@@ -445,8 +511,22 @@ class OrchestrationCore:
             requirements=constraints.get("requirements"),
         )
 
+    def record_usage(self, reference, *, input_tokens, output_tokens, route_class):
+        """Record measured counts from the trusted host. Adapter requests cannot add usage."""
+        if not isinstance(reference, str) or not reference or reference in self.usage_by_reference:
+            raise CoreError("ACCOUNTING_INVALID", "Expected a unique operation reference.")
+        usage = ProviderAccounting()
+        values = dict(input_tokens=input_tokens, output_tokens=output_tokens, route_class=route_class)
+        usage.record(**values)
+        self.accounting.record(**values)
+        self.usage_by_reference[reference] = usage.snapshot()
+
     def _provider_account(self, payload: dict[str, Any]) -> dict[str, Any]:
-        return {"accounting": str(payload["operation_reference"])}
+        ref = str(payload["operation_reference"])
+        usage = self.usage_by_reference.get(ref)
+        return {"accounting": {"reference": ref, "recorded": usage is not None,
+                               "usage": dict(usage) if usage is not None else None,
+                               "total": self.accounting.snapshot()}}
 
     def _telemetry_report(self, payload: dict[str, Any]) -> dict[str, Any]:
         metrics = payload["metrics"]
@@ -492,5 +572,7 @@ class OrchestrationCore:
         ):
             raise CoreError("SOURCE_HASHES_INVALID", "Verification requires SHA-256 source hashes.")
         gates = set(payload["gates"]) if isinstance(payload["gates"], list) else set()
-        passed = self.policy.required_promotion_gates.issubset(gates)
+        check = self.evidence_checks.get(payload["subject_reference"])
+        passed = (self.policy.required_promotion_gates.issubset(gates)
+                  and check is not None and check(dict(hashes), frozenset(gates)) is True)
         return {"decision": "PASS" if passed else "HOLD", "evidence": {"subject_reference": payload["subject_reference"], "gates": sorted(gates)}, "source_hashes": dict(sorted(hashes.items()))}

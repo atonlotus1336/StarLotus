@@ -1,5 +1,8 @@
 # Install StarLotus in your project
 
+For working search tools inside an assistant, use the separate [native setup and removal guide](LOCAL-INTEGRATIONS.md).
+The instruction and descriptor setup below leaves host activation to you.
+
 Choose one setup, preview it, then apply and verify that same selection. All three choices use `installer/integrate.py` from one StarLotus download.
 
 | Setup | Choose it when… | Preview |

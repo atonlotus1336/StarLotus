@@ -8,7 +8,7 @@
     "modules/conformance-kit/fake-harness/conformance_driver.py": "fedee37d0ddd4dd6ced59f0c86333268ad92de0b32a0bb61a4f4b8e8c28bc078",
     "modules/conformance-kit/fake-harness/fake_adapter.py": "3322e2c5af05d1b9e8046b8f77223c62e97a4e20fd8ed46233cf658d1453e7dc",
     "modules/conformance-kit/fake-harness/harness-manifest.json": "9bf8899220c10643c1069e73d2a684a309782d9467a66702454d68fe50f4e8fb",
-    "modules/conformance-kit/run-conformance.py": "486f4937930d79ca3c2fa24ec3519ac700bc88cb8e5e42ed2610c1c4cb48d373",
+    "modules/conformance-kit/run-conformance.py": "366a368daa9f310eafa0b9eb99ce45c5054b072f3c6e937c1cd6dccf93fe7973",
     "modules/conformance-kit/additive-parallel-scenarios.json": "2f35dd0b494eecad92dd6e1eb59821ef5d9fa78be5430304ec7cad9640cedfd8",
     "modules/conformance-kit/verify-additive-parallel.py": "9959579b79339bbab06023518d90023836f52203996437d67a5cfe119ced41a0"
   }

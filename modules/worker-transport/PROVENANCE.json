@@ -35,7 +35,7 @@
     "worker_port/broker.py": "c55b21ad41eade28a55348d9c742bd3499877778b3b2b4760a13f7b88537c5f2",
     "worker_port/verifier.py": "6d57e89a042b50310721c3f78e388f391a2899142d860638bd20604c8bc352d7",
     "worker_port/runtime.py": "86eb65edd84932c1ad0b26d8ffbd8139be5be9f015753ec3b44932beb367323e",
-    "worker_port/mcp.py": "5e01a697eb795da446a70107fbd71d097b315bf802859e768185c79f68763c5a",
+    "worker_port/mcp.py": "bfb3663e068040557ffc7c2afa1d973deb2a8b57ecade56630c784da7e021b9f",
     "worker_port/usage.py": "53def75b7236c258f311da27e695664a4f062839f81f14280da56c6f427666f3"
   },
   "component_sha256": {
@@ -50,7 +50,7 @@
     "worker_port/contracts.py": "ebc285a2870e23f3e8c27a1701995d012d22ef3f328c2be182a1b8b39b8a8f50",
     "worker_port/git_snapshot.py": "9f56ac16a871cf4d2bf1e956010dacf57b56cdd8696e0f1f23a0197078d7cf77",
     "worker_port/local.py": "8fb41a6bc20af72164628d2763d7d5481d1d2ff0d03644e152a33add3200b969",
-    "worker_port/mcp.py": "5e01a697eb795da446a70107fbd71d097b315bf802859e768185c79f68763c5a",
+    "worker_port/mcp.py": "bfb3663e068040557ffc7c2afa1d973deb2a8b57ecade56630c784da7e021b9f",
     "worker_port/runtime.py": "86eb65edd84932c1ad0b26d8ffbd8139be5be9f015753ec3b44932beb367323e",
     "worker_port/schemas/external-status-event.schema.json": "985cc4e18be63aa0a03b2ee44f5255817cc510edb3236914a6608a9ee4b3d7e0",
     "worker_port/schemas/remote-worktree-receipt.schema.json": "045a3b65f30fb91e99b09181e0828dc7d52c3b7c759987008dc78d5ed2f049cc",

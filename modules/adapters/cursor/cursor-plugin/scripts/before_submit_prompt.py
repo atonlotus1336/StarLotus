@@ -61,6 +61,9 @@ def main() -> int:
             raise ValueError("Cursor prompt or conversation identifier is missing")
         _activation(args.activation_registry)
         tier = classify(prompt)
+        plugin = Path(__file__).resolve().parents[1]
+        manifest = (plugin / ".cursor-plugin/plugin.json").read_text(encoding="utf8")
+        authority = (plugin.parents[2] / "orchestration-core/core-policy.json").read_text(encoding="utf8")
         result = build_bridge().dispatch({
             "hook_event_name": "beforeSubmitPrompt",
             "operation": "optimization.plan",
@@ -74,14 +77,14 @@ def main() -> int:
                         {
                             "id": "cursor-system",
                             "category": "system_prompt",
-                            "content": "Cursor SDK adapter v2.",
+                            "content": manifest,
                             "required": True,
                             "priority": 100,
                         },
                         {
                             "id": "shared-authority",
                             "category": "authority_context",
-                            "content": "Shared authority and capability discovery remain required.",
+                            "content": authority,
                             "required": True,
                             "priority": 100,
                         },
@@ -100,8 +103,12 @@ def main() -> int:
         })
         if result.provider_accounting.get("provider_calls") != 0:
             raise RuntimeError("prompt admission attempted a provider call")
-        if result.context_attribution is None:
-            raise RuntimeError("prompt admission omitted byte attribution")
+        selection = result.envelope.get("payload", {}).get("selection", [])
+        required = {"cursor-system", "shared-authority", "user-request"}
+        if (result.envelope.get("kind") != "response" or set(selection) != required
+                or not result.context_attribution
+                or result.context_attribution["selected_content_bytes"] != len(prompt.encode("utf8"))):
+            raise RuntimeError("incomplete prompt admission")
         print(json.dumps({"continue": True}))
         return 0
     except Exception as exc:

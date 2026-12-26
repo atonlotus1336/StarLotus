@@ -2,6 +2,10 @@
 
 **Harness Adapters** · [Understand](../../docs/parts/adapters/README.md#understand) · [Install](../../docs/parts/adapters/README.md#install) · [Configure](../../docs/parts/adapters/README.md#configure)
 
+These adapters translate protocol events. For host configuration, a live tool probe and
+rollback, use [native registration](../../docs/LOCAL-INTEGRATIONS.md). A host may require
+approval or a restart before it will run the registered tool.
+
 <a href="../../docs/parts/figures/adapters.png">
   <picture>
     <source media="(max-width: 740px)" srcset="../../docs/parts/figures/adapters-mobile.png">

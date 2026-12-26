@@ -319,8 +319,16 @@ def validate_envelope(envelope: dict[str, Any], catalog: dict[str, Any], schema:
             errors.append("Prime response requires deterministic T0-T4 lanes")
 
     if operation in {"execution.omp.patch", "verification.run"} and kind == "response" and isinstance(payload, dict):
-        if not _valid_source_hashes(payload.get("source_hashes")):
+        unbound = {"patch_reference": None, "source_hashes": {},
+                   "verification": {"status": "UNBOUND", "applied": False}}
+        if operation == "execution.omp.patch" and payload == unbound:
+            if payload["verification"]["applied"] is not False:
+                errors.append("unbound work must remain unapplied")
+        elif not _valid_source_hashes(payload.get("source_hashes")):
             errors.append("verification source hashes must be nonempty SHA-256 mappings")
+        elif (operation == "execution.omp.patch" and isinstance(payload.get("verification"), dict)
+              and payload["verification"].get("status") == "UNBOUND"):
+            errors.append("unbound work cannot include proposal evidence")
 
     if operation == "provider.resolve" and kind == "response" and isinstance(payload, dict):
         if payload.get("route_class") not in {"provider_free", "subscription", "pay_per_token"}:

@@ -2,6 +2,10 @@
 
 [Understand](../../docs/parts/knowledge-graph/README.md#understand) · [Install](../../docs/parts/knowledge-graph/README.md#install) · [Configure](../../docs/parts/knowledge-graph/README.md#configure)
 
+For longer paths, [build a project index](../../docs/LOCAL-INTEGRATIONS.md#build-and-inspect-a-snapshot)
+and use `modules/marm/index.py` with `--path`, a starting node and up to 12 ordered predicates.
+This mode returns complete directed paths with evidence. The original JSON traversal below remains available.
+
 Ask a question about a document and follow up to three relationships through existing MARM records. The result is a cited chain your assistant can inspect. Each run builds a fresh index in memory. It leaves the source files unchanged.
 
 <a href="../../docs/parts/figures/knowledge-graph.png">

@@ -1,0 +1,191 @@
+# Connect project search to a local assistant
+
+Start with one disposable project. You need Python 3.11 or newer with SQLite
+FTS5. The search server runs locally, reads one approved index and exposes
+three tools. It has no command execution, network listener or write tool.
+A connected assistant can read the indexed content and may transmit its
+results to its own provider. Index only material authorized for that host.
+
+## Choose the distribution
+
+The Essentials ZIP contains project search, native configuration, the context
+budget tool and their supporting code. Extract it to a stable, trusted folder.
+The full checkout also includes memory, worker execution, guides, tests and
+optional project-specific tools. To make a small ZIP from the full checkout,
+choose a new destination and run the following.
+
+[PowerShell or bash]
+
+    python -B installer/kit.py bundle --essentials --output ../tools.zip --apply --yes
+
+In either distribution, work from the folder that contains `modules`.
+Use a dedicated private folder outside the repository for the index and
+rollback records. Create an empty trial host directory alongside it.
+
+[PowerShell]
+
+    New-Item -ItemType Directory -Path ../trial-host,../trial-state
+
+[bash]
+
+    mkdir -m 700 ../trial-host ../trial-state
+
+## Build and inspect a snapshot
+
+[PowerShell or bash]
+
+    python -B modules/marm/index.py --database ../trial-state/fern.db --project Fern --build modules/marm/example.json --apply
+    python -B modules/marm/index.py --database ../trial-state/fern.db --project Fern --search spreadsheets
+    python -B modules/marm/index.py --database ../trial-state/fern.db --project Fern --path Fern uses owned_by
+
+Expect decision D-17 and the G1 → G2 chain to the Data team. A missing link
+returns an empty list. For your own project, replace Fern and list explicit
+Markdown, plain text, MARM JSON or JSON Lines inputs after `--build`. JSON
+Lines uses one MARM record per line. Every structured record needs the matching
+project and `state` set to `active`. Revoked and superseded records are omitted.
+Text files are divided into 2,000-character passages. Search uses SQLite
+FTS5 BM25 and includes the original input filename and SHA-256.
+
+Limits are 64 MiB per input, 100,000 records, 12 ordered predicates and
+1,024 candidate paths per step. A path cannot revisit a node. Broad searches
+return up to five passages by default. This is a static snapshot. After
+editing or revoking any source, detach its consumers, build a new file with
+a different name, review it and reattach. The exporter requires hard-link
+support to publish a complete file without overwriting another snapshot.
+
+## Try registration and removal
+
+Use the same Python environment and stable kit path for each invocation.
+The next commands use a trial config. They leave your real profile alone.
+The preview shows the exact interpreter and server arguments.
+
+[PowerShell or bash]
+
+    python -B installer/lib/native.py attach --harness codex --config ../trial-host/config.toml --state ../trial-state --database ../trial-state/fern.db --project Fern
+    python -B installer/lib/native.py attach --harness codex --config ../trial-host/config.toml --state ../trial-state --database ../trial-state/fern.db --project Fern --apply --yes
+    python -B installer/lib/native.py probe --harness codex --config ../trial-host/config.toml --state ../trial-state --database ../trial-state/fern.db --project Fern
+    python -B installer/lib/native.py detach --harness codex --config ../trial-host/config.toml --state ../trial-state --apply --yes
+
+The full kit also accepts `installer/kit.py native` or
+`installer/integrate.py native` in place of `installer/lib/native.py`.
+Regular setup still separates host activation from file installation.
+
+For real use, close any settings editor. Select the host's own configuration
+file explicitly, confirm that the project and index are appropriate for every
+user of that profile, and review the preview before applying. The parent
+folder must exist. Never commit generated host settings or rollback data.
+Use a private state folder with owner-only access. The rollback record holds
+the **entire original config**, potentially including credentials. Keep it
+until detach. The original bytes are restored only when the managed file
+still matches. If settings have drifted, inspect the changes and reconcile
+them manually. The installer never silently discards unrelated edits.
+
+| Harness | Destination to select | Connection |
+| --- | --- | --- |
+| codex | Configured Codex home, config.toml | TOML mcp_servers entry |
+| claude-code | Project .mcp.json | Project MCP registration with host approval |
+| cursor | Project .cursor/mcp.json | JSON mcpServers entry |
+| opencode | Project opencode.json | Local MCP command in mcp |
+| antigravity | Host-selected mcp_config.json | JSON mcpServers entry |
+| hermes | Selected profile config.yaml | YAML mcp_servers entry |
+| moa | Hosting Hermes profile config.yaml | Same shared Hermes tool setup, no separate MOA model loop |
+| pi | New starlotus.ts under the trusted extensions directory | Native read-only extension using Python subprocesses |
+
+For Hermes or hosted MOA, install PyYAML 6 in the chosen environment. Use
+strict JSON for JSON settings. JSON with comments and nonstandard YAML
+layouts can be refused. An existing StarLotus entry is never taken over.
+
+A successful probe starts a short-lived process, negotiates MCP, lists the
+tools and reads the selected index. It leaves `host_verified` false. For Pi
+the same check validates the underlying Python service. Restart or reload
+the host, approve the registration if prompted and invoke these calls
+inside that host to check the final connection.
+
+| Tool | Arguments | Expected result |
+| --- | --- | --- |
+| star_status | `{}` | Fern, a positive record count and read_only true |
+| star_search | `{"query":"spreadsheets"}` | D-17 with a source hash |
+| star_path | `{"start":"Fern","predicates":["uses","owned_by"]}` | A complete path ending at the Data team |
+
+Then try a missing predicate, detach and reload. The missing path should
+return no answer, and the tools should disappear after removal. Registration
+alone cannot establish model behavior or improved answer quality.
+
+## Reproduce the full workflow
+
+The following commands require the full checkout. Run the demo without
+provider credentials. It uses temporary settings, tools, retrieval and a
+session database, then verifies that the source config is restored.
+
+[PowerShell or bash]
+
+    python -B installer/lib/native_demo.py
+    python -B -m pytest -q installer/tests/test_native_hosts.py installer/tests/test_local_workflow.py installer/tests/test_search_budget.py
+
+Install the test prerequisites from DEMONSTRATIONS.md. The proposal test
+uses Git, jsonschema and a host-approved trusted script in a detached
+worktree. Scripts have your OS permissions. Use trusted code only. The
+optional LSA and tokenizer tests require the packages below.
+
+### Check the host runtime
+
+The full checkout includes opt-in tests for the Codex app server and Pi SDK.
+Each starts the installed host in temporary directories, calls `star_search`,
+checks D-17 and its source hash, and removes the registration. These tests
+send no model prompt. Use trusted installations and absolute paths. Each
+test skips when its environment variables are absent.
+
+| Runtime | Environment variables |
+| --- | --- |
+| Codex | `STARLOTUS_TEST_CODEX` points to the executable with app-server tool call support |
+| Pi | `STARLOTUS_TEST_PI` points to the installed SDK's dist/index.js and `STARLOTUS_TEST_NODE` to the Node executable |
+
+[PowerShell or bash]
+
+    python -B -m pytest -q -rs installer/tests/test_local_integrations.py
+
+These checks cover host tool execution. A human still needs to assess the
+assistant's decision to use the tool and the quality of its answer.
+
+## Count real input tokens
+
+In either distribution, install tiktoken 0.8 or newer in a virtual environment.
+Save this as ../budget.json.
+
+```json
+{"window":32,"reply":12,"items":[
+  {"id":"policy","text":"Always keep this.","required":true,"priority":1},
+  {"id":"notes","text":"An optional project note.","required":false,"priority":2}
+]}
+```
+
+[PowerShell or bash]
+
+    python -B modules/execution-efficiency/efficiency.py ../budget.json --encoding o200k_base --benchmark 20
+
+The first use may download public tokenizer vocabulary. Content is tokenized
+locally. Counts cover the supplied item strings individually. They exclude
+chat wrappers and hidden instructions. The median covers encoding and planning
+after codec initialization. It measures no model speedup or billing. The
+original numeric input mode remains available. For the optional test, cache
+the vocabulary first and set STARLOTUS_TEST_TOKENIZER to 1.
+
+## Choose a memory backend
+
+In the full kit, install NumPy 1.26 or newer and select
+`STARLOTUS_EMBEDDING=lsa` in the memory process environment. MemoryWeaver
+fits a small latent semantic analysis model to the visible documents for each
+query. That creates local dense embeddings using truncated SVD. It works best
+when related terms co-occur in several documents. It uses no pretrained model
+and has limits of 1,024 records, four million characters and 4,096 vocabulary
+terms per filtered search. Benchmark on your own records. The default remains
+lexical overlap with optional FTS5 ranking. The project index above is a
+separate lexical and graph tool.
+
+## Configuration references
+
+Host conventions are documented in the [Claude Code MCP guide](https://code.claude.com/docs/en/mcp),
+[OpenCode MCP guide](https://opencode.ai/docs/mcp-servers/),
+[Antigravity MCP guide](https://antigravity.google/docs/mcp/) and
+[Hermes MCP guide](https://hermesagent.com/docs/user-guide/features/mcp).
+The server targets [MCP stdio](https://modelcontextprotocol.io/specification/2025-06-18/basic/transports).

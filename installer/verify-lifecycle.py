@@ -158,8 +158,21 @@ def verify() -> list[str]:
     if set(kit.HARNESS_ALIASES.values()) != REQUIRED_HARNESSES | {"generic"}:
         failures.append("portable harness aliases are incomplete")
 
-    source_hashes = current.get("source_hashes", {})
-    if set(source_hashes) != TOKEN_COMPUTE_SOURCE_PATHS:
+    # Retain measured historical runs verbatim. Current file integrity is a
+    # separate inventory and does not confer a new host qualification.
+    receipt_path = ROOT / "installer/token-compute-activation-qualification.json"
+    if hashlib.sha256(receipt_path.read_bytes()).hexdigest() != "d10b1eb22d208347ddcf5a9cccdcef3c29d3145ab7b08324de0dc23a85cb8988":
+        failures.append("historical token-compute receipt changed")
+    source_hashes = json.loads((ROOT / "installer/coverage/source-hashes.json").read_bytes())
+    required = TOKEN_COMPUTE_SOURCE_PATHS | {
+        "installer/lib/native.py", "installer/lib/native_demo.py", "installer/integrate.py",
+        "modules/adapters/native_server.py", "modules/adapters/native_pi.ts",
+        "modules/orchestration-core/source-hashes.json", "modules/marm/index.py",
+        "modules/worker-transport/worker_port/mcp.py", "system/memoryweaver/store/embeddings.py",
+        "system/memoryweaver/store/chroma.py", "modules/execution-efficiency/efficiency.py",
+        "system/memoryweaver-mcp/server.py", "docs/LOCAL-INTEGRATIONS.md",
+    }
+    if set(source_hashes) != required:
         failures.append("current-source hash inventory is incomplete or overbroad")
     for relative, expected in source_hashes.items():
         target = ROOT / relative

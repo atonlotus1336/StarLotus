@@ -9,16 +9,14 @@
   </picture>
 </a>
 
-**What it is:** the persistent brain. Two services your agents talk to through MCP
-(the standard tool protocol all major harnesses speak):
+Two local services expose project information through MCP.
 
 - **`memoryweaver/` + `memoryweaver-mcp/`** — cross-session memory. Stores
   decisions and facts as they happen, recalls them by deterministic hybrid search
   (SQLite FTS plus portable token similarity, fused). Two-tier retrieval keeps it cheap: agents fetch tiny
-  "stubs" first and pull full text only for the hits that matter. Embeddings run
-  locally (no per-token API cost). Your store starts **empty** — it fills with
-  *your* work, not the author's. The client core is offline-capable and downloads
-  no embedding model.
+  "stubs" first and pull full text only for the hits that matter. The default is
+  lexical. [Optional local LSA embeddings](../docs/LOCAL-INTEGRATIONS.md#choose-a-memory-backend)
+  use NumPy and the visible corpus. Your store starts **empty** and downloads no model.
 - **`rag-orchestrator/`** — one query endpoint in front of all your knowledge
   backends, so agents ask a single tool instead of juggling five. Reports honest
   `degraded` status when a backend is down instead of pretending health.

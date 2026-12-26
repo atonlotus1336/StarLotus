@@ -9,7 +9,7 @@
     "modules/adapters/cursor/cursor-plugin/mcp.json": "e571cd56a3bf3bed36157869264f7f537c2c0c189470e6f8317ee39f766d3ca4",
     "modules/adapters/cursor/cursor-plugin/scripts/_bridge.py": "aa438795a4bab69fb21340f9da371925d081dd6f0708ed9430017a07f48f96d1",
     "modules/adapters/cursor/cursor-plugin/scripts/before_shell.py": "43c671db64daa5843c3905b235d8521198c638234f35208784bced4547cb2373",
-    "modules/adapters/cursor/cursor-plugin/scripts/before_submit_prompt.py": "2e961dda7e076b0ec3fe2aafe3465eded1300c5d7d526389b120a89cd3a8d97a",
+    "modules/adapters/cursor/cursor-plugin/scripts/before_submit_prompt.py": "463980b85b714552abb8c163140d248d969d333e72280e46676360b72b7fe00c",
     "modules/adapters/cursor/cursor-plugin/scripts/session_start.py": "b5e51fe2a1394d95c259f0a279f14c610712c13103827b554ebd0f756aed7971",
     "modules/adapters/cursor/cursor_adapter.py": "c9cebb42d40a4513c8c049a30f169003d8a081afba0f037a1a5d216a27030973",
     "modules/adapters/cursor/harness-manifest.json": "3bf217861a1661c0c02b2af7035052a9046fca099a5532fa8bfd7a043e63e041",
