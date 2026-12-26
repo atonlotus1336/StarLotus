@@ -1,4 +1,4 @@
-"""Offline self-test using the shipped owner ledger and real temporary Git repositories."""
+"""Offline self-test using the local owner ledger and real temporary Git repositories."""
 import hashlib
 import json
 from pathlib import Path
@@ -12,9 +12,8 @@ from unittest.mock import patch
 from datetime import datetime, timezone
 
 ROOT = Path(__file__).resolve().parent
-KIT = ROOT.parents[1]
-sys.path.insert(0, str(KIT / "system-snapshot/hermes-agent-self-evolution"))
-from prime_bridge.job_ledger import JobLedger
+sys.path.insert(0, str(ROOT))
+from worker_port.local import LocalJobLedger, LocalBroker, LocalTool, LedgerError
 from worker_port import WorkerTransport, TransportError
 from worker_port.git_snapshot import snapshot, EvidenceError
 
@@ -26,7 +25,14 @@ def git(root, *args):
 
 class WorkerPortTests(unittest.TestCase):
     def setUp(self):
-        self.enterContext(patch.dict(os.environ, {"GIT_CONFIG_NOSYSTEM": "1", "GIT_CONFIG_GLOBAL": os.devnull}))
+        # Restore only our keys. Clearing all of os.environ can lose empty Git
+        # config values on Windows and break every subsequent fixture.
+        for key, value in (("GIT_CONFIG_NOSYSTEM", "1"), ("GIT_CONFIG_GLOBAL", os.devnull)):
+            if key in os.environ:
+                self.addCleanup(os.environ.__setitem__, key, os.environ[key])
+            else:
+                self.addCleanup(os.environ.pop, key, None)
+            os.environ[key] = value
         self.temp = tempfile.TemporaryDirectory(prefix="worker-port-test-")
         self.addCleanup(self.temp.cleanup)
         self.root = Path(self.temp.name)
@@ -38,16 +44,9 @@ class WorkerPortTests(unittest.TestCase):
         (self.repo / "a.txt").write_text("before\n")
         git(self.repo, "add", "a.txt")
         git(self.repo, "commit", "-m", "fixture")
-        route = {"provider": "example", "model": "fixture", "api": "openai-completions",
-                 "endpoint": "http://127.0.0.1:11434/v1"}
-        route["fingerprint"] = JobLedger.route_fingerprint(route)
-        runtime = {"source_commit": "a" * 40, "image_digest": "sha256:" + "b" * 64,
-                   "sandbox": "rootless-podman", "command_fingerprint": "c" * 64}
-        runtime["fingerprint"] = JobLedger.runtime_fingerprint(runtime)
-        self.ledger = JobLedger(self.root / "jobs.sqlite3", [self.root])
-        self.job = self.ledger.create(owner="user", profile="workspace", project="fixture",
-            session_id="session1", workspace=self.repo, route=route, runtime=runtime,
-            limits={"max_iterations": 1, "no_progress_seconds": 30, "wall_seconds": 60})
+        self.ledger = LocalJobLedger(self.root / "jobs.sqlite3", [self.root])
+        self.job = self.ledger.create(session_id="session1", workspace=self.repo,
+                                      route={"provider": "fixture"}, runtime={"mode": "offline"})
         self.trees = self.root / "worktrees"
         self.trees.mkdir()
         self.target = {"target_id": "worker-a", "policy_sha256": "d" * 64}
@@ -102,47 +101,88 @@ class WorkerPortTests(unittest.TestCase):
         self.assertIn("a.txt", result["file_modes"])
 
     def test_capability_single_use_and_target_binding(self):
-        import asyncio
         from concurrent.futures import ThreadPoolExecutor
         from threading import Barrier
-        from dataclasses import replace
-        from prime_bridge.capability_policy import CapabilityPolicy, CapabilityDecision
-        from prime_bridge.capability_ledger import CapabilityLedger, CapabilityLedgerError
-        from prime_bridge.capability_broker import CapabilityBroker, CapabilityBrokerError
-        decision = CapabilityDecision("fixture.action", "action", "auto", "fixture", "safe_action")
-        policy = CapabilityPolicy(True, {decision.alias: decision}, 900, 4096, 4096)
-        ledger = CapabilityLedger(self.root / "cap.sqlite3")
-        arguments = policy.canonical_arguments({})
-        def create():
-            return ledger.create(job_id="a" * 32, profile="home", alias=decision.alias,
-                                 decision=decision, arguments=arguments)
-        for field in ("server", "tool"):
-            record = create()
-            class Client:
-                async def call(self, *args, **kwargs):
-                    raise AssertionError("drifted target dispatched")
-            drifted = replace(policy, aliases={decision.alias: replace(decision, **{field: "different"})})
-            broker = CapabilityBroker(drifted, ledger, Client())
-            with self.assertRaisesRegex(CapabilityBrokerError, "binding"):
-                asyncio.run(broker.handle({"job_id": "a" * 32, "profile": "home",
-                    "alias": decision.alias, "arguments": {}, "request_id": record["request_id"]}))
-        record = create()
-        original = ledger.get
+
+        calls = []
+        job_id = self.job["job_id"]
+        target = LocalTool("local", "report", calls.append)
+        broker = LocalBroker(self.ledger, {"read": target})
+        request = broker.grant(job_id, "read", {"value": 1})
+        for server, tool in [("changed", "report"), ("local", "changed")]:
+            other = LocalBroker(self.ledger, {"read": LocalTool(server, tool, calls.append)})
+            with self.assertRaisesRegex(LedgerError, "binding"):
+                other.dispatch(request, job_id, "read", {"value": 1})
+        with self.assertRaises(LedgerError):
+            broker.dispatch(request, job_id, "read", {"value": 2})
+        second = self.ledger.create(session_id="other", workspace=self.repo,
+                                    route={"provider": "fixture"}, runtime={"mode": "offline"})
+        with self.assertRaises(LedgerError):
+            broker.dispatch(request, second["job_id"], "read", {"value": 1})
+        self.assertEqual(calls, [])
         barrier = Barrier(2)
-        def overlapping_read(request_id):
-            value = original(request_id)
-            barrier.wait(timeout=5)
-            return value
+
         def claim(_):
+            barrier.wait(timeout=10)
             try:
-                ledger.authorize(record["request_id"], profile="home", job_id="a" * 32,
-                                 argument_hash=arguments.digest)
+                broker.dispatch(request, job_id, "read", {"value": 1})
                 return "claimed"
-            except CapabilityLedgerError:
+            except LedgerError:
                 return "refused"
-        with patch.object(ledger, "get", overlapping_read), ThreadPoolExecutor(max_workers=2) as pool:
-            results = list(pool.map(claim, range(2)))
-        self.assertEqual(sorted(results), ["claimed", "refused"])
+
+        with ThreadPoolExecutor(max_workers=2) as pool:
+            self.assertEqual(sorted(pool.map(claim, range(2))), ["claimed", "refused"])
+        self.assertEqual(calls, [{"value": 1}])
+        reopened = LocalJobLedger(self.ledger.path, [self.root])
+        with self.assertRaises(LedgerError):
+            LocalBroker(reopened, {"read": target}).dispatch(request, job_id, "read", {"value": 1})
+        self.assertEqual(len(calls), 1)
+
+    def test_restart_keeps_binding_and_events(self):
+        receipt = self.ready()
+        key = receipt["binding_id"]
+        self.adapter.bind_external(key, "run1")
+        event = self.event(receipt)
+        self.adapter.observe_external(event)
+        again = LocalJobLedger(self.ledger.path, [self.root])
+        adapter = WorkerTransport(again, target=self.target, external_source="example-cli")
+        state = adapter.reconnect(key)
+        self.assertFalse(state["launch_permitted"])
+        self.assertEqual(state["receipt"], receipt)
+        self.assertEqual(state["canonical_status"], "created")
+        self.assertEqual(adapter.observe_external(event)["status"], "duplicate")
+        kinds = [e["kind"] for e in again.events(self.job["job_id"])]
+        self.assertEqual(kinds.count("external_observation"), 1)
+
+    def test_ledger_boundary_and_unknown_job(self):
+        with self.assertRaises(LedgerError):
+            self.ledger.get("missing")
+        with self.assertRaises(LedgerError):
+            LocalJobLedger(self.ledger.path, [self.repo])
+        with self.assertRaises(LedgerError):
+            self.ledger.create(session_id="test", workspace=self.root.parent,
+                               route={"provider": "test"}, runtime={"mode": "local"})
+        foreign = self.root / "other.sqlite3"
+        db = sqlite3.connect(foreign)
+        db.execute("CREATE TABLE owner(value TEXT)")
+        db.close()
+        with self.assertRaises(LedgerError):
+            LocalJobLedger(foreign, [self.root])
+
+    def test_failed_callback_is_not_replayed(self):
+        def fail(args):
+            raise RuntimeError("fixture failure")
+
+        broker = LocalBroker(self.ledger, {"read": LocalTool("local", "report", fail)})
+        job = self.job["job_id"]
+        with self.assertRaises(LedgerError):
+            broker.grant(job, "missing", {})
+        request = broker.grant(job, "read", {})
+        with self.assertRaisesRegex(RuntimeError, "fixture failure"):
+            broker.dispatch(request, job, "read", {})
+        with self.assertRaises(LedgerError):
+            broker.dispatch(request, job, "read", {})
+        self.assertEqual(self.ledger.events(job)[-1]["kind"], "handler_failed")
 
     def test_real_git_collect_reconnect_preserve(self):
         receipt = self.ready()
@@ -155,25 +195,6 @@ class WorkerPortTests(unittest.TestCase):
         self.adapter.preserve(receipt["binding_id"])
         self.assertEqual((tree / "a.txt").read_text(), "after\n")
         self.assertEqual((self.repo / "a.txt").read_text(), "before\n")
-
-    def test_mode_only_capture_races(self):
-        if sys.platform=='win32':self.skipTest('requires POSIX modes')
-        from worker_port import worker_transport as mod
-        receipt=self.ready();root=Path(receipt['worktree']);target=root/'a.txt'
-        git(root,'config','core.filemode','true');real=mod.git
-        for window in ('empty_patch','before_capture','after_capture'):
-            with self.subTest(window=window):
-                target.chmod(0o755 if window=='empty_patch' else 0o644)
-                def race(root,*args,**kwargs):
-                    if window=='before_capture' and args[0]=='ls-tree':target.chmod(0o755)
-                    if '--binary' in args:
-                        if window=='empty_patch':target.chmod(0o644)
-                        result=real(root,*args,**kwargs)
-                        target.chmod(0o755 if window in ('empty_patch','after_capture') else 0o644)
-                        return result
-                    return real(root,*args,**kwargs)
-                with patch.object(mod,'git',race),self.assertRaises(TransportError):
-                    self.adapter.collect(receipt['binding_id'])
 
     def test_mode_only_capture_races(self):
         if sys.platform=='win32':self.skipTest('requires POSIX modes')
@@ -299,23 +320,6 @@ class WorkerPortTests(unittest.TestCase):
                 with self.assertRaises(EvidenceError):
                     git_snapshot._git(self.repo, "status", "--porcelain")
                 git(self.repo, "config", "--unset", "filter.fixture." + driver)
-
-    def test_host_proof_has_no_unrestricted_fallback(self):
-        import importlib
-        from types import SimpleNamespace
-        sys.path.insert(0, str(KIT))
-        sys.path.insert(0, str(KIT / "modules/orchestration-core"))
-        proofs = importlib.import_module("starlotus_core.review.proofs")
-        test = self.repo / "test_acceptance.py"
-        test.write_text("def test_acceptance():\n    assert False\n")
-        verifier = proofs.HostTestVerifier(self.repo, {"acceptance": proofs.HostCheck(
-            test.name, hashlib.sha256(test.read_bytes()).hexdigest(), "Owned acceptance")}, {})
-        budget = SimpleNamespace(tool_calls=0, limits={"max_tool_calls": 1}, remaining=lambda: 30)
-        with patch.dict(sys.modules, {"starlotus_core.evidence_adapter": None}):
-            with patch("subprocess.Popen", side_effect=AssertionError("unrestricted launch")):
-                with self.assertRaisesRegex(ValueError, "CAPABILITY_REFUSED"):
-                    verifier.verify({"blocking_proof": proofs.PROOF,
-                                     "evidence": ["check:acceptance"]}, budget)
 
     def test_collection_race_refuses_or_captures_changed_file(self):
         import worker_port.worker_transport as transport

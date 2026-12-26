@@ -43,7 +43,7 @@ These labels illustrate the comparison. A repeated event adds no progress. A cha
 
 For local draft checks, [Performance Runtime](../performance-runtime/README.md#understand) manages process reuse and cancellation. This transport handles identity and reconnects across jobs.
 
-Follow the transport README with a test ledger. Run the supplied verification before connecting status events. Keep the existing scheduler and completion rules in place.
+The pack supplies a standalone SQLite ledger and a one-use local callback broker. From `modules/worker-transport`, install dependencies with `python -m pip install -r requirements.txt` and run `python -B verify.py`. Existing hosts can continue to supply their own compatible ledger.
 
 ### Add to your project
 
@@ -61,7 +61,7 @@ From the [extracted kit folder](../../../GETTING-STARTED.md), preview the select
 
 ## Configure
 
-Choose where job identities and progress records are stored. Reconnect to the same test job and verify that it cannot run twice.
+Choose a dedicated SQLite file outside the project or use your existing host ledger. Reopen the same job and binding after a restart. A status message cannot grant execution permission.
 
 Optional project setting — `watch` asks the assistant to report a match without applying the rule. Preview below, then append `--apply --yes` to save. [Compare modes and runtime settings](../../PACK-CONTROLS.md).
 
@@ -72,7 +72,7 @@ Optional project setting — `watch` asks the assistant to report a match withou
 ## What connects
 
 - **Data flow** — Job and worktree identity → validated status observation.
-- **Host requirements** — Python 3.11+, Git, jsonschema and an existing job ledger.
+- **Host requirements** — Python 3.11+, Git and jsonschema. Use the included local ledger or a compatible host ledger.
 
 ## Check the result
 

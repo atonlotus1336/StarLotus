@@ -23,5 +23,10 @@
   "repair_source_sha256": {
     "prime_bridge/worker_transport.py": "c6527a6ed91c2159263e6e7f8bd7554b571d7f9bd3ad6173b454efe459b6d518",
     "prime_bridge/evidence_adapter.py": "c53ae734bc95a567c548f485e35955d6d2161fb643710954efa195070a64949d"
+  },
+  "portable_sha256": {
+    "worker_port/local.py": "8fb41a6bc20af72164628d2763d7d5481d1d2ff0d03644e152a33add3200b969",
+    "verify.py": "c1d8215a4635ac36709a0bfd123c6947182ed36b5cb6c22bf27de7a656d5bccd",
+    "requirements.txt": "117bb7857e2106917057761be56b51e26df4b9c0e3ebdbcf48a992e94534c6ac"
   }
 }
