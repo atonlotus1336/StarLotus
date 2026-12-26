@@ -11,6 +11,7 @@
       "assets/starlotus-map.png", "assets/starlotus-map-mobile.png",
       "assets/task-example.png", "assets/task-example-mobile.png",
       "tools/init-maintainer-policy.py", "tools/verify-prime-omp-client-path.py",
+      "tools/dsh/README.md", "tools/dsh/verify.py", "tools/dsh/launch.mjs",
       "tools/verify-v2-provenance.py", "tools/verify-v1-compatibility.py"
     ],
     "memory": ["system/memoryweaver/**", "system/memoryweaver-mcp/**", "system/tests/**", "system/README.md", "system/pyproject.toml"],

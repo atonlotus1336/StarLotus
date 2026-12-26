@@ -48,9 +48,13 @@ assembled independently. The execution receipt recorded 506 seconds.
 
 Earlier attempts hit memory pressure, a transport error and CPU pressure.
 The successful fixture kept generated controller checkpoints outside Git
-status. The original failed run and its review hold were preserved. This
-small test demonstrates live execution in a configured environment.
-It does not establish a speedup or semantic review approval.
+status. An earlier review ended with uncertain delivery. Its receipt remains
+in the local record. The operator settled the incomplete usage accounting
+before a fresh S3 review. Three subscription-backed reviewers completed the
+review of `calc.py` and `test_calc.py` with zero findings. The controller
+accepted the replacement and the final fixture audit found no open holds.
+This verdict covers only those two files. It establishes neither a speedup
+nor approval of the whole repository.
 
 ## Which claims remain open?
 

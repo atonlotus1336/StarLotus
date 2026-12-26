@@ -12,6 +12,10 @@ contracts. Native registration is a separate opt-in step, and each host needs it
 Already installed the full kit? [Connect its tools to a host](docs/LOCAL-INTEGRATIONS.md#connect-an-installed-copy).
 See [what each component actually does and how to check it](docs/CRITIQUE-REVIEW.md).
 
+Using DeepSeek Harness? [Check a search and its citation](tools/dsh/README.md)
+from a full checkout. Start offline. The optional live check fails if the
+model skips the tool, even when the client reports success.
+
 In a [30-task Python API study](docs/API-REPAIRS.md), BM25 solved 23 tasks,
 filtered keyword overlap 19, raw overlap 14 and local LSA 12. Each repair
 selected a single function. The broader model-driven results below were mixed.

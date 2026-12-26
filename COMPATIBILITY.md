@@ -15,6 +15,18 @@ Start from the interface your application exposes. A client can adopt part of th
 
 [Reference adapters](modules/adapters/README.md) exist for Hermes, Codex, Claude Code, Cursor, Pi, OpenCode, MOA and Antigravity. A generic connection describes a client. It does not prove any native hook works. Start a new integration with the [SDK](modules/adapter-sdk/README.md) and [conformance kit](modules/conformance-kit/README.md).
 
+## DeepSeek Harness
+
+| Check | What a pass establishes |
+| --- | --- |
+| [Offline search](tools/dsh/README.md) | The local Python server exposes one trial tool and returns the expected citation over stdio. |
+| [Live profile](tools/dsh/README.md) | The pinned headless client called the trial server and printed the matching ID and full digest. |
+
+The optional launcher targets CLI and MCP client `0.1.2-alpha.4`. It changes
+the unscoped registry key in memory for that process. This is a separate
+checkout tool outside the eight reference adapters. See the
+[observed trials and misses](docs/BENCHMARKS.md) before relying on model choice.
+
 ## Removal
 
 Unlink selected documents and unregister only the hooks or services you enabled. Keep user data outside the package. Check for other consumers before retiring a shared dependency. For a managed installation, use [upgrade and removal](docs/UPDATE-AND-REMOVE.md).

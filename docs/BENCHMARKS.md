@@ -154,7 +154,7 @@ SHA-256. All eight configuration routes also have a separate
 | Claude Code | CLI received a scripted request and returned the citation | Normal project approval and model choice remain untested |
 | OpenCode | CLI received a scripted request and returned the citation | Normal model choice remains untested |
 | Antigravity | One approved interactive CLI search returned a project record | Repeatability and autonomous selection remain open |
-| DeepSeek Harness | A live model issued one MCP search and returned the matching ID and full SHA-256 | This used an isolated client with a compatibility change, outside the eight reference adapters |
+| DeepSeek Harness | A dedicated profile passed three Fern checks and three installed-index checks on the first attempt | The full profile missed calls. The dedicated path uses a pinned client workaround and explicit search prompts |
 | Cursor | Registration, rollback and a direct server probe | No live editor search was observed |
 
 On December 26, 2026, a hosted MOA run used a GPT-OSS 20B reference
@@ -170,6 +170,29 @@ ID and full digest. The temporary MCP client used a process-wide key for
 duplicate server names when no harness scope was available. The original
 plugin failed on an unavailable root property. This test does not qualify
 the unmodified launcher or show spontaneous tool selection.
+
+### Repeated DeepSeek Harness checks
+
+On the same Windows machine, the full profile had nine other MCP services.
+With the compatibility change in place, a staged search succeeded. One of
+two installed searches succeeded. The other exited successfully without a
+tool call. A subsequent Fern check using the full profile also missed the
+call on both its first attempt and its one allowed retry.
+
+The [dedicated profile](../tools/dsh/README.md) retained the same model
+and provider and registered only StarLotus over MCP. After an initial Fern
+smoke test, the following series ran with retries disabled.
+
+| Search | Expected first hit | First-attempt passes |
+| --- | --- | --- |
+| Public Fern example, `spreadsheets` | D-17 | 3 of 3 |
+| Existing project index, `FTS5`, with its matching installed reader | guide-1 | 3 of 3 |
+
+Each pass required one matching server call and the correct ID and full
+SHA-256 in the answer. The project index required its own reader. The
+public reader rejected that snapshot before contacting a model. The rows
+cover two repeated prompts on one machine. They do not estimate reliability
+for arbitrary tasks or isolate which profile setting changed the outcome.
 
 The Claude Code and OpenCode checks use a local scripted endpoint that asks
 for one read-only tool. Its token fields are placeholders excluded from all

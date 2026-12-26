@@ -2,6 +2,8 @@
 
 ## Unreleased
 
+- Add a [DeepSeek Harness search check](tools/dsh/README.md) with an offline example, an opt-in headless client and verification of both the call and the citation.
+
 - Add reversible host registration, an Essentials ZIP and a [local project walkthrough](docs/LOCAL-INTEGRATIONS.md).
 - Bind core operations to project tools, session storage and approved worker proposals. Missing bindings now report their limits.
 - Add indexed search, longer graph paths, optional local LSA embeddings and token measurements.

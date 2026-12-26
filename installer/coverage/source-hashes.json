@@ -1,8 +1,8 @@
 {
-  "CHANGELOG.md": "294efabf7a08a752802217cb088bf44f60036b23f9ecb769b0d9cd26031f391c",
+  "CHANGELOG.md": "ba2172eb32f08be0db704510c28729e83a1b1b7ac77ec29720ee8ff27cb58a77",
   "LICENSE": "3972dc9744f6499f0f9b2dbf76696f2ae7ad8af9b23dde66d6af86c9dfb36986",
   "PRIVATE-DISTRIBUTION.md": "d1a3b418ab5c24ec9a212bee33ce52e02f1ce5f5f7fa42854a3a938da9febd98",
-  "README.md": "5cba7006c966adcc8e568ad648728b2a8157a2945b9c462750ebb009646c6b00",
+  "README.md": "e6f4574eb44494cce96a0839574809ec0867a001cd9fcdb2d263a01cf130d87b",
   "THIRD-PARTY-NOTICES.md": "3c492cbea2541b3f113a39b4d4c599ce9c03a2e0793ae02278b94b5df043a843",
   "docs/AUTOMATIC-CONTEXT.md": "fef5649d224fe1c0ac457a8b0b686bff8ffce11b2d9b17408f3bfffac36a3098",
   "docs/INDEPENDENT-TRIAL.md": "f1d2052275786e899f409301e21675c93d13e590e2ec4746e2e0d01382df03c7",
@@ -17,7 +17,7 @@
   "docs/v2/RELEASE-CHECKLIST.md": "a988749d1a5f108a9745ac38cfd288dfca375937451c867ab9031be9849574af",
   "docs/v2/RELEASE-NOTES-2.1.0.md": "bda98abd119495ee7f609d4da1400e3a3404d32aa7485ce244a3ecb4e80941ae",
   "docs/v2/TRANSACTIONAL-SWITCH-QUALIFICATION.md": "707384bd0fe0252c6678f9acf40edd978a03cc57f603f66c3e3c41d21ed370f0",
-  "installer/contracts/public-payload.json": "f40db81ec1fe969683e4c2d067f7b6fb71901c8c9358f4093bfd043ed8ab494c",
+  "installer/contracts/public-payload.json": "9ec6466a510d6e3ded822a7c87c0d09f291599a46bd67216516ee78ad713dd09",
   "installer/contracts/version-policy.json": "d878761cfab9fa355d14592d89cf65e09941a0a8c06ce9362ac7c53180937e2a",
   "installer/integrate.py": "e992163bf1b88105ff5bb1573f5faef7fe4317e97813e735e7da24655c1f0a5e",
   "installer/kit.py": "f97e55448145603078f4b28ebbb3f58fd61ce28919ce5f053cd42c7090d8e2e3",
@@ -28,7 +28,7 @@
   "installer/tests/test_additive_parallel.py": "d706eeb57d5216a9453733ca310a28d61b19a4d0c59c5c2890566c2a405428c7",
   "installer/tests/test_cursor_adapter.py": "c6fa70c047fd042202c1363d76f84ed17f64efcba81b6ca9ee2235c1f1da3305",
   "installer/tests/test_token_compute_activation.py": "e02fc8c7d754e4b95a1e709163f64ef6f39b667c0dc1e10dd6de95ff09a78dbe",
-  "installer/verify-lifecycle.py": "edce72a0b850df842c0b3927bbae947a2ca648bb98c7635819c4a573f7da8269",
+  "installer/verify-lifecycle.py": "934fd8a67c9def8d2a5694ee777e3543f95f1bc687cdb0449ba521513966b479",
   "modules/adapters/cursor/README.md": "f349be668ab218b05c5785e434ad737096d04674650509d3621f0d24c4399725",
   "modules/adapters/cursor/cursor-plugin/.cursor-plugin/plugin.json": "f2ebc3ed18b75f0c3bba5f34c6a6be763b4afb6382b7757226758120cfaea80b",
   "modules/adapters/cursor/cursor-plugin/hooks/hooks.json": "10835e718c69324387fb35dff763c185393784fa24ffa82c13bc427b43eec8da",
@@ -76,5 +76,8 @@
   "modules/worker-transport/worker_port/mcp.py": "bfb3663e068040557ffc7c2afa1d973deb2a8b57ecade56630c784da7e021b9f",
   "system/memoryweaver-mcp/server.py": "7e1d8779b61814a3a458f946ea6c257100faa337a73f3e060e99c120fbb3e6b6",
   "system/memoryweaver/store/chroma.py": "5fb3f701d3a501ac890ae4f7a47f5727e7264c08b41814b4c9fdea726af4c2e7",
-  "system/memoryweaver/store/embeddings.py": "1fb34f1ce2221f7d79188220a5a76cfcbcd3553d251b7c465ab3767503219fbc"
+  "system/memoryweaver/store/embeddings.py": "1fb34f1ce2221f7d79188220a5a76cfcbcd3553d251b7c465ab3767503219fbc",
+  "tools/dsh/README.md": "d62e6bef1f9362602dad9043a44f4477e30121b5de375419368915e826b5212c",
+  "tools/dsh/launch.mjs": "bfad3991daedda70867297a206f69d86ba656f8634526aaea23467c2558340d8",
+  "tools/dsh/verify.py": "c2ca208d8e28c675964def841756c45cf73a5559ac1738c6279cb7a182363f6c"
 }
