@@ -146,8 +146,10 @@ def test_install_doctor_rerun_and_uninstall(tmp_path):
         code, result = run_kit("install", "--target", target, "--data-dir", data, "--apply", "--yes")
         assert code == 0 and result["status"] == "PASS"
         if _ == 0:
-            (target / "README.md").write_text("simulated interrupted update")
-    assert "simulated interrupted update" not in (target / "README.md").read_text()
+            original_readme = (target / "README.md").read_bytes()
+            (target / "README.md").write_text("simulated interrupted update", encoding="utf-8")
+    assert "simulated interrupted update" not in (target / "README.md").read_text(encoding="utf-8")
+    assert (target / "README.md").read_bytes() == original_readme
     code, doctor = run_kit("doctor", "--target", target)
     assert code == 0 and doctor["status"] == "PASS"
     (data / "recipient-memory.txt").write_text("keep")
