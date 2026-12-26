@@ -2,6 +2,14 @@
 
 ## Unreleased
 
+### Evidence and installation
+
+- Choose guidance by task. [Compare the five levels](docs/LEVEL-TRIALS.md) and review [benchmark results](docs/EVIDENCE.md) before enabling optional features.
+- Clarify which host files are excluded from public downloads. Add checks for catalogue drift, local links and release metadata.
+- Add structured command review and tests for malformed requests.
+
+### Earlier changes on the public branch
+
 - Add a [DeepSeek Harness search check](tools/dsh/README.md) with an offline example, an opt-in headless client and verification of both the call and the citation.
 
 - Add reversible host registration, an Essentials ZIP and a [local project walkthrough](docs/LOCAL-INTEGRATIONS.md).
@@ -14,7 +22,7 @@
 
 ## Performance and verification
 
-- Each of the 43 Understand links opens with a definition and what the part adds to a harness. The 28 selectable packs carry the explanations offline.
+- Each of the then-current 43 Understand links opens with a definition and what the part adds to a harness. The 28 packs available at that stage carry the explanations offline.
 - Choose `execution-efficiency`, `verified-execution`, `change-preview` or `project-review` individually or use the `performance` profile. The tools run locally. Installing guidance starts no service and grants no write access.
 
 ## Execution safety and shared memory
@@ -226,7 +234,7 @@
   the supported disclosure boundary because historical Git objects are not a
   public-release surface.
 
-## Unreleased — patched ecosystem release
+## Historical changes — patched ecosystem release
 
 ### Added
 

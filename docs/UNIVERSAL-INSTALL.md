@@ -12,7 +12,7 @@ Choose one setup, preview it, then apply and verify that same selection. All thr
 | **Custom** | You want specific features such as retrieval or shorter replies. | [Select individual packs](#custom) |
 | **Full** | You want all 37 selectable packs and the managed core. | [Preview the full install](#full) |
 
-A **level** suggests a combination of packs. A [catalogue category](parts/README.md) helps you find a feature. For example, a 7B assistant can use Level 2, or you can choose Custom and install only the Caveman pack for shorter replies. Both use the same installer.
+A **level** suggests a combination of packs. A [catalogue category](parts/README.md) helps you find a feature. For example, a small edit can use Level 2, or you can choose Custom and install only the Caveman pack for shorter replies. Both use the same installer.
 
 ## Give this to a coding agent
 
@@ -31,7 +31,7 @@ The agent needs file and terminal access. If you only have chat, [try a written 
 
 ### Recommended
 
-[Choose a level by model size](LOCAL-MODELS.md#compare-the-five-levels). Copy just its preview command. Each level includes the earlier packs. For example, [Level 2](LOCAL-MODELS.md#size-8b) includes five packs for a 7B coding assistant. The level commands use the generic client for manual attachment. Follow the client instructions on that page if you already have a project setup.
+[Choose by task](LOCAL-MODELS.md#compare-the-five-levels). Copy just its preview command. Each level includes the earlier packs. For example, [Level 2](LOCAL-MODELS.md#size-8b) includes five packs for checking a small edit. The level commands use the generic client for manual attachment. Follow the client instructions on that page if you already have a project setup.
 
 After the preview, [apply and verify](#apply-and-verify).
 

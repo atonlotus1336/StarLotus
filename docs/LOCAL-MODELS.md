@@ -6,26 +6,23 @@
 
 **Recommended install.** Choose one level. Each is a suggested group of StarLotus packs for a local coding assistant. One pack adds one layer of guidance or tooling. You supply the model and the app that runs it.
 
-1. Find the parameter count in your model name or model card. **7B** means seven billion parameters. Use that number even if the filename also says Q4 or lists a size in GB.
-2. Pick the matching level below. For a 7B coding assistant, choose **Level 2**. Its five packs already include all three from Level 1.
-3. Use the single preview command under your level. You can skip the earlier commands. Each command lists the pack names explicitly, so you can remove any pair you don't need.
+**Choose by task.** Begin with the smallest level that covers your next action. Parameter count alone cannot predict tool use or available context. Compare the same task with and without guidance. [Review the local pilot](LEVEL-TRIALS.md) for the measured scope.
 
 <a name="pick-a-starting-point"></a>
 
 ## Compare the five levels
 
-| Model size | Level | Total packs | What you gain | Guidance words |
+| Task | Level | Total packs | What you gain | Guidance words |
 |---|---|---:|---|---:|
-| Up to 3B | [Level 1 · Focus](#size-3b) | 3 | Keep one task in focus | 123 |
-| Over 3B to 8B | [Level 2 · Checks](#size-8b) | 5 | Check a small edit | 186 |
-| Over 8B to 14B | [Level 3 · Retrieval](#size-14b) | 7 | Find the right source | 242 |
-| Over 14B to 32B | [Level 4 · Review](#size-32b) | 9 | Review edits before writing | 309 |
-| Over 32B | [Level 5 · Reasoning](#size-large) | 11 | Compare competing options | 333 |
+| Follow a brief | [Level 1 · Focus](#size-3b) | 3 | Keep one task in focus | 123 |
+| Validate a draft | [Level 2 · Checks](#size-8b) | 5 | Check a small edit | 186 |
+| Find evidence | [Level 3 · Retrieval](#size-14b) | 7 | Find the right source | 242 |
+| Review a change | [Level 4 · Review](#size-32b) | 9 | Review edits before writing | 309 |
+| Compare approaches | [Level 5 · Reasoning](#size-large) | 11 | Compare competing options | 333 |
 
-**How to read the numbers.** The size ranges are recommendations for coding tasks. They have not been benchmarked against individual models. Word counts measure the complete generated `STARLOTUS.md` for a clean generic install with default settings, split on whitespace including markup. Your tokenizer, conversation, files and tool output determine how much context you actually use.
+**How to read the numbers.** Word counts measure the complete generated `STARLOTUS.md` for a clean generic install with default settings, split on whitespace including markup. Your tokenizer, conversation, files and tool output determine how much context you actually use.
 
 - **Small context window or limited memory.** Try a lower level if the answer gets cut off, the machine starts swapping or the model forgets the first instruction. Trim unrelated files and long tool results first.
-- **Quantized or mixture-of-experts model.** A label like Q4 describes how weights are stored. For models with different active and total parameter counts, try the smaller selection first. Judge it on the same task you normally run.
 - **Chat only.** Open [the Constitution example](parts/examples/constitution.md) and paste the guidance into a new chat. Add one instruction at a time. A prompt alone cannot check or write files.
 
 <a name="use-one-recipe"></a>
@@ -42,7 +39,7 @@ The examples choose a generic client so you can attach the rules yourself. For a
 
 ## Level 1 · Focus
 
-**Up to 3B · 3 packs total.** Start with Constitution, ICM Workspace and Caveman.
+**Follow a brief · 3 packs total.** Start with Constitution, ICM Workspace and Caveman.
 
 [Download and setup instructions](#download-once-and-preview-your-level) · [Compare levels](#compare-the-five-levels)
 
@@ -60,11 +57,11 @@ Use this when the model loses track of the question after reading a long file. [
 
 ## Level 2 · Checks
 
-**Over 3B to 8B · 5 packs total.** Includes Level 1 and adds Execution Efficiency and Verified Execution.
+**Validate a draft · 5 packs total.** Includes Level 1 and adds Execution Efficiency and Verified Execution.
 
 [Download and setup instructions](#download-once-and-preview-your-level) · [Compare levels](#compare-the-five-levels)
 
-A 7B coding assistant may follow a short task well and still run out of room for the answer after reading tool output. [Execution Efficiency](parts/execution-efficiency/README.md) helps decide what to keep. [Verified Execution](parts/verified-execution/README.md) checks a proposed text edit against rules you supply independently.
+A coding assistant may follow a short task well and still run out of room for the answer after reading tool output. [Execution Efficiency](parts/execution-efficiency/README.md) helps decide what to keep. [Verified Execution](parts/verified-execution/README.md) checks a proposed text edit against rules you supply independently.
 
 **Try it** on a disposable file with a line that must stay unchanged. Ask for a draft that would change that line. The check should stop the edit. Set up the trusted policy first. If the checker or policy is unavailable, leave the file untouched. For a chat client without tools, use the Level 1 guidance.
 
@@ -78,7 +75,7 @@ A 7B coding assistant may follow a short task well and still run out of room for
 
 ## Level 3 · Retrieval
 
-**Over 8B to 14B · 7 packs total.** Includes Level 2 and adds Master Index and MARM Retrieval.
+**Find evidence · 7 packs total.** Includes Level 2 and adds Master Index and MARM Retrieval.
 
 [Download and setup instructions](#download-once-and-preview-your-level) · [Compare levels](#compare-the-five-levels)
 
@@ -96,7 +93,7 @@ Choose this when the model can explain a document but keeps opening the wrong on
 
 ## Level 4 · Review
 
-**Over 14B to 32B · 9 packs total.** Includes Level 3 and adds Change Preview and Project Review.
+**Review a change · 9 packs total.** Includes Level 3 and adds Change Preview and Project Review.
 
 [Download and setup instructions](#download-once-and-preview-your-level) · [Compare levels](#compare-the-five-levels)
 
@@ -114,11 +111,11 @@ Use this for projects where a plausible revision to the wrong paragraph is costl
 
 ## Level 5 · Reasoning
 
-**Over 32B · 11 packs total.** Includes Level 4 and adds Reasoning Effort and Reasoning Shapes.
+**Compare approaches · 11 packs total.** Includes Level 4 and adds Reasoning Effort and Reasoning Shapes.
 
 [Download and setup instructions](#download-once-and-preview-your-level) · [Compare levels](#compare-the-five-levels)
 
-Try this on a larger model, including a 70B model, when a decision has real tradeoffs. [Reasoning Effort](parts/reasoning-effort/README.md) scales the checks to the consequences of a mistake. [Reasoning Shapes](parts/reasoning-shapes/README.md) helps the model compare options using the same criteria. A simple lookup still needs only a short answer.
+Try this when a decision has real tradeoffs. [Reasoning Effort](parts/reasoning-effort/README.md) scales the checks to the consequences of a mistake. [Reasoning Shapes](parts/reasoning-shapes/README.md) helps the model compare options using the same criteria. A simple lookup still needs only a short answer.
 
 **Try it** by asking the assistant to compare two storage options on cost and recovery time. Ask what evidence would change its recommendation. Then ask for a single filename. If both replies turn into long reports, keep the comparison rules for planning tasks only.
 

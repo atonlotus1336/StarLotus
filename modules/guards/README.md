@@ -15,7 +15,15 @@ formats, force-pushes, database drops…), predicts what would happen, and asks 
 to approve — or flat-out refuses command classes you've marked as forbidden.
 
 **Why you'd want it:** one approved-too-fast keystroke can delete a vault with no
-backup. This gate makes that structurally impossible instead of "hopefully caught."
+backup. A hook helps only when the host calls it and enforces its answer.
+
+The hook accepts a command string or a host-supplied argument list in `tool_input.argv`.
+Use one representation. The hook checks recursive removal operands separately and
+asks for review on malformed input. Policy patterns still apply. POSIX tokenization
+is only an additional check on text. It cannot predict shell expansion, aliases,
+PowerShell evaluation, links or the contents of scripts. Silence means no match.
+Keep native restrictions enabled and confirm with a disposable example that
+the host actually stops an action when the hook requests approval.
 
 ## The three files
 

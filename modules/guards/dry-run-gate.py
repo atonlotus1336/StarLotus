@@ -25,6 +25,7 @@ v3 (2026-10-15): policy 1.1.0 precision fixes, plus strip_inert_text():
 import json
 import os
 import re
+import shlex
 import sys
 
 POLICY_PATH = os.environ.get(
@@ -190,7 +191,64 @@ def strip_inert_text(command):
     return "".join(parts)
 
 
+def review(message):
+    return [(message, "HIGH")], "HIGH", [], "ask", []
+
+
+def analyze_argv(argv, policy):
+    """Supplement policy matches with literal argument checks. Never run the input."""
+    if (not isinstance(argv, list) or not argv or not all(
+            isinstance(arg, str) and "\x00" not in arg for arg in argv) or not argv[0].strip()):
+        return review("Unrecognized command arguments")
+    program = argv[0].replace("\\", "/").rsplit("/", 1)[-1].lower().removesuffix(".exe")
+    options, targets, end = [], [], False
+    for arg in argv[1:]:
+        if not end and arg == "--":
+            end = True
+        elif not end and arg.startswith("-"):
+            options.append(arg.lower())
+        else:
+            targets.append(arg)
+    if program in ("remove-item", "ri", "del", "erase") and "-recurse" in options:
+        return review("Recursive item removal")
+    if program != "rm":
+        return None
+    recursive = any(opt == "--recursive" or (not opt.startswith("--") and "r" in opt)
+                    for opt in options)
+    if not recursive:
+        return None
+    # Only a single, literal disposable operand can use the existing exemption.
+    if len(targets) == 1 and re.fullmatch(r"[\w./-]+", targets[0]):
+        name = targets[0]
+        if (".." not in name.split("/") and re.search(policy["disposable"], name)
+                and not any(re.search(p["pattern"], name) for p in policy["protected"])):
+            return None
+    return review("Review each recursive removal target")
+
+
 def analyze_command(command, policy):
+    """Preserve explicit policy decisions before applying additional checks."""
+    if not isinstance(command, str) or not command.strip() or "\x00" in command:
+        return review("Unrecognized command")
+    result = pattern_check(command, policy)
+    if result and result[3] == "deny":
+        return result
+    if "<<" in command:
+        return result
+    try:
+        argv = shlex.split(command, comments=False, posix=True)
+    except ValueError:
+        return result or review("Unbalanced command syntax")
+    if not argv:
+        return result or review("Empty command")
+    # Normalization can reveal a policy match hidden by quoted arguments.
+    normalized = pattern_check(" ".join(argv), policy)
+    if normalized and normalized[3] == "deny":
+        return normalized
+    return result or normalized or analyze_argv(argv, policy)
+
+
+def pattern_check(command, policy):
     """Return (effects, worst, protected_hits, verdict, deny_msgs) or None."""
     stripped = command.strip()
     # A safe prefix only proves safety for ONE simple command: 'echo' is
@@ -248,7 +306,12 @@ def main():
     try:
         payload = json.load(sys.stdin)
     except Exception:
-        sys.exit(0)  # never break the tool call on a parse failure
+        emit("ask", ["Cannot parse the tool request. Check the original action."])
+        return
+    if (not isinstance(payload, dict) or not isinstance(payload.get("tool_name"), str)
+            or not isinstance(payload.get("tool_input", {}), dict)):
+        emit("ask", ["Malformed tool request. Review the original action."])
+        return
 
     tool = payload.get("tool_name", "")
     policy, source = load_policy()
@@ -256,8 +319,9 @@ def main():
     if tool in ("Write", "Edit", "MultiEdit", "NotebookEdit"):
         tool_input = payload.get("tool_input", {})
         file_path = tool_input.get("file_path") or tool_input.get("notebook_path") or ""
-        if not file_path:
-            sys.exit(0)
+        if not isinstance(file_path, str) or not file_path.strip():
+            emit("ask", ["Missing write target. Review the original action."])
+            return
         label = analyze_write(file_path, policy)
         if label is None:
             sys.exit(0)
@@ -273,11 +337,21 @@ def main():
     if tool not in ("Bash", "PowerShell"):
         sys.exit(0)
 
-    command = payload.get("tool_input", {}).get("command", "")
-    if not command:
-        sys.exit(0)
-
-    result = analyze_command(command, policy)
+    info = payload.get("tool_input", {})
+    command = info.get("command")
+    argv = info.get("argv", command if isinstance(command, list) else None)
+    results = []
+    if argv is not None:
+        results.append(analyze_argv(argv, policy))
+        if isinstance(argv, list) and all(isinstance(a, str) for a in argv):
+            results.append(pattern_check(" ".join(argv), policy))
+    if not isinstance(command, list) and ("command" in info or argv is None):
+        results.append(analyze_command(command, policy))
+    if "argv" in info and "command" in info:
+        if isinstance(command, list) and all(isinstance(a, str) for a in command):
+            results.append(pattern_check(" ".join(command), policy))
+        results.append(review("Multiple command representations"))
+    result = max((item for item in results if item), key=lambda item: item[3] == "deny", default=None)
     if result is None:
         sys.exit(0)
 

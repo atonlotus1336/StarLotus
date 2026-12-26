@@ -1,37 +1,18 @@
 # StarLotus
 
-**Try a working tool first.** [Build a local index, connect an assistant and undo the setup](docs/LOCAL-INTEGRATIONS.md).
-Run `python -I -S -B installer/lib/trial.py` in the checkout or Essentials.
-The [offline trial](docs/INDEPENDENT-TRIAL.md) checks a citation, follows two links
-and restores disposable settings. The [full demo](installer/lib/native_demo.py)
-also checks that memory survives a restart.
-Use the Essentials bundle for just the search tools, host setup and context budgeting.
-The instruction packs write project guidance. The eight reference adapters exercise protocol
-contracts. Native registration is a separate opt-in step, and each host needs its own live check.
+StarLotus gives coding assistants a shared set of project rules, local search with citations, and checks for proposed edits. Start with a disposable project.
 
-Already installed the full kit? [Connect its tools to a host](docs/LOCAL-INTEGRATIONS.md#connect-an-installed-copy).
-See [what each component actually does and how to check it](docs/CRITIQUE-REVIEW.md).
+[**Try the five-step check**](docs/INDEPENDENT-TRIAL.md) · [Compare results and limitations](docs/EVIDENCE.md) · [Check client support](docs/BENCHMARKS.md#what-works-inside-a-host)
 
-Using DeepSeek Harness? [Check a search and its citation](tools/dsh/README.md)
-from a full checkout. Start offline. The optional live check fails if the
-model skips the tool, even when the client reports success.
+[PowerShell or bash] From a trusted checkout with Python 3.11 or newer
 
-In a [30-task Python API study](docs/API-REPAIRS.md), BM25 solved 23 tasks,
-filtered keyword overlap 19, raw overlap 14 and local LSA 12. Each repair
-selected a single function. The broader model-driven results below were mixed.
+    python -I -S -B installer/lib/trial.py
 
-[Try automatic context in Pi or Claude Code](docs/AUTOMATIC-CONTEXT.md).
-Both can include cited project notes before the first tool call. This is off by default.
-[See 160 two-file repair trials](docs/PROJECT-TRIALS.md) with two local models.
-In the strongest follow-up, automatic selection and keyword search each solved 6 of 8 attempts.
-The smaller model solved none. The trials cover four seeded defects in two Python packages.
+The trial indexes a sample, checks a citation, follows two links, rejects a missing result and restores temporary settings. It needs no model or account. Choose [Essentials](docs/LOCAL-INTEGRATIONS.md) for just the tools, or add project guidance below. Native host registration is opt-in.
 
-[Read the paired benchmark and host results](docs/BENCHMARKS.md).
-On eight small Python tasks, selecting two notes cut prompt size compared with sending all 12.
-Simple keyword search matched the overall number of correct answers. The results do not
-establish a general coding advantage.
+**What improved?** On 30 fixed Python API tasks, [BM25 solved 23](docs/API-REPAIRS.md) and filtered keyword search solved 19. On the [two-file follow-up](docs/PROJECT-TRIALS.md), the best model solved six of eight attempts with either method. For ordinary text lookup, try keyword search first. Use StarLotus when you need a source digest, relationship paths or reversible client setup.
 
-StarLotus gives an AI assistant project instructions and tools for finding evidence, checking edits and coordinating work. Use it with one coding assistant or share the same project rules across several clients.
+[Automatic context](docs/AUTOMATIC-CONTEXT.md) · [DeepSeek Harness](tools/dsh/README.md) · [Integration checks](docs/CRITIQUE-REVIEW.md) · [Local setup comparison](docs/LEVEL-TRIALS.md)
 
 [**Install StarLotus**](#install-starlotus) · [Recommended builds](#recommended-builds) · [Module catalogue](#module-catalogue) · [Configuration and removal](#configuration-and-removal) · [Advanced documentation](#advanced-documentation)
 
@@ -67,15 +48,15 @@ retrieval chain, then try an approved worker task in a temporary project.
 
 ## Recommended builds
 
-Find the parameter count in your model name. **B** means billion parameters. Each level includes the earlier packs, so a 7B coding assistant can go straight to **Level 2**. Run only the command for your chosen level.
+**Choose by task.** Start with the smallest set that supports the work. Each level includes the earlier packs. [Compare the guidance overhead](docs/LEVEL-TRIALS.md) before adding more.
 
-| Model size | Setup instructions | Total packs | What you gain |
+| Task | Setup instructions | Total packs | What you gain |
 |---|---|---:|---|
-| Up to 3B | [Level 1 · Focus](docs/LOCAL-MODELS.md#size-3b) | 3 | Keep one task in focus |
-| Over 3B to 8B | [Level 2 · Checks](docs/LOCAL-MODELS.md#size-8b) | 5 | Check a small edit |
-| Over 8B to 14B | [Level 3 · Retrieval](docs/LOCAL-MODELS.md#size-14b) | 7 | Find the right source |
-| Over 14B to 32B | [Level 4 · Review](docs/LOCAL-MODELS.md#size-32b) | 9 | Review edits before writing |
-| Over 32B | [Level 5 · Reasoning](docs/LOCAL-MODELS.md#size-large) | 11 | Compare competing options |
+| Follow a brief | [Level 1 · Focus](docs/LOCAL-MODELS.md#size-3b) | 3 | Keep one task in focus |
+| Validate a draft | [Level 2 · Checks](docs/LOCAL-MODELS.md#size-8b) | 5 | Check a small edit |
+| Find evidence | [Level 3 · Retrieval](docs/LOCAL-MODELS.md#size-14b) | 7 | Find the right source |
+| Review a change | [Level 4 · Review](docs/LOCAL-MODELS.md#size-32b) | 9 | Review edits before writing |
+| Compare approaches | [Level 5 · Reasoning](docs/LOCAL-MODELS.md#size-large) | 11 | Compare competing options |
 
 [Compare levels and copy a command](docs/LOCAL-MODELS.md) · These are suggestions for coding tasks. Choose a smaller setup if your client has limited tools or context. **Level 5** includes 11 packs. Choose **Full** for all 37 and the core.
 

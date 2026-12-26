@@ -12,6 +12,21 @@ From a clean checkout, open a terminal in the folder containing this file. Use P
     python -B installer/kit.py bundle --output ../client-preview.zip --apply --yes
     python -B modules/guards/test-dry-run-gate.py   # expect: 67 passed, 0 failed
 
+## Public release checks
+
+[PowerShell or bash]
+
+    python -B tools/check-release.py --selftest
+    python -B tools/check-release.py
+    python -B modules/benchmarks/levels.py --verify docs/LEVEL-TRIALS.md
+
+Compare the printed About text with GitHub. Pass the current description to
+`--about` for an exact check. Update it separately with owner approval.
+Keep the changelog under Unreleased until a tagged release exists. Recheck
+the README, active catalogue, version references, archive contents, checksums
+and all local links on the exact proposed commit. Historical baselines retain
+their original identifiers.
+
 ## Before updating
 
 Use a work branch. Configure a GitHub noreply address and a public name in repository-local Git settings. Set up your own ignored policy with the policy initializer and review its entries. Enable the included hook. Use Git Bash on Windows for the full scan.

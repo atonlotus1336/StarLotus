@@ -1,5 +1,7 @@
 # What the kit can demonstrate
 
+[Evidence index](EVIDENCE.md) · [Guidance comparison](LEVEL-TRIALS.md)
+
 Start with [local tools](LOCAL-INTEGRATIONS.md) for a reversible trial. Use the
 full checkout for the commands below. Each row names a behavior you can check
 and the limit on what that check establishes.

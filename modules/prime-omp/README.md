@@ -111,8 +111,6 @@ python diagnose-prime-omp.py --selftest
 This package ships the port and its safety contract, not the third-party
 applications, a model route, a local machine path, or any runtime credentials.
 
-Authorized users of the full Git repository also receive the sanitized bridge
-implementation under `system-snapshot/`. Follow
-`docs/PRIME-OMP-CLIENT-SETUP.md` to restore it, register `prime-agent` with
-Hermes, and run the clean-client plus live acceptance gates. The smaller public
-release payload does not include that private implementation snapshot.
+Live dispatch needs a separate host with an authorized worker runtime.
+See [recipient checks](../../docs/PRIME-OMP-CLIENT-SETUP.md) for the public
+diagnostic and the evidence required before relying on live results.

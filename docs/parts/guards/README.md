@@ -16,6 +16,14 @@ Command Guards is a Python check that compatible clients can place between a pro
 
 A connected harness gets a second decision point before a destructive operation. The model can overlook a risky target and the gate can still stop it. Only commands routed through the registered hook receive that protection.
 
+The hook accepts a command string or a host-supplied argument list in `tool_input.argv`.
+Use one representation. The hook checks recursive removal operands separately and
+asks for review on malformed input. Policy patterns still apply. POSIX tokenization
+is only an additional check on text. It cannot predict shell expansion, aliases,
+PowerShell evaluation, links or the contents of scripts. Silence means no match.
+Keep native restrictions enabled and confirm with a disposable example that
+the host actually stops an action when the hook requests approval.
+
 <a href="../figures/guards.png">
   <picture>
     <source media="(max-width: 740px)" srcset="../figures/guards-mobile.png">

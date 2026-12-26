@@ -9,7 +9,7 @@ the StarLotus license.
 
 | Component | Relationship | License and attribution |
 |---|---|---|
-| [Hermes Agent Self-Evolution](https://github.com/NousResearch/hermes-agent-self-evolution) | Modified, sanitized source under `system-snapshot/hermes-agent-self-evolution/` | MIT; Copyright (c) 2026 Nous Research |
+| [Hermes Agent Self-Evolution](https://github.com/NousResearch/hermes-agent-self-evolution) | Provenance only. The separate maintainer source tree is excluded from public downloads. | MIT; Copyright (c) 2026 Nous Research |
 | [Prime Agent](https://github.com/PrimeIntellect-ai/prime-agent) | Pinned external source/runtime used by the governed Prime bridge | MIT; Copyright (c) 2025 Mario Zechner; Copyright (c) 2026 Prime Intellect |
 | [Oh My Pi](https://github.com/can1357/oh-my-pi) (`@oh-my-pi/pi-coding-agent`) | Pinned OMP coding-sidecar dependency | MIT; Copyright (c) 2025 Mario Zechner; Copyright (c) 2025-2026 Can Bölük; Copyright (c) 2026 Stencil Labs, Inc. |
 | [Herdr](https://github.com/herdrdev/herdr) | Pinned external reviewer-process host; binaries and upstream source are not bundled | Apache License 2.0; retain the upstream license and notices when redistributing Herdr itself |
