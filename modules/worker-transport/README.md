@@ -1,4 +1,4 @@
-# Portable worker metadata
+# Portable worker transport and local execution
 
 **Worker Identity and Reconnect** · [Understand](../../docs/parts/worker-transport/README.md#understand) · [Install](../../docs/parts/worker-transport/README.md#install) · [Configure](../../docs/parts/worker-transport/README.md#configure)
 
@@ -13,6 +13,12 @@ Use this pack to reconnect to a Git worktree, collect proposed changes and
 recognize duplicate progress messages. The host controls scheduling, execution,
 approval and completion. No network, account, model or host profile is needed
 for the local checks.
+
+For the six-component walkthrough, read [Run a local worker](COMPONENTS.md).
+After installing the requirements below, run `python -B demo.py` for a temporary
+Git example and `python -B check_components.py` for the additional checks.
+The optional runtime executes a trusted, host-approved Python script under the
+current account. It provides no OS sandbox. Importing transport starts nothing.
 
 ## Install this part
 

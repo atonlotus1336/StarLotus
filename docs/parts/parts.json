@@ -970,10 +970,19 @@
         "modules/worker-transport/worker_port/schemas/remote-worktree-receipt.schema.json",
         "modules/worker-transport/worker_port/worker_transport.py",
         "docs/parts/figures/worker-transport.png",
-        "docs/parts/figures/worker-transport-mobile.png"
+        "docs/parts/figures/worker-transport-mobile.png",
+        "modules/worker-transport/COMPONENTS.md",
+        "modules/worker-transport/check_components.py",
+        "modules/worker-transport/demo.py",
+        "modules/worker-transport/components.py",
+        "modules/worker-transport/worker_port/broker.py",
+        "modules/worker-transport/worker_port/verifier.py",
+        "modules/worker-transport/worker_port/runtime.py",
+        "modules/worker-transport/worker_port/mcp.py",
+        "modules/worker-transport/worker_port/usage.py"
       ],
       "pack_requires": [],
-      "setup": "Open modules/worker-transport with Python 3.11+ and Git. Run `python -m pip install -r requirements.txt` then `python -B verify.py`. See the module README for standalone use and host integration.",
+      "setup": "Open modules/worker-transport with Python 3.11+ and Git. Run `python -m pip install -r requirements.txt` then `python -B verify.py`. Run `python -B demo.py` for the temporary local workflow. See COMPONENTS.md for six separate exports and checks.",
       "card": "docs/parts/worker-transport/README.md"
     },
     {
@@ -1798,7 +1807,7 @@
     "docs/parts/token-compute/README.md": "3976d3b45310fae6a5e13106a93a549fb6f27d8499d7ecc1aad8dd8b75b818fc",
     "docs/parts/topology/README.md": "2f1aec25f1598f715f9578896b71638dca019e18c6476556d5e836ad25b793af",
     "docs/parts/verified-execution/README.md": "0e02fe2d822f10b9e6e911eaaf70b53c2ba098ff122cde39c523251b8d502ceb",
-    "docs/parts/worker-transport/README.md": "9e67a7b50a065db15c561127068fda4a09ae5f86abd6e4a2b5641a914eb6f2d9",
+    "docs/parts/worker-transport/README.md": "4a4a11ca210773f7b92635e13baebcbdf5dc40f8d0fc252ec1be7a39d44022b8",
     "docs/parts/writing-standard/README.md": "6c71d2a406d02c6dcca02dafa5b871300e8846e37062f0261b1298539cd4f33e",
     "hooks/memory-digest-write.sh": "83f8aaa8dc952db070bb64fd7487085b8e4eb47c7a5180b7a25d655127452962",
     "hooks/memory-digest.py": "d9c6902642836ee5ba7f8def186cf28c9d89ceeff54f452525bc7b44ed41d2ae",
@@ -1888,8 +1897,8 @@
     "modules/verified-maintenance/maintenance-schedule.json": "30efc218592d1b1dd0e64e37aca871415755b4f955d93540f5ef61122e1ffde5",
     "modules/verified-maintenance/run-verified-maintenance.py": "21172d1bb7d8972338c59d2f296c1814e5bece391365af6b28fd13e9a4f23e34",
     "modules/verified-maintenance/verify-maintenance-schedule.py": "388324c3de46509a5786d0d5976a58d4e89c2a0319549ccff85d1b3beec85acd",
-    "modules/worker-transport/PROVENANCE.json": "d416f27892a9a4f9864426c0b2aa85db0ce4ea49a09ecfa1da357af65f39a149",
-    "modules/worker-transport/README.md": "087d74d3ab67a8872652d6f369e1c4f612b698cd60f49d91aa3600457120800d",
+    "modules/worker-transport/PROVENANCE.json": "5f4e6c78eb4dc3aacb89a15b555fff9b708ac0ab860f181eab8fc31f102ac9eb",
+    "modules/worker-transport/README.md": "d78803adf73fb6a0739fb51871667eb070ce2133a9820a5ac1022989963fc478",
     "modules/worker-transport/requirements.txt": "117bb7857e2106917057761be56b51e26df4b9c0e3ebdbcf48a992e94534c6ac",
     "modules/worker-transport/verify.py": "c1d8215a4635ac36709a0bfd123c6947182ed36b5cb6c22bf27de7a656d5bccd",
     "modules/worker-transport/worker_port/__init__.py": "b12a94a4a909e804d22e880cb2c5b9dff26797f0dddb99f236469ae7bc85fe95",
@@ -1952,6 +1961,15 @@
     "system/tests/test_phase25d.py": "b97923836c1fa31a426625334f214fcff55ed70134072dc5b7425a1ae2be96a8",
     "system/tests/test_provenance.py": "d3bf4795f8dd996f3eca8a2674d722d98112060d3d27c5cc475861706ecb8071",
     "system/tests/test_revocation.py": "7ddf7f235eb1a5ac4dc0ba56696ffa49c08bec05bddfd9ecfb506b70c697f914",
-    "system/tests/test_stub_tier.py": "9f0dc9ce0234f990ce313bf358cb431e88e6f1c19a7d128da98654170fcb94fe"
+    "system/tests/test_stub_tier.py": "9f0dc9ce0234f990ce313bf358cb431e88e6f1c19a7d128da98654170fcb94fe",
+    "modules/worker-transport/COMPONENTS.md": "b2353fe655a9d1173ce6c157098bfaf243f11889037ef6cc17e9d02894aecc64",
+    "modules/worker-transport/check_components.py": "6ae2b00124e3b35248b6cfd9331479cdec256d8f75272fb6b42e3b627e6d5664",
+    "modules/worker-transport/demo.py": "5ca4678774533e05b1d75a4e83a2ffb7fc9d7503c28646b17c968040e35196a8",
+    "modules/worker-transport/components.py": "3878b1adbe39060d0aa9805715e09bfdb903affb2a22f22c42065f2f9387eac9",
+    "modules/worker-transport/worker_port/broker.py": "c55b21ad41eade28a55348d9c742bd3499877778b3b2b4760a13f7b88537c5f2",
+    "modules/worker-transport/worker_port/verifier.py": "6d57e89a042b50310721c3f78e388f391a2899142d860638bd20604c8bc352d7",
+    "modules/worker-transport/worker_port/runtime.py": "86eb65edd84932c1ad0b26d8ffbd8139be5be9f015753ec3b44932beb367323e",
+    "modules/worker-transport/worker_port/mcp.py": "5e01a697eb795da446a70107fbd71d097b315bf802859e768185c79f68763c5a",
+    "modules/worker-transport/worker_port/usage.py": "53def75b7236c258f311da27e695664a4f062839f81f14280da56c6f427666f3"
   }
 }

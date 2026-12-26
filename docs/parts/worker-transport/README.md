@@ -41,6 +41,12 @@ These labels illustrate the comparison. A repeated event adds no progress. A cha
 
 ## Install
 
+The [worker component guide](../../../modules/worker-transport/COMPONENTS.md)
+shows how to export transport, authorization, verification, local execution,
+MCP and usage separately. Run `python -B demo.py` in the combined module
+to test one approved script in a disposable checkout. The optional local
+runtime is for trusted scripts only. MCP exposes read-only job reports.
+
 For local draft checks, [Performance Runtime](../performance-runtime/README.md#understand) manages process reuse and cancellation. This transport handles identity and reconnects across jobs.
 
 The pack supplies a standalone SQLite ledger and a one-use local callback broker. From `modules/worker-transport`, install dependencies with `python -m pip install -r requirements.txt` and run `python -B verify.py`. Existing hosts can continue to supply their own compatible ledger.
