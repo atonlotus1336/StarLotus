@@ -9,6 +9,8 @@ reproducible integration check. It does not require an assistant account.
 
 | Decision | Observed result | Limit |
 | --- | --- | --- |
+| Which files should I open first? | [Rankings across three projects](BLIND-REPAIRS.md#finding-a-file-in-real-projects) show 70/90 top-three hits for indexed search and 59/90 for keyword. An additional set scored 22/30 and 16/30. | Historical change titles can disclose clues. All methods tied at five results on the additional set. |
+| Can a model locate and fix the problem? | In [96 first attempts](BLIND-REPAIRS.md#bounded-repair-trial), one behavior example led to the right file and function in 18/24 attempts and a passing edit in 2/24. Keyword scored 17/24 and 3/24. | Three small synthetic projects. The separate retry experiment addresses unchanged proposals. |
 | Do behavior examples improve repairs? | [Six upstream bugs](REPAIR-DECISIONS.md#six-upstream-bugs) across two models. Source alone passed 3/12, behavior lookup 2/12 and keyword 1/12. After an extra check the totals were 2, 1 and 1. | One library, known functions and curated examples. The extra check came after scoring. |
 | How should I find a Python function? | [BM25 selected 23 correct replacements in 30 tasks](API-REPAIRS.md), filtered word overlap 19, raw overlap 14 and LSA 12. | A deterministic selector chose one function from a known set. |
 | Does search help a small coding model? | [Indexed and keyword search each passed 7 of 48 attempts](BENCHMARKS.md). All notes passed 1. Indexed search used 63% fewer input tokens than all notes and 1.3% fewer than keyword search. | Eight tasks with repeated seeds and an exploratory second prompt. |

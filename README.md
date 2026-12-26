@@ -14,6 +14,8 @@ The trial indexes a sample, checks a citation, follows two links, rejects a miss
 
 In a [repair trial on six upstream bugs](docs/REPAIR-DECISIONS.md#six-upstream-bugs), source alone passed 3 of 12 attempts, behavior examples passed 2 and keyword search passed 1. An extra regression check caught two of those apparent successes. Behavior lookup stays opt-in. Use StarLotus when you need a source digest, relationship paths or reversible client setup.
 
+**Finding the right file is easier than fixing it.** On [30 additional project changes](docs/BLIND-REPAIRS.md#finding-a-file-in-real-projects), indexed search put a changed file in the first three results 22 times, compared with 16 for keyword search. In a separate [bounded repair trial](docs/BLIND-REPAIRS.md#bounded-repair-trial), the models selected the right function more often with one behavior example, yet keyword search produced more passing edits on the first attempt.
+
 [Automatic context](docs/AUTOMATIC-CONTEXT.md) · [DeepSeek Harness](tools/dsh/README.md) · [Integration checks](docs/CRITIQUE-REVIEW.md) · [Local setup comparison](docs/LEVEL-TRIALS.md)
 
 [**Install StarLotus**](#install-starlotus) · [Recommended builds](#recommended-builds) · [Module catalogue](#module-catalogue) · [Configuration and removal](#configuration-and-removal) · [Advanced documentation](#advanced-documentation)

@@ -50,3 +50,28 @@ Keep your own settings and private data out of this exercise.
 Keep failed attempts in the report. A successful local trial only covers
 these checks. It does not certify a live assistant or a coding speedup.
 See the [license](../LICENSE) and [third-party notices](../THIRD-PARTY-NOTICES.md).
+
+## Evaluate a repair
+
+Use a full checkout for the [offline comparison](BLIND-REPAIRS.md#check-the-evidence).
+Replaying recorded answers checks the scoring. To supply independent evidence,
+choose a fresh issue in a repository you maintain. Record any role you had in
+creating the kit or its evaluation.
+
+1. Before running the assistant, write down the base revision, issue, time and
+   token limits, allowed tools, retry policy and success criteria. Confirm a
+   target test fails and control tests pass. Freeze the same checks for all runs.
+2. Start from clean disposable copies. Hide the accepted patch, target location
+   and tests. Use the same model and editing permissions. Rotate source alone,
+   keyword search and behavior examples. Keep the note pool fixed.
+3. Record the selected file, evidence IDs, time spent reviewing the output and
+   any manual help. Include incomplete attempts. Inspect proposed edits before
+   running them in isolation. Keep logs and private materials local.
+4. Use the [receipt format](REPAIR-DECISIONS.md#compare-retrieval-modes) to
+   compare tests. Record whether a passing change was lost after adding context.
+
+For each condition report the project or anonymous ID, OS, model build, kit
+revision, time limit, number attempted, passed, invalid, timed out and regressing,
+plus review minutes. Include the first setup failure, even if you resolved it.
+Share a redacted summary privately through an agreed channel. No automatic
+upload is required.

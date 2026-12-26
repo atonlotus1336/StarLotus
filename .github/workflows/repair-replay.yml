@@ -1,0 +1,32 @@
+name: Replay bounded repairs
+on:
+  push:
+    branches: [main]
+    paths:
+      - 'modules/benchmarks/**'
+      - 'modules/marm/**'
+      - '.github/workflows/repair-replay.yml'
+
+permissions:
+  contents: read
+
+jobs:
+  replay:
+    timeout-minutes: 5
+    strategy:
+      fail-fast: false
+      matrix:
+        os: [ubuntu-latest, windows-latest]
+    runs-on: ${{ matrix.os }}
+    steps:
+      - uses: actions/checkout@d23441a48e516b6c34aea4fa41551a30e30af803 # v6
+        with:
+          persist-credentials: false
+      - uses: actions/setup-python@ece7cb06caefa5fff74198d8649806c4678c61a1 # v6
+        with:
+          python-version: '3.12'
+      - name: Rebuild the index and score the frozen responses
+        shell: bash
+        run: python -I -S -B modules/benchmarks/repair_trial.py > scores.json
+      - name: Cross-check with the separate arithmetic parser
+        run: node modules/benchmarks/check_repairs.mjs scores.json
