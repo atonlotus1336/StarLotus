@@ -10,7 +10,9 @@ StarLotus gives coding assistants a shared set of project rules, local search wi
 
 The trial indexes a sample, checks a citation, follows two links, rejects a missing result and restores temporary settings. It needs no model or account. Choose [Essentials](docs/LOCAL-INTEGRATIONS.md) for just the tools, or add project guidance below. Native host registration is opt-in.
 
-**What improved?** On 30 fixed Python API tasks, [BM25 solved 23](docs/API-REPAIRS.md) and filtered keyword search solved 19. On the [two-file follow-up](docs/PROJECT-TRIALS.md), the best model solved six of eight attempts with either method. For ordinary text lookup, try keyword search first. Use StarLotus when you need a source digest, relationship paths or reversible client setup.
+**Does retrieval improve code?** On 30 fixed Python API tasks, [BM25 selected 23 correct replacements](docs/API-REPAIRS.md) and filtered keyword search selected 19. On the [two-file follow-up](docs/PROJECT-TRIALS.md), the best model solved six of eight attempts with either method.
+
+In a [repair trial on six upstream bugs](docs/REPAIR-DECISIONS.md#six-upstream-bugs), source alone passed 3 of 12 attempts, behavior examples passed 2 and keyword search passed 1. An extra regression check caught two of those apparent successes. Behavior lookup stays opt-in. Use StarLotus when you need a source digest, relationship paths or reversible client setup.
 
 [Automatic context](docs/AUTOMATIC-CONTEXT.md) · [DeepSeek Harness](tools/dsh/README.md) · [Integration checks](docs/CRITIQUE-REVIEW.md) · [Local setup comparison](docs/LEVEL-TRIALS.md)
 

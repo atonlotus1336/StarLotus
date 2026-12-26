@@ -9,6 +9,7 @@ reproducible integration check. It does not require an assistant account.
 
 | Decision | Observed result | Limit |
 | --- | --- | --- |
+| Do behavior examples improve repairs? | [Six upstream bugs](REPAIR-DECISIONS.md#six-upstream-bugs) across two models. Source alone passed 3/12, behavior lookup 2/12 and keyword 1/12. After an extra check the totals were 2, 1 and 1. | One library, known functions and curated examples. The extra check came after scoring. |
 | How should I find a Python function? | [BM25 selected 23 correct replacements in 30 tasks](API-REPAIRS.md), filtered word overlap 19, raw overlap 14 and LSA 12. | A deterministic selector chose one function from a known set. |
 | Does search help a small coding model? | [Indexed and keyword search each passed 7 of 48 attempts](BENCHMARKS.md). All notes passed 1. Indexed search used 63% fewer input tokens than all notes and 1.3% fewer than keyword search. | Eight tasks with repeated seeds and an exploratory second prompt. |
 | Can the model fix two files? | [The best follow-up](PROJECT-TRIALS.md) passed 6/8 with each search method, 4/8 with all notes and 2/8 without notes. | Four seeded defects, known edit locations, two models in one family. |
@@ -68,6 +69,10 @@ a result. No threshold for model size or broad coding advantage follows from
 the current evidence.
 
 ### Collect a matched comparison
+
+For a concrete test of each edit, use the [repair receipt checker](REPAIR-DECISIONS.md)
+to compare the same failing and passing checks before and after. Include both
+the issues helped by retrieval and those it made worse.
 
 [PowerShell or bash] Run these commands from a full checkout.
 

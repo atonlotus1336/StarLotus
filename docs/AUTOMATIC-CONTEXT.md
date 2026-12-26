@@ -38,6 +38,83 @@ array, excluding the host wrapper. The CLI accepts `--limit` from 1 to 5 and
 mismatched index prevents evidence insertion. After edits or revocations,
 stop using that snapshot and rebuild it under a new name before reconnecting.
 
+## When you know the code symbol
+
+If the index uses qualified names as record IDs, prefix the prompt with
+`[symbol:module.function]`. To try it, create a fresh directory named
+`../trial-state` beside the checkout and save this one line in
+`../trial-state/sample.jsonl` as UTF-8 without a BOM.
+
+```json
+{"id":"statistics.variance","project":"Sample","kind":"document","state":"active","source":"sample-contract","text":"For the sample variance of 1 and 3, expect 2. Population variance would give 1."}
+```
+
+Build an index from that record and preview the evidence from the kit root.
+
+[PowerShell]
+
+    python -B modules/marm/index.py --database ../trial-state/sample.db --project Sample --build ../trial-state/sample.jsonl --apply
+    '[symbol:statistics.variance] Check the sample variance denominator.' | python -B modules/marm/context.py --database ../trial-state/sample.db --project Sample
+
+Expect one result with a source hash. Try `[symbol:statistics.stdev]` with
+the same question and expect no evidence. To compare two possible edits,
+run a test for the sample [1, 3] against each one. Dividing the sum of
+squared deviations by n gives 1. Dividing by n minus one gives 2.
+
+This mode selects at most one record. The ID must match the requested name
+including case. Use two or more dot-separated identifiers, up to 256
+characters in total. The selector looks only in the approved snapshot. It
+does not import the module or inspect your source tree. A missing record,
+invalid name or insufficient budget leaves the prompt without added notes.
+It will never substitute the nearby `statistics.stdev` record. The prefix
+works through the same opt-in hooks described below.
+
+Use the excerpt to identify an expected behavior. Check it against the
+current code and a failing test before changing the implementation. If the
+record is stale or contradicts the tests, verify the requirement with the
+project owner. An exact ID establishes which record was requested. It
+cannot establish whether the record is correct or improve every repair.
+
+## Find a behavior to test
+
+Prefix a prompt with `[behavior]` to look for concrete examples instead of
+general notes. Use an active document with two lines in its text. For
+example, save this single JSON line in a new UTF-8 file named
+`../trial-state/examples.jsonl`. The escaped newline separates the input
+from the expected outcome.
+
+```json
+{"id":"sample-spread","project":"Sample","kind":"document","state":"active","source":"variance-examples","text":"Given: sample variance for inputs 1 and 3\nExpect: 2, while population variance is 1."}
+```
+
+[PowerShell]
+
+    python -B modules/marm/index.py --database ../trial-state/examples.db --project Sample --build ../trial-state/examples.jsonl --apply
+    '[behavior] Check the sample variance calculation.' | python -B modules/marm/context.py --database ../trial-state/examples.db --project Sample
+
+Look for `sample-spread` and its source digest. Check the example against
+the real API and reproduce the failure before editing. Record the test
+name, failing result and the other tests already passing. After the edit,
+rerun those same tests and reject a patch that introduces new failures.
+Use additional tests beyond the examples shown to the model.
+
+The lookup treats notes as untrusted data. It never executes an example.
+Use ordinary search when looking for a caller or related API. Use
+`[symbol:module.function]` when you want exactly one named record. A
+missing example means the snapshot cannot establish the expected behavior.
+
+Use two distinct meaningful words in the input description. The selector
+checks the first 20 ranked excerpts and requires two matching input terms.
+It skips excerpts at the 800-character display boundary, requires both
+lines and ignores matches found only in aliases. Duplicate inputs with
+different expectations among the eligible hits return `conflict` with no
+evidence. This check cannot identify contradictions expressed in other
+words or outside those hits. Keep examples short and refresh the snapshot
+when expected behavior changes.
+
+In a full checkout, see `docs/REPAIR-DECISIONS.md` for the test receipt
+format and how to measure both gains and losses.
+
 ## Pi
 
 Use the [native setup](LOCAL-INTEGRATIONS.md#try-registration-and-removal)

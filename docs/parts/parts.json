@@ -1982,7 +1982,7 @@
     "system/memoryweaver/store/embeddings.py": "1fb34f1ce2221f7d79188220a5a76cfcbcd3553d251b7c465ab3767503219fbc",
     "modules/marm/index.py": "91163d2f343652793b1ed86b65ba026839cd3738a26c6346463b713d33ed3fd9",
     "docs/LOCAL-INTEGRATIONS.md": "0b43d102d7f882e4a7157efa48c4a8a4340e5630c9ccdf9c5779006c43e6d4a3",
-    "modules/marm/context.py": "22f45da348c299182028318b3f5066ca6999bfcb8f1cb3e750b79bf730d44e9b",
-    "docs/AUTOMATIC-CONTEXT.md": "fef5649d224fe1c0ac457a8b0b686bff8ffce11b2d9b17408f3bfffac36a3098"
+    "modules/marm/context.py": "2f5a04acf2ffcdcaabff5b33b1170951230f349639e2af5451db597cf9cd1a3f",
+    "docs/AUTOMATIC-CONTEXT.md": "e65006ecfd36b1abdbeffe92a930c3a97acb6d3ccfc6096cd71f27660a0faefc"
   }
 }

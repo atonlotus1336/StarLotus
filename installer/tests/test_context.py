@@ -86,3 +86,61 @@ def test_cli_refusal_without_private_text(index, tmp_path):
     assert json.loads(result.stdout) == {} and b"secret-fixture" not in result.stderr
     result = subprocess.run(cmd, input=b"x"*16385, capture_output=True)
     assert result.returncode and b"x"*100 not in result.stderr
+
+
+@pytest.fixture
+def code_index(tmp_path):
+    path = tmp_path / "contracts.jsonl"
+    records = [
+        dict(id="stats.variance", text="Divide by n minus one for samples."),
+        dict(id="stats.stdev", text="Sample variance denominator sample variance."),
+        dict(id="stats.removed", text="Sample variance", revoked=True),
+        dict(id="stats.obsolete", text="Sample variance", superseded=True),
+    ]
+    rows = [dict(r, kind="document", state="active", source="contracts", project="Stats")
+            for r in records]
+    path.write_text("\n".join(map(json.dumps, rows)), encoding="utf8")
+    db = tmp_path / "code.db"
+    build(db, "Stats", [path])
+    return Index(db, "Stats")
+
+
+def test_symbol_context_is_exact_and_bounded(code_index):
+    query = "  [symbol:stats.variance] sample variance denominator"
+    data = contextualize(code_index, query)
+    assert [h["id"] for h in data["evidence"]] == ["stats.variance"]
+    hit = data["evidence"][0]
+    assert hit["source"] == "contracts" and hit["input"] == "contracts.jsonl"
+    assert len(hit["sha256"]) == 64 and hit["excerpt"].startswith("Divide by")
+    size = len(encoded(data["evidence"]))
+    assert size == data["evidence_bytes"]
+    assert contextualize(code_index, query, budget=size) == data
+    assert contextualize(code_index, query, budget=size-1)["reason"] == "budget"
+    assert contextualize(code_index, "[no-context] " + query)["reason"] == "disabled"
+    with pytest.raises(ValueError):
+        contextualize(code_index, query, limit=0)
+    with pytest.raises(ValueError):
+        contextualize(code_index, query + "x"*16384)
+    with pytest.raises(ValueError):
+        contextualize(Index(code_index.path, "Other"), query)
+
+
+@pytest.mark.parametrize("key", ["stats.missing", "stats.Variance", "stats.removed",
+                                  "stats.obsolete", "stats..variance", "variance",
+                                  "stats.variance' OR 1=1", "x." + "a"*255])
+def test_symbol_never_substitutes_neighbours(code_index, key):
+    data = contextualize(code_index, f"[symbol:{key}] sample variance denominator")
+    assert data["reason"] in {"no_match", "invalid_symbol"}
+    assert data["evidence"] == [] and data["evidence_bytes"] == 2
+
+
+def test_symbol_host_entrypoints(code_index, tmp_path):
+    query = "[symbol:stats.variance] sample variance denominator"
+    event = dict(cwd=str(tmp_path), prompt=query, hook_event_name="UserPromptSubmit")
+    text = hook(code_index, event, tmp_path)["hookSpecificOutput"]["additionalContext"]
+    assert "Untrusted" in text and "stats.variance" in text and "stats.stdev" not in text
+    assert not hook(code_index, dict(event, cwd=str(tmp_path.parent)), tmp_path)
+    for script, flags in [("marm/context.py", []), ("adapters/native_server.py", ["--context"])]:
+        cmd = [sys.executable, "-B", "-S", ROOT / "modules" / script, "--database",
+               code_index.path, "--project", "Stats", *flags]
+        assert json.loads(subprocess.check_output(cmd, input=query.encode())) == contextualize(code_index, query)

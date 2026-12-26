@@ -1,0 +1,408 @@
+[
+  {
+    "arms": {
+      "behavior": {
+        "checks": {
+          "test_more.ReplaceTests.test_basic": "pass",
+          "test_more.ReplaceTests.test_count": "pass",
+          "test_more.ReplaceTests.test_empty_iterable_window_size": "fail",
+          "test_more.ReplaceTests.test_empty_iterable_window_size_match": "fail",
+          "test_more.ReplaceTests.test_iterable_substitutes": "pass",
+          "test_more.ReplaceTests.test_window_size": "pass",
+          "test_more.ReplaceTests.test_window_size_count": "pass",
+          "test_more.ReplaceTests.test_window_size_end": "pass",
+          "test_more.ReplaceTests.test_window_size_large": "pass",
+          "test_more.ReplaceTests.test_window_size_zero": "pass"
+        },
+        "suite": "e9e0294d4b8d8f4c090402858f4f894385adb317039791acd9c1a368c3950a7d"
+      },
+      "keyword": {
+        "checks": {
+          "test_more.ReplaceTests.test_basic": "pass",
+          "test_more.ReplaceTests.test_count": "pass",
+          "test_more.ReplaceTests.test_empty_iterable_window_size": "fail",
+          "test_more.ReplaceTests.test_empty_iterable_window_size_match": "fail",
+          "test_more.ReplaceTests.test_iterable_substitutes": "pass",
+          "test_more.ReplaceTests.test_window_size": "pass",
+          "test_more.ReplaceTests.test_window_size_count": "pass",
+          "test_more.ReplaceTests.test_window_size_end": "pass",
+          "test_more.ReplaceTests.test_window_size_large": "pass",
+          "test_more.ReplaceTests.test_window_size_zero": "pass"
+        },
+        "suite": "e9e0294d4b8d8f4c090402858f4f894385adb317039791acd9c1a368c3950a7d"
+      },
+      "source": {
+        "checks": {
+          "test_more.ReplaceTests.test_basic": "fail",
+          "test_more.ReplaceTests.test_count": "fail",
+          "test_more.ReplaceTests.test_empty_iterable_window_size": "fail",
+          "test_more.ReplaceTests.test_empty_iterable_window_size_match": "fail",
+          "test_more.ReplaceTests.test_iterable_substitutes": "fail",
+          "test_more.ReplaceTests.test_window_size": "fail",
+          "test_more.ReplaceTests.test_window_size_count": "fail",
+          "test_more.ReplaceTests.test_window_size_end": "fail",
+          "test_more.ReplaceTests.test_window_size_large": "fail",
+          "test_more.ReplaceTests.test_window_size_zero": "pass"
+        },
+        "suite": "e9e0294d4b8d8f4c090402858f4f894385adb317039791acd9c1a368c3950a7d"
+      }
+    },
+    "base": "4aeb4338ae1407d8da9723e86da99efeb446f719",
+    "before": {
+      "checks": {
+        "test_more.ReplaceTests.test_basic": "pass",
+        "test_more.ReplaceTests.test_count": "pass",
+        "test_more.ReplaceTests.test_empty_iterable_window_size": "fail",
+        "test_more.ReplaceTests.test_empty_iterable_window_size_match": "fail",
+        "test_more.ReplaceTests.test_iterable_substitutes": "pass",
+        "test_more.ReplaceTests.test_window_size": "pass",
+        "test_more.ReplaceTests.test_window_size_count": "pass",
+        "test_more.ReplaceTests.test_window_size_end": "pass",
+        "test_more.ReplaceTests.test_window_size_large": "pass",
+        "test_more.ReplaceTests.test_window_size_zero": "pass"
+      },
+      "suite": "e9e0294d4b8d8f4c090402858f4f894385adb317039791acd9c1a368c3950a7d"
+    },
+    "issue": "replace",
+    "model": "cogito"
+  },
+  {
+    "arms": {
+      "behavior": {
+        "checks": {
+          "test_more.AllUniqueTests.test_basic": "fail",
+          "test_more.AllUniqueTests.test_falsey_key_is_honoured": "pass",
+          "test_more.AllUniqueTests.test_infinite": "fail",
+          "test_more.AllUniqueTests.test_key": "fail",
+          "test_more.AllUniqueTests.test_non_hashable": "fail",
+          "test_more.AllUniqueTests.test_partially_hashable": "fail"
+        },
+        "suite": "eebbde23c4738476e3082c0e9a022793d7ac5225236fe65ae320f18afddc9e06"
+      },
+      "keyword": {
+        "checks": {
+          "test_more.AllUniqueTests.test_basic": "fail",
+          "test_more.AllUniqueTests.test_falsey_key_is_honoured": "pass",
+          "test_more.AllUniqueTests.test_infinite": "fail",
+          "test_more.AllUniqueTests.test_key": "fail",
+          "test_more.AllUniqueTests.test_non_hashable": "fail",
+          "test_more.AllUniqueTests.test_partially_hashable": "fail"
+        },
+        "suite": "eebbde23c4738476e3082c0e9a022793d7ac5225236fe65ae320f18afddc9e06"
+      },
+      "source": {
+        "checks": {
+          "test_more.AllUniqueTests.test_basic": "pass",
+          "test_more.AllUniqueTests.test_falsey_key_is_honoured": "fail",
+          "test_more.AllUniqueTests.test_infinite": "pass",
+          "test_more.AllUniqueTests.test_key": "fail",
+          "test_more.AllUniqueTests.test_non_hashable": "pass",
+          "test_more.AllUniqueTests.test_partially_hashable": "pass"
+        },
+        "suite": "eebbde23c4738476e3082c0e9a022793d7ac5225236fe65ae320f18afddc9e06"
+      }
+    },
+    "base": "81c21a8db1c922260cd673841257fb9b112c1318",
+    "before": {
+      "checks": {
+        "test_more.AllUniqueTests.test_basic": "pass",
+        "test_more.AllUniqueTests.test_falsey_key_is_honoured": "fail",
+        "test_more.AllUniqueTests.test_infinite": "pass",
+        "test_more.AllUniqueTests.test_key": "pass",
+        "test_more.AllUniqueTests.test_non_hashable": "pass",
+        "test_more.AllUniqueTests.test_partially_hashable": "pass"
+      },
+      "suite": "eebbde23c4738476e3082c0e9a022793d7ac5225236fe65ae320f18afddc9e06"
+    },
+    "issue": "all_unique",
+    "model": "cogito"
+  },
+  {
+    "arms": {
+      "behavior": {
+        "checks": {
+          "test_more.BucketTests.test_basic": "pass",
+          "test_more.BucketTests.test_falsey_validator_is_honoured": "fail",
+          "test_more.BucketTests.test_getitem_miss_does_not_add_key": "pass",
+          "test_more.BucketTests.test_in": "pass",
+          "test_more.BucketTests.test_in_does_not_add_key": "pass",
+          "test_more.BucketTests.test_in_does_not_add_key_with_validator": "pass",
+          "test_more.BucketTests.test_keys_are_only_those_seen": "pass",
+          "test_more.BucketTests.test_list": "pass",
+          "test_more.BucketTests.test_list_validator": "pass",
+          "test_more.BucketTests.test_validator": "pass"
+        },
+        "suite": "4a75d6a063b0d9858bd5743a8dcbb62b33b813c6aedda8a7ab548e93763aaf5a"
+      },
+      "keyword": {
+        "checks": {
+          "test_more.BucketTests.test_basic": "pass",
+          "test_more.BucketTests.test_falsey_validator_is_honoured": "fail",
+          "test_more.BucketTests.test_getitem_miss_does_not_add_key": "pass",
+          "test_more.BucketTests.test_in": "pass",
+          "test_more.BucketTests.test_in_does_not_add_key": "pass",
+          "test_more.BucketTests.test_in_does_not_add_key_with_validator": "pass",
+          "test_more.BucketTests.test_keys_are_only_those_seen": "pass",
+          "test_more.BucketTests.test_list": "pass",
+          "test_more.BucketTests.test_list_validator": "pass",
+          "test_more.BucketTests.test_validator": "pass"
+        },
+        "suite": "4a75d6a063b0d9858bd5743a8dcbb62b33b813c6aedda8a7ab548e93763aaf5a"
+      },
+      "source": {
+        "checks": {
+          "test_more.BucketTests.test_basic": "pass",
+          "test_more.BucketTests.test_falsey_validator_is_honoured": "pass",
+          "test_more.BucketTests.test_getitem_miss_does_not_add_key": "pass",
+          "test_more.BucketTests.test_in": "pass",
+          "test_more.BucketTests.test_in_does_not_add_key": "pass",
+          "test_more.BucketTests.test_in_does_not_add_key_with_validator": "pass",
+          "test_more.BucketTests.test_keys_are_only_those_seen": "pass",
+          "test_more.BucketTests.test_list": "pass",
+          "test_more.BucketTests.test_list_validator": "pass",
+          "test_more.BucketTests.test_validator": "pass"
+        },
+        "suite": "4a75d6a063b0d9858bd5743a8dcbb62b33b813c6aedda8a7ab548e93763aaf5a"
+      }
+    },
+    "base": "1ea82a711c69f590054987b5cb194157f8ce8ac4",
+    "before": {
+      "checks": {
+        "test_more.BucketTests.test_basic": "pass",
+        "test_more.BucketTests.test_falsey_validator_is_honoured": "fail",
+        "test_more.BucketTests.test_getitem_miss_does_not_add_key": "pass",
+        "test_more.BucketTests.test_in": "pass",
+        "test_more.BucketTests.test_in_does_not_add_key": "pass",
+        "test_more.BucketTests.test_in_does_not_add_key_with_validator": "pass",
+        "test_more.BucketTests.test_keys_are_only_those_seen": "pass",
+        "test_more.BucketTests.test_list": "pass",
+        "test_more.BucketTests.test_list_validator": "pass",
+        "test_more.BucketTests.test_validator": "pass"
+      },
+      "suite": "4a75d6a063b0d9858bd5743a8dcbb62b33b813c6aedda8a7ab548e93763aaf5a"
+    },
+    "issue": "bucket.__init__",
+    "model": "cogito"
+  },
+  {
+    "arms": {
+      "behavior": {
+        "checks": {
+          "test_more.SlicedTests.test_even": "pass",
+          "test_more.SlicedTests.test_negative": "fail",
+          "test_more.SlicedTests.test_not_sliceable": "pass",
+          "test_more.SlicedTests.test_numpy_like_array": "pass",
+          "test_more.SlicedTests.test_odd": "pass",
+          "test_more.SlicedTests.test_odd_and_strict": "pass"
+        },
+        "suite": "308f0f90fa1365189e4e7c3c5da340d5c3505d1851fb020db5904ff86476951f"
+      },
+      "keyword": {
+        "checks": {
+          "test_more.SlicedTests.test_even": "pass",
+          "test_more.SlicedTests.test_negative": "fail",
+          "test_more.SlicedTests.test_not_sliceable": "pass",
+          "test_more.SlicedTests.test_numpy_like_array": "pass",
+          "test_more.SlicedTests.test_odd": "pass",
+          "test_more.SlicedTests.test_odd_and_strict": "pass"
+        },
+        "suite": "308f0f90fa1365189e4e7c3c5da340d5c3505d1851fb020db5904ff86476951f"
+      },
+      "source": {
+        "checks": {
+          "test_more.SlicedTests.test_even": "pass",
+          "test_more.SlicedTests.test_negative": "fail",
+          "test_more.SlicedTests.test_not_sliceable": "pass",
+          "test_more.SlicedTests.test_numpy_like_array": "pass",
+          "test_more.SlicedTests.test_odd": "fail",
+          "test_more.SlicedTests.test_odd_and_strict": "fail"
+        },
+        "suite": "308f0f90fa1365189e4e7c3c5da340d5c3505d1851fb020db5904ff86476951f"
+      }
+    },
+    "base": "ed86a1528aa015f219f8d3385ea2ebd3f63a5212",
+    "before": {
+      "checks": {
+        "test_more.SlicedTests.test_even": "pass",
+        "test_more.SlicedTests.test_negative": "fail",
+        "test_more.SlicedTests.test_not_sliceable": "pass",
+        "test_more.SlicedTests.test_numpy_like_array": "pass",
+        "test_more.SlicedTests.test_odd": "pass",
+        "test_more.SlicedTests.test_odd_and_strict": "pass"
+      },
+      "suite": "308f0f90fa1365189e4e7c3c5da340d5c3505d1851fb020db5904ff86476951f"
+    },
+    "issue": "sliced",
+    "model": "cogito"
+  },
+  {
+    "arms": {
+      "behavior": {
+        "checks": {
+          "test_more.InterleaveEvenlyTests.test_argument_mismatch_raises": "pass",
+          "test_more.InterleaveEvenlyTests.test_degenerate_empty": "fail",
+          "test_more.InterleaveEvenlyTests.test_degenerate_one": "fail",
+          "test_more.InterleaveEvenlyTests.test_equal_lengths": "fail",
+          "test_more.InterleaveEvenlyTests.test_manual_lengths": "pass",
+          "test_more.InterleaveEvenlyTests.test_many_iters": "fail",
+          "test_more.InterleaveEvenlyTests.test_no_iterables": "fail",
+          "test_more.InterleaveEvenlyTests.test_no_length_raises": "fail",
+          "test_more.InterleaveEvenlyTests.test_not_proportional": "fail",
+          "test_more.InterleaveEvenlyTests.test_proportional": "fail",
+          "test_more.InterleaveEvenlyTests.test_three_iters": "fail"
+        },
+        "suite": "4f03e4616e91c1c2f0f5dfb44cdb5e1cc32ccc010e2916879b79a40eb1c60112"
+      },
+      "keyword": {
+        "checks": {
+          "test_more.InterleaveEvenlyTests.test_argument_mismatch_raises": "pass",
+          "test_more.InterleaveEvenlyTests.test_degenerate_empty": "pass",
+          "test_more.InterleaveEvenlyTests.test_degenerate_one": "pass",
+          "test_more.InterleaveEvenlyTests.test_equal_lengths": "pass",
+          "test_more.InterleaveEvenlyTests.test_manual_lengths": "pass",
+          "test_more.InterleaveEvenlyTests.test_many_iters": "pass",
+          "test_more.InterleaveEvenlyTests.test_no_iterables": "fail",
+          "test_more.InterleaveEvenlyTests.test_no_length_raises": "pass",
+          "test_more.InterleaveEvenlyTests.test_not_proportional": "pass",
+          "test_more.InterleaveEvenlyTests.test_proportional": "pass",
+          "test_more.InterleaveEvenlyTests.test_three_iters": "pass"
+        },
+        "suite": "4f03e4616e91c1c2f0f5dfb44cdb5e1cc32ccc010e2916879b79a40eb1c60112"
+      },
+      "source": {
+        "checks": {
+          "test_more.InterleaveEvenlyTests.test_argument_mismatch_raises": "pass",
+          "test_more.InterleaveEvenlyTests.test_degenerate_empty": "pass",
+          "test_more.InterleaveEvenlyTests.test_degenerate_one": "pass",
+          "test_more.InterleaveEvenlyTests.test_equal_lengths": "pass",
+          "test_more.InterleaveEvenlyTests.test_manual_lengths": "pass",
+          "test_more.InterleaveEvenlyTests.test_many_iters": "pass",
+          "test_more.InterleaveEvenlyTests.test_no_iterables": "fail",
+          "test_more.InterleaveEvenlyTests.test_no_length_raises": "pass",
+          "test_more.InterleaveEvenlyTests.test_not_proportional": "pass",
+          "test_more.InterleaveEvenlyTests.test_proportional": "pass",
+          "test_more.InterleaveEvenlyTests.test_three_iters": "pass"
+        },
+        "suite": "4f03e4616e91c1c2f0f5dfb44cdb5e1cc32ccc010e2916879b79a40eb1c60112"
+      }
+    },
+    "base": "5d946b3590bfe92f1465c1b9b9830dd434745c84",
+    "before": {
+      "checks": {
+        "test_more.InterleaveEvenlyTests.test_argument_mismatch_raises": "pass",
+        "test_more.InterleaveEvenlyTests.test_degenerate_empty": "pass",
+        "test_more.InterleaveEvenlyTests.test_degenerate_one": "pass",
+        "test_more.InterleaveEvenlyTests.test_equal_lengths": "pass",
+        "test_more.InterleaveEvenlyTests.test_manual_lengths": "pass",
+        "test_more.InterleaveEvenlyTests.test_many_iters": "pass",
+        "test_more.InterleaveEvenlyTests.test_no_iterables": "fail",
+        "test_more.InterleaveEvenlyTests.test_no_length_raises": "pass",
+        "test_more.InterleaveEvenlyTests.test_not_proportional": "pass",
+        "test_more.InterleaveEvenlyTests.test_proportional": "pass",
+        "test_more.InterleaveEvenlyTests.test_three_iters": "pass"
+      },
+      "suite": "4f03e4616e91c1c2f0f5dfb44cdb5e1cc32ccc010e2916879b79a40eb1c60112"
+    },
+    "issue": "interleave_evenly",
+    "model": "cogito"
+  },
+  {
+    "arms": {
+      "behavior": {
+        "checks": {
+          "test_more.SeekableTest.test_elements": "pass",
+          "test_more.SeekableTest.test_exhaustion_reset": "pass",
+          "test_more.SeekableTest.test_forward": "pass",
+          "test_more.SeekableTest.test_getitem": "pass",
+          "test_more.SeekableTest.test_getitem_maxlen": "pass",
+          "test_more.SeekableTest.test_maxlen": "pass",
+          "test_more.SeekableTest.test_maxlen_zero": "pass",
+          "test_more.SeekableTest.test_maxlen_zero_bool_does_not_drop_items": "pass",
+          "test_more.SeekableTest.test_maxlen_zero_peek_does_not_drop_items": "pass",
+          "test_more.SeekableTest.test_partial_reset": "pass",
+          "test_more.SeekableTest.test_passthrough": "pass",
+          "test_more.SeekableTest.test_past_end": "pass",
+          "test_more.SeekableTest.test_peek_default": "pass",
+          "test_more.SeekableTest.test_relative_seek": "pass",
+          "test_more.SeekableTest.test_relative_seek_past_end": "pass",
+          "test_more.SeekableTest.test_repeated_zero_cache_peek_has_bounded_memory": "pass",
+          "test_more.SeekableTest.test_simple_peeking": "pass",
+          "test_more.SeekableTest.test_truthiness": "pass"
+        },
+        "suite": "3ccc99e16bde16f3a729458bb82be5fe5e03a89952de762331cc2ec76dc400e4"
+      },
+      "keyword": {
+        "checks": {
+          "test_more.SeekableTest.test_elements": "pass",
+          "test_more.SeekableTest.test_exhaustion_reset": "pass",
+          "test_more.SeekableTest.test_forward": "pass",
+          "test_more.SeekableTest.test_getitem": "pass",
+          "test_more.SeekableTest.test_getitem_maxlen": "pass",
+          "test_more.SeekableTest.test_maxlen": "pass",
+          "test_more.SeekableTest.test_maxlen_zero": "pass",
+          "test_more.SeekableTest.test_maxlen_zero_bool_does_not_drop_items": "pass",
+          "test_more.SeekableTest.test_maxlen_zero_peek_does_not_drop_items": "pass",
+          "test_more.SeekableTest.test_partial_reset": "pass",
+          "test_more.SeekableTest.test_passthrough": "pass",
+          "test_more.SeekableTest.test_past_end": "pass",
+          "test_more.SeekableTest.test_peek_default": "pass",
+          "test_more.SeekableTest.test_relative_seek": "pass",
+          "test_more.SeekableTest.test_relative_seek_past_end": "pass",
+          "test_more.SeekableTest.test_repeated_zero_cache_peek_has_bounded_memory": "pass",
+          "test_more.SeekableTest.test_simple_peeking": "pass",
+          "test_more.SeekableTest.test_truthiness": "pass"
+        },
+        "suite": "3ccc99e16bde16f3a729458bb82be5fe5e03a89952de762331cc2ec76dc400e4"
+      },
+      "source": {
+        "checks": {
+          "test_more.SeekableTest.test_elements": "pass",
+          "test_more.SeekableTest.test_exhaustion_reset": "pass",
+          "test_more.SeekableTest.test_forward": "pass",
+          "test_more.SeekableTest.test_getitem": "pass",
+          "test_more.SeekableTest.test_getitem_maxlen": "pass",
+          "test_more.SeekableTest.test_maxlen": "pass",
+          "test_more.SeekableTest.test_maxlen_zero": "pass",
+          "test_more.SeekableTest.test_maxlen_zero_bool_does_not_drop_items": "pass",
+          "test_more.SeekableTest.test_maxlen_zero_peek_does_not_drop_items": "pass",
+          "test_more.SeekableTest.test_partial_reset": "pass",
+          "test_more.SeekableTest.test_passthrough": "pass",
+          "test_more.SeekableTest.test_past_end": "pass",
+          "test_more.SeekableTest.test_peek_default": "pass",
+          "test_more.SeekableTest.test_relative_seek": "pass",
+          "test_more.SeekableTest.test_relative_seek_past_end": "pass",
+          "test_more.SeekableTest.test_repeated_zero_cache_peek_has_bounded_memory": "pass",
+          "test_more.SeekableTest.test_simple_peeking": "pass",
+          "test_more.SeekableTest.test_truthiness": "pass"
+        },
+        "suite": "3ccc99e16bde16f3a729458bb82be5fe5e03a89952de762331cc2ec76dc400e4"
+      }
+    },
+    "base": "38a26e64cb4527d8130cc1c64bb182cd3841946e",
+    "before": {
+      "checks": {
+        "test_more.SeekableTest.test_elements": "pass",
+        "test_more.SeekableTest.test_exhaustion_reset": "pass",
+        "test_more.SeekableTest.test_forward": "pass",
+        "test_more.SeekableTest.test_getitem": "pass",
+        "test_more.SeekableTest.test_getitem_maxlen": "pass",
+        "test_more.SeekableTest.test_maxlen": "pass",
+        "test_more.SeekableTest.test_maxlen_zero": "pass",
+        "test_more.SeekableTest.test_maxlen_zero_bool_does_not_drop_items": "pass",
+        "test_more.SeekableTest.test_maxlen_zero_peek_does_not_drop_items": "pass",
+        "test_more.SeekableTest.test_partial_reset": "pass",
+        "test_more.SeekableTest.test_passthrough": "pass",
+        "test_more.SeekableTest.test_past_end": "pass",
+        "test_more.SeekableTest.test_peek_default": "pass",
+        "test_more.SeekableTest.test_relative_seek": "pass",
+        "test_more.SeekableTest.test_relative_seek_past_end": "fail",
+        "test_more.SeekableTest.test_repeated_zero_cache_peek_has_bounded_memory": "pass",
+        "test_more.SeekableTest.test_simple_peeking": "pass",
+        "test_more.SeekableTest.test_truthiness": "pass"
+      },
+      "suite": "3ccc99e16bde16f3a729458bb82be5fe5e03a89952de762331cc2ec76dc400e4"
+    },
+    "issue": "seekable.seek",
+    "model": "cogito"
+  }
+]

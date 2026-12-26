@@ -1,5 +1,6 @@
 """Choose cited project context before inference. No model, file discovery or network access."""
 import argparse
+from contextlib import closing
 import json
 import re
 import sys
@@ -25,12 +26,76 @@ def encoded(value):
     return json.dumps(value, ensure_ascii=False, separators=(",", ":")).encode("utf8")
 
 
-def choose(index, prompt, *, limit=2, budget=MAX_BYTES):
-    """Retrieve per clause and combine BM25 rank with coverage of new query terms."""
+def validate_request(prompt, limit, budget):
     if not isinstance(prompt, str) or not 1 <= len(prompt.encode("utf8")) <= 16384:
         raise ValueError("provide a nonempty prompt up to 16 KiB")
     if type(limit) is not int or not 1 <= limit <= 5 or type(budget) is not int or not 2 <= budget <= MAX_BYTES:
         raise ValueError("expected 1 to 5 passages and a 2 to 4096 byte budget")
+
+
+def symbol_context(index, prompt, *, limit=2, budget=MAX_BYTES):
+    """Use only the requested code record. Never widen a miss to a fuzzy search."""
+    validate_request(prompt, limit, budget)
+    match = re.match(r"\s*\[symbol:([^\]\s]{1,256})\](?=\s|$)", prompt, re.I)
+    if not match or "." not in match[1] or not all(p.isidentifier() for p in match[1].split(".")):
+        return dict(reason="invalid_symbol", evidence=[], evidence_bytes=2)
+    symbol = match[1]
+    key = symbol.casefold()
+    with closing(index.open()) as db:
+        if db.execute("SELECT 1 FROM docs WHERE id=?", (key,)).fetchone() is None:
+            return dict(reason="no_match", evidence=[], evidence_bytes=2)
+        hit = index.evidence(db, key)
+    # The index folds IDs, but source identifiers are case sensitive.
+    if hit["id"] != symbol:
+        return dict(reason="no_match", evidence=[], evidence_bytes=2)
+    size = len(encoded([hit]))
+    if size > budget:
+        return dict(reason="budget", evidence=[], evidence_bytes=2)
+    return dict(reason="matched", evidence=[hit], evidence_bytes=size)
+
+
+def behavior_context(index, prompt, *, limit=2, budget=MAX_BYTES):
+    """Select complete examples. Never execute or silently resolve conflicting notes."""
+    validate_request(prompt, limit, budget)
+    project = set(terms(index.project))
+    query = [t for t in terms(prompt.lstrip()[len("[behavior]"):])
+             if len(t) <= 64 and t not in project][:14]
+    empty = dict(evidence=[], evidence_bytes=2)
+    if len(query) < 2:
+        return dict(reason="no_match", **empty)
+    candidates = []
+    seen = {}
+    for hit in index.search(" ".join(query), limit=20):
+        text = hit["excerpt"]
+        if len(text) >= 800:
+            continue  # Cannot establish completeness at the excerpt boundary.
+        lines = text.strip().splitlines()
+        if len(lines) != 2 or not lines[0].startswith("Given:") or not lines[1].startswith("Expect:"):
+            continue
+        given, expected = (" ".join(line.split(":", 1)[1].split()) for line in lines)
+        overlap = set(query).intersection(terms(given))
+        if not expected or len(overlap) < 2:
+            continue
+        key = given.casefold()
+        if key in seen:
+            if expected != seen[key]:
+                return dict(reason="conflict", **empty)
+            continue
+        seen[key] = expected
+        candidates.append((len(overlap), hit))
+    selected = []
+    for _, hit in sorted(candidates, key=lambda row: -row[0]):
+        if len(encoded(selected + [hit])) <= budget:
+            selected.append(hit)
+        if len(selected) == limit:
+            break
+    reason = "matched" if selected else "budget" if candidates else "no_match"
+    return dict(reason=reason, evidence=selected, evidence_bytes=len(encoded(selected)))
+
+
+def choose(index, prompt, *, limit=2, budget=MAX_BYTES):
+    """Retrieve per clause and combine BM25 rank with coverage of new query terms."""
+    validate_request(prompt, limit, budget)
     project = set(terms(index.project))
     clauses = re.split(r"\b(?:and|also|then)\b|[;\n?!]", prompt, flags=re.I)
     groups = []
@@ -75,8 +140,14 @@ def choose(index, prompt, *, limit=2, budget=MAX_BYTES):
 
 
 def contextualize(index, prompt, **limits):
-    if isinstance(prompt, str) and prompt.lstrip().casefold().startswith("[no-context]"):
-        return dict(reason="disabled", evidence=[], evidence_bytes=2)
+    if isinstance(prompt, str):
+        prefix = prompt.lstrip().casefold()
+        if prefix.startswith("[no-context]"):
+            return dict(reason="disabled", evidence=[], evidence_bytes=2)
+        if prefix.startswith("[symbol:"):
+            return symbol_context(index, prompt, **limits)
+        if prefix.startswith("[behavior]"):
+            return behavior_context(index, prompt, **limits)
     return choose(index, prompt, **limits)
 
 
