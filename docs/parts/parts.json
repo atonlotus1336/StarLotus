@@ -1979,6 +1979,6 @@
     "modules/worker-transport/worker_port/usage.py": "53def75b7236c258f311da27e695664a4f062839f81f14280da56c6f427666f3",
     "system/memoryweaver/store/embeddings.py": "8e9c9ce033e873f16678082c0e81e9cc1bd30a534a464d866eaafbf1472456f4",
     "modules/marm/index.py": "7cf034184807367f0e66f44c94ac1f093e038cf155736b9e33bce49dfefb3735",
-    "docs/LOCAL-INTEGRATIONS.md": "6e8e25cbd96835cf80b3c456f490b7eb82cc5489a748a6113e088ae3e883b868"
+    "docs/LOCAL-INTEGRATIONS.md": "a734af79e8abe0676b44b68b8b3d4f2bf3792b0b13da651fc3470e8aa8942132"
   }
 }

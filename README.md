@@ -7,6 +7,11 @@ Use the Essentials bundle for just the search tools, host setup and context budg
 The instruction packs write project guidance. The eight reference adapters exercise protocol
 contracts. Native registration is a separate opt-in step, and each host needs its own live check.
 
+[Read the paired benchmark and host results](docs/BENCHMARKS.md).
+On eight small Python tasks, selecting two notes cut prompt size compared with sending all 12.
+Simple keyword search matched the overall number of correct answers. The results do not
+establish a general coding advantage.
+
 StarLotus gives an AI assistant project instructions and tools for finding evidence, checking edits and coordinating work. Use it with one coding assistant or share the same project rules across several clients.
 
 [**Install StarLotus**](#install-starlotus) · [Recommended builds](#recommended-builds) · [Module catalogue](#module-catalogue) · [Configuration and removal](#configuration-and-removal) · [Advanced documentation](#advanced-documentation)

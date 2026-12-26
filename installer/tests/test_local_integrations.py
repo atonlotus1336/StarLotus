@@ -1,14 +1,16 @@
-"""Opt-in tool calls through real runtimes, using temporary profiles and no model prompt.
+"""Opt-in checks through real runtimes, using temporary profiles and no paid inference.
 
 Set STARLOTUS_TEST_CODEX to a trusted Codex executable. For Pi, set
 STARLOTUS_TEST_PI to the installed SDK's dist/index.js and STARLOTUS_TEST_NODE
 to the Node executable. Use absolute paths. The hosts run with your OS permissions.
 Run [PowerShell or bash] python -B -m pytest -q installer/tests/test_local_integrations.py
+See docs/LOCAL-INTEGRATIONS.md for the remaining runtime variables and scripted replies.
 """
 from contextlib import contextmanager
 import hashlib
 import json
 import os
+import re
 from pathlib import Path
 import queue
 import subprocess
@@ -44,7 +46,11 @@ def project(root, host):
     env.update(CODEX_HOME=str(home), PI_CODING_AGENT_DIR=str(home / "pi"), PI_OFFLINE="1",
                HTTP_PROXY="http://127.0.0.1:1", HTTPS_PROXY="http://127.0.0.1:1")
     source, db = ROOT / "modules/marm/example.json", state / "fern.db"
-    config = home / "config.toml" if host == "codex" else cwd / "starlotus.ts"
+    env["HERMES_HOME"] = str(home)
+    config = {"codex": home / "config.toml", "pi": cwd / "starlotus.ts",
+              "antigravity": home / ".gemini/config/mcp_config.json",
+              "hermes": home / "config.yaml", "moa": home / "config.yaml"}[host]
+    config.parent.mkdir(parents=True, exist_ok=True)
     build(db, "Fern", [source])
     register("attach", host, config, state, db, "Fern", apply=True)
     try:
@@ -129,3 +135,50 @@ def test_pi_session(tmp_path):
                                          cwd=cwd, env=env, timeout=60)
         result, = json.loads(output.splitlines()[-1])
         assert result["id"] == "D-17" and result["sha256"] == digest
+
+
+@pytest.mark.parametrize("host", ["hermes", "moa"])
+def test_hermes_registry(tmp_path, host):
+    """MOA shares the Hermes tool registry. No council or model loop is exercised."""
+    interpreter = installed("HERMES_PYTHON")
+    script = """
+import json
+from tools import mcp_tool
+from tools.registry import registry
+
+if set(mcp_tool._load_mcp_config()) != {"starlotus"}:
+    raise RuntimeError("expected a single temporary server")
+try:
+    names = mcp_tool.discover_mcp_tools()
+    name, = [n for n in names if n.endswith("star_search")]
+    response = registry.dispatch(name, {"query": "spreadsheets"})
+    if isinstance(response, str):
+        response = json.loads(response)
+    print("RESULT " + response["result"])
+finally:
+    mcp_tool.shutdown_mcp_servers()
+"""
+    with project(tmp_path, host) as (cwd, env, digest):
+        output = subprocess.check_output([interpreter, "-B", "-c", script], cwd=cwd, env=env, timeout=240)
+        line, = [line for line in output.splitlines() if line.startswith(b"RESULT ")]
+        result, = json.loads(line[7:])
+        assert result["id"] == "D-17" and result["sha256"] == digest
+
+
+@pytest.mark.parametrize("host,variable", [("claude-code", "CLAUDE"), ("opencode", "OPENCODE")])
+def test_scripted_model_with_live_cli(host, variable):
+    executable = installed(variable)
+    path = ROOT / "modules/benchmarks/host_checks.py"
+    output = subprocess.check_output([sys.executable, "-B", path, host, executable], timeout=120)
+    result = json.loads(output)
+    assert result["restored"] and result["citation"] == "D-17" and result["model"] == "scripted"
+
+
+def test_antigravity_lists_managed_entry(tmp_path):
+    """The CLI listing proves discovery only."""
+    executable = installed("AGY")
+    with project(tmp_path, "antigravity") as (cwd, env, _):
+        result = subprocess.run([executable, "mcp", "list"], cwd=cwd, env=env,
+                                capture_output=True, check=True, timeout=180)
+        assert re.search(rb"(?m)^starlotus\s+stdio\s+enabled\s+.*native_server\.py",
+                         result.stdout + result.stderr)

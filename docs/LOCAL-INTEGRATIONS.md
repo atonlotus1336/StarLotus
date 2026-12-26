@@ -86,7 +86,7 @@ them manually. The installer never silently discards unrelated edits.
 | claude-code | Project .mcp.json | Project MCP registration with host approval |
 | cursor | Project .cursor/mcp.json | JSON mcpServers entry |
 | opencode | Project opencode.json | Local MCP command in mcp |
-| antigravity | Host-selected mcp_config.json | JSON mcpServers entry |
+| antigravity | CLI profile at ~/.gemini/config/mcp_config.json | JSON mcpServers entry |
 | hermes | Selected profile config.yaml | YAML mcp_servers entry |
 | moa | Hosting Hermes profile config.yaml | Same shared Hermes tool setup, no separate MOA model loop |
 | pi | New starlotus.ts under the trusted extensions directory | Native read-only extension using Python subprocesses |
@@ -129,16 +129,22 @@ optional LSA and tokenizer tests require the packages below.
 
 ### Check the host runtime
 
-The full checkout includes opt-in tests for the Codex app server and Pi SDK.
-Each starts the installed host in temporary directories, calls `star_search`,
-checks D-17 and its source hash, and removes the registration. These tests
-send no model prompt. Use trusted installations and absolute paths. Each
-test skips when its environment variables are absent.
+The full checkout includes opt-in runtime checks. Each uses temporary settings
+and removes the registration. Use trusted installations and absolute paths.
+Each test skips when its environment variables are absent. The search checks
+require D-17 and its source hash. The Antigravity check verifies CLI discovery only.
+Claude Code and OpenCode receive a scripted reply from a temporary loopback
+server. The script asks for one read-only search, then checks the tool result.
+There is no paid inference. Run these tests on a disposable development machine.
 
 | Runtime | Environment variables |
 | --- | --- |
 | Codex | `STARLOTUS_TEST_CODEX` points to the executable with app-server tool call support |
 | Pi | `STARLOTUS_TEST_PI` points to the installed SDK's dist/index.js and `STARLOTUS_TEST_NODE` to the Node executable |
+| Hermes and hosted MOA | `STARLOTUS_TEST_HERMES_PYTHON` points to Python in the Hermes environment. Both cases exercise the Hermes registry |
+| Claude Code | `STARLOTUS_TEST_CLAUDE` points to the CLI executable |
+| OpenCode | `STARLOTUS_TEST_OPENCODE` points to the CLI executable |
+| Antigravity | `STARLOTUS_TEST_AGY` points to the agy executable |
 
 [PowerShell or bash]
 

@@ -1,0 +1,169 @@
+# Does StarLotus improve coding results?
+
+In this small local experiment, **StarLotus and simple keyword search each
+produced seven correct answers in 48 attempts**. Sending all 12 project notes
+produced one. Both search methods retrieved the relevant note every time.
+The measured advantage was over sending everything. There is no clear winner
+between the two search methods.
+
+These are eight short Python tasks repeated with three seeds under two prompt
+conditions. The second condition was added after inspecting early failures.
+Keep the two results separate when interpreting quality. This is one local
+model, one small corpus and a fixed search step. It cannot establish how
+often an assistant will choose the tool or improve a complete pull request.
+
+## What changed
+
+Each task has a short request, typed parameters and a set of unseen test
+inputs. For example, an incomplete worker call must exclude both returned
+and failed handlers. A repair prompt includes an incorrect expression that
+subtracts only returned calls. The implementation prompt omits that line.
+The [tasks and scoring rules](../modules/benchmarks/tasks.py) cover worker
+accounting, search limits, token budgets, memory visibility, graph paths,
+rollback settings, review flags and batch size.
+
+Each of the following rows contains 24 attempts. Elapsed time includes
+retrieval and model latency. StarLotus totals also include building and
+probing a fresh index once per experiment. The median is per request,
+excluding that one-time setup. A correct answer must return the right value
+and Python type on every test input. Invalid outputs count as failures.
+
+| Task | Context | Correct | Invalid | Input tokens | Output tokens | Elapsed | Median |
+| --- | --- | ---: | ---: | ---: | ---: | ---: | ---: |
+| Repair | All notes | 1 | 0 | 12,075 | 339 | 51.53 s | 1.22 s |
+| Repair | Keyword | 0 | 0 | 4,611 | 390 | 44.59 s | 1.90 s |
+| Repair | StarLotus | 1 | 0 | 4,554 | 391 | 42.15 s | 1.67 s |
+| Implement | All notes | 0 | 10 | 11,808 | 537 | 63.90 s | 2.19 s |
+| Implement | Keyword | 7 | 6 | 4,344 | 571 | 51.04 s | 1.87 s |
+| Implement | StarLotus | 6 | 4 | 4,287 | 583 | 52.04 s | 1.97 s |
+
+- **Repair.** The model often repeated the broken line. Against all notes,
+  StarLotus won one paired attempt, tied 22 and lost one. Against keyword
+  search it won one and tied 23.
+- **Implementation.** This exploratory follow-up tested whether the broken
+  line influenced the answer. Against all notes StarLotus won six and tied 18.
+  Against keyword search it won one, tied 21 and lost two. Many answers used
+  syntax from another language. StarLotus passed only six attempts, all on
+  the path, file size and batch tasks.
+- **Resources.** Across both runs, StarLotus consumed 8,841 input tokens,
+  compared with 23,883 for all notes and 8,955 for keyword search. The
+  reductions were 63.0% and 1.3%. StarLotus generated 974 output tokens,
+  compared with 876 and 961, respectively. Total elapsed time fell from
+  115.42 to 94.18 seconds against all notes, about 18.4%. Keyword search
+  took 95.63 seconds. The small gap between search methods could be noise.
+  On repairs, all notes had the fastest median despite the slowest total.
+
+Input counts include cached prefixes. Across both experiments, the server
+reported 17,273 cached tokens for all notes, 5,829 for keyword search and
+6,421 for StarLotus. CPU and GPU power, energy, billing and human review
+time were not measured. Lower input counts alone cannot establish cost
+savings. No paid provider was used. No experiment altered a user profile.
+
+## Reproduce the results
+
+From a full checkout with Python 3.11 or later and SQLite FTS5, replay both
+[recorded runs](../modules/benchmarks/results.json) without a model or network.
+The verifier rebuilds the index, calls the real MCP search server, checks
+the trial order and prompt hashes, and scores every recorded expression again.
+The captured durations and token counts are observations. The verifier can
+check their ranges and recompute totals, but cannot authenticate the original
+hardware, model responses or clock.
+
+[PowerShell or bash]
+
+    python -B modules/benchmarks/bench.py --verify
+    python -B -m pytest -q installer/tests/test_benchmarks.py
+
+The second command requires pytest. It checks rejection of corrupted results
+and unsafe or unsupported expressions. It also checks the expected answers
+against the real planner, index, worker report and session store for applicable
+input combinations. Generated answers are read by a restricted expression
+interpreter. They never run as Python code.
+
+### Run fresh inference
+
+The runner requires an existing local Ollama instance with the
+`qwen3:1.7b` GGUF model installed. It connects to loopback port 11434 only,
+does not pull models and refuses to overwrite an existing output or trial log.
+Choose new filenames. Keep interrupted logs as partial results.
+
+[PowerShell or bash]
+
+    python -B modules/benchmarks/bench.py --run-local ../repair.json --mode repair
+    python -B modules/benchmarks/bench.py --run-local ../implement.json --mode implement
+    python -B modules/benchmarks/bench.py --verify ../repair.json
+    python -B modules/benchmarks/bench.py --verify ../implement.json
+
+The recorded run used Windows, Python 3.11.15 and Ollama 0.40.22 with
+Q4_K_M weights. The model digest is in each receipt. A short warm-up precedes
+each run and is excluded from the totals. All arms use independent requests,
+a 2,048-token window, a 96-token output cap, temperature 0.2, structured JSON
+output, thinking off and paired seeds 100, 101 and 102. The order rotates
+so each condition runs first, second and third once per task. Server caching
+remains enabled. Other machine activity was uncontrolled. Do not interpret
+a few seconds of difference as a repeatable speed advantage.
+
+The full-context arm receives all 12 notes in source order. The keyword arm
+ranks those same notes by distinct word overlap with the unmodified request,
+breaking ties by source order. StarLotus sends the same request to
+`star_search` through its stdio MCP client and uses SQLite FTS5 BM25 order.
+Both searches return the top two for the prompt. They use the same note text,
+without extra answer hints or citation formatting. StarLotus starts a short-lived
+server per search. The timer includes this cost. Only the selected context
+varies within each matched task. None of these arms is a stock IDE session.
+
+## Will the model choose to search?
+
+In a [separate first-action test](../modules/benchmarks/hosts.json), the
+same local model could request one read-only search. It requested a lookup
+on **one of three project questions** and on none of three ordinary Python
+questions. Its query returned the expected decision D-17 in second place.
+It missed the import guide and service ownership. One project response and
+one Python response reached the 96-token output limit without a completed
+call. This test measures completed requests only. It does not grade the
+final explanation or exercise an IDE. Six prompts are too few to estimate
+the frequency of this behavior in daily use.
+
+When correctness depends on a project decision, ask for a lookup and the
+specific source. For a repeatable workflow, call the search step directly
+and check its citations before passing excerpts to a model. Merely enabling
+the tool leaves its use up to the assistant.
+
+[PowerShell or bash]
+
+    python -B modules/benchmarks/bench.py --tool-choice ../choices.json
+
+## What works inside a host?
+
+The [native checks](../installer/tests/test_local_integrations.py) run separately
+from the model comparison. The tests use temporary profiles and the Fern fixture.
+A tool call passes when the host returns decision D-17 and the input file's
+SHA-256. All eight configuration routes also have a separate
+[registration and removal test](../installer/tests/test_native_hosts.py).
+
+| Host configuration | Strongest observed check | Remaining question |
+| --- | --- | --- |
+| Codex | App server invoked the MCP tool | Will the model choose it during coding? |
+| Pi | SDK session executed the native extension | Will a normal session choose it? |
+| Hermes | Hermes discovered the tool and dispatched the search | Does it improve a complete task? |
+| MOA | The MOA registration passed through the shared Hermes registry | No separate council run was tested |
+| Claude Code | CLI received a scripted request and returned the citation | Normal project approval and model choice remain untested |
+| OpenCode | CLI received a scripted request and returned the citation | Normal model choice remains untested |
+| Antigravity | CLI listed the temporary stdio server as enabled | Tool execution remains unverified |
+| Cursor | Registration, rollback and a direct server probe | No live editor search was observed |
+
+The Claude Code and OpenCode checks use a local scripted endpoint that asks
+for one read-only tool. Its token fields are placeholders excluded from all
+measurements above. They establish the route through the clients, with no
+claim about model judgment. See the [runtime setup](LOCAL-INTEGRATIONS.md#check-the-host-runtime)
+for opt-in variables. Each test skips when its host is unavailable.
+
+## What evidence would change the conclusion?
+
+Use unseen repository issues, the same starting commit and the same assistant
+version in paired sessions. Give both arms equal permissions, time and tool
+budgets, allowing ordinary search in both. Rotate the order and use fresh
+profiles. Record actual tool selection, independent acceptance tests, regressions,
+human review time, total tokens including retries and elapsed time. Report
+timeouts and setup failures. Repeat across models and repositories before
+claiming that the integration improves day-to-day development.

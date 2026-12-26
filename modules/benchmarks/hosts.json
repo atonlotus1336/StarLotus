@@ -1,0 +1,58 @@
+{
+  "model": "qwen3:1.7b",
+  "digest": "8f68893c685c3ddff2aa3fffce2aa60a30bb2da65ca488b61fff134a4d1730e7",
+  "runtime": "0.40.22",
+  "rows": [
+    {
+      "prompt": "Why did the Fern project choose its export format?",
+      "expected": "D-17",
+      "calls": 1,
+      "query": "Fern project export format decision",
+      "hits": [
+        "G1",
+        "D-17"
+      ],
+      "stop": "stop"
+    },
+    {
+      "prompt": "How do I get the length of a Python list?",
+      "expected": null,
+      "calls": 0,
+      "query": null,
+      "hits": [],
+      "stop": "length"
+    },
+    {
+      "prompt": "What belongs in the first row of Fern's import file?",
+      "expected": "D1",
+      "calls": 0,
+      "query": null,
+      "hits": [],
+      "stop": "length"
+    },
+    {
+      "prompt": "What is the result of 7 // 2 in Python?",
+      "expected": null,
+      "calls": 0,
+      "query": null,
+      "hits": [],
+      "stop": "stop"
+    },
+    {
+      "prompt": "Which team owns the Import service in Fern?",
+      "expected": "G2",
+      "calls": 0,
+      "query": null,
+      "hits": [],
+      "stop": "stop"
+    },
+    {
+      "prompt": "Which Python keyword defines a function?",
+      "expected": null,
+      "calls": 0,
+      "query": null,
+      "hits": [],
+      "stop": "stop"
+    }
+  ]
+}
