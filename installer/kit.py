@@ -698,22 +698,25 @@ def command_bundle(args) -> int:
     with tempfile.TemporaryDirectory(prefix="orchestration-bundle-") as temp:
         stage = Path(temp) / "payload"
         if getattr(args, "essentials", False):
+            package = "modules/orchestration-core/starlotus_core"
             keep = {"LICENSE", "PRIVATE-DISTRIBUTION.md", "THIRD-PARTY-NOTICES.md",
-                    "docs/LOCAL-INTEGRATIONS.md", "installer/lib/native.py", "installer/lib/__init__.py",
-                    "installer/lib/versioning.py", "modules/adapters/native_server.py",
+                    "docs/LOCAL-INTEGRATIONS.md", "installer/lib/native.py",
+                    f"{package}/stdio.py", f"{package}/errors.py", "modules/adapters/native_server.py",
                     "modules/adapters/native_pi.ts", "modules/marm/index.py", "modules/marm/marm.py",
                     "modules/marm/example.json", "modules/worker-transport/worker_port/mcp.py",
                     "modules/execution-efficiency/efficiency.py"}
             files = []
             for rel in selected_files(ROOT, load_contract()):
                 name = rel.as_posix()
-                if name in keep or (name.startswith("modules/orchestration-core/starlotus_core/")
-                                    and name.endswith(".py")):
+                if name in keep:
                     (stage / rel).parent.mkdir(parents=True, exist_ok=True)
                     shutil.copyfile(ROOT / rel, stage / rel)
                     files.append(name)
             if keep - set(files):
                 raise ValueError("incomplete essentials selection")
+            # The full package initializer imports the worker and routing subsystems.
+            (stage / package / "__init__.py").write_bytes(b"")
+            files.append(f"{package}/__init__.py")
             (stage / "README.md").write_text(
                 "# StarLotus local tools\n\nStart with [project search and setup](docs/LOCAL-INTEGRATIONS.md). "
                 "Run the native installer directly with python -B installer/lib/native.py.\n", encoding="utf8",

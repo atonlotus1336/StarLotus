@@ -106,10 +106,8 @@ def purge_bad_memories(apply: bool = False, store=None, export_path: Optional[Pa
 
 
 def _default_export_path() -> Path:
-    ts = datetime.now(tz=timezone.utc).strftime("%Y%m%d-%H%M%S")
-    if Path("/mnt/d/MyVault").exists():
-        return Path("/mnt/d/MyVault/.planning/hermes-master-plan/eval") / f"quarantine-purged-{ts}.json"
-    return Path(r"D:\MyVault\.planning\hermes-master-plan\eval") / f"quarantine-purged-{ts}.json"
+    ts = datetime.now(tz=timezone.utc).strftime("%Y%m%d-%H%M%S-%f")
+    return MW_DATA_DIR / "quarantine" / f"quarantine-purged-{ts}.json"
 
 
 def _store_default():

@@ -17,6 +17,14 @@ from index import build, Index
 from efficiency import measure
 
 
+def test_quarantine_export_uses_selected_store(tmp_path, monkeypatch):
+    from memoryweaver import m2_repair
+    monkeypatch.setattr(m2_repair, "MW_DATA_DIR", tmp_path)
+    path = m2_repair.export_bad_memories([])
+    assert path.parent == tmp_path / "quarantine"
+    assert json.loads(path.read_bytes())["count"] == 0
+
+
 def test_large_index_and_long_chain(tmp_path):
     source = tmp_path / "edges.jsonl"
     def row(n):

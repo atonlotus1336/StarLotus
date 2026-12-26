@@ -5,7 +5,7 @@ All data (ChromaDB, FTS, spool, decay config, migration log) resolves
 under MW_DATA_DIR.
 
 Override via env var:
-    MEMORYWEAVER_DATA_DIR=G:/MyVault/.claude/memory/memoryweaver
+    Set MEMORYWEAVER_DATA_DIR to an absolute path in your private data directory.
 
 Default (unchanged from original):
     ~/.claude/Memory/memoryweaver

@@ -18,7 +18,7 @@
   "installer/contracts/public-payload.json": "f40db81ec1fe969683e4c2d067f7b6fb71901c8c9358f4093bfd043ed8ab494c",
   "installer/contracts/version-policy.json": "d878761cfab9fa355d14592d89cf65e09941a0a8c06ce9362ac7c53180937e2a",
   "installer/integrate.py": "9bd76b69b830ec8fd639f594cd3272e29403cbff14c6c3ed4de864996b2d20ef",
-  "installer/kit.py": "2fb4891e162882f8e5470f3dfdf1df43a9e061a1a6a1e606558c362a76a83809",
+  "installer/kit.py": "c549efdb2992c8079ad18a5b04787a0c1fec9998bd2b0d766b93a809617f0087",
   "installer/lib/native.py": "e2dc681e89503421331bd760f689079f8a70e948391136d066ea053a3cd9fccf",
   "installer/lib/native_demo.py": "a9506103cda5eefdaf040ab6f2ec9cc7e06fd5d9e05ffa50735420e0f872e1ef",
   "installer/modules/module-manifest.json": "5a8dbfa6ff375e7f0ef6e051a9f85756c0e6e5e0c70601b766a691649d6f8e1f",

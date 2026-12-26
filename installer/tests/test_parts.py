@@ -2,6 +2,7 @@
 import hashlib
 import io
 import json
+import subprocess
 from pathlib import Path
 import tempfile
 import unittest
@@ -13,6 +14,29 @@ from installer import parts
 
 
 class PackTests(unittest.TestCase):
+    def test_essentials_runs_without_the_checkout_or_site_packages(self):
+        with tempfile.TemporaryDirectory() as td:
+            base = Path(td).resolve()
+            archive = base / "tools.zip"
+            subprocess.run([sys.executable, "-B", "installer/kit.py", "bundle", "--essentials",
+                            "--output", str(archive), "--apply", "--yes"], cwd=parts.ROOT, check=True)
+            with zipfile.ZipFile(archive) as bundle:
+                self.assertFalse(any(k.endswith((".png", ".zip", "/core.py")) for k in bundle.namelist()))
+                bundle.extractall(base)
+            run = [sys.executable, "-B", "-S"]
+            scope = ["--database", "../state/fern.db", "--project", "Fern"]
+            host = ["--harness", "codex", "--config", "../config.toml", "--state", "../state"]
+            (base / "state").mkdir(mode=0o700)
+            root = base / "StarLotus"
+            subprocess.run([*run, "modules/marm/index.py", *scope, "--build",
+                            "modules/marm/example.json", "--apply"], cwd=root, check=True)
+            for action in ("attach", "probe", "detach"):
+                result = subprocess.check_output([*run, "installer/lib/native.py", action, *host,
+                                                  *scope, "--apply", "--yes"], cwd=root)
+                if action == "probe":
+                    self.assertIn("star_search", json.loads(result)["tools"])
+            self.assertFalse((base / "config.toml").exists())
+
     def setUp(self):
         self.data = parts.catalog()
         self.ids = {p["id"]: p for p in self.data["parts"]}
