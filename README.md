@@ -1,14 +1,20 @@
 # StarLotus
 
 **Try a working tool first.** [Build a local index, connect an assistant and undo the setup](docs/LOCAL-INTEGRATIONS.md).
-For a disposable test, run `python -B installer/lib/native_demo.py` from this checkout.
-It starts a local server, follows two cited links and checks that memory survives a restart.
+Run `python -I -S -B installer/lib/trial.py` in the checkout or Essentials.
+The [offline trial](docs/INDEPENDENT-TRIAL.md) checks a citation, follows two links
+and restores disposable settings. The [full demo](installer/lib/native_demo.py)
+also checks that memory survives a restart.
 Use the Essentials bundle for just the search tools, host setup and context budgeting.
 The instruction packs write project guidance. The eight reference adapters exercise protocol
 contracts. Native registration is a separate opt-in step, and each host needs its own live check.
 
 Already installed the full kit? [Connect its tools to a host](docs/LOCAL-INTEGRATIONS.md#connect-an-installed-copy).
 See [what each component actually does and how to check it](docs/CRITIQUE-REVIEW.md).
+
+In a [30-task Python API study](docs/API-REPAIRS.md), BM25 solved 23 tasks,
+filtered keyword overlap 19, raw overlap 14 and local LSA 12. Each repair
+selected a single function. The broader model-driven results below were mixed.
 
 [Try automatic context in Pi or Claude Code](docs/AUTOMATIC-CONTEXT.md).
 Both can include cited project notes before the first tool call. This is off by default.

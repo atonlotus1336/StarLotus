@@ -1,0 +1,1323 @@
+{
+  "python": "3.11.15",
+  "numpy": "2.4.6",
+  "records": 559,
+  "corpus_sha256": "2bdbbaa58ac151e0202f4038b26899855e885cd1cc10758737567ef4d974d92c",
+  "tasks": 30,
+  "totals": {
+    "keyword": {
+      "hit": 14,
+      "solved": 14
+    },
+    "filtered": {
+      "hit": 19,
+      "solved": 19,
+      "wins": 5,
+      "losses": 0
+    },
+    "bm25": {
+      "hit": 23,
+      "solved": 23,
+      "wins": 10,
+      "losses": 1
+    },
+    "lsa": {
+      "hit": 12,
+      "solved": 12,
+      "wins": 5,
+      "losses": 7
+    }
+  },
+  "rows": [
+    {
+      "task": "escape special characters for safe HTML display",
+      "keyword": {
+        "top": [
+          "html.escape",
+          "base64.b64decode",
+          "base64.b64encode"
+        ],
+        "selected": "html.escape",
+        "solved": true,
+        "hit": true
+      },
+      "filtered": {
+        "top": [
+          "html.escape",
+          "re.escape",
+          "base64.a85encode"
+        ],
+        "selected": "html.escape",
+        "solved": true,
+        "hit": true
+      },
+      "bm25": {
+        "top": [
+          "html.escape",
+          "re.escape",
+          "urllib.parse.quote_plus"
+        ],
+        "selected": "html.escape",
+        "solved": true,
+        "hit": true
+      },
+      "lsa": {
+        "top": [
+          "html.escape",
+          "urllib.parse.quote_plus",
+          "urllib.parse.quote"
+        ],
+        "selected": "html.escape",
+        "solved": true,
+        "hit": true
+      }
+    },
+    {
+      "task": "decode character references in HTML text",
+      "keyword": {
+        "top": [
+          "html.unescape",
+          "base64.b64decode",
+          "str.split"
+        ],
+        "selected": "html.unescape",
+        "solved": true,
+        "hit": true
+      },
+      "filtered": {
+        "top": [
+          "html.unescape",
+          "base64.b64decode",
+          "str.split"
+        ],
+        "selected": "html.unescape",
+        "solved": true,
+        "hit": true
+      },
+      "bm25": {
+        "top": [
+          "html.unescape",
+          "unicodedata.mirrored",
+          "urllib.parse.unquote"
+        ],
+        "selected": "html.unescape",
+        "solved": true,
+        "hit": true
+      },
+      "lsa": {
+        "top": [
+          "html.unescape",
+          "unicodedata.is_normalized",
+          "unicodedata.normalize"
+        ],
+        "selected": "html.unescape",
+        "solved": true,
+        "hit": true
+      }
+    },
+    {
+      "task": "replace spaces in a URL path with percent escapes",
+      "keyword": {
+        "top": [
+          "urllib.parse.quote",
+          "urllib.parse.urlparse",
+          "urllib.parse.urlsplit"
+        ],
+        "selected": "urllib.parse.quote",
+        "solved": true,
+        "hit": true
+      },
+      "filtered": {
+        "top": [
+          "urllib.parse.quote",
+          "urllib.parse.unquote",
+          "urllib.parse.urlparse"
+        ],
+        "selected": "urllib.parse.quote",
+        "solved": true,
+        "hit": true
+      },
+      "bm25": {
+        "top": [
+          "urllib.parse.unquote",
+          "urllib.parse.urlsplit",
+          "urllib.parse.urlparse"
+        ],
+        "selected": null,
+        "solved": false,
+        "hit": false
+      },
+      "lsa": {
+        "top": [
+          "PurePath.with_stem",
+          "PurePath.joinpath",
+          "urllib.parse.urljoin"
+        ],
+        "selected": null,
+        "solved": false,
+        "hit": false
+      }
+    },
+    {
+      "task": "decode percent encoded sequences in a URL",
+      "keyword": {
+        "top": [
+          "urllib.parse.parse_qs",
+          "urllib.parse.parse_qsl",
+          "urllib.parse.unquote"
+        ],
+        "selected": "urllib.parse.unquote",
+        "solved": true,
+        "hit": true
+      },
+      "filtered": {
+        "top": [
+          "urllib.parse.parse_qs",
+          "urllib.parse.parse_qsl",
+          "urllib.parse.unquote"
+        ],
+        "selected": "urllib.parse.unquote",
+        "solved": true,
+        "hit": true
+      },
+      "bm25": {
+        "top": [
+          "urllib.parse.unquote",
+          "urllib.parse.parse_qs",
+          "urllib.parse.parse_qsl"
+        ],
+        "selected": "urllib.parse.unquote",
+        "solved": true,
+        "hit": true
+      },
+      "lsa": {
+        "top": [
+          "urllib.parse.parse_qs",
+          "urllib.parse.parse_qsl",
+          "urllib.parse.unquote"
+        ],
+        "selected": "urllib.parse.unquote",
+        "solved": true,
+        "hit": true
+      }
+    },
+    {
+      "task": "convert spaces to plus signs in a query string",
+      "keyword": {
+        "top": [
+          "base64.a85decode",
+          "base64.urlsafe_b64decode",
+          "str.rsplit"
+        ],
+        "selected": null,
+        "solved": false,
+        "hit": false
+      },
+      "filtered": {
+        "top": [
+          "urllib.parse.quote_plus",
+          "urllib.parse.unquote_plus",
+          "Decimal.to_eng_string"
+        ],
+        "selected": "urllib.parse.quote_plus",
+        "solved": true,
+        "hit": true
+      },
+      "bm25": {
+        "top": [
+          "urllib.parse.unquote_plus",
+          "urllib.parse.quote_plus",
+          "urllib.parse.urlencode"
+        ],
+        "selected": "urllib.parse.quote_plus",
+        "solved": true,
+        "hit": true
+      },
+      "lsa": {
+        "top": [
+          "urllib.parse.quote_plus",
+          "urllib.parse.quote",
+          "textwrap.fill"
+        ],
+        "selected": "urllib.parse.quote_plus",
+        "solved": true,
+        "hit": true
+      }
+    },
+    {
+      "task": "decode form values including plus signs and percent escapes",
+      "keyword": {
+        "top": [
+          "urllib.parse.parse_qs",
+          "urllib.parse.parse_qsl",
+          "urllib.parse.quote_plus"
+        ],
+        "selected": null,
+        "solved": false,
+        "hit": false
+      },
+      "filtered": {
+        "top": [
+          "urllib.parse.parse_qs",
+          "urllib.parse.parse_qsl",
+          "urllib.parse.quote_plus"
+        ],
+        "selected": null,
+        "solved": false,
+        "hit": false
+      },
+      "bm25": {
+        "top": [
+          "urllib.parse.unquote_plus",
+          "urllib.parse.quote_plus",
+          "urllib.parse.unquote"
+        ],
+        "selected": "urllib.parse.unquote_plus",
+        "solved": true,
+        "hit": true
+      },
+      "lsa": {
+        "top": [
+          "urllib.parse.unquote_plus",
+          "urllib.parse.quote_plus",
+          "urllib.parse.unquote"
+        ],
+        "selected": "urllib.parse.unquote_plus",
+        "solved": true,
+        "hit": true
+      }
+    },
+    {
+      "task": "remove common leading whitespace from indented lines",
+      "keyword": {
+        "top": [
+          "textwrap.dedent",
+          "difflib.unified_diff",
+          "str.lstrip"
+        ],
+        "selected": "textwrap.dedent",
+        "solved": true,
+        "hit": true
+      },
+      "filtered": {
+        "top": [
+          "textwrap.dedent",
+          "str.lstrip",
+          "str.strip"
+        ],
+        "selected": "textwrap.dedent",
+        "solved": true,
+        "hit": true
+      },
+      "bm25": {
+        "top": [
+          "textwrap.dedent",
+          "str.lstrip",
+          "str.strip"
+        ],
+        "selected": "textwrap.dedent",
+        "solved": true,
+        "hit": true
+      },
+      "lsa": {
+        "top": [
+          "str.strip",
+          "str.lstrip",
+          "list.clear"
+        ],
+        "selected": "str.strip",
+        "solved": false,
+        "hit": false
+      }
+    },
+    {
+      "task": "encode binary data with standard base64",
+      "keyword": {
+        "top": [
+          "base64.a85encode",
+          "base64.a85decode",
+          "base64.b85encode"
+        ],
+        "selected": null,
+        "solved": false,
+        "hit": false
+      },
+      "filtered": {
+        "top": [
+          "base64.a85encode",
+          "base64.a85decode",
+          "base64.b85encode"
+        ],
+        "selected": null,
+        "solved": false,
+        "hit": false
+      },
+      "bm25": {
+        "top": [
+          "base64.encode",
+          "base64.standard_b64encode",
+          "binascii.a2b_base64"
+        ],
+        "selected": null,
+        "solved": false,
+        "hit": false
+      },
+      "lsa": {
+        "top": [
+          "base64.decodebytes",
+          "base64.encodebytes",
+          "base64.encode"
+        ],
+        "selected": null,
+        "solved": false,
+        "hit": false
+      }
+    },
+    {
+      "task": "decode a base64 encoded byte string",
+      "keyword": {
+        "top": [
+          "base64.a85decode",
+          "base64.b16decode",
+          "base64.b32decode"
+        ],
+        "selected": null,
+        "solved": false,
+        "hit": false
+      },
+      "filtered": {
+        "top": [
+          "base64.a85decode",
+          "base64.b16decode",
+          "base64.b32decode"
+        ],
+        "selected": null,
+        "solved": false,
+        "hit": false
+      },
+      "bm25": {
+        "top": [
+          "base64.b85decode",
+          "binascii.a2b_qp",
+          "base64.standard_b64decode"
+        ],
+        "selected": null,
+        "solved": false,
+        "hit": false
+      },
+      "lsa": {
+        "top": [
+          "base64.standard_b64decode",
+          "base64.b32hexdecode",
+          "base64.b16decode"
+        ],
+        "selected": null,
+        "solved": false,
+        "hit": false
+      }
+    },
+    {
+      "task": "convert bytes to a hexadecimal representation",
+      "keyword": {
+        "top": [
+          "binascii.b2a_hex",
+          "binascii.hexlify",
+          "bytes.hex"
+        ],
+        "selected": "binascii.hexlify",
+        "solved": true,
+        "hit": true
+      },
+      "filtered": {
+        "top": [
+          "binascii.b2a_hex",
+          "binascii.hexlify",
+          "binascii.a2b_hex"
+        ],
+        "selected": "binascii.hexlify",
+        "solved": true,
+        "hit": true
+      },
+      "bm25": {
+        "top": [
+          "binascii.hexlify",
+          "binascii.unhexlify",
+          "float.hex"
+        ],
+        "selected": "binascii.hexlify",
+        "solved": true,
+        "hit": true
+      },
+      "lsa": {
+        "top": [
+          "bytes.fromhex",
+          "binascii.b2a_hex",
+          "bytes.hex"
+        ],
+        "selected": null,
+        "solved": false,
+        "hit": false
+      }
+    },
+    {
+      "task": "convert hexadecimal digits back to binary data",
+      "keyword": {
+        "top": [
+          "binascii.a2b_hex",
+          "binascii.b2a_hex",
+          "binascii.hexlify"
+        ],
+        "selected": null,
+        "solved": false,
+        "hit": false
+      },
+      "filtered": {
+        "top": [
+          "binascii.a2b_hex",
+          "binascii.unhexlify",
+          "binascii.b2a_hex"
+        ],
+        "selected": "binascii.unhexlify",
+        "solved": true,
+        "hit": true
+      },
+      "bm25": {
+        "top": [
+          "binascii.unhexlify",
+          "binascii.a2b_hex",
+          "binascii.hexlify"
+        ],
+        "selected": "binascii.unhexlify",
+        "solved": true,
+        "hit": true
+      },
+      "lsa": {
+        "top": [
+          "binascii.a2b_hex",
+          "binascii.unhexlify",
+          "binascii.hexlify"
+        ],
+        "selected": "binascii.unhexlify",
+        "solved": true,
+        "hit": true
+      }
+    },
+    {
+      "task": "return the final component of a file path",
+      "keyword": {
+        "top": [
+          "shutil.copytree",
+          "shutil.move",
+          "shutil.which"
+        ],
+        "selected": null,
+        "solved": false,
+        "hit": false
+      },
+      "filtered": {
+        "top": [
+          "PurePath.as_uri",
+          "PurePath.with_name",
+          "PurePath.with_suffix"
+        ],
+        "selected": null,
+        "solved": false,
+        "hit": false
+      },
+      "bm25": {
+        "top": [
+          "posixpath.basename",
+          "posixpath.join",
+          "PurePath.as_uri"
+        ],
+        "selected": "posixpath.basename",
+        "solved": true,
+        "hit": true
+      },
+      "lsa": {
+        "top": [
+          "posixpath.relpath",
+          "posixpath.realpath",
+          "posixpath.commonpath"
+        ],
+        "selected": null,
+        "solved": false,
+        "hit": false
+      }
+    },
+    {
+      "task": "find the directory component of a pathname",
+      "keyword": {
+        "top": [
+          "posixpath.dirname",
+          "posixpath.basename",
+          "posixpath.commonprefix"
+        ],
+        "selected": "posixpath.dirname",
+        "solved": true,
+        "hit": true
+      },
+      "filtered": {
+        "top": [
+          "posixpath.dirname",
+          "posixpath.basename",
+          "posixpath.isdir"
+        ],
+        "selected": "posixpath.dirname",
+        "solved": true,
+        "hit": true
+      },
+      "bm25": {
+        "top": [
+          "posixpath.dirname",
+          "posixpath.basename",
+          "posixpath.isdir"
+        ],
+        "selected": "posixpath.dirname",
+        "solved": true,
+        "hit": true
+      },
+      "lsa": {
+        "top": [
+          "posixpath.dirname",
+          "posixpath.basename",
+          "posixpath.splitext"
+        ],
+        "selected": "posixpath.dirname",
+        "solved": true,
+        "hit": true
+      }
+    },
+    {
+      "task": "normalize redundant separators and parent references in a pathname",
+      "keyword": {
+        "top": [
+          "difflib.unified_diff",
+          "json.dump",
+          "json.dumps"
+        ],
+        "selected": null,
+        "solved": false,
+        "hit": false
+      },
+      "filtered": {
+        "top": [
+          "Decimal.normalize",
+          "difflib.unified_diff",
+          "html.unescape"
+        ],
+        "selected": null,
+        "solved": false,
+        "hit": false
+      },
+      "bm25": {
+        "top": [
+          "posixpath.normcase",
+          "html.unescape",
+          "Decimal.normalize"
+        ],
+        "selected": null,
+        "solved": false,
+        "hit": false
+      },
+      "lsa": {
+        "top": [
+          "posixpath.expandvars",
+          "posixpath.splitdrive",
+          "posixpath.split"
+        ],
+        "selected": null,
+        "solved": false,
+        "hit": false
+      }
+    },
+    {
+      "task": "split a filename into root and extension",
+      "keyword": {
+        "top": [
+          "shutil.make_archive",
+          "posixpath.splitdrive",
+          "posixpath.splitext"
+        ],
+        "selected": "posixpath.splitext",
+        "solved": true,
+        "hit": true
+      },
+      "filtered": {
+        "top": [
+          "shutil.make_archive",
+          "posixpath.splitdrive",
+          "posixpath.splitext"
+        ],
+        "selected": "posixpath.splitext",
+        "solved": true,
+        "hit": true
+      },
+      "bm25": {
+        "top": [
+          "posixpath.splitext",
+          "shutil.unpack_archive",
+          "posixpath.splitdrive"
+        ],
+        "selected": "posixpath.splitext",
+        "solved": true,
+        "hit": true
+      },
+      "lsa": {
+        "top": [
+          "posixpath.split",
+          "itertools.tee",
+          "str.partition"
+        ],
+        "selected": null,
+        "solved": false,
+        "hit": false
+      }
+    },
+    {
+      "task": "make a literal safe inside a regular expression",
+      "keyword": {
+        "top": [
+          "re.compile",
+          "str.split",
+          "base64.b64encode"
+        ],
+        "selected": null,
+        "solved": false,
+        "hit": false
+      },
+      "filtered": {
+        "top": [
+          "re.compile",
+          "re.purge",
+          "str.split"
+        ],
+        "selected": null,
+        "solved": false,
+        "hit": false
+      },
+      "bm25": {
+        "top": [
+          "re.purge",
+          "re.compile",
+          "posixpath.isfile"
+        ],
+        "selected": null,
+        "solved": false,
+        "hit": false
+      },
+      "lsa": {
+        "top": [
+          "re.compile",
+          "re.template",
+          "re.sub"
+        ],
+        "selected": null,
+        "solved": false,
+        "hit": false
+      }
+    },
+    {
+      "task": "normalize case for caseless matching of Unicode strings",
+      "keyword": {
+        "top": [
+          "difflib.unified_diff",
+          "str.maketrans",
+          "str.translate"
+        ],
+        "selected": null,
+        "solved": false,
+        "hit": false
+      },
+      "filtered": {
+        "top": [
+          "difflib.unified_diff",
+          "posixpath.normcase",
+          "str.maketrans"
+        ],
+        "selected": null,
+        "solved": false,
+        "hit": false
+      },
+      "bm25": {
+        "top": [
+          "unicodedata.normalize",
+          "posixpath.normcase",
+          "str.casefold"
+        ],
+        "selected": "str.casefold",
+        "solved": true,
+        "hit": true
+      },
+      "lsa": {
+        "top": [
+          "unicodedata.normalize",
+          "unicodedata.is_normalized",
+          "urllib.parse.quote_plus"
+        ],
+        "selected": null,
+        "solved": false,
+        "hit": false
+      }
+    },
+    {
+      "task": "remove whitespace from both ends of a string",
+      "keyword": {
+        "top": [
+          "textwrap.dedent",
+          "difflib.unified_diff",
+          "str.lstrip"
+        ],
+        "selected": null,
+        "solved": false,
+        "hit": false
+      },
+      "filtered": {
+        "top": [
+          "str.lstrip",
+          "str.rstrip",
+          "str.strip"
+        ],
+        "selected": "str.strip",
+        "solved": true,
+        "hit": true
+      },
+      "bm25": {
+        "top": [
+          "textwrap.dedent",
+          "str.lstrip",
+          "str.rstrip"
+        ],
+        "selected": null,
+        "solved": false,
+        "hit": false
+      },
+      "lsa": {
+        "top": [
+          "str.lstrip",
+          "str.rstrip",
+          "str.strip"
+        ],
+        "selected": "str.strip",
+        "solved": true,
+        "hit": true
+      }
+    },
+    {
+      "task": "split text at line boundaries without retaining newlines",
+      "keyword": {
+        "top": [
+          "bytes.splitlines",
+          "difflib.unified_diff",
+          "re.split"
+        ],
+        "selected": null,
+        "solved": false,
+        "hit": false
+      },
+      "filtered": {
+        "top": [
+          "bytes.splitlines",
+          "difflib.unified_diff",
+          "re.split"
+        ],
+        "selected": null,
+        "solved": false,
+        "hit": false
+      },
+      "bm25": {
+        "top": [
+          "bytes.splitlines",
+          "str.splitlines",
+          "re.split"
+        ],
+        "selected": "str.splitlines",
+        "solved": true,
+        "hit": true
+      },
+      "lsa": {
+        "top": [
+          "difflib.restore",
+          "bytes.splitlines",
+          "str.splitlines"
+        ],
+        "selected": "str.splitlines",
+        "solved": true,
+        "hit": true
+      }
+    },
+    {
+      "task": "convert lowercase characters to uppercase and vice versa",
+      "keyword": {
+        "top": [
+          "bytes.swapcase",
+          "str.swapcase",
+          "base64.b32decode"
+        ],
+        "selected": "str.swapcase",
+        "solved": true,
+        "hit": true
+      },
+      "filtered": {
+        "top": [
+          "bytes.swapcase",
+          "str.swapcase",
+          "bytes.istitle"
+        ],
+        "selected": "str.swapcase",
+        "solved": true,
+        "hit": true
+      },
+      "bm25": {
+        "top": [
+          "bytes.swapcase",
+          "str.swapcase",
+          "bytes.title"
+        ],
+        "selected": "str.swapcase",
+        "solved": true,
+        "hit": true
+      },
+      "lsa": {
+        "top": [
+          "str.swapcase",
+          "bytes.swapcase",
+          "bytes.title"
+        ],
+        "selected": "str.swapcase",
+        "solved": true,
+        "hit": true
+      }
+    },
+    {
+      "task": "round down to the largest integer less than or equal to a value",
+      "keyword": {
+        "top": [
+          "Decimal.is_normal",
+          "Decimal.quantize",
+          "Decimal.to_integral_value"
+        ],
+        "selected": null,
+        "solved": false,
+        "hit": false
+      },
+      "filtered": {
+        "top": [
+          "Decimal.quantize",
+          "Decimal.to_integral_value",
+          "Decimal.as_integer_ratio"
+        ],
+        "selected": null,
+        "solved": false,
+        "hit": false
+      },
+      "bm25": {
+        "top": [
+          "Decimal.next_minus",
+          "math.floor",
+          "Decimal.to_integral_value"
+        ],
+        "selected": "math.floor",
+        "solved": true,
+        "hit": true
+      },
+      "lsa": {
+        "top": [
+          "shutil.get_terminal_size",
+          "int.to_bytes",
+          "Decimal.normalize"
+        ],
+        "selected": null,
+        "solved": false,
+        "hit": false
+      }
+    },
+    {
+      "task": "round up to the smallest integer greater than or equal to a value",
+      "keyword": {
+        "top": [
+          "Decimal.is_normal",
+          "Decimal.quantize",
+          "Decimal.to_eng_string"
+        ],
+        "selected": null,
+        "solved": false,
+        "hit": false
+      },
+      "filtered": {
+        "top": [
+          "Decimal.quantize",
+          "Decimal.is_normal",
+          "Decimal.to_integral_value"
+        ],
+        "selected": null,
+        "solved": false,
+        "hit": false
+      },
+      "bm25": {
+        "top": [
+          "Decimal.is_normal",
+          "Decimal.next_plus",
+          "math.ceil"
+        ],
+        "selected": "math.ceil",
+        "solved": true,
+        "hit": true
+      },
+      "lsa": {
+        "top": [
+          "shutil.get_terminal_size",
+          "int.to_bytes",
+          "Decimal.normalize"
+        ],
+        "selected": null,
+        "solved": false,
+        "hit": false
+      }
+    },
+    {
+      "task": "convert an angle from radians to degrees",
+      "keyword": {
+        "top": [
+          "math.degrees",
+          "math.radians",
+          "int.from_bytes"
+        ],
+        "selected": "math.degrees",
+        "solved": true,
+        "hit": true
+      },
+      "filtered": {
+        "top": [
+          "math.degrees",
+          "math.radians",
+          "Decimal.to_eng_string"
+        ],
+        "selected": "math.degrees",
+        "solved": true,
+        "hit": true
+      },
+      "bm25": {
+        "top": [
+          "math.degrees",
+          "math.radians",
+          "str.swapcase"
+        ],
+        "selected": "math.degrees",
+        "solved": true,
+        "hit": true
+      },
+      "lsa": {
+        "top": [
+          "math.degrees",
+          "math.radians",
+          "math.fmod"
+        ],
+        "selected": "math.degrees",
+        "solved": true,
+        "hit": true
+      }
+    },
+    {
+      "task": "return the integer square root of a nonnegative number",
+      "keyword": {
+        "top": [
+          "int.to_bytes",
+          "math.isqrt",
+          "Decimal.as_integer_ratio"
+        ],
+        "selected": "math.isqrt",
+        "solved": true,
+        "hit": true
+      },
+      "filtered": {
+        "top": [
+          "math.isqrt",
+          "Decimal.rotate",
+          "Decimal.shift"
+        ],
+        "selected": "math.isqrt",
+        "solved": true,
+        "hit": true
+      },
+      "bm25": {
+        "top": [
+          "math.isqrt",
+          "math.sqrt",
+          "Decimal.sqrt"
+        ],
+        "selected": "math.isqrt",
+        "solved": true,
+        "hit": true
+      },
+      "lsa": {
+        "top": [
+          "math.isqrt",
+          "Decimal.as_tuple",
+          "Decimal.adjusted"
+        ],
+        "selected": "math.isqrt",
+        "solved": true,
+        "hit": true
+      }
+    },
+    {
+      "task": "calculate the arithmetic average of a sample",
+      "keyword": {
+        "top": [
+          "statistics.harmonic_mean",
+          "statistics.pvariance",
+          "statistics.variance"
+        ],
+        "selected": null,
+        "solved": false,
+        "hit": false
+      },
+      "filtered": {
+        "top": [
+          "statistics.harmonic_mean",
+          "statistics.mean",
+          "statistics.pvariance"
+        ],
+        "selected": "statistics.mean",
+        "solved": true,
+        "hit": true
+      },
+      "bm25": {
+        "top": [
+          "calendar.timegm",
+          "statistics.mean",
+          "statistics.harmonic_mean"
+        ],
+        "selected": "statistics.mean",
+        "solved": true,
+        "hit": true
+      },
+      "lsa": {
+        "top": [
+          "statistics.median",
+          "statistics.harmonic_mean",
+          "statistics.median_high"
+        ],
+        "selected": null,
+        "solved": false,
+        "hit": false
+      }
+    },
+    {
+      "task": "find the middle value of sorted numeric data",
+      "keyword": {
+        "top": [
+          "statistics.median",
+          "statistics.median_low",
+          "statistics.median_grouped"
+        ],
+        "selected": "statistics.median",
+        "solved": true,
+        "hit": true
+      },
+      "filtered": {
+        "top": [
+          "statistics.median",
+          "statistics.median_low",
+          "statistics.median_grouped"
+        ],
+        "selected": "statistics.median",
+        "solved": true,
+        "hit": true
+      },
+      "bm25": {
+        "top": [
+          "statistics.median",
+          "statistics.median_low",
+          "statistics.median_high"
+        ],
+        "selected": "statistics.median",
+        "solved": true,
+        "hit": true
+      },
+      "lsa": {
+        "top": [
+          "zlib.crc32",
+          "zlib.adler32",
+          "statistics.median_low"
+        ],
+        "selected": null,
+        "solved": false,
+        "hit": false
+      }
+    },
+    {
+      "task": "return the most frequent item in a sequence",
+      "keyword": {
+        "top": [
+          "difflib.get_close_matches",
+          "json.dump",
+          "json.dumps"
+        ],
+        "selected": null,
+        "solved": false,
+        "hit": false
+      },
+      "filtered": {
+        "top": [
+          "base64.a85encode",
+          "difflib.get_close_matches",
+          "json.dump"
+        ],
+        "selected": null,
+        "solved": false,
+        "hit": false
+      },
+      "bm25": {
+        "top": [
+          "datetime.fromisoformat",
+          "Counter.most_common",
+          "base64.a85encode"
+        ],
+        "selected": null,
+        "solved": false,
+        "hit": false
+      },
+      "lsa": {
+        "top": [
+          "list.sort",
+          "bisect.bisect_left",
+          "bisect.bisect_right"
+        ],
+        "selected": null,
+        "solved": false,
+        "hit": false
+      }
+    },
+    {
+      "task": "compute the product of all elements in an iterable",
+      "keyword": {
+        "top": [
+          "math.prod",
+          "Counter.subtract",
+          "json.dump"
+        ],
+        "selected": "math.prod",
+        "solved": true,
+        "hit": true
+      },
+      "filtered": {
+        "top": [
+          "math.prod",
+          "Counter.most_common",
+          "Counter.subtract"
+        ],
+        "selected": "math.prod",
+        "solved": true,
+        "hit": true
+      },
+      "bm25": {
+        "top": [
+          "math.prod",
+          "Counter.update",
+          "list.extend"
+        ],
+        "selected": "math.prod",
+        "solved": true,
+        "hit": true
+      },
+      "lsa": {
+        "top": [
+          "set.symmetric_difference",
+          "set.difference",
+          "set.union"
+        ],
+        "selected": null,
+        "solved": false,
+        "hit": false
+      }
+    },
+    {
+      "task": "compute an unsigned CRC checksum for bytes",
+      "keyword": {
+        "top": [
+          "zlib.crc32",
+          "base64.b64encode",
+          "json.loads"
+        ],
+        "selected": "zlib.crc32",
+        "solved": true,
+        "hit": true
+      },
+      "filtered": {
+        "top": [
+          "zlib.crc32",
+          "binascii.crc32",
+          "binascii.crc_hqx"
+        ],
+        "selected": "zlib.crc32",
+        "solved": true,
+        "hit": true
+      },
+      "bm25": {
+        "top": [
+          "zlib.crc32",
+          "zlib.adler32",
+          "binascii.crc_hqx"
+        ],
+        "selected": "zlib.crc32",
+        "solved": true,
+        "hit": true
+      },
+      "lsa": {
+        "top": [
+          "binascii.b2a_hex",
+          "binascii.hexlify",
+          "zlib.adler32"
+        ],
+        "selected": null,
+        "solved": false,
+        "hit": false
+      }
+    },
+    {
+      "task": "check whether a calendar year is a leap year",
+      "keyword": {
+        "top": [
+          "statistics.median_grouped",
+          "Decimal.to_eng_string",
+          "base64.a85decode"
+        ],
+        "selected": null,
+        "solved": false,
+        "hit": false
+      },
+      "filtered": {
+        "top": [
+          "calendar.calendar",
+          "calendar.isleap",
+          "calendar.leapdays"
+        ],
+        "selected": "calendar.isleap",
+        "solved": true,
+        "hit": true
+      },
+      "bm25": {
+        "top": [
+          "calendar.isleap",
+          "calendar.prcal",
+          "calendar.leapdays"
+        ],
+        "selected": "calendar.isleap",
+        "solved": true,
+        "hit": true
+      },
+      "lsa": {
+        "top": [
+          "calendar.weekheader",
+          "calendar.prcal",
+          "calendar.monthcalendar"
+        ],
+        "selected": null,
+        "solved": false,
+        "hit": false
+      }
+    }
+  ]
+}

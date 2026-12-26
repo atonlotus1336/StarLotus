@@ -11,6 +11,10 @@ This is a separate opt-in after reviewing the index. Registration alone leaves i
 
 ## Choose the distribution
 
+To try either distribution without installing anything, follow the
+[one-command offline trial](INDEPENDENT-TRIAL.md). It uses disposable
+settings and checks that the original bytes are restored.
+
 The Essentials ZIP contains project search, native configuration, the context
 budget tool and their supporting code. Extract it to a stable, trusted folder.
 The full checkout also includes memory, worker execution, guides, tests and

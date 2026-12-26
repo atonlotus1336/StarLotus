@@ -7,7 +7,7 @@ import tempfile
 
 ROOT = Path(__file__).resolve().parents[2]
 sys.path[:0] = [str(ROOT), str(ROOT / "modules/marm"), str(ROOT / "modules/orchestration-core")]
-from installer.lib.native import register
+from installer.lib.trial import attached
 from index import build
 from starlotus_core import OrchestrationCore
 
@@ -26,16 +26,11 @@ def checked(core, operation, payload):
 
 
 def run(root):
-    config = root / "config.toml"
-    original = b'# Existing preference\n'
-    config.write_bytes(original)
-    state = root / "private"
-    state.mkdir(mode=0o700)
-    database = state / "fern.db"
-    memory = state / "session.db"
-    build(database, "Fern", [ROOT / "modules/marm/example.json"])
-    args = ("codex", config, state, database, "Fern")
-    attach = register("attach", *args, apply=True)
+    with attached(root) as (database, _):
+        return exercise(database, database.with_name("session.db"))
+
+
+def exercise(database, memory):
     core = OrchestrationCore.for_project(database, "Fern", memory_path=memory)
     try:
         connection = checked(core, "mcp.connect", dict(server_id="project", config_reference="local-index",
@@ -58,9 +53,6 @@ def run(root):
             raise ValueError("restart mismatch")
     finally:
         reopened.close()
-    register("detach", *args, apply=True)
-    if config.read_bytes() != original or not attach["changed"]:
-        raise ValueError("settings restoration failed")
     return {"tools": connection["capabilities"], "ownership": [r["id"] for r in chains[0]],
             "search_hits": len(result["sources"]), "memory_after_restart": True,
             "unconnected_call_refused": True, "restored": True, "live_host_verified": False}

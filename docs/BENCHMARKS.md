@@ -1,5 +1,9 @@
 # Does StarLotus improve coding results?
 
+The [30-task API selection study](API-REPAIRS.md) found a narrow advantage
+for BM25 over keyword overlap. It used a deterministic selector. The following
+study and the [two-file repairs](PROJECT-TRIALS.md) used language models.
+
 In this small local experiment, **StarLotus and simple keyword search each
 produced seven correct answers in 48 attempts**. Sending all 12 project notes
 produced one. Both search methods retrieved the relevant note every time.
@@ -146,11 +150,26 @@ SHA-256. All eight configuration routes also have a separate
 | Codex | App server invoked the MCP tool | Will the model choose it during coding? |
 | Pi | SDK session executed the native extension | Will a normal session choose it? |
 | Hermes | Hermes discovered the tool and dispatched the search | Does it improve a complete task? |
-| MOA | The MOA registration passed through the shared Hermes registry | No separate council run was tested |
+| MOA | A live reference model and a separate aggregator both returned the cited record ID and digest prefix | The driver requested the search before calling the council |
 | Claude Code | CLI received a scripted request and returned the citation | Normal project approval and model choice remain untested |
 | OpenCode | CLI received a scripted request and returned the citation | Normal model choice remains untested |
-| Antigravity | CLI listed the temporary stdio server as enabled | Tool execution remains unverified |
+| Antigravity | One approved interactive CLI search returned a project record | Repeatability and autonomous selection remain open |
+| DeepSeek Harness | A live model issued one MCP search and returned the matching ID and full SHA-256 | This used an isolated client with a compatibility change, outside the eight reference adapters |
 | Cursor | Registration, rollback and a direct server probe | No live editor search was observed |
+
+On December 26, 2026, a hosted MOA run used a GPT-OSS 20B reference
+model and a Gemma 4 31B aggregator. Each identified the record supplied by
+the driver and returned a short check value derived from that record. This
+tests a two-model council, with retrieval performed by the driver.
+
+The DeepSeek Harness run used CLI 0.1.2-alpha.4 and GPT-OSS 120B via an
+existing subscription. The prompt explicitly requested a search for
+`FTS5`. A stdio capture recorded discovery followed by one `star_search`
+call and the record returned by the server. The model repeated the correct
+ID and full digest. The temporary MCP client used a process-wide key for
+duplicate server names when no harness scope was available. The original
+plugin failed on an unavailable root property. This test does not qualify
+the unmodified launcher or show spontaneous tool selection.
 
 The Claude Code and OpenCode checks use a local scripted endpoint that asks
 for one read-only tool. Its token fields are placeholders excluded from all

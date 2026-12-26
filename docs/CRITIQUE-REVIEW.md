@@ -36,15 +36,41 @@ dependencies and cached vocabulary. [Host tests](LOCAL-INTEGRATIONS.md#check-the
 run separately and require actual installations. A server response cannot prove
 that a particular model will decide to request it.
 
+## Live checks on December 26, 2026
+
+One supervised Prime/OMP run on Windows admitted two Orca workers
+on the T3 route with native fallback disabled. The first added a safe
+division function to a disposable Python project. The second added tests.
+Prime applied two proposals and verified syntax and hashes. A separate
+pytest run against the integrated files passed all three tests. The two
+worker files also passed three tests and four additional assertions when
+assembled independently. The execution receipt recorded 506 seconds.
+
+Earlier attempts hit memory pressure, a transport error and CPU pressure.
+The successful fixture kept generated controller checkpoints outside Git
+status. The original failed run and its review hold were preserved. This
+small test demonstrates live execution in a configured environment.
+It does not establish a speedup or semantic review approval.
+
 ## Which claims remain open?
 
-Cursor editor search, Antigravity tool execution and an independent MOA council
-run need additional client evidence. Automatic context is opt-in for Pi and
-Claude Code. The historical commit cadence, perceived complexity and authorship
-cannot be settled by running tests.
+An approved Antigravity CLI call returned the expected project record. A live
+MOA reference model and aggregator identified the same record after the driver
+queried the tool. [Client evidence](BENCHMARKS.md) distinguishes model choices,
+driver requests and discovery. Cursor editor confirmation is deferred.
+Automatic context is opt-in for Pi and Claude Code.
+
+The [shareable trial](INDEPENDENT-TRIAL.md) passed in isolated Windows
+and WSL Linux environments on one machine. Its five checks include the
+actual stdio server, a missing-result check and settings restoration.
+An independent tester outside the development environment is still needed.
+The historical commit cadence, perceived complexity and authorship cannot
+be settled by running tests.
 
 The [first study](BENCHMARKS.md) and [two-package study](PROJECT-TRIALS.md)
 show specific tradeoffs. Neither establishes general coding gains over simple
 keyword search. The latter used seeded defects, known edit locations and two
 models from the same family. A broader claim would require previously unseen
-tasks with independent tests and other model families.
+tasks with independent tests and other model families. A separate
+[Python API selection study](API-REPAIRS.md) measured a narrower gain over
+two keyword baselines. The optional LSA variant lagged both.

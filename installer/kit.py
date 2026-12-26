@@ -727,6 +727,7 @@ def command_bundle(args) -> int:
         if getattr(args, "essentials", False):
             package = "modules/orchestration-core/starlotus_core"
             keep = {"LICENSE", "PRIVATE-DISTRIBUTION.md", "THIRD-PARTY-NOTICES.md",
+                    "installer/lib/trial.py", "docs/INDEPENDENT-TRIAL.md",
                     "docs/LOCAL-INTEGRATIONS.md", "docs/AUTOMATIC-CONTEXT.md", "installer/lib/native.py",
                     f"{package}/stdio.py", f"{package}/errors.py", "modules/adapters/native_server.py",
                     "modules/adapters/native_pi.ts", "modules/marm/index.py", "modules/marm/marm.py",
@@ -746,7 +747,8 @@ def command_bundle(args) -> int:
             (stage / package / "__init__.py").write_bytes(b"")
             files.append(f"{package}/__init__.py")
             (stage / "README.md").write_text(
-                "# StarLotus local tools\n\nStart with [project search and setup](docs/LOCAL-INTEGRATIONS.md). "
+                "# StarLotus local tools\n\nStart with the [offline trial](docs/INDEPENDENT-TRIAL.md).\n\n"
+                "[Project search and setup](docs/LOCAL-INTEGRATIONS.md). "
                 "Run the native installer directly with python -B installer/lib/native.py.\n", encoding="utf8",
                 newline="\n")
             files.append("README.md")

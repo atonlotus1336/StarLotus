@@ -1979,9 +1979,9 @@
     "modules/worker-transport/worker_port/runtime.py": "86eb65edd84932c1ad0b26d8ffbd8139be5be9f015753ec3b44932beb367323e",
     "modules/worker-transport/worker_port/mcp.py": "bfb3663e068040557ffc7c2afa1d973deb2a8b57ecade56630c784da7e021b9f",
     "modules/worker-transport/worker_port/usage.py": "53def75b7236c258f311da27e695664a4f062839f81f14280da56c6f427666f3",
-    "system/memoryweaver/store/embeddings.py": "8e9c9ce033e873f16678082c0e81e9cc1bd30a534a464d866eaafbf1472456f4",
+    "system/memoryweaver/store/embeddings.py": "1fb34f1ce2221f7d79188220a5a76cfcbcd3553d251b7c465ab3767503219fbc",
     "modules/marm/index.py": "91163d2f343652793b1ed86b65ba026839cd3738a26c6346463b713d33ed3fd9",
-    "docs/LOCAL-INTEGRATIONS.md": "6fce4d954b07a0b5e9a0873bfcbca93495cfc7d34580c93501b57771a0647686",
+    "docs/LOCAL-INTEGRATIONS.md": "0b43d102d7f882e4a7157efa48c4a8a4340e5630c9ccdf9c5779006c43e6d4a3",
     "modules/marm/context.py": "22f45da348c299182028318b3f5066ca6999bfcb8f1cb3e750b79bf730d44e9b",
     "docs/AUTOMATIC-CONTEXT.md": "fef5649d224fe1c0ac457a8b0b686bff8ffce11b2d9b17408f3bfffac36a3098"
   }
