@@ -7,6 +7,9 @@ Use the Essentials bundle for just the search tools, host setup and context budg
 The instruction packs write project guidance. The eight reference adapters exercise protocol
 contracts. Native registration is a separate opt-in step, and each host needs its own live check.
 
+Already installed the full kit? [Connect its tools to a host](docs/LOCAL-INTEGRATIONS.md#connect-an-installed-copy).
+See [what each component actually does and how to check it](docs/CRITIQUE-REVIEW.md).
+
 [Try automatic context in Pi or Claude Code](docs/AUTOMATIC-CONTEXT.md).
 Both can include cited project notes before the first tool call. This is off by default.
 [See 160 two-file repair trials](docs/PROJECT-TRIALS.md) with two local models.

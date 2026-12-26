@@ -139,10 +139,12 @@ class Session:
                 require(type(attempts) is list and 1 <= len(attempts) <= 3, "Invalid count")
                 for change in attempts:
                     require(type(change) is dict and
-                            set(change) == {"file", "before", "after", "sha256"} and
+                            set(change) in ({"file", "before", "after", "sha256"},
+                                            {"file", "sha256", "content"}) and
+                            set(change) == set(attempts[0]) and
                             all(type(v) is str and len(v) <= LIMIT for v in change.values()) and
                             change["file"] == self.source.name and change["sha256"] == self.original and
-                            change["before"] == attempts[0]["before"], "Invalid request")
+                            change.get("before") == attempts[0].get("before"), "Invalid request")
                 request = json.dumps(attempts, ensure_ascii=False).encode() + b"\n"
                 require(len(request) <= LIMIT, "Request too large")
             except (ValueError, TypeError):

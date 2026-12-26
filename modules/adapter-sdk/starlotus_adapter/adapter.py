@@ -36,14 +36,23 @@ class HarnessAdapter(ABC):
 
     def __init__(self, manifest: HarnessManifest):
         self.manifest = manifest
+        self._ready = False
 
-    @abstractmethod
     def initialize(self, config_reference: str, data_reference: str) -> dict[str, Any]:
-        """Initialize only harness-local translation state from portable references."""
+        """Only the manifest's own references can initialize this translator."""
+        self._ready = False
+        if (config_reference, data_reference) != (self.manifest.config_reference, self.manifest.data_reference):
+            raise ValueError("adapter references do not match the validated manifest")
+        self._ready = True
+        return dict(self.readiness_signal(), runtime_changed=False)
 
-    @abstractmethod
     def shutdown(self, reason: str) -> dict[str, Any]:
-        """Shut down only harness-local translation state."""
+        self._ready = False
+        return {"status": "closed", "reason": reason, "runtime_changed": False}
+
+    def readiness_signal(self) -> dict[str, Any]:
+        return {"status": "translation-ready" if self._ready else "inactive",
+                "host_verified": False, "provider_calls": 0}
 
     @abstractmethod
     def translate_request(self, local_event: Any) -> AdapterRequest:
@@ -52,10 +61,6 @@ class HarnessAdapter(ABC):
     @abstractmethod
     def translate_response(self, envelope: dict[str, Any]) -> Any:
         """Translate one shared response envelope into the harness-local form."""
-
-    @abstractmethod
-    def readiness_signal(self) -> dict[str, Any]:
-        """Report harness-local readiness without replacing core health policy."""
 
     @abstractmethod
     def rollback_signal(self) -> dict[str, Any]:

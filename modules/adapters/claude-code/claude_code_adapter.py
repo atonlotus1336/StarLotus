@@ -11,18 +11,6 @@ HOOKS = {"SessionStart", "UserPromptSubmit", "PreToolUse", "PostToolUse", "Notif
 
 
 class ClaudeCodeAdapter(HarnessAdapter):
-    def __init__(self, manifest):
-        super().__init__(manifest)
-        self._ready = False
-
-    def initialize(self, config_reference: str, data_reference: str) -> dict[str, Any]:
-        self._ready = True
-        return {"status": "ready", "runtime_changed": False, "provider_calls": 0}
-
-    def shutdown(self, reason: str) -> dict[str, Any]:
-        self._ready = False
-        return {"status": "closed", "reason": reason, "runtime_changed": False}
-
     def translate_request(self, local_event: Any) -> AdapterRequest:
         expected = {"hook_event_name", "operation", "tool_input", "session_id", "session_state"}
         if not isinstance(local_event, dict) or set(local_event) != expected:
@@ -41,9 +29,6 @@ class ClaudeCodeAdapter(HarnessAdapter):
             "provider_accounting": dict(envelope["provider_accounting"]),
             "context_attribution": envelope.get("context_attribution"), "error": envelope.get("error"),
         }
-
-    def readiness_signal(self) -> dict[str, Any]:
-        return {"status": "ready" if self._ready else "inactive", "provider_calls": 0}
 
     def rollback_signal(self) -> dict[str, Any]:
         return {"status": "runtime-unchanged", "rollback_reference": "no-live-mutation"}

@@ -48,10 +48,19 @@ def target(root, name):
 
 
 def preview(root, change):
-    require(set(change) == {"file", "sha256", "before", "after"}, "Check change fields")
+    require(set(change) in ({"file", "sha256", "before", "after"}, {"file", "sha256", "content"}),
+            "Check change fields")
     path = target(root, change["file"])
     original = read(path)
     require(digest(original) == change["sha256"], "Stale source. Review the current file")
+    if "content" in change:
+        require(type(change["content"]) is str, "Expected a complete UTF-8 draft")
+        updated = change["content"].encode()
+        require(0 < len(updated) <= LIMIT and b"\0" not in updated and updated != original,
+                "Invalid or unchanged draft")
+        report = dict(file=path.name, source=digest(original), result=digest(updated), line=1,
+                      before=original.decode(), after=change["content"], mode="complete")
+        return path, original, updated, report
     old, new = change["before"], change["after"]
     require(type(old) is str and old and type(new) is str and old != new, "Use distinct text")
     text = original.decode()
@@ -66,6 +75,8 @@ def preview(root, change):
 
 
 def verify(change, updated, policy):
+    if "content" in change:
+        require(policy.get("validators"), "A complete draft needs a structured validator")
     require(set(policy) - {"validators"} == {"file", "required", "forbidden"} and
             policy["file"] == change["file"], "Policy target mismatch")
     for key in ("required", "forbidden"):

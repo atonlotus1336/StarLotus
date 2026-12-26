@@ -114,6 +114,31 @@ Then try a missing predicate, detach and reload. The missing path should
 return no answer, and the tools should disappear after removal. Registration
 alone cannot establish model behavior or improved answer quality.
 
+## Connect an installed copy
+
+With the full kit, run these commands from the trusted checkout matching
+the installation. Replace `../installed-kit` with your managed install root.
+Use the disposable directories and Fern snapshot described above first.
+Keep the host file, state directory and index outside the installation.
+
+[PowerShell or bash]
+
+    python -B installer/kit.py connect --target ../installed-kit --harness codex --native attach --config ../trial-host/config.toml --state ../trial-state --database ../trial-state/fern.db --project Fern
+    python -B installer/kit.py connect --target ../installed-kit --harness codex --native attach --config ../trial-host/config.toml --state ../trial-state --database ../trial-state/fern.db --project Fern --apply --yes
+    python -B installer/kit.py connect --target ../installed-kit --harness codex --native probe --config ../trial-host/config.toml --state ../trial-state --database ../trial-state/fern.db --project Fern
+    python -B installer/kit.py connect --target ../installed-kit --harness codex --native detach --config ../trial-host/config.toml --state ../trial-state --apply --yes
+
+The first command previews the registration. The second verifies the installed
+sources, starts the installed server, checks its tool list and project, and
+only then writes the host settings. The probe repeats the handshake. Confirm
+actual tool use in the host before detaching. The last command restores the
+original bytes if the file still matches. Detach before uninstalling or moving
+the kit. Keep the rollback directory private.
+
+The same commands work through `installer/integrate.py connect`. Omitting
+`--native` and the host paths preserves the original descriptor-only mode.
+In Essentials, use the standalone native commands above.
+
 ## Reproduce the full workflow
 
 The following commands require the full checkout. Run the demo without

@@ -5,7 +5,7 @@
     "modules/adapters/moa/README.md": "0539c8287f38af2f728678d9898fc1d354b80133262fa8443d89d8fa01e8fe03",
     "modules/adapters/moa/conformance_driver.py": "f272a134d082a6618556eb9129c0aed4f2cd3b9510e508c9eb3a3ff6aec09658",
     "modules/adapters/moa/harness-manifest.json": "46388a7e2ac891053d0c8a343326ff1c5568705aae79b9c5c6dfb8e4ac53afbf",
-    "modules/adapters/moa/moa_adapter.py": "b04c461255544a48925e94c222ecc7217969e16634f8e387bbfc7956d3b0687e",
+    "modules/adapters/moa/moa_adapter.py": "147c71695b5d16960eb2b2ec8ef59077612fafa1171cb8de8fe5bd0bfdab96b6",
     "modules/adapters/moa/source-map.json": "dc2a4b65d9648477aff0b5abce3ea182d8e7933a60b4fd48f4ca2e05134b7985"
   }
 }

@@ -88,8 +88,17 @@ def test_optional_lsa_recovers_nonoverlapping_text(tmp_path, monkeypatch):
     pytest.importorskip("numpy")
     store = memory(tmp_path, monkeypatch, "lsa")
     matches = store.query_semantic("sedan", project="Fern")
+    assert store.last_search == "lsa"
     assert {r["document"] for r in matches} == {"engine sedan", "engine car"}
     assert not store.query_semantic("unseen", project="Fern")
+    from memoryweaver.commands import recall
+    monkeypatch.setattr(recall, "SQLiteMemoryStore",
+                        lambda embedding: ChromaDBAdapter(tmp_path / "store", embedding=embedding))
+    args = ["sedan", "--project", "Fern", "--decay", "off", "--search"]
+    semantic = recall.run([*args, "semantic"])
+    lexical = recall.run([*args, "lexical"])
+    assert "lsa" in semantic and "engine car" in semantic and "private sedan" not in semantic
+    assert "lexical" in lexical and "engine car" not in lexical
 
 
 def test_actual_token_count_and_refusal():

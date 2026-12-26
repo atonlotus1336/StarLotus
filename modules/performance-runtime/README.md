@@ -2,6 +2,10 @@
 
 [Understand](../../docs/parts/performance-runtime/README.md#understand) · [Install](../../docs/parts/performance-runtime/README.md#install) · [Configure](../../docs/parts/performance-runtime/README.md#configure)
 
+The worker accepts complete file drafts with structured checks as well as
+the replacement requests below. Follow the [complete draft format](../verified-execution/README.md#verify-a-complete-file).
+Retries must keep the same source, digest and request format.
+
 A foreground supervisor reuses the existing Verified Execution process for a bounded series of read-only checks. The portable pack includes that dependency. Run the following from the extracted folder containing `modules`.
 
 [PowerShell or bash]

@@ -38,7 +38,7 @@ def main() -> None:
     # sync-fts
     sub.add_parser(
         "sync-fts",
-        help="Populate FTS5 index from existing ChromaDB records (one-time migration)",
+        help="Populate FTS5 index from stored SQLite records",
     )
 
     # spool
@@ -178,10 +178,10 @@ def _cmd_browse_raw(argv: list) -> None:
 
 
 def _cmd_sync_fts() -> None:
-    from .store.chroma import ChromaDBAdapter
+    from .store.chroma import SQLiteMemoryStore
     from .store.fts import FTS5Adapter
 
-    store = ChromaDBAdapter()
+    store = SQLiteMemoryStore()
     fts = FTS5Adapter()
     result = fts.sync_from_chroma(store)
     print(f"FTS sync complete: {result}")
@@ -189,16 +189,16 @@ def _cmd_sync_fts() -> None:
 
 def _cmd_status() -> None:
     from pathlib import Path
-    from .store.chroma import ChromaDBAdapter
+    from .store.chroma import SQLiteMemoryStore
     from .store.fts import FTS5Adapter
     from .producer import _SPOOL_DIR
 
-    store = ChromaDBAdapter()
+    store = SQLiteMemoryStore()
     fts = FTS5Adapter()
-    explicit_total = store.count("explicit_memories")
-    inferred_total = store.count("inferred_memories")
-    explicit_count = store.count("explicit_memories", live=True)
-    inferred_count = store.count("inferred_memories", live=True)
+    explicit_total = store.count("explicit_memories", include_superseded=True)
+    inferred_total = store.count("inferred_memories", include_superseded=True)
+    explicit_count = store.count("explicit_memories")
+    inferred_count = store.count("inferred_memories")
     fts_count = fts.count()
 
     pending = len(list(_SPOOL_DIR.glob("*.json"))) if _SPOOL_DIR.exists() else 0
@@ -212,13 +212,14 @@ def _cmd_status() -> None:
     if fts_count == 0 and chroma_live > 0:
         fts_sync_note = "  [WARN] FTS index empty -- run: python -m memoryweaver sync-fts"
     elif fts_count < chroma_live:
-        fts_sync_note = f"  [WARN] FTS ({fts_count}) < Chroma live ({chroma_live}) -- run: python -m memoryweaver sync-fts"
+        fts_sync_note = f"  [WARN] FTS ({fts_count}) < live SQLite records ({chroma_live}) -- run: python -m memoryweaver sync-fts"
 
-    print(f"MemoryWeaver Status")
+    print("MemoryWeaver Status")
+    print(f"  storage            : SQLite, configured ranker {store.embedding}")
     print(f"  explicit_memories : {explicit_count} live / {explicit_total} total")
     print(f"  inferred_memories : {inferred_count} live / {inferred_total} total")
     print(f"  fts_index         : {fts_count}")
-    print(f"  chroma_tombstones : {chroma_tombstones}")
+    print(f"  tombstones        : {chroma_tombstones}")
     print(f"  spool pending     : {pending}")
     print(f"  spool done        : {done}")
     print(f"  spool errors      : {errors}")
@@ -257,8 +258,8 @@ def _cmd_synthesize(args) -> None:
 
 def _cmd_revoke(args) -> None:
     from .provenance import revoke
-    from .store.chroma import ChromaDBAdapter
-    res = revoke(ChromaDBAdapter(), args.key)
+    from .store.chroma import SQLiteMemoryStore
+    res = revoke(SQLiteMemoryStore(), args.key)
     print(f"Revoke: {res}")
 
 

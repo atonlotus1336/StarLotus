@@ -5,7 +5,7 @@
     "modules/adapters/opencode/README.md": "19c52cdfd3b1d28993e81b0daccff8f5b177376abee20b90142202384d215856",
     "modules/adapters/opencode/conformance_driver.py": "d230b52603abdcc4b1cefb52b662dd9810b4f5610b8b604cfb5457ad3a0e92fb",
     "modules/adapters/opencode/harness-manifest.json": "f2b274ab554082029e818aff849f4441e416981d733192eb356c1ef4147945bb",
-    "modules/adapters/opencode/opencode_adapter.py": "a227b426f43c27fc53f987ecd527622f6c417ae50ad265524f8410fa3f9897f6",
+    "modules/adapters/opencode/opencode_adapter.py": "054676dc5b409b2758e52a2d53131486550c361a9f2249168232c0fc960a008a",
     "modules/adapters/opencode/source-map.json": "2f5c9f0603a0184ff550c39e494c6ac568a9694452164c6c98d0409db4049676"
   }
 }

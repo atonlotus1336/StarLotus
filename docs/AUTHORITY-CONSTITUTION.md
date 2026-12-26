@@ -1,8 +1,8 @@
-# MyVault Authority Constitution
+# Project authority rules
 
 Purpose: give Codex, Hermes, and Claude a common rule for resolving conflicting
 instructions, memories, retrieval hits, and tool output while minimizing vault
-reading. This is the local MyVault constitution. Runtime system/developer policy,
+reading. This is the project's local policy. Runtime system/developer policy,
 tool schemas, and sandbox or approval rules remain outside this file and still
 win when they apply.
 
@@ -31,7 +31,7 @@ explicitly says not to act.
 Use this order when instructions conflict:
 
 1. Runtime system, developer, tool schema, sandbox, and safety constraints.
-2. MyVault Authority Constitution: this file.
+2. Project authority rules: this file.
 3. Current user command, with the newest explicit instruction winning.
 4. Active operating rules: `AGENTS.md`, `CLAUDE.md`, Hermes profile config,
    active skill instructions, mode docs, methodology guidance, and
@@ -93,15 +93,9 @@ For non-trivial retrieval work, include:
 Do not dump long source text into the response. Use the evidence to answer the
 task, then cite the source path or note name.
 
-## Startup Defaults
+## Startup defaults
 
-For MyVault sessions:
-
-- Vault root: `D:\MyVault` on Windows, `/mnt/d/MyVault` in WSL.
-- Shared retrieval playbook: `D:\MyVault\.claude\RETRIEVAL-PLAYBOOK.md`.
-- Shared methodology charter: `D:\MyVault\.claude\METHODOLOGY-CHARTER.md`.
-- Shared skill index: `D:\MyVault\.claude\MASTER-INDEX.md`.
-- Shared skill manifest: `D:\MyVault\.claude\SKILLS.json`.
-- Semantic skill index: Chroma collection `skills_index`.
-- Codex callable skills: `C:\Users\alice\.codex\skills`.
-- Claude/Hermes shared skills: `D:\MyVault\.claude\skills`.
+Read the receiving project's instructions and verify its root. Use its approved
+configuration and available skill list. Consult the retrieval playbook and
+methodology charter if installed. Never assume a shared vault, drive letter,
+memory service or cross-client profile exists.

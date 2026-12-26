@@ -396,6 +396,32 @@ def command_connect(args) -> int:
     harness = _normalized_harness(args.harness)
     if harness == "generic":
         return emit("BLOCKED", "connect", [{"name": "harness", "status": "BLOCKED"}], "Choose a concrete harness adapter.")
+    if getattr(args, "native", None):
+        from installer.lib.native import register
+        if (not args.config or not args.state or args.config_reference or args.data_reference
+                or (args.apply and not args.yes)):
+            raise ValueError("Use --config and --state, omit descriptor references and confirm writes with --apply --yes")
+        for path in (args.config, args.state, args.database):
+            if path and path.resolve().is_relative_to(target):
+                raise ValueError("Keep host settings, rollback files and the index outside the installation")
+        if args.native != "detach":
+            if _integrity_errors(target, manifest):
+                raise ValueError("Verify or repair the installation before attaching a host")
+            # Compare runtime sources to this trusted kit as well as the installed manifest.
+            for relative in ("modules/adapters/native_server.py", "modules/adapters/native_pi.ts",
+                             "modules/marm/index.py", "modules/marm/context.py", "modules/marm/marm.py",
+                             "modules/worker-transport/worker_port/mcp.py"):
+                path = target / relative
+                if (relative not in manifest.get("sha256", {}) or path.resolve() != path
+                        or path.read_bytes() != (ROOT / relative).read_bytes()):
+                    raise ValueError("Use a matching, verified copy of the installed runtime")
+        result = register(args.native, harness, args.config, args.state, args.database, args.project,
+                          apply=args.apply, installation=target)
+        preview = result["state"] == "preview"
+        return emit("DRY-RUN" if preview else "PASS", "connect",
+                    [dict(name="native", status="SKIPPED" if preview else "PASS", **result)])
+    if any(getattr(args, k, None) is not None for k in ("config", "state", "database", "project")):
+        raise ValueError("Select --native attach, probe or detach to use host settings")
     module = target / "modules" / "adapters" / harness
     if not (module / "harness-manifest.json").is_file():
         return emit("BLOCKED", "connect", [{"name": "adapter-module", "status": "BLOCKED"}])
@@ -430,7 +456,8 @@ def command_connect(args) -> int:
         else:
             _atomic_bytes(descriptor_path, previous_descriptor)
         return emit("FAIL", "connect", [{"name": "automatic-rollback", "status": "PASS"}, {"name": "descriptor", "status": "FAIL", "detail": redact(exc)}])
-    return emit("PASS", "connect", [{"name": "descriptor", "status": "PASS", "harness": harness}, {"name": "activation", "status": "SKIPPED"}])
+    return emit("PASS", "connect", [{"name": "descriptor", "status": "PASS", "harness": harness}, {"name": "activation", "status": "SKIPPED"}],
+                "Only a descriptor was saved. Use connect --native attach with explicit host and project paths to register tools.")
 
 
 def command_verify(args) -> int:
@@ -750,6 +777,11 @@ def parser() -> argparse.ArgumentParser:
     configure = mut("configure", command_configure); configure.add_argument("--output", type=Path, default=ROOT / "installer-staging" / "config.local.yaml"); configure.add_argument("--target", type=Path, required=True); configure.add_argument("--data-dir", type=Path, required=True); configure.add_argument("--harness", choices=harness_choices, default="generic")
     install = mut("install", command_install); install.add_argument("--target", type=Path, required=True); install.add_argument("--data-dir", type=Path, required=True); install.add_argument("--harness", choices=harness_choices, default="generic")
     connect = mut("connect", command_connect); connect.add_argument("--target", type=Path, required=True); connect.add_argument("--harness", choices=[name for name in harness_choices if name != "generic"], required=True); connect.add_argument("--config-reference"); connect.add_argument("--data-reference")
+    connect.add_argument("--native", choices=("attach", "probe", "detach"),
+                         help="Register the installed tools in a host file, check them or restore the file")
+    for key in ("config", "state", "database"):
+        connect.add_argument("--" + key, type=Path)
+    connect.add_argument("--project")
     verify = sub.add_parser("verify"); verify.add_argument("--target", type=Path, required=True); verify.add_argument("--harness", choices=harness_choices, default="generic"); verify.set_defaults(func=command_verify)
     upgrade = mut("upgrade", command_upgrade); upgrade.add_argument("--target", type=Path, required=True)
     rollback = mut("rollback", command_rollback); rollback.add_argument("--target", type=Path, required=True); rollback.add_argument("--snapshot")

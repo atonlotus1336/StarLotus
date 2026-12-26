@@ -23,6 +23,7 @@ class Worker:
     def repair(self, change, suggest):
         """Ask a trusted host for replacement text only, with two correction turns."""
         current = dict(change)
+        field = "content" if "content" in current else "after"
         errors = []
         for turn in range(3):
             result = self.run([current])
@@ -30,7 +31,7 @@ class Worker:
                 return dict(result, errors=errors, corrections=turn, draft=current)
             errors.extend(result["errors"])
             if turn < 2:
-                current["after"] = suggest(current["after"], tuple(errors))
+                current[field] = suggest(current[field], tuple(errors))
         return dict(result, errors=errors, corrections=2)
 
     def run(self, attempts):
@@ -40,6 +41,7 @@ class Worker:
         first = attempts[0]
         for change in attempts:
             require(type(change) is dict and type(first) is dict and
+                    set(change) == set(first) and
                     change.get("file") == self.policy.get("file") and
                     all(change.get(k) == first.get(k) for k in ("sha256", "before")),
                     "Only replacement text can change on retry")

@@ -1,4 +1,4 @@
-# MyVault Reasoning-Effort Convention
+# Project Reasoning-Effort Convention
 
 Purpose: one place that says **how to dial reasoning depth** across Claude, Codex, and
 Hermes. Read-on-demand (not always-loaded). The intent — *spend more thinking on

@@ -1,4 +1,4 @@
-# MyVault Methodology Charter
+# Project methodology charter
 
 Purpose: give Codex, Hermes, and Claude a shared method for reasoning,
 implementation, and answer construction after authority and retrieval have
@@ -68,10 +68,7 @@ Use this loop for non-trivial work:
 ## Build Defaults
 
 - Read local patterns before inventing a new one.
-- Preserve canonical roots:
-  - Callable Codex assets: `C:\Users\alice\.codex`.
-  - MyVault vault, MCP, RAG, memory, archives, and project knowledge:
-    `D:\MyVault`.
+- Use the project and skill locations selected by the recipient.
 - Add abstractions only when they remove real complexity, reduce meaningful
   duplication, or match an established local pattern.
 - Prefer structured APIs, schemas, and parsers over ad hoc string handling when
@@ -107,9 +104,7 @@ re-indexing are escalation paths, not defaults.
   configured roots before walking the whole vault.
 - Stale session: reload MCP, restart the session, or re-read direct files before
   judging the system state.
-- New machine setup: use `ORCHESTRATION-LAYER.md` and
-  `D:\MyVault\.claude\LLM-OPS-RUNBOOK.md` (step-by-step, any-model), then run
-  `D:\MyVault\.mcp-servers\audit-orchestration.ps1`.
+- On a new machine, test a disposable project before enabling host tools.
 - User asks for philosophy or wide guidance: use this charter to frame method,
   but keep actionable next steps tied to evidence.
 

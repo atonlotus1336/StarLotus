@@ -5,7 +5,7 @@
     "modules/adapters/hermes/README.md": "b62c5a6bd01cbeb23a375d84f5cbed0a715e47c4ba73f5a16cbc91c4ba99f02a",
     "modules/adapters/hermes/conformance_driver.py": "83df9a286b6281affdfa101c7c7d2922db5a6c455ad81f56ec39acbc0141c931",
     "modules/adapters/hermes/harness-manifest.json": "6f58b1abc51e79a37d3e8185bd3af19388b8a927bf3da1d479f6fa4a1208011d",
-    "modules/adapters/hermes/hermes_adapter.py": "8f881fb65dd2a3cdc30d760e022d434736356bce4ebbf82c0079a7cde88b8374",
+    "modules/adapters/hermes/hermes_adapter.py": "8cad34b6ef90a1938fbed05adb847ae1ffc2c94a3a3685ed14f690a317d7ecd1",
     "modules/adapters/hermes/profile-matrix.json": "a71689bb6b112477cab765af376dc94563a6438144d4a5ac974ebf07597dbfb9",
     "modules/adapters/hermes/reference-contract.json": "85e8355537002f1066fd7feca03896d1b07c969af6653b8da2532082518c6f6f",
     "modules/adapters/hermes/source-map.json": "e458841bd66e394d779d47e1b81f4d8771ab3d40869fe1b89b1502b4e8d362a0",

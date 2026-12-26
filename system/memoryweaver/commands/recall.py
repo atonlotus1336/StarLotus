@@ -1,5 +1,5 @@
 """
-/memory-recall command — hybrid BM25+semantic search against memories.
+/memory-recall command — SQLite memory search.
 
 Usage (Claude Code slash command):
   /memory-recall <query>
@@ -8,11 +8,12 @@ Usage (Claude Code slash command):
   /memory-recall <query> --decay off
   /memory-recall <query> --include-inferred
   /memory-recall <query> --top-k 20
-  /memory-recall <query> --search semantic      (skip BM25, semantic only)
-  /memory-recall <query> --search hybrid        (default: BM25 + semantic via RRF)
+  /memory-recall <query> --search lexical       (word overlap)
+  /memory-recall <query> --search semantic      (local LSA, requires NumPy)
+  /memory-recall <query> --search hybrid        (BM25 with the configured ranker)
 
 Defaults to explicit_memories only (fixes E-002).
-Default search mode: hybrid (BM25 + semantic RRF).
+Default search mode: hybrid with lexical ranking.
 """
 
 from __future__ import annotations
@@ -22,7 +23,7 @@ import sys
 from pathlib import Path
 from typing import Optional
 
-from ..store.chroma import ChromaDBAdapter
+from ..store.chroma import SQLiteMemoryStore
 from ..decay import DecayScorer
 
 
@@ -37,9 +38,9 @@ def run(argv: list[str]) -> str:
     parser.add_argument("--top-k", type=int, default=10)
     parser.add_argument(
         "--search",
-        choices=["hybrid", "semantic"],
+        choices=["hybrid", "semantic", "lexical"],
         default="hybrid",
-        help="Search mode: hybrid=BM25+semantic RRF (default), semantic=vector only",
+        help="Hybrid combines BM25 and the configured ranker. Semantic requires local LSA.",
     )
 
     try:
@@ -48,9 +49,15 @@ def run(argv: list[str]) -> str:
         return "_Usage: /memory-recall <query> [--project name] [--thread name] [--decay on|off] [--include-inferred] [--top-k N]_"
 
     query = " ".join(args.query)
-    store = ChromaDBAdapter()
+    engine = {"semantic": "lsa", "lexical": "lexical"}.get(args.search)
+    store = SQLiteMemoryStore(embedding=engine)
+    if store.embedding == "lsa":
+        try:
+            import numpy
+        except ImportError:
+            return "_Local LSA unavailable. Install the lsa extra or request lexical search._"
     scorer = DecayScorer()
-    search_mode = args.search  # "hybrid" | "semantic"
+    search_mode = args.search
 
     if search_mode == "hybrid":
         results = store.query_hybrid(
@@ -70,7 +77,7 @@ def run(argv: list[str]) -> str:
         )
 
     if not results:
-        return f"_No memories found for: **{query}**_"
+        return f"_No memories found for: **{query}** ({store.last_search})_"
 
     # For hybrid results, decay scorer uses item["score"] as the relevance base.
     # Substitute rrf_score so decay multiplies the fused rank rather than raw cosine.
@@ -86,7 +93,7 @@ def run(argv: list[str]) -> str:
         sort_key = "score"
         results.sort(key=lambda x: x.get(sort_key, 0), reverse=True)
 
-    return _format_results(results, query, sort_key, args.decay == "on", search_mode)
+    return _format_results(results, query, sort_key, args.decay == "on", store.last_search)
 
 
 def _format_results(

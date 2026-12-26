@@ -1,10 +1,4 @@
-"""Portable persistent adapter with the historical ChromaDB interface.
-
-The client kit must work offline and without a model download.  This adapter
-therefore stores canonical records in SQLite and uses deterministic token
-overlap for the semantic seam.  The public class name is retained so existing
-harness bindings and migrations remain compatible.
-"""
+"""SQLite records with lexical ranking or explicitly selected local LSA vectors."""
 
 from __future__ import annotations
 
@@ -80,11 +74,12 @@ class _Collection:
                 self.adapter._put(db, MemoryRecord.from_chroma_result(doc))
 
 
-class ChromaDBAdapter:
+class SQLiteMemoryStore:
     """Persistent MemoryRecord store with the established adapter contract."""
 
     def __init__(self, persist_dir: Optional[Path | str] = None, *, embedding=None) -> None:
         self.embedding = embedding or os.environ.get("STARLOTUS_EMBEDDING", "lexical")
+        self.last_search = None
         if self.embedding not in ("lexical", "lsa"):
             raise ValueError("choose lexical or lsa")
         root = Path(persist_dir) if persist_dir else MW_DATA_DIR / "chroma"
@@ -156,7 +151,7 @@ class ChromaDBAdapter:
     def count(self, collection: str, include_superseded: bool = False) -> int:
         confidence = "inferred" if collection.startswith("inferred") else "explicit"
         records = self._records(confidence, include_superseded=True)
-        return len(records) if include_superseded else sum(not r.superseded for r in records)
+        return len(records) if include_superseded else sum(not r.superseded and not r.revoked for r in records)
 
     def query_browse(self, confidence="explicit", wing=None, room=None, drawer=None,
                      tag=None, project=None, thread=None, limit=None):
@@ -177,12 +172,16 @@ class ChromaDBAdapter:
 
     def query_semantic(self, text: str, top_k: int = 10, project=None, thread=None,
                        include_inferred: bool = False):
+        """Historical entry point for the configured ranker. See last_search for its method."""
+        self.last_search = self.embedding
         records = self.query_browse(
             confidence="all" if include_inferred else "explicit", project=project, thread=thread
         )
         query = _tokens(text)
         results = []
-        if self.embedding == "lsa" and text.strip():
+        if self.embedding == "lsa":
+            if not text.strip():
+                return []
             from .embeddings import lsa_scores
             scores = lsa_scores(text, [r.text for r in records])
             results = [{**r.to_chroma_doc(), "score": score}
@@ -217,8 +216,11 @@ class ChromaDBAdapter:
                             and (include_inferred or record.confidence == "explicit")):
                         full[hit["id"]] = {**record.to_chroma_doc(), "score": hit["score"]}
             lexical_full = [full[item["id"]] for item in lexical if item["id"] in full]
-            return rrf_merge(semantic, lexical_full, k=rrf_k, top_k=top_k)
+            merged = rrf_merge(semantic, lexical_full, k=rrf_k, top_k=top_k)
+            self.last_search = "bm25+" + self.embedding
+            return merged
         except Exception:
+            self.last_search = self.embedding + " (BM25 unavailable)"
             for rank, item in enumerate(semantic[:top_k], start=1):
                 item["rrf_score"] = 1.0 / (rrf_k + rank)
             return semantic[:top_k]
@@ -237,3 +239,7 @@ class ChromaDBAdapter:
             "id": row["identity_key"], "document": row["document"],
             "metadata": json.loads(row["metadata"]),
         })
+
+
+# Backward-compatible import for existing clients and stores.
+ChromaDBAdapter = SQLiteMemoryStore

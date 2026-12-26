@@ -1,7 +1,7 @@
 """
 Central path configuration for MemoryWeaver data storage.
 
-All data (ChromaDB, FTS, spool, decay config, migration log) resolves
+All data (SQLite records, FTS, spool, decay config, migration log) resolves
 under MW_DATA_DIR.
 
 Override via env var:

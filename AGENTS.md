@@ -34,7 +34,7 @@ behavior that only works with a frontier model driving.
    (small models flatten 1–5 scales to the band middle).
 5. **Paper state.** Multi-step procedures keep bookkeeping in files, not in
    context (see modules/reasoning-shapes — state lives in `.reasoning-runs/`).
-6. **Placeholders only.** `alice`, `example-vault`, `D:\MyVault`,
+6. **Placeholders only.** `alice`, `example-vault`, `example-project`,
    `example.com`. No real usernames, hosts, IPs, or keys — even in examples.
 7. **Stage, never auto-install.** Anything that generates skills/config for
    the user's system writes to a staging area for human review.
@@ -50,7 +50,7 @@ behavior that only works with a frontier model driving.
 - OMP is an executable worker governed through Prime. It is not merely an
   advisory policy, and an advisory recommendation must never bypass its
   feasibility, capability, or human-approval gates.
-- GSD/Ponytail routing is an orchestration decision. A missing model-visible
+- Execution routing is an orchestration decision. A missing model-visible
   Prime tool is a connector/session fault, not a routing verdict.
 
 ## Recipe: adding a new module

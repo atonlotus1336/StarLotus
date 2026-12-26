@@ -5,7 +5,7 @@
     "modules/adapters/pi/README.md": "f9bc5700f9015f1642e6cad634c508c279c8ea8955d186a50d43c9eb1e470c6d",
     "modules/adapters/pi/conformance_driver.py": "29c4bfaf49f975732913156efd06b1820b8ba930a6de56c9e4542205ec3d56d8",
     "modules/adapters/pi/harness-manifest.json": "89656082456ff03fe6e6b9394d0be6e6d5b92fcf8a1eecda0ebdc1679cc49994",
-    "modules/adapters/pi/pi_adapter.py": "d4d852450ffad536c93446fa7349752647151d49c0981ed85d229421923286c2",
+    "modules/adapters/pi/pi_adapter.py": "3e1be7a9adf96ac6311ed78de7deb9b962c9d1c1d08265ea975a85472829d151",
     "modules/adapters/pi/source-map.json": "1b154083a626198d2cbddc32b132594a7f35b1b5fdbdfa664b2ee1202dbe2667"
   }
 }

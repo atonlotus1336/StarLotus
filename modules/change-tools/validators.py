@@ -1,4 +1,5 @@
 """Small validator SDK. Only the embedding application may register code."""
+import ast
 import json
 import math
 import re
@@ -54,6 +55,25 @@ def fields(data, options):
     return True
 
 
+def functions(data, options):
+    """Check simple top-level public signatures without importing the proposed code."""
+    syntax(data, {})
+    expect(1 <= len(options) <= 64, "Supply one to 64 public functions")
+    body = ast.parse(data.decode("utf-8-sig")).body
+    for name, params in options.items():
+        expect(name.isidentifier() and type(params) is list and
+               all(type(p) is str and p.isidentifier() for p in params), "Invalid signature policy")
+        matches = [node for node in body if isinstance(node, (ast.FunctionDef, ast.AsyncFunctionDef))
+                   and node.name == name]
+        expect(len(matches) == 1 and isinstance(matches[0], ast.FunctionDef), "Missing or duplicate function")
+        node = matches[0]
+        args = node.args
+        expect(not (node.decorator_list or args.posonlyargs or args.kwonlyargs or args.defaults
+                    or args.vararg or args.kwarg) and [a.arg for a in args.args] == params,
+               "Function parameters changed")
+    return True
+
+
 def labels(data, options):
     expect(not options, "Labels take no options")
     text = data.decode("utf-8-sig")
@@ -66,5 +86,6 @@ def labels(data, options):
 
 DEFAULT = Registry()
 DEFAULT.register("python", syntax)
+DEFAULT.register("functions", functions)
 DEFAULT.register("fields", fields)
 DEFAULT.register("labels", labels)

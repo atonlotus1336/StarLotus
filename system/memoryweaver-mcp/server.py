@@ -30,13 +30,13 @@ app = Server("memoryweaver")
 
 def _status_text() -> str:
     from pathlib import Path
-    from memoryweaver.store.chroma import ChromaDBAdapter
+    from memoryweaver.store.chroma import SQLiteMemoryStore
 
-    store = ChromaDBAdapter()
-    explicit_total = store.count("explicit_memories")
-    inferred_total = store.count("inferred_memories")
-    explicit_count = store.count("explicit_memories", live=True)
-    inferred_count = store.count("inferred_memories", live=True)
+    store = SQLiteMemoryStore()
+    explicit_total = store.count("explicit_memories", include_superseded=True)
+    inferred_total = store.count("inferred_memories", include_superseded=True)
+    explicit_count = store.count("explicit_memories")
+    inferred_count = store.count("inferred_memories")
 
     spool_dir = Path(os.environ.get("MEMORYWEAVER_DATA_DIR", DEFAULT_MEMORYWEAVER_DATA_DIR)) / "spool"
     pending = len(list(spool_dir.glob("*.json"))) if spool_dir.exists() else 0
@@ -57,11 +57,12 @@ def _status_text() -> str:
 
     lines = [
         "MemoryWeaver Status",
+        f"  storage            : SQLite, configured ranker {store.embedding}",
         f"  data_dir           : {os.environ.get('MEMORYWEAVER_DATA_DIR', DEFAULT_MEMORYWEAVER_DATA_DIR)}",
         f"  explicit_memories : {explicit_count} live / {explicit_total} total",
         f"  inferred_memories : {inferred_count} live / {inferred_total} total",
         f"  fts_index         : {fts_count if fts_count is not None else 'unavailable'}",
-        f"  chroma_tombstones : {max((explicit_total + inferred_total) - (explicit_count + inferred_count), 0)}",
+        f"  tombstones        : {max((explicit_total + inferred_total) - (explicit_count + inferred_count), 0)}",
         f"  spool pending     : {pending}",
         f"  spool done        : {done}",
         f"  spool errors      : {errors}",
@@ -72,7 +73,7 @@ def _status_text() -> str:
     elif fts_count == 0 and chroma_live > 0:
         lines.append("  [WARN] FTS index empty -- run: python -m memoryweaver sync-fts")
     elif fts_count is not None and fts_count < chroma_live:
-        lines.append(f"  [WARN] FTS ({fts_count}) < Chroma live ({chroma_live}) -- run: python -m memoryweaver sync-fts")
+        lines.append(f"  [WARN] FTS ({fts_count}) < live SQLite records ({chroma_live}) -- run: python -m memoryweaver sync-fts")
 
     try:
         from memoryweaver.producer import read_capture_status
@@ -101,7 +102,8 @@ async def list_tools():
                     "project": {"type": "string", "description": "Filter by project name"},
                     "top_k": {"type": "integer", "default": 10, "description": "Max results"},
                     "include_inferred": {"type": "boolean", "default": False, "description": "Include inferred memories"},
-                    "search": {"type": "string", "enum": ["hybrid", "semantic"], "default": "hybrid"},
+                    "search": {"type": "string", "enum": ["hybrid", "lexical", "semantic"], "default": "hybrid",
+                               "description": "Semantic requests local LSA and requires NumPy."},
                 },
                 "required": ["query"],
             },
@@ -235,9 +237,9 @@ async def call_tool(name: str, arguments: dict):
 
         if name == "memory_stub_list":
             import json as _json
-            from memoryweaver.store.chroma import ChromaDBAdapter
+            from memoryweaver.store.chroma import SQLiteMemoryStore
             from memoryweaver.stub import project as _project
-            store = ChromaDBAdapter()
+            store = SQLiteMemoryStore()
             results = store.query_hybrid(
                 text=arguments["query"],
                 top_k=arguments.get("top_k", 10),
@@ -249,8 +251,8 @@ async def call_tool(name: str, arguments: dict):
 
         if name == "memory_fetch":
             import json as _json
-            from memoryweaver.store.chroma import ChromaDBAdapter
-            store = ChromaDBAdapter()
+            from memoryweaver.store.chroma import SQLiteMemoryStore
+            store = SQLiteMemoryStore()
             out = []
             for ik in (arguments.get("identity_keys") or []):
                 rec = store.fetch_by_id(ik)
@@ -287,8 +289,8 @@ async def call_tool(name: str, arguments: dict):
         if name == "memory_revoke":
             import json as _json
             from memoryweaver.provenance import revoke
-            from memoryweaver.store.chroma import ChromaDBAdapter
-            res = revoke(ChromaDBAdapter(), arguments["identity_key"])
+            from memoryweaver.store.chroma import SQLiteMemoryStore
+            res = revoke(SQLiteMemoryStore(), arguments["identity_key"])
             return [types.TextContent(type="text", text=_json.dumps(res, ensure_ascii=False, indent=1))]
 
         if name == "memory_harvest_links":
@@ -304,8 +306,8 @@ async def call_tool(name: str, arguments: dict):
             return [types.TextContent(type="text", text=_json.dumps(res, ensure_ascii=False, indent=1))]
 
     except Exception as exc:
-        import traceback
-        return [types.TextContent(type="text", text=f"Error: {exc}\n{traceback.format_exc()}")]
+        return [types.TextContent(type="text", text=f"Memory operation failed ({type(exc).__name__}). "
+                                  "Check the local store, search options and dependencies.")]
 
     return [types.TextContent(type="text", text=f"Unknown tool: {name}")]
 

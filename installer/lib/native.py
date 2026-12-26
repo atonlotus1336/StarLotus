@@ -109,7 +109,7 @@ def write(path, content, previous):
         temp.unlink(missing_ok=True)
 
 
-def register(action, host, config, state, database=None, project=None, apply=False):
+def register(action, host, config, state, database=None, project=None, apply=False, *, installation=None):
     config, state = Path(os.path.abspath(config)), Path(os.path.abspath(state))
     if (host not in HOSTS or action not in {"attach", "probe", "detach"}
             or not config.parent.is_dir() or not state.is_dir() or state.resolve() != state
@@ -146,6 +146,13 @@ def register(action, host, config, state, database=None, project=None, apply=Fal
     sys.path[:0] = [p for p in (str(ROOT), str(ROOT / "modules/orchestration-core")) if p not in sys.path]
     from starlotus_core.stdio import ProjectTools
     server = ProjectTools(database, project)
+    if installation is not None:
+        # The installer checked these files against the trusted distribution.
+        script = str(installation / "modules/adapters/native_server.py")
+        server.command = tuple(script if part == str(ROOT / "modules/adapters/native_server.py")
+                               else part for part in server.command)
+        if script not in server.command:
+            raise ValueError("unexpected native command")
     if saved is not None:
         if render(host, old, server.command) != current:
             raise ValueError("binding changed, detach before replacing it")

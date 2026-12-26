@@ -34,3 +34,26 @@ From the pack root run the following.
     python -B modules/verified-execution/verify.py "../trial" "../trial/change.json" "../trial/rules.json"
 
 The valid draft passes. Change only the replacement in the request to `waiting`. The required phrase is now missing and the check fails. Both runs leave note.txt untouched.
+
+## Verify a complete file
+
+Use a request with `file`, the current `sha256` and `content` containing the
+entire new text. Omit `before` and `after`. A complete draft requires at least
+one structured validator in the independent policy. For example, to preserve
+a plain top-level Python function with two required parameters, use this policy.
+
+```json
+{"file":"maths.py","required":[],"forbidden":[],"validators":{"functions":{"plus":["x","y"]}}}
+```
+
+The check compiles the draft without running it and inspects its syntax tree.
+It rejects syntax errors, missing or repeated definitions, changed parameter
+names, defaults, decorators and async definitions. It accepts only simple
+positional-or-keyword parameter lists. This checks the declaration. A correct
+declaration can still have an incorrect body or be reassigned later. Run
+trusted functional tests separately before accepting a change.
+
+For JSON, `"validators":{"fields":{"port":[1024,65535],"enabled":true}}`
+checks the two values and rejects duplicate keys. Full drafts have the same
+single-file scope as replacements. The worker also limits the encoded request
+to 256 KiB. Neither validation nor a returned review ID writes the file.
