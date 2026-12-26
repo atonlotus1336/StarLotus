@@ -396,7 +396,9 @@
         "docs/parts/figures/marm.png",
         "docs/parts/figures/marm-mobile.png",
         "modules/marm/index.py",
-        "docs/LOCAL-INTEGRATIONS.md"
+        "docs/LOCAL-INTEGRATIONS.md",
+        "modules/marm/context.py",
+        "docs/AUTOMATIC-CONTEXT.md"
       ],
       "pack_requires": [],
       "setup": "From the pack root, run `python -B modules/marm/marm.py modules/marm/example.json \"What is decision D-17?\" --project Fern`. Read modules/marm/README.md to use your own evidence.",
@@ -1978,7 +1980,9 @@
     "modules/worker-transport/worker_port/mcp.py": "bfb3663e068040557ffc7c2afa1d973deb2a8b57ecade56630c784da7e021b9f",
     "modules/worker-transport/worker_port/usage.py": "53def75b7236c258f311da27e695664a4f062839f81f14280da56c6f427666f3",
     "system/memoryweaver/store/embeddings.py": "8e9c9ce033e873f16678082c0e81e9cc1bd30a534a464d866eaafbf1472456f4",
-    "modules/marm/index.py": "7cf034184807367f0e66f44c94ac1f093e038cf155736b9e33bce49dfefb3735",
-    "docs/LOCAL-INTEGRATIONS.md": "a734af79e8abe0676b44b68b8b3d4f2bf3792b0b13da651fc3470e8aa8942132"
+    "modules/marm/index.py": "91163d2f343652793b1ed86b65ba026839cd3738a26c6346463b713d33ed3fd9",
+    "docs/LOCAL-INTEGRATIONS.md": "6511a39ac22dfe3f320525ca1a8f328ed8319993cb185600d54013d1e2eaafdb",
+    "modules/marm/context.py": "22f45da348c299182028318b3f5066ca6999bfcb8f1cb3e750b79bf730d44e9b",
+    "docs/AUTOMATIC-CONTEXT.md": "fef5649d224fe1c0ac457a8b0b686bff8ffce11b2d9b17408f3bfffac36a3098"
   }
 }

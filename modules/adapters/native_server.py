@@ -48,9 +48,14 @@ if __name__ == "__main__":
     parser.add_argument("--database", required=True)
     parser.add_argument("--project", required=True)
     parser.add_argument("--tool", choices=["star_status", "star_search", "star_path"])
+    parser.add_argument("--context", action="store_true", help="Choose evidence for one prompt on stdin")
     args = parser.parse_args()
     server = KnowledgeServer(args.database, args.project)
-    if args.tool:
+    if args.context:
+        from context import contextualize
+        result = contextualize(server.index, sys.stdin.buffer.read(16385).decode("utf8"))
+        print(json.dumps(result))
+    elif args.tool:
         payload = json.loads(sys.stdin.buffer.read(65537))
         print(json.dumps(server.invoke(args.tool, payload)))
     else:

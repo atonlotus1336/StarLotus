@@ -7,6 +7,12 @@ Use the Essentials bundle for just the search tools, host setup and context budg
 The instruction packs write project guidance. The eight reference adapters exercise protocol
 contracts. Native registration is a separate opt-in step, and each host needs its own live check.
 
+[Try automatic context in Pi or Claude Code](docs/AUTOMATIC-CONTEXT.md).
+Both can include cited project notes before the first tool call. This is off by default.
+[See 160 two-file repair trials](docs/PROJECT-TRIALS.md) with two local models.
+In the strongest follow-up, automatic selection and keyword search each solved 6 of 8 attempts.
+The smaller model solved none. The trials cover four seeded defects in two Python packages.
+
 [Read the paired benchmark and host results](docs/BENCHMARKS.md).
 On eight small Python tasks, selecting two notes cut prompt size compared with sending all 12.
 Simple keyword search matched the overall number of correct answers. The results do not

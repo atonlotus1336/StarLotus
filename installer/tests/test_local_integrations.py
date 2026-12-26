@@ -111,7 +111,8 @@ def test_codex_app_server(tmp_path):
                     proc.wait()
 
 
-def test_pi_session(tmp_path):
+@pytest.mark.parametrize("automatic", [False, True])
+def test_pi_session(tmp_path, automatic):
     module, node = installed("PI"), installed("NODE")
     script = """
     const {createAgentSession, DefaultResourceLoader, SessionManager, getAgentDir} =
@@ -123,6 +124,16 @@ def test_pi_session(tmp_path):
     const {session} = await createAgentSession({resourceLoader, sessionManager:SessionManager.inMemory()});
     try {
         await session.bindExtensions({});
+        const initial = [{role:'user',content:[{type:'text',text:'Why did Fern choose its export format?'}],
+                          timestamp:Date.now()}];
+        const injected = await session.extensionRunner.emitContext(initial);
+        const enabled = Boolean(process.env.STARLOTUS_AUTO_CONTEXT_ROOT);
+        if (JSON.stringify(injected).includes('D-17') !== enabled || initial[0].content.length !== 1)
+            throw Error('unexpected context');
+        for (const text of ['What is 7 // 2?', '[no-context] Why did Fern choose its export format?']) {
+            const skipped = await session.extensionRunner.emitContext([{role:'user',content:text,timestamp:Date.now()}]);
+            if (JSON.stringify(skipped).includes('D-17')) throw Error('unexpected attachment');
+        }
         const search = session.agent.state.tools.find(t => t.name === 'star_search');
         const hit = await search.execute('test', {query:'spreadsheets'});
         console.log(JSON.stringify(hit.details));
@@ -131,6 +142,8 @@ def test_pi_session(tmp_path):
     }
     """
     with project(tmp_path, "pi") as (cwd, env, digest):
+        if automatic:
+            env["STARLOTUS_AUTO_CONTEXT_ROOT"] = str(cwd)
         output = subprocess.check_output([node, "--input-type=module", "-e", script, module.as_uri()],
                                          cwd=cwd, env=env, timeout=60)
         result, = json.loads(output.splitlines()[-1])
@@ -182,3 +195,12 @@ def test_antigravity_lists_managed_entry(tmp_path):
                                 capture_output=True, check=True, timeout=180)
         assert re.search(rb"(?m)^starlotus\s+stdio\s+enabled\s+.*native_server\.py",
                          result.stdout + result.stderr)
+
+
+def test_claude_pre_tool_evidence():
+    executable = installed("CLAUDE")
+    path = ROOT / "modules/benchmarks/host_checks.py"
+    output = subprocess.check_output([sys.executable, "-B", path, "claude-code", executable, "--automatic"],
+                                     timeout=120)
+    result = json.loads(output)
+    assert result["before_tool"] and result["restored"]

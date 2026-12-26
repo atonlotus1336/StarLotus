@@ -30,6 +30,8 @@ class PackTests(unittest.TestCase):
             root = base / "StarLotus"
             subprocess.run([*run, "modules/marm/index.py", *scope, "--build",
                             "modules/marm/example.json", "--apply"], cwd=root, check=True)
+            self.assertIn(b"D-17", subprocess.check_output(
+                [*run, "modules/marm/context.py", *scope], input=b"Fern export format", cwd=root))
             for action in ("attach", "probe", "detach"):
                 result = subprocess.check_output([*run, "installer/lib/native.py", action, *host,
                                                   *scope, "--apply", "--yes"], cwd=root)
@@ -78,7 +80,8 @@ class PackTests(unittest.TestCase):
         files = self.pack(["marm", "icm"])
         self.assertIn("docs/parts/examples/icm-demo/START.md", files)
         self.assertIn("docs/parts/examples/marm.md", files)
-        self.assertEqual({"modules/marm/marm.py", "modules/marm/connect.py", "modules/marm/index.py"},
+        self.assertEqual({"modules/marm/marm.py", "modules/marm/connect.py", "modules/marm/index.py",
+                          "modules/marm/context.py"},
                          {f for f in files if f.endswith(".py")})
         self.assertIn("modules/marm/example.json", files)
 

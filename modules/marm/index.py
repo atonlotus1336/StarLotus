@@ -118,6 +118,10 @@ class Index:
                 **{k: record[k] for k in ("subject", "predicate", "object", "offset") if k in record}}
 
     def search(self, query, limit=5):
+        return [hit for hit, _ in self.ranked(query, limit)]
+
+    def ranked(self, query, limit=5):
+        """Return ranked evidence and matching query terms, including alias matches."""
         if not isinstance(query, str) or len(query) > 1024 or type(limit) is not int or not 1 <= limit <= 20:
             raise ValueError("invalid search bounds")
         words = list(dict.fromkeys(re.findall(r"\w+", query)))
@@ -125,8 +129,10 @@ class Index:
             raise ValueError("supply one to 32 search terms")
         expression = " OR ".join('"' + word + '"' for word in words)
         with closing(self.open()) as db:
-            return [self.evidence(db, key) for key, in db.execute(
-                "SELECT id FROM words WHERE words MATCH ? ORDER BY rank,id LIMIT ?", (expression, limit))]
+            wanted = {w.casefold() for w in words}
+            return [(self.evidence(db, key), wanted.intersection(re.findall(r"[^\W_]+", text.casefold())))
+                    for key, text in db.execute(
+                "SELECT id,content FROM words WHERE words MATCH ? ORDER BY rank,id LIMIT ?", (expression, limit))]
 
     def path_to(self, start, predicates):
         if (not isinstance(start, str) or not start.strip() or len(start) > 512

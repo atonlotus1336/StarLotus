@@ -4,6 +4,8 @@ from contextlib import contextmanager
 import hashlib
 from http.server import BaseHTTPRequestHandler, HTTPServer
 import json
+import os
+import shlex
 import queue
 from pathlib import Path
 import subprocess
@@ -34,6 +36,8 @@ class ScriptedReply(BaseHTTPRequestHandler):
             return
         data = json.loads(self.rfile.read(length))
         messages = json.dumps(data.get("messages", []))
+        if not self.server.called and "D-17" in messages and self.server.digest in messages:
+            self.server.before_tool = True
         if 'tool_result' in messages and 'D-17' in messages and self.server.digest in messages:
             self.server.received = True
         name = self.server.tool
@@ -67,7 +71,7 @@ class ScriptedReply(BaseHTTPRequestHandler):
 def fixture(host, digest):
     with HTTPServer(("127.0.0.1", 0), ScriptedReply) as server:
         server.tool = "mcp__starlotus__star_search" if host == "claude-code" else "starlotus_star_search"
-        server.called = server.received = False
+        server.called = server.received = server.before_tool = False
         server.digest = digest
         thread = Thread(target=server.serve_forever, daemon=True)
         thread.start()
@@ -143,7 +147,9 @@ def workspace():
                 time.sleep(0.25)
 
 
-def check(host, executable):
+def check(host, executable, automatic=False):
+    if automatic and host != "claude-code":
+        raise ValueError("the temporary prompt hook applies to Claude Code")
     if not executable.is_absolute() or not executable.is_file():
         raise ValueError("select a trusted absolute executable path")
     with workspace() as raw:
@@ -158,7 +164,7 @@ def check(host, executable):
         src, db = ROOT / "modules/marm/example.json", state / "fern.db"
         build(db, "Fern", [src])
         digest = hashlib.sha256(src.read_bytes()).hexdigest()
-        prompt = "Check the sample decision about spreadsheets."
+        prompt = "Why did the Fern project choose its export format?"
         config = home / "servers.json" if host == "claude-code" else cwd / "opencode.json"
         with fixture(host, digest) as server:
             url = f"http://127.0.0.1:{server.server_port}"
@@ -169,6 +175,17 @@ def check(host, executable):
                 args = ["-p", "--input-format", "stream-json", "--output-format", "stream-json",
                         "--verbose", "--no-session-persistence", "--strict-mcp-config", "--mcp-config",
                         str(config), "--tools", "", "--allowedTools", server.tool]
+                if automatic:
+                    script = ROOT / "modules/marm/context.py"
+                    command = shlex.join([Path(sys.executable).as_posix(), "-B", script.as_posix(),
+                                          "--database", db.as_posix(), "--project", "Fern",
+                                          "--claude-workspace", cwd.as_posix()])
+                    settings = home / "hooks.json"
+                    settings.write_text(json.dumps({"hooks": {"UserPromptSubmit": [{"hooks": [
+                        {"type": "command", "command": command, "timeout": 10}]}]}}), encoding="utf8")
+                    args += ["--settings", str(settings)]
+                    if os.name == "nt" and "CLAUDE_CODE_GIT_BASH_PATH" in os.environ:
+                        env["CLAUDE_CODE_GIT_BASH_PATH"] = os.environ["CLAUDE_CODE_GIT_BASH_PATH"]
             else:
                 env.update(OPENCODE_DISABLE_AUTOUPDATE="1", OPENCODE_DISABLE_MODELS_FETCH="1",
                            OPENCODE_DISABLE_DEFAULT_PLUGINS="1", OPENCODE_DISABLE_LSP_DOWNLOAD="1")
@@ -193,12 +210,16 @@ def check(host, executable):
                 raise ValueError("fixture rollback failed")
             if result.returncode or not server.called or not server.received:
                 raise RuntimeError(f"exit {result.returncode}, requested {server.called}, cited result {server.received}")
-        return {"host": host, "model": "scripted", "citation": "D-17", "sha256": digest, "restored": True}
+            if automatic != server.before_tool:
+                raise RuntimeError("unexpected evidence state before the first tool request")
+        return {"host": host, "model": "scripted", "citation": "D-17", "sha256": digest,
+                "before_tool": server.before_tool, "restored": True}
 
 
 if __name__ == "__main__":
     cli = argparse.ArgumentParser(description=__doc__)
     cli.add_argument("host", choices=("claude-code", "opencode"))
     cli.add_argument("executable", type=Path)
+    cli.add_argument("--automatic", action="store_true")
     args = cli.parse_args()
-    print(json.dumps(check(args.host, args.executable)))
+    print(json.dumps(check(args.host, args.executable, args.automatic)))

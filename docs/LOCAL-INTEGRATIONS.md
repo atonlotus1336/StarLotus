@@ -6,6 +6,9 @@ three tools. It has no command execution, network listener or write tool.
 A connected assistant can read the indexed content and may transmit its
 results to its own provider. Index only material authorized for that host.
 
+For Pi or Claude Code you can also [include matching notes automatically](AUTOMATIC-CONTEXT.md).
+This is a separate opt-in after reviewing the index. Registration alone leaves it off.
+
 ## Choose the distribution
 
 The Essentials ZIP contains project search, native configuration, the context

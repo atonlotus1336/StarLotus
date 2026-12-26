@@ -700,9 +700,10 @@ def command_bundle(args) -> int:
         if getattr(args, "essentials", False):
             package = "modules/orchestration-core/starlotus_core"
             keep = {"LICENSE", "PRIVATE-DISTRIBUTION.md", "THIRD-PARTY-NOTICES.md",
-                    "docs/LOCAL-INTEGRATIONS.md", "installer/lib/native.py",
+                    "docs/LOCAL-INTEGRATIONS.md", "docs/AUTOMATIC-CONTEXT.md", "installer/lib/native.py",
                     f"{package}/stdio.py", f"{package}/errors.py", "modules/adapters/native_server.py",
                     "modules/adapters/native_pi.ts", "modules/marm/index.py", "modules/marm/marm.py",
+                    "modules/marm/context.py",
                     "modules/marm/example.json", "modules/worker-transport/worker_port/mcp.py",
                     "modules/execution-efficiency/efficiency.py"}
             files = []

@@ -168,6 +168,7 @@ def verify() -> list[str]:
         "installer/lib/native.py", "installer/lib/native_demo.py", "installer/integrate.py",
         "modules/adapters/native_server.py", "modules/adapters/native_pi.ts",
         "modules/orchestration-core/source-hashes.json", "modules/marm/index.py",
+        "modules/marm/context.py", "docs/AUTOMATIC-CONTEXT.md",
         "modules/worker-transport/worker_port/mcp.py", "system/memoryweaver/store/embeddings.py",
         "system/memoryweaver/store/chroma.py", "modules/execution-efficiency/efficiency.py",
         "system/memoryweaver-mcp/server.py", "docs/LOCAL-INTEGRATIONS.md",
