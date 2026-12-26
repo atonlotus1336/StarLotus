@@ -13,6 +13,10 @@ StarLotus gives an AI assistant project instructions and tools for finding evide
 
 [Open the full diagram](assets/starlotus-map.png) · [Walk through a task](docs/ARCHITECTURE.md#when-is-the-task-done)
 
+**Try it before installing.** [Run the offline demonstrations](docs/DEMONSTRATIONS.md)
+to check individual packs or the full catalog. Start with a missing link in a
+retrieval chain, then try an approved worker task in a temporary project.
+
 <a name="install-with-your-agent"></a>
 
 ## Install StarLotus
