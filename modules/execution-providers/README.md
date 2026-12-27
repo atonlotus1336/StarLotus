@@ -104,3 +104,24 @@ scope = dict(harness="editor", runtime="local", provider="omp",
 grants.decide(scope, grant=True, confirmed=True)   # explicit enrollment
 grants.decide(scope, grant=False, confirmed=True)  # explicit revocation
 ```
+
+## Shared restrictions and instructions
+
+Create an owner-protected UTF-8 file containing
+`{"deny":["orca"],"instructions":"Review the test output before submitting."}`.
+Use `rules.SharedRules(source, mirrors)` and add `policy.allows` to the controls
+alongside `grants.allows`. Removing a restriction cannot grant permission.
+The host supplies a list of existing plain files in trusted directories.
+Each must have these two lines in order, exactly once.
+
+```markdown
+<!-- BEGIN shared provider rules -->
+<!-- END shared provider rules -->
+```
+
+Call `policy.sync()` at startup or after editing. Dispatch also refreshes the
+blocks automatically. Only text between the markers changes. Use one writer.
+Each file is replaced atomically with rollback attempted on error. A crash can
+leave different versions across files, so rerun sync and require fresh policy
+checks. Hosts that cache instructions may need a reload. Disconnected hosts
+cannot receive updates until the owner source is available again.

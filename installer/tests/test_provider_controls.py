@@ -71,3 +71,57 @@ def test_failed_control_stops_before_authorization(control):
     p, sent = pool(control)
     result = p.dispatch("check", "T3", "omp", authorize=lambda _: pytest.fail("unexpected"))
     assert result["reason"] == "control_denied" and not sent
+
+
+rules = load("rules")
+
+
+def test_live_deny_and_preserve_local_rules(tmp_path):
+    config = tmp_path / "policy.json"
+    targets = [tmp_path / name for name in ("one", "two")]
+    for path in targets:
+        path.write_bytes(f"local\r\n{rules.START}\r\nold\r\n{rules.END}\r\nkeep".encode())
+    policy = rules.SharedRules(config, targets)
+    assert not policy.allows(OFFER)
+    config.write_text('{"deny":[],"instructions":"new"}')
+    p, sent = pool(policy.allows)
+
+    def restrict(_):
+        config.write_text('{"deny":["omp"],"instructions":"updated"}')
+        return True
+
+    assert p.dispatch("block", "T3", "omp", authorize=restrict)["reason"] == "control_denied"
+    assert not sent
+    for path in targets:
+        assert path.read_bytes() == f"local\r\n{rules.START}\r\nupdated\r\n{rules.END}\r\nkeep".encode()
+    stamp = targets[0].stat().st_mtime_ns
+    assert policy.sync() == {"omp"} and targets[0].stat().st_mtime_ns == stamp
+
+
+@pytest.mark.parametrize("raw", ['{}', '{"deny":[],"deny":[],"instructions":""}',
+                                 '{"deny":[],"instructions":"","allow":["omp"]}',
+                                 '{"deny":["typo"],"instructions":""}'])
+def test_bad_policy_blocks(tmp_path, raw):
+    config = tmp_path / "policy.json"
+    config.write_text(raw)
+    assert not rules.SharedRules(config).allows(OFFER)
+
+
+def test_invalid_mirror_and_failed_replace_preserve_prior_files(tmp_path, monkeypatch):
+    config, first, second = [tmp_path / x for x in ("config", "first", "second")]
+    config.write_text('{"deny":[],"instructions":"new"}')
+    old = f"{rules.START}\n{rules.END}".encode()
+    first.write_bytes(old)
+    second.write_bytes(old * 2)
+    policy = rules.SharedRules(config, [first, second])
+    assert not policy.allows(OFFER) and first.read_bytes() == old
+    second.write_bytes(old)
+    replace = rules._replace
+
+    def fail(path, *args):
+        if path == second:
+            raise PermissionError
+        replace(path, *args)
+
+    monkeypatch.setattr(rules, "_replace", fail)
+    assert not policy.allows(OFFER) and first.read_bytes() == second.read_bytes() == old
