@@ -240,13 +240,25 @@ def native_check(name, report, harness):
     if name == "herdr":
         return (report.get("status") == "READY" and report.get("runnable") is True
                 and report.get("reason") == "QUALIFIED" and bool(report.get("schema_sha256")))
-    rows = [r for r in report.get("orca", {}).get("rows", []) if r.get("harness") == harness]
+    section = report.get("orca")
+    if report.get("result") != "READY" or not isinstance(section, dict):
+        return False
+    entries = section.get("rows")
+    if not isinstance(entries, list) or not all(isinstance(r, dict) for r in entries):
+        return False
+    rows = [r for r in entries if r.get("harness") == harness]
     if len(rows) != 1:
         return False
     row = rows[0]
+    for source in (report, section, row):
+        if "workers" in source:
+            workers = source["workers"]
+            if not isinstance(workers, list) or not workers or not all(
+                    isinstance(w, dict) and w.get("status") == "READY" for w in workers):
+                return False
     return (row.get("runtime") == "READY" and row.get("state") == "ACTIVE"
             and row.get("switch") == "full" and row.get("qualification") == "production"
-            and row.get("qualification_reason") != "NOT_REQUIRED")
+            and row.get("qualification_reason") == "VALID")
 
 
 def connect(pool, name, driver):

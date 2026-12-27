@@ -174,3 +174,53 @@ def test_sandbox_scope_and_root_are_checked_again(tmp_path):
 def test_sandbox_requires_confirmation(tmp_path):
     with pytest.raises(ValueError):
         sandbox.Sandbox(OFFER, tmp_path, "sha256:" + "a" * 64, lambda *_: {})
+
+
+def test_pinned_reviewer_cache(tmp_path):
+    import hashlib
+    data = b"Check the affected tests."
+    digest = hashlib.sha256(data).hexdigest()
+    cache = load("reviewers").ReviewerCache(tmp_path, {"review": digest})
+    check = cache.require("review")
+    herdr = dict(OFFER, provider="herdr", role="review", lane="S1")
+    assert not check(herdr)
+    with pytest.raises(ValueError):
+        cache.install("review", b"other")
+    cache.install("review", data)
+    assert cache.read("review") == data.decode() and check(herdr)
+    (tmp_path / (digest + ".md")).write_bytes(b"changed")
+    assert not check(herdr) and not cache.require("unknown")(herdr)
+    with pytest.raises(ValueError):
+        load("reviewers").ReviewerCache(tmp_path, {"../other": digest})
+
+
+@pytest.mark.parametrize("change", [{"result": "BLOCKED"}, {"workers": [{"status": "LOGIN_REQUIRED"}]},
+                                    {"workers": []}, {"workers": [None]}, {"orca": None}])
+def test_worker_failure_overrides_ready_row(change):
+    row = dict(harness="editor", state="ACTIVE", runtime="READY", switch="full",
+               qualification="production", qualification_reason="VALID")
+    report = dict(result="READY", orca=dict(rows=[row]))
+    good = [dict(status="READY"), dict(status="READY")]
+    assert api.native_check("orca", dict(report, workers=good), "editor")
+    assert not api.native_check("orca", {**report, **change}, "editor")
+    row.pop("qualification_reason")
+    assert not api.native_check("orca", report, "editor")
+
+
+def test_controls_shipped_in_standalone_pack(tmp_path):
+    import sys
+    import zipfile
+    sys.path.insert(0, str(MODULE.parents[1]))
+    try:
+        from installer import parts
+    finally:
+        sys.path.pop(0)
+    cat = parts.catalog()
+    bundle = parts.assemble(MODULE.parents[1], cat, parts.select(cat, ["execution-providers"]))
+    archive = tmp_path / "pack.zip"
+    archive.write_bytes(parts.archive(bundle))
+    with zipfile.ZipFile(archive) as z:
+        z.extractall(tmp_path)
+    folder = tmp_path / "starlotus-parts/modules/execution-providers"
+    for name in ("owner", "rules", "sandbox", "reviewers", "providers"):
+        assert load(name, folder)

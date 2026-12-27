@@ -140,3 +140,19 @@ verify `rootless`, `isolated`, `resources_ready`, `cleanup_ready` and `enabled`.
 Each must be true. Never echo requested values in place of live observations.
 The adapter checks evidence only. The host must enforce isolation, lock the
 checked workspace at launch, clean up and invalidate revoked enrollments.
+
+## Reviewer cache and worker diagnostics
+
+Use `reviewers.ReviewerCache(folder, {"review": digest})` with a private
+directory and a SHA-256 pin from a trusted catalog. Install reviewed UTF-8
+bytes using `cache.install("review", data)`. Include `cache.require("review")`
+in the controls to stop Herdr offers if the reviewer is missing or changed.
+Pass the string returned by `cache.read("review")` to the host at handoff.
+Only the verified bytes are safe to use. The host owns the catalog and any
+replacement pins. The kit never downloads or executes reviewer code.
+
+The Orca diagnostic expects a READY result and a single matching ACTIVE row
+with VALID production qualification. If supplied, a top-level or row-level
+`workers` list must be nonempty with every status READY. Resolve worker
+sign-in failures before retesting. An accepted diagnostic alone grants
+neither enrollment nor launch permission.
