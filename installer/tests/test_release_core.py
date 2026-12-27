@@ -99,6 +99,8 @@ def test_real_sdk_payload_has_no_provider_balance_companion():
     ("api_" + "key=" + "abcdefghijklmnop1234", "credential_assignment"),
     ("person" + "@" + "private.invalid", "email"),
     ("C:/" + "Users/" + "realperson/config", "home_path"),
+    ("nuc" + "box-telegram", "machine_label"),
+    ("DESKTOP-" + "A1B2C3D", "machine_label"),
 ])
 def test_privacy_canaries_block(tmp_path, content, kind):
     (tmp_path / "canary.txt").write_text(content)

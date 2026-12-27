@@ -7,9 +7,9 @@
       "THIRD-PARTY-NOTICES.md", "README.md", "CHANGELOG.md",
       "AGENTS.md", "CLAUDE.md", "REMOTE-ACCESS.md", "modules/**", "hooks/**",
       "GETTING-STARTED.md", "ATTRIBUTION.md", "COMPATIBILITY.md",
-      "assets/harness-fusion-hierarchy.png",
-      "assets/starlotus-map.png", "assets/starlotus-map-mobile.png",
-      "assets/task-example.png", "assets/task-example-mobile.png",
+      "assets/harness-fusion-hierarchy.webp",
+      "assets/starlotus-map.webp", "assets/starlotus-map-mobile.webp",
+      "assets/task-example.webp", "assets/task-example-mobile.webp",
       "tools/init-maintainer-policy.py", "tools/verify-prime-omp-client-path.py",
       "tools/dsh/README.md", "tools/dsh/verify.py", "tools/dsh/launch.mjs",
       "tools/verify-v2-provenance.py", "tools/verify-v1-compatibility.py"

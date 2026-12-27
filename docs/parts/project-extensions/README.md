@@ -16,10 +16,10 @@ Project Extensions gives your assistant three small tools for checking work befo
 
 Suppose you export a chapter twice. A count of three files looks right, but the folder holds page 1 and two copies of page 3. Your assistant can now point out both the missing page and the duplicate. You can fix the export, run the same check again and see whether the warning clears. Another project stays independent, even if its folders have the same names.
 
-<a href="../figures/project-extensions.png">
+<a href="../figures/project-extensions.webp">
   <picture>
-    <source media="(max-width: 740px)" srcset="../figures/project-extensions-mobile.png">
-    <img src="../figures/project-extensions.png" alt="Project A reports a missing page 2 between pages 1 and 3. Project B stays outside the selection." width="100%">
+    <source media="(max-width: 740px)" srcset="../figures/project-extensions-mobile.webp">
+    <img src="../figures/project-extensions.webp" alt="Project A reports a missing page 2 between pages 1 and 3. Project B stays outside the selection." width="100%">
   </picture>
 </a>
 

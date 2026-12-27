@@ -9,6 +9,8 @@ reproducible integration check. It does not require an assistant account.
 
 | Decision | Observed result | Limit |
 | --- | --- | --- |
+| Does Essentials improve repair accuracy? | [30 upstream issues](PAIRED-ISSUES.md#thirty-upstream-issues) gave keyword 18/90 passes and Essentials 16/90. Both solved seven distinct issues. | One model, three seeds, maintainer-selected tasks. The paired result is inconclusive. |
+| Can the model coordinate multi-file edits? | On [five additional changes](PAIRED-ISSUES.md#five-multi-file-reference-fixes) Level 3 passed twice on one issue. | Both passing proposals changed a single file. The only tested edit spanning files failed. |
 | Which files should I open first? | [Rankings across three projects](BLIND-REPAIRS.md#finding-a-file-in-real-projects) show 70/90 top-three hits for indexed search and 59/90 for keyword. An additional set scored 22/30 and 16/30. | Historical change titles can disclose clues. All methods tied at five results on the additional set. |
 | Can a model locate and fix the problem? | In [96 first attempts](BLIND-REPAIRS.md#bounded-repair-trial), one behavior example led to the right file and function in 18/24 attempts and a passing edit in 2/24. Keyword scored 17/24 and 3/24. | Three small synthetic projects. The separate retry experiment addresses unchanged proposals. |
 | Do behavior examples improve repairs? | [Six upstream bugs](REPAIR-DECISIONS.md#six-upstream-bugs) across two models. Source alone passed 3/12, behavior lookup 2/12 and keyword 1/12. After an extra check the totals were 2, 1 and 1. | One library, known functions and curated examples. The extra check came after scoring. |
@@ -41,6 +43,27 @@ omits maintainer infrastructure. For a small install, use [Essentials](LOCAL-INT
 
 These are differences in scope. The experiments above compare specific
 algorithms and configurations. They do not rank third-party projects.
+
+## Local verification on December 26, 2026
+
+The maintainer tested Git tree
+\`d33bf38857b58a03a4cc2197aaa088052e15d290\` before adding this report and
+its offline scoring records. These counts apply to that snapshot.
+
+| Suite | Passed | Skipped | Failed |
+|---|---:|---:|---:|
+| Windows, Python 3.11.15 | 1,089 | 39 | 0 |
+| Linux, Python 3.12.3 | 1,095 | 33 | 0 |
+
+An earlier Windows run failed during setup for a legacy snapshot test.
+The full rerun started from a fresh copy and the Git tree matched before
+and after. That failure did not recur. Skips included maintainer-only inputs,
+optional data, platform-specific checks and external clients.
+
+The offline trial passed locally on Windows and in a Linux environment
+without network access or the maintainer's files. A modified fixture failed
+the integrity check. These runs came from the same operator.
+[Independent testing](INDEPENDENT-TRIAL.md) remains open.
 
 ## Development history and review scope
 

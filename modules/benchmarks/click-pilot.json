@@ -1,0 +1,204 @@
+{
+  "cases": {
+    "fallback": [
+      "variadic",
+      "short",
+      "long",
+      "default"
+    ],
+    "csv": [
+      "csv",
+      "bounded"
+    ]
+  },
+  "regressions": [
+    "csv_scalar",
+    "explicit",
+    "cli",
+    "valid",
+    "missing",
+    "scalar",
+    "typed",
+    "bad",
+    "empty"
+  ],
+  "base": {
+    "variadic": false,
+    "short": false,
+    "long": false,
+    "default": false,
+    "csv": false,
+    "bounded": false,
+    "csv_scalar": true,
+    "explicit": true,
+    "cli": true,
+    "valid": true,
+    "missing": true,
+    "scalar": true,
+    "typed": true,
+    "bad": true,
+    "empty": true
+  },
+  "contract": {
+    "tasks": {
+      "fallback": "When no positional values are supplied, a variadic argument with nargs=-1 and an envvar must consume space-separated environment values. Also reject a fixed nargs greater than one with too few or too many values from an envvar or default using a usage error. Keep explicit inputs, type conversion, missing values and resilient parsing intact.",
+      "csv": "Introduce a csv: prefix for argument environment fallback. If the environment value starts with csv: and nargs is not one, split the remainder on commas before conversion. Examples contain no quoting or escaping. Support bounded and variadic arguments including absent positional inputs. Preserve the entire prefixed string for scalar arguments, regular space splitting for unprefixed values, and command-line precedence."
+    },
+    "schedule": [
+      [
+        "fallback",
+        "stock"
+      ],
+      [
+        "fallback",
+        "keyword"
+      ],
+      [
+        "fallback",
+        "essentials"
+      ],
+      [
+        "fallback",
+        "level3"
+      ],
+      [
+        "csv",
+        "level3"
+      ],
+      [
+        "csv",
+        "essentials"
+      ],
+      [
+        "csv",
+        "keyword"
+      ],
+      [
+        "csv",
+        "stock"
+      ]
+    ],
+    "runner": "7e34242e93b4dc5aa73f3e00a46431a16968df2847b336c8c53efbcda545ee98",
+    "checks": "64b0df88796719712730dffee4f202e7da0bf4a9c7468c7f27886b5dd29b15c4",
+    "level3": "952386baefeac0e9f0321aa472fc6ebf4453f0a28c3d257f7af83fbbed7d9a87",
+    "common": [
+      "core.py:Parameter.get_default",
+      "core.py:Parameter.consume_value",
+      "core.py:Parameter.type_cast_value",
+      "core.py:Parameter.process_value",
+      "core.py:Parameter.value_is_missing",
+      "core.py:Parameter.full_process_value",
+      "core.py:Parameter.resolve_envvar_value",
+      "core.py:Parameter.value_from_envvar",
+      "core.py:Parameter.handle_parse_result",
+      "core.py:Option.value_from_envvar",
+      "core.py:Argument.__init__",
+      "core.py:Argument.get_error_hint",
+      "core.py:Argument.add_to_parser",
+      "parser.py:Option.process",
+      "parser.py:Argument.__init__",
+      "parser.py:Argument.process",
+      "parser.py:OptionParser._process_args_for_args",
+      "types.py:ParamType.split_envvar_value"
+    ],
+    "source_count": 411
+  },
+  "trials": [
+    {
+      "task": "fallback",
+      "arm": "stock",
+      "input": 1986,
+      "output": 1108,
+      "calls": 1,
+      "reads": 0,
+      "proposed_sha256": "d0040076e08be661bd617d434e70ef52d053c26553bdfb4083725fae2db7dc78",
+      "outcome": "test_error",
+      "targets": null,
+      "regressions": null
+    },
+    {
+      "task": "fallback",
+      "arm": "keyword",
+      "input": 6257,
+      "output": 893,
+      "calls": 2,
+      "reads": 1,
+      "proposed_sha256": "a7c45389b448cc844c5971ef0c56b510aea09c87c1e39224d721e1a410db1bce",
+      "outcome": "failed",
+      "targets": 0,
+      "regressions": []
+    },
+    {
+      "task": "fallback",
+      "arm": "essentials",
+      "input": 4901,
+      "output": 617,
+      "calls": 2,
+      "reads": 1,
+      "proposed_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+      "outcome": "invalid",
+      "targets": null,
+      "regressions": null
+    },
+    {
+      "task": "fallback",
+      "arm": "level3",
+      "input": 5569,
+      "output": 785,
+      "calls": 2,
+      "reads": 1,
+      "proposed_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+      "outcome": "invalid",
+      "targets": null,
+      "regressions": null
+    },
+    {
+      "task": "csv",
+      "arm": "level3",
+      "input": 5493,
+      "output": 468,
+      "calls": 2,
+      "reads": 1,
+      "proposed_sha256": "8c86a1be5660cb0a36e4abf898dd822f3fd47b9a9fc2e68bbe15198e07e2897c",
+      "outcome": "failed",
+      "targets": 1,
+      "regressions": []
+    },
+    {
+      "task": "csv",
+      "arm": "essentials",
+      "input": 4825,
+      "output": 668,
+      "calls": 2,
+      "reads": 1,
+      "proposed_sha256": "49cbddc61d5570f5b9b3f537ece2369abf29e48d04d9902e9ba35f2c88df8653",
+      "outcome": "failed",
+      "targets": 1,
+      "regressions": []
+    },
+    {
+      "task": "csv",
+      "arm": "keyword",
+      "input": 6313,
+      "output": 792,
+      "calls": 2,
+      "reads": 1,
+      "proposed_sha256": "8095f30a24c25f58e0bb3068413ed54924290e2cc0f152400588e79656b2c773",
+      "outcome": "failed",
+      "targets": 1,
+      "regressions": []
+    },
+    {
+      "task": "csv",
+      "arm": "stock",
+      "input": 4015,
+      "output": 562,
+      "calls": 2,
+      "reads": 1,
+      "proposed_sha256": "3f6a6b4f6892efd0d3c6cf5ea19bc7b76968554c12b01408d0f80f471280de53",
+      "outcome": "failed",
+      "targets": 1,
+      "regressions": []
+    }
+  ]
+}

@@ -16,10 +16,10 @@ Memory Digest is a startup hook that prepares a compact selection of recent save
 
 You spend less time repeating recent decisions and the model has more room for the current request. A digest is selective and can go stale. Check the source when a detail affects an important decision.
 
-<a href="../figures/memory-digest.png">
+<a href="../figures/memory-digest.webp">
   <picture>
-    <source media="(max-width: 740px)" srcset="../figures/memory-digest-mobile.png">
-    <img src="../figures/memory-digest.png" alt="What belongs in a new session? The startup hook looks for a recent summary of saved decisions. For a consequential decision, follow the pointer to the original evidence." width="100%">
+    <source media="(max-width: 740px)" srcset="../figures/memory-digest-mobile.webp">
+    <img src="../figures/memory-digest.webp" alt="What belongs in a new session? The startup hook looks for a recent summary of saved decisions. For a consequential decision, follow the pointer to the original evidence." width="100%">
   </picture>
 </a>
 

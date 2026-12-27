@@ -2,10 +2,10 @@
 
 **Command Guards** · [Understand](../../docs/parts/guards/README.md#understand) · [Install](../../docs/parts/guards/README.md#install) · [Configure](../../docs/parts/guards/README.md#configure)
 
-<a href="../../docs/parts/figures/guards.png">
+<a href="../../docs/parts/figures/guards.webp">
   <picture>
-    <source media="(max-width: 740px)" srcset="../../docs/parts/figures/guards-mobile.png">
-    <img src="../../docs/parts/figures/guards.png" alt="When should a command be stopped? The guard checks an action before a connected tool runs it. Verify that the host actually prevents a denied command from running." width="100%">
+    <source media="(max-width: 740px)" srcset="../../docs/parts/figures/guards-mobile.webp">
+    <img src="../../docs/parts/figures/guards.webp" alt="When should a command be stopped? The guard checks an action before a connected tool runs it. Verify that the host actually prevents a denied command from running." width="100%">
   </picture>
 </a>
 

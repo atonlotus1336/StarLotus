@@ -16,7 +16,7 @@
       "activation_changed": false
     },
     {
-      "id": "nucbox-telegram",
+      "id": "local-telegram",
       "channel": "telegram",
       "qualification": "source-qualified",
       "runtime_state": "unchanged",

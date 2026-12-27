@@ -4,10 +4,10 @@ This directory records the public design and release guidance for the v2 SDK.
 The SDK keeps policy and orchestration in a shared core while harness-specific
 adapters translate local capabilities into one versioned protocol.
 
-<a href="../parts/figures/protocol.png">
+<a href="../parts/figures/protocol.webp">
   <picture>
-    <source media="(max-width: 740px)" srcset="../parts/figures/protocol-mobile.png">
-    <img src="../parts/figures/protocol.png" alt="Two chats ask “Is it ready?” The same words can refer to two different jobs. Carry the session and message ID through the full exchange." width="100%">
+    <source media="(max-width: 740px)" srcset="../parts/figures/protocol-mobile.webp">
+    <img src="../parts/figures/protocol.webp" alt="Two chats ask “Is it ready?” The same words can refer to two different jobs. Carry the session and message ID through the full exchange." width="100%">
   </picture>
 </a>
 

@@ -2,10 +2,10 @@
 
 **Worker Identity and Reconnect** · [Understand](../../docs/parts/worker-transport/README.md#understand) · [Install](../../docs/parts/worker-transport/README.md#install) · [Configure](../../docs/parts/worker-transport/README.md#configure)
 
-<a href="../../docs/parts/figures/worker-transport.png">
+<a href="../../docs/parts/figures/worker-transport.webp">
   <picture>
-    <source media="(max-width: 740px)" srcset="../../docs/parts/figures/worker-transport-mobile.png">
-    <img src="../../docs/parts/figures/worker-transport.png" alt="The connection dropped. Start again? Look for the original job and its exact project checkout first. A lost connection alone is no reason to launch a second copy." width="100%">
+    <source media="(max-width: 740px)" srcset="../../docs/parts/figures/worker-transport-mobile.webp">
+    <img src="../../docs/parts/figures/worker-transport.webp" alt="The connection dropped. Start again? Look for the original job and its exact project checkout first. A lost connection alone is no reason to launch a second copy." width="100%">
   </picture>
 </a>
 

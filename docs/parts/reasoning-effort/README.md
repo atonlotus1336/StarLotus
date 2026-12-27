@@ -16,10 +16,10 @@ Reasoning Effort is a guide for scaling investigation to uncertainty, consequenc
 
 Routine edits take fewer unnecessary steps, while risky or ambiguous work gets more scrutiny. This is useful when one assistant handles both quick questions and changes to important systems. It does not set a provider's billing limits.
 
-<a href="../figures/reasoning-effort.png">
+<a href="../figures/reasoning-effort.webp">
   <picture>
-    <source media="(max-width: 740px)" srcset="../figures/reasoning-effort-mobile.png">
-    <img src="../figures/reasoning-effort.png" alt="How much investigation is enough? Two changes take one line each. The consequences differ. Spend more time where a mistake could expose someone’s work." width="100%">
+    <source media="(max-width: 740px)" srcset="../figures/reasoning-effort-mobile.webp">
+    <img src="../figures/reasoning-effort.webp" alt="How much investigation is enough? Two changes take one line each. The consequences differ. Spend more time where a mistake could expose someone’s work." width="100%">
   </picture>
 </a>
 

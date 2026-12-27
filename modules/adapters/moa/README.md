@@ -2,10 +2,10 @@
 
 **Harness Adapters** · [Understand](../../../docs/parts/adapters/README.md#understand) · [Install](../../../docs/parts/adapters/README.md#install) · [Configure](../../../docs/parts/adapters/README.md#configure)
 
-<a href="../../../docs/parts/figures/client-moa.png">
+<a href="../../../docs/parts/figures/client-moa.webp">
   <picture>
-    <source media="(max-width: 740px)" srcset="../../../docs/parts/figures/client-moa-mobile.png">
-    <img src="../../../docs/parts/figures/client-moa.png" alt="Which stage produced this answer? Keep the stage of each MOA event visible through translation. The adapter carries stage events. The host supplies the models and runs the process." width="100%">
+    <source media="(max-width: 740px)" srcset="../../../docs/parts/figures/client-moa-mobile.webp">
+    <img src="../../../docs/parts/figures/client-moa.webp" alt="Which stage produced this answer? Keep the stage of each MOA event visible through translation. The adapter carries stage events. The host supplies the models and runs the process." width="100%">
   </picture>
 </a>
 

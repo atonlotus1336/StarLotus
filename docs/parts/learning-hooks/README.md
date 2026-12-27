@@ -16,10 +16,10 @@ Learning Hooks adds a short practice card beneath a finished chat answer. Pick t
 
 Suppose you want to learn a Japanese word while working on a project. You can read the answer first, then see a word, pronunciation and example sentence. When you need a JSON file for a workflow, the host sends it through unchanged. You can skip practice for a reply without turning the feature off.
 
-<a href="../figures/learning-hooks.png">
+<a href="../figures/learning-hooks.webp">
   <picture>
-    <source media="(max-width: 740px)" srcset="../figures/learning-hooks-mobile.png">
-    <img src="../figures/learning-hooks.png" alt="An ordinary finished answer can receive one lesson. Code, exact output and skipped replies pass through unchanged." width="100%">
+    <source media="(max-width: 740px)" srcset="../figures/learning-hooks-mobile.webp">
+    <img src="../figures/learning-hooks.webp" alt="An ordinary finished answer can receive one lesson. Code, exact output and skipped replies pass through unchanged." width="100%">
   </picture>
 </a>
 
@@ -62,11 +62,13 @@ Compare `lesson`, `next_card`, `skipped` and `structured`. The demonstration use
 
 | Language | Download | Cards | Deck files |
 |---|---|---:|---:|
-| Japanese | [Japanese ZIP](../../../modules/learning-hooks/decks/japanese.zip) | 3,055 | 38 |
-| Esperanto | [Esperanto ZIP](../../../modules/learning-hooks/decks/esperanto.zip) | 1,000 | 10 |
-| Brazilian Portuguese | [Brazilian Portuguese ZIP](../../../modules/learning-hooks/decks/portuguese.zip) | 1,000 | 10 |
+| Japanese | `japanese.zip` | 3,055 | 38 |
+| Esperanto | `esperanto.zip` | 1,000 | 10 |
+| Brazilian Portuguese | `portuguese.zip` | 1,000 | 10 |
 
-From the StarLotus repository, select a ZIP and choose **Download raw file**. In an extracted kit, open the ZIP from the `modules/learning-hooks/decks` folder. Extract it and start with `01.json`. Each ZIP includes its own instructions. The numbered files fit the hook's deck limits. Each file defaults to one card every third eligible prose reply.
+The decks are optional downloads. On the public repository page, select commit `e66aa84` and open `modules/learning-hooks/decks`. Choose a ZIP and download the raw file. In a full Git clone you can also export the three original archives together.\n\n[PowerShell or bash]\n\n    git archive --format=zip --output=../language-decks.zip e66aa8450a80293442b5a701b6e9b586a375bac1 modules/learning-hooks/decks
+
+Extract the language ZIP and start with `01.json`. Keep the included README and attribution files with the cards.
 
 The Japanese ZIP includes dictionary and sentence credits. Some cards have vocabulary and readings only where the example pair could not be verified against the source export.
 

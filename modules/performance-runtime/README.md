@@ -13,10 +13,10 @@ A foreground supervisor reuses the existing Verified Execution process for a bou
     python -IB modules/performance-runtime/runtime.py --self-test
     python -IB modules/performance-runtime/benchmark.py --samples 12
 
-<a href="../../docs/parts/figures/performance-runtime.png">
+<a href="../../docs/parts/figures/performance-runtime.webp">
   <picture>
-    <source media="(max-width: 740px)" srcset="../../docs/parts/figures/performance-runtime-mobile.png">
-    <img src="../../docs/parts/figures/performance-runtime.png" alt="Reuse a worker while the source and rules match. Stop for a new review when either input changes." width="100%">
+    <source media="(max-width: 740px)" srcset="../../docs/parts/figures/performance-runtime-mobile.webp">
+    <img src="../../docs/parts/figures/performance-runtime.webp" alt="Reuse a worker while the source and rules match. Stop for a new review when either input changes." width="100%">
   </picture>
 </a>
 

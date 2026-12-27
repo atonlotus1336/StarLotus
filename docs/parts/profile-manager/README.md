@@ -16,10 +16,10 @@ Profile Manager gives an assistant distinct working roles. Each role has a purpo
 
 Asking an assistant to review a draft can leave the editing tools it used a moment ago within reach. A connected host can use Profile Manager to stop edits during review. It can also keep the writer's thoughts out of the reviewer's notes. Switching back creates a fresh connection to the writer role, so an old edit request cannot run just because that role is active again.
 
-<a href="../figures/profile-manager.png">
+<a href="../figures/profile-manager.webp">
   <picture>
-    <source media="(max-width: 740px)" srcset="../figures/profile-manager-mobile.png">
-    <img src="../figures/profile-manager.png" alt="A writer can edit the page. The reviewer can comment only after approval. Switching back restores the writer's note and blocks old requests." width="100%">
+    <source media="(max-width: 740px)" srcset="../figures/profile-manager-mobile.webp">
+    <img src="../figures/profile-manager.webp" alt="A writer can edit the page. The reviewer can comment only after approval. Switching back restores the writer's note and blocks old requests." width="100%">
   </picture>
 </a>
 

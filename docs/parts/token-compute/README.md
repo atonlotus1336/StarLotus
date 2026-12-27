@@ -16,10 +16,10 @@ Token and Compute Controls is a shared library for budgeting model requests, pla
 
 A connected harness can recognize a request that exceeds its budget before spending more resources. Usage records help you separate the cost of repeated input from the cost of generating an answer. Enforcement depends on the adapter passing accurate measurements.
 
-<a href="../figures/token-compute.png">
+<a href="../figures/token-compute.webp">
   <picture>
-    <source media="(max-width: 740px)" srcset="../figures/token-compute-mobile.png">
-    <img src="../figures/token-compute.png" alt="Why can a short answer cost so much? The final reply says “All clear.” What else used the budget? Count the input, replies and review calls. Mark missing measurements as unknown." width="100%">
+    <source media="(max-width: 740px)" srcset="../figures/token-compute-mobile.webp">
+    <img src="../figures/token-compute.webp" alt="Why can a short answer cost so much? The final reply says “All clear.” What else used the budget? Count the input, replies and review calls. Mark missing measurements as unknown." width="100%">
   </picture>
 </a>
 

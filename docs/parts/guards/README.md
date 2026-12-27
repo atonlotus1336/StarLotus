@@ -24,10 +24,10 @@ PowerShell evaluation, links or the contents of scripts. Silence means no match.
 Keep native restrictions enabled and confirm with a disposable example that
 the host actually stops an action when the hook requests approval.
 
-<a href="../figures/guards.png">
+<a href="../figures/guards.webp">
   <picture>
-    <source media="(max-width: 740px)" srcset="../figures/guards-mobile.png">
-    <img src="../figures/guards.png" alt="When should a command be stopped? The guard checks an action before a connected tool runs it. Verify that the host actually prevents a denied command from running." width="100%">
+    <source media="(max-width: 740px)" srcset="../figures/guards-mobile.webp">
+    <img src="../figures/guards.webp" alt="When should a command be stopped? The guard checks an action before a connected tool runs it. Verify that the host actually prevents a denied command from running." width="100%">
   </picture>
 </a>
 

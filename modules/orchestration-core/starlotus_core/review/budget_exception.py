@@ -12,7 +12,6 @@ import re
 import time
 from types import MappingProxyType
 
-from .adapters import _safe_path
 from .catalog import load_frozen_catalog
 from .policy import load_policy
 from .prompts import review_prompt, finding_schema

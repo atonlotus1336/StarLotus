@@ -1,6 +1,6 @@
 # Install StarLotus in your project
 
-For working search tools inside an assistant, use the separate [native setup and removal guide](LOCAL-INTEGRATIONS.md).
+Start with [Essentials](LOCAL-INTEGRATIONS.md) for local search and command guard checks. You can use these tools without choosing a level. Continue below for optional project guidance.
 For a managed installation use [connect with an explicit host configuration](LOCAL-INTEGRATIONS.md#connect-an-installed-copy).
 The instruction and descriptor setup below leaves host activation to you.
 
@@ -8,7 +8,7 @@ Choose one setup, preview it, then apply and verify that same selection. All thr
 
 | Setup | Choose it when… | Preview |
 |---|---|---|
-| **Recommended** | You want a starting point for a local model. | [Choose one level](#recommended) |
+| **Recommended** | You want a task-specific guidance preset. | [Choose one level](#recommended) |
 | **Custom** | You want specific features such as retrieval or shorter replies. | [Select individual packs](#custom) |
 | **Full** | You want all 37 selectable packs and the managed core. | [Preview the full install](#full) |
 

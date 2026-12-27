@@ -16,10 +16,10 @@ Change Preview is a read-only comparison tool for a single text file. It shows t
 
 You can see what the agent intends to replace and detect a proposal based on an older version. This gives people and tools a common reference for review without granting permission to change the file.
 
-<a href="../figures/change-preview.png">
+<a href="../figures/change-preview.webp">
   <picture>
-    <source media="(max-width: 740px)" srcset="../figures/change-preview-mobile.png">
-    <img src="../figures/change-preview.png" alt="Exactly what would change? The request names note.txt and the version that was reviewed. If the file changed or the match is ambiguous, stop and request a fresh preview." width="100%">
+    <source media="(max-width: 740px)" srcset="../figures/change-preview-mobile.webp">
+    <img src="../figures/change-preview.webp" alt="Exactly what would change? The request names note.txt and the version that was reviewed. If the file changed or the match is ambiguous, stop and request a fresh preview." width="100%">
   </picture>
 </a>
 

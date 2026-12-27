@@ -16,10 +16,10 @@ Orca Workers is an execution provider for batches of independent coding tasks. T
 
 You can delegate separate changes and inspect the results of each job individually. If a launch response is lost, the parent can hold the batch for reconciliation instead of creating a second worker for the same job. The provider must be available and qualified.
 
-<a href="../figures/orca.png">
+<a href="../figures/orca.webp">
   <picture>
-    <source media="(max-width: 740px)" srcset="../figures/orca-mobile.png">
-    <img src="../figures/orca.png" alt="Can these jobs run on Orca? Three independent examples each have a separate folder and check. A host needs a current qualification before it can accept real work." width="100%">
+    <source media="(max-width: 740px)" srcset="../figures/orca-mobile.webp">
+    <img src="../figures/orca.webp" alt="Can these jobs run on Orca? Three independent examples each have a separate folder and check. A host needs a current qualification before it can accept real work." width="100%">
   </picture>
 </a>
 

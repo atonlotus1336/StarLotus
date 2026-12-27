@@ -16,10 +16,10 @@ Adaptive Parallelism is a scheduling library for splitting independent work into
 
 A harness can run unrelated checks together and keep dependent edits in order. This can reduce waiting without letting two workers overwrite the same work. A serial fallback remains useful when capacity or independence is uncertain.
 
-<a href="../figures/parallel.png">
+<a href="../figures/parallel.webp">
   <picture>
-    <source media="(max-width: 740px)" srcset="../figures/parallel-mobile.png">
-    <img src="../figures/parallel.png" alt="Which edits can happen together? Three editors are working on one book. The parent checks all returned edits against the same book revision." width="100%">
+    <source media="(max-width: 740px)" srcset="../figures/parallel-mobile.webp">
+    <img src="../figures/parallel.webp" alt="Which edits can happen together? Three editors are working on one book. The parent checks all returned edits against the same book revision." width="100%">
   </picture>
 </a>
 

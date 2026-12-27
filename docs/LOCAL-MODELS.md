@@ -4,7 +4,14 @@
 
 [Front page](../README.md) · [All parts](parts/README.md) · [Installer](UNIVERSAL-INSTALL.md) · [Pack controls](PACK-CONTROLS.md)
 
-**Recommended install.** Choose one level. Each is a suggested group of StarLotus packs for a local coding assistant. One pack adds one layer of guidance or tooling. You supply the model and the app that runs it.
+**Start with [Essentials](LOCAL-INTEGRATIONS.md).** Try cited search and test the command guard before adding instructions. Hook registration is optional.
+
+Levels 1–5 are optional guidance and token-budget presets. Higher levels carry no accuracy guarantee. In one eight-task Qwen3 1.7B trial, indexed search used 1,429 input tokens and solved 2 tasks. Levels 1 and 3 solved 1 each. Full used 10,621 input tokens (7.4× search) and solved 3.
+
+| Preset | Search | L1 | L2 | L3 | L4 | L5 | Full |
+|---|---:|---:|---:|---:|---:|---:|---:|
+| Total input tokens | 1,429 | 2,749 | 3,509 | 4,181 | 4,925 | 5,205 | 10,621 |
+| Solved out of 8 | 2 | 1 | 2 | 1 | 2 | 3 | 3 |
 
 **Choose by task.** Begin with the smallest level that covers your next action. Parameter count alone cannot predict tool use or available context. Compare the same task with and without guidance. [Review the local pilot](LEVEL-TRIALS.md) for the measured scope.
 

@@ -16,10 +16,10 @@ Execution Providers connects an assistant to the tools that coordinate, perform 
 
 A tool can be installed yet unreachable from a particular profile. A reachable worker may still edit the wrong file. This pack checks what the provider actually returns, expires old test results and asks the host for permission at handoff. If the host loses contact during launch, it keeps the job on hold to avoid a second copy.
 
-<a href="../figures/execution-providers.png">
+<a href="../figures/execution-providers.webp">
   <picture>
-    <source media="(max-width: 740px)" srcset="../figures/execution-providers-mobile.png">
-    <img src="../figures/execution-providers.png" alt="If no worker started, the host can authorize a serial attempt. If the reply was lost, check the original job to avoid running it twice." width="100%">
+    <source media="(max-width: 740px)" srcset="../figures/execution-providers-mobile.webp">
+    <img src="../figures/execution-providers.webp" alt="If no worker started, the host can authorize a serial attempt. If the reply was lost, check the original job to avoid running it twice." width="100%">
   </picture>
 </a>
 

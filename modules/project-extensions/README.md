@@ -9,10 +9,10 @@ Use this pack to check a named set of inputs in a single enrolled project. You c
     python -IB modules/project-extensions/extensions.py --demo
     python -IB modules/project-extensions/extensions.py --self-test
 
-<a href="../../docs/parts/figures/project-extensions.png">
+<a href="../../docs/parts/figures/project-extensions.webp">
   <picture>
-    <source media="(max-width: 740px)" srcset="../../docs/parts/figures/project-extensions-mobile.png">
-    <img src="../../docs/parts/figures/project-extensions.png" alt="Project A reports a missing page 2 between pages 1 and 3. Project B stays outside the selection." width="100%">
+    <source media="(max-width: 740px)" srcset="../../docs/parts/figures/project-extensions-mobile.webp">
+    <img src="../../docs/parts/figures/project-extensions.webp" alt="Project A reports a missing page 2 between pages 1 and 3. Project B stays outside the selection." width="100%">
   </picture>
 </a>
 

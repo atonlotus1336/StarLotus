@@ -2,10 +2,10 @@
 
 [Understand the 52 parts](../docs/parts/README.md) · [Install](../docs/UNIVERSAL-INSTALL.md) · [Configure](../docs/PACK-CONTROLS.md)
 
-<a href="../assets/starlotus-map.png">
+<a href="../assets/starlotus-map.webp">
   <picture>
-    <source media="(max-width: 740px)" srcset="../assets/starlotus-map-mobile.png">
-    <img src="../assets/starlotus-map.png" alt="Eight clients can connect to a shared core. It selects who can work and how to review the result. The client runs permitted work and reports evidence or gaps." width="100%">
+    <source media="(max-width: 740px)" srcset="../assets/starlotus-map-mobile.webp">
+    <img src="../assets/starlotus-map.webp" alt="Eight clients can connect to a shared core. It selects who can work and how to review the result. The client runs permitted work and reports evidence or gaps." width="100%">
   </picture>
 </a>
 

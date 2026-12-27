@@ -16,10 +16,10 @@ The Adaptive Communication Layer is a set of tools and writing guides for choosi
 
 You can move from a quick status check to a detailed manual without repeating your style preferences. A connected host can apply the selection automatically. An instruction-only host needs to read and follow the supplied guidance.
 
-<a href="../figures/adaptive-communication.png">
+<a href="../figures/adaptive-communication.webp">
   <picture>
-    <source media="(max-width: 740px)" srcset="../figures/adaptive-communication-mobile.png">
-    <img src="../figures/adaptive-communication.png" alt="One incident, three useful replies A spreadsheet import stopped because its header row is missing. The wording changes with the question. The facts stay the same." width="100%">
+    <source media="(max-width: 740px)" srcset="../figures/adaptive-communication-mobile.webp">
+    <img src="../figures/adaptive-communication.webp" alt="One incident, three useful replies A spreadsheet import stopped because its header row is missing. The wording changes with the question. The facts stay the same." width="100%">
   </picture>
 </a>
 

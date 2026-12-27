@@ -42,7 +42,7 @@ def verify() -> list[str]:
         failures.append("provider-free conformance failed")
 
     matrix = json.loads((MODULE / "profile-matrix.json").read_text(encoding="utf-8"))
-    expected = {"home", "workspace", "nucbox-telegram", "vps-telegram"}
+    expected = {"home", "workspace", "local-telegram", "vps-telegram"}
     rows = matrix.get("profiles", [])
     if {row.get("id") for row in rows} != expected:
         failures.append("protected Hermes profile set is incomplete")

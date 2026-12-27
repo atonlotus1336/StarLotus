@@ -10,7 +10,7 @@
 2. The core considers the rules, relevant context and available tools. It makes two separate choices. [Execution levels T0 to T4](parts/execution-router/README.md) describe who can do the work. [Review levels S0 to S4](parts/review/README.md) describe which checks the result needs.
 3. The client runs permitted actions and compares the evidence with your goal. It can report a verified result, try again within the agreed limits or pause and explain what is missing.
 
-[Open the overview](../assets/starlotus-map.png) or [go straight to the example](#when-is-the-task-done).
+[Open the overview](../assets/starlotus-map.webp) or [go straight to the example](#when-is-the-task-done).
 
 ## One request, two possible jobs
 
@@ -39,14 +39,14 @@ Now imagine a different request.
 
 Suppose the client has permission to edit the importer and its test. It must demonstrate two things. CSV still works and an unverified file type triggers the warning.
 
-<a href="../assets/task-example.png">
+<a href="../assets/task-example.webp">
   <picture>
-    <source media="(max-width: 740px)" srcset="../assets/task-example-mobile.png">
-    <img src="../assets/task-example.png" alt="An import warning needs two checks. The sample CSV still loads, but nobody tested an unverified file type. Keep the task open and report the missing check." width="100%">
+    <source media="(max-width: 740px)" srcset="../assets/task-example-mobile.webp">
+    <img src="../assets/task-example.webp" alt="An import warning needs two checks. The sample CSV still loads, but nobody tested an unverified file type. Keep the task open and report the missing check." width="100%">
   </picture>
 </a>
 
-[Open the full example](../assets/task-example.png)
+[Open the full example](../assets/task-example.webp)
 
 The two branches answer independent questions. Selecting a worker does not choose a reviewer. The host must authorize execution, collect evidence and check the outcome. Individual guidance files also work outside this diagram.
 

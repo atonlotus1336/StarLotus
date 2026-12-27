@@ -1,6 +1,6 @@
 """Offline lesson selection, final display boundary and independent pack checks."""
 import importlib.util
-import io
+import os
 import json
 from pathlib import Path
 import subprocess
@@ -146,8 +146,12 @@ def test_downloadable_decks(language, topic, deck_count, card_count):
     relative = f"modules/learning-hooks/decks/{language}.zip"
     data = parts.catalog()
     files = parts.assemble(ROOT, data, parts.select(data, [PACK]))
-    assert files[relative] == (ROOT / relative).read_bytes()
-    with zipfile.ZipFile(io.BytesIO(files[relative])) as archive:
+    assert relative not in files and relative not in data["sha256"]
+    assert not (ROOT / relative).exists()
+    folder = os.environ.get("STARLOTUS_DECK_DIR")
+    if not folder:
+        pytest.skip("set STARLOTUS_DECK_DIR to check the optional language archives")
+    with zipfile.ZipFile(Path(folder) / f"{language}.zip") as archive:
         paths = [f"{language}/{i:02d}.json" for i in range(1, deck_count + 1)]
         expected_members = set(paths) | {f"{language}/README.md"}
         if language == "japanese":

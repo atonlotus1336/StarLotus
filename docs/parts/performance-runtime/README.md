@@ -16,10 +16,10 @@ Performance Runtime keeps a local text checker ready while you compare proposed 
 
 Imagine an assistant trying three versions of a release note. The first omits a required phrase. The second still includes an old warning. The third passes. Usually the assistant may have to start the checker three times. Here it can pay that startup cost once while keeping the same review rules. If someone edits the file in the meantime, the assistant has to review the new version before continuing.
 
-<a href="../figures/performance-runtime.png">
+<a href="../figures/performance-runtime.webp">
   <picture>
-    <source media="(max-width: 740px)" srcset="../figures/performance-runtime-mobile.png">
-    <img src="../figures/performance-runtime.png" alt="Reuse a worker while the source and rules match. Stop for a new review when either input changes." width="100%">
+    <source media="(max-width: 740px)" srcset="../figures/performance-runtime-mobile.webp">
+    <img src="../figures/performance-runtime.webp" alt="Reuse a worker while the source and rules match. Stop for a new review when either input changes." width="100%">
   </picture>
 </a>
 

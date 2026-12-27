@@ -15,6 +15,14 @@ Start from the interface your application exposes. A client can adopt part of th
 
 [Reference adapters](modules/adapters/README.md) exist for Hermes, Codex, Claude Code, Cursor, Pi, OpenCode, MOA and Antigravity. A generic connection describes a client. It does not prove any native hook works. Start a new integration with the [SDK](modules/adapter-sdk/README.md) and [conformance kit](modules/conformance-kit/README.md).
 
+## What ships
+
+The 52 entries include 27 exports with code, 10 guidance or example exports, 12 full-kit components and 3 external or design entries. The 27 include Prime/OMP contract utilities and n8n templates. A script in an export does not imply a working host connection.
+
+Six reference adapters translate requests and responses for Codex, Claude Code, OpenCode, Pi, MOA and Antigravity. Hermes also checks profile surfaces. Cursor ships hook scripts. Native registration, host approval and a successful live call are separate checks.
+
+The orchestration core evaluates policy in memory and can read its catalog, persist session memory and call bound local tools. Worker execution and external review need host callbacks. A provider-free check verifies decisions without running a model.
+
 ## DeepSeek Harness
 
 | Check | What a pass establishes |

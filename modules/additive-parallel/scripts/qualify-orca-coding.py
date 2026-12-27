@@ -308,9 +308,7 @@ async def _orca_arm(*, source: Path, integration: Path, run_root: Path,
             shown = await asyncio.to_thread(provider.show, binding_id)
             _dispatch, _worker, status = normalize_orca_worker_show(shown["worker_envelope"])
             statuses[binding_id] = status
-            if status == "done":
-                pending.remove(binding_id)
-            elif status in {"failed", "cancelled"}:
+            if status == "done" or status in {"failed", "cancelled"}:
                 pending.remove(binding_id)
         if pending:
             await asyncio.sleep(1)

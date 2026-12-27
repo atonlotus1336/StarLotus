@@ -8,10 +8,10 @@ life of the instance. Tool and worker operations without a binding report that f
 See [the runnable example](../../installer/lib/native_demo.py) and
 [the approved worker test](../../installer/tests/test_local_workflow.py) for real inputs and results.
 
-<a href="../../docs/parts/figures/orchestration-core.png">
+<a href="../../docs/parts/figures/orchestration-core.webp">
   <picture>
-    <source media="(max-width: 740px)" srcset="../../docs/parts/figures/orchestration-core-mobile.png">
-    <img src="../../docs/parts/figures/orchestration-core.png" alt="Which rules follow you across apps? Two clients ask to use the same project notes. The shared core checks each action against the same read-only rule." width="100%">
+    <source media="(max-width: 740px)" srcset="../../docs/parts/figures/orchestration-core-mobile.webp">
+    <img src="../../docs/parts/figures/orchestration-core.webp" alt="Which rules follow you across apps? Two clients ask to use the same project notes. The shared core checks each action against the same read-only rule." width="100%">
   </picture>
 </a>
 

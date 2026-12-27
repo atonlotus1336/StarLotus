@@ -6,10 +6,10 @@
 with `efficiency.py budget.json --encoding o200k_base --benchmark 20` and the optional tiktoken package.
 The median measures local planning time. It excludes model execution and chat formatting.
 
-<a href="../../docs/parts/figures/execution-efficiency.png">
+<a href="../../docs/parts/figures/execution-efficiency.webp">
   <picture>
-    <source media="(max-width: 740px)" srcset="../../docs/parts/figures/execution-efficiency-mobile.png">
-    <img src="../../docs/parts/figures/execution-efficiency.png" alt="A 100-token window holds 50 tokens of policy, 30 of source text and 20 for a reply. A 40-token note does not fit." width="100%">
+    <source media="(max-width: 740px)" srcset="../../docs/parts/figures/execution-efficiency-mobile.webp">
+    <img src="../../docs/parts/figures/execution-efficiency.webp" alt="A 100-token window holds 50 tokens of policy, 30 of source text and 20 for a reply. A 40-token note does not fit." width="100%">
   </picture>
 </a>
 

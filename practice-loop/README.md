@@ -2,10 +2,10 @@
 
 **Practice Loop** · [Understand](../docs/parts/practice-loop/README.md#understand) · [Install](../docs/parts/practice-loop/README.md#install) · [Configure](../docs/parts/practice-loop/README.md#configure)
 
-<a href="../docs/parts/figures/practice-loop.png">
+<a href="../docs/parts/figures/practice-loop.webp">
   <picture>
-    <source media="(max-width: 740px)" srcset="../docs/parts/figures/practice-loop-mobile.png">
-    <img src="../docs/parts/figures/practice-loop.png" alt="Can a saved tutorial change a habit? Try a ten-minute exercise before adopting a new review routine. Keep the exercise, revise it or skip it. A suggestion never enables itself." width="100%">
+    <source media="(max-width: 740px)" srcset="../docs/parts/figures/practice-loop-mobile.webp">
+    <img src="../docs/parts/figures/practice-loop.webp" alt="Can a saved tutorial change a habit? Try a ten-minute exercise before adopting a new review routine. Keep the exercise, revise it or skip it. A suggestion never enables itself." width="100%">
   </picture>
 </a>
 

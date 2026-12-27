@@ -4,10 +4,10 @@
 
 This Python 3.11+ pack adds one educational card at the display boundary for a finished prose reply. It uses a local UTF-8 file. It does not contact a model, send data, scan private history or write progress files.
 
-<a href="../../docs/parts/figures/learning-hooks.png">
+<a href="../../docs/parts/figures/learning-hooks.webp">
   <picture>
-    <source media="(max-width: 740px)" srcset="../../docs/parts/figures/learning-hooks-mobile.png">
-    <img src="../../docs/parts/figures/learning-hooks.png" alt="An ordinary finished answer can receive one lesson. Code, exact output and skipped replies pass through unchanged." width="100%">
+    <source media="(max-width: 740px)" srcset="../../docs/parts/figures/learning-hooks-mobile.webp">
+    <img src="../../docs/parts/figures/learning-hooks.webp" alt="An ordinary finished answer can receive one lesson. Code, exact output and skipped replies pass through unchanged." width="100%">
   </picture>
 </a>
 
@@ -27,11 +27,13 @@ Expect `PASS`, then two cards with an interval of two, then the demonstration us
 
 | Language | Download | Cards | Deck files |
 |---|---|---:|---:|
-| Japanese | [Japanese ZIP](./decks/japanese.zip) | 3,055 | 38 |
-| Esperanto | [Esperanto ZIP](./decks/esperanto.zip) | 1,000 | 10 |
-| Brazilian Portuguese | [Brazilian Portuguese ZIP](./decks/portuguese.zip) | 1,000 | 10 |
+| Japanese | `japanese.zip` | 3,055 | 38 |
+| Esperanto | `esperanto.zip` | 1,000 | 10 |
+| Brazilian Portuguese | `portuguese.zip` | 1,000 | 10 |
 
-Open or download one ZIP. On Windows, right-click it in File Explorer and choose **Extract All**. In the extracted language folder, use `01.json` first. Keep the ZIP's README and any attribution files with the decks.
+The decks are optional downloads. On the public repository page, select commit `e66aa84` and open `modules/learning-hooks/decks`. Choose a ZIP and download the raw file. In a full Git clone you can also export the three original archives together.\n\n[PowerShell or bash]\n\n    git archive --format=zip --output=../language-decks.zip e66aa8450a80293442b5a701b6e9b586a375bac1 modules/learning-hooks/decks
+
+Extract the language ZIP and start with `01.json`. Keep the included README and attribution files with the cards.
 
 From the StarLotus folder that contains `modules`, check your selected file. Replace the example path with your extracted file's path.
 

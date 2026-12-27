@@ -15,7 +15,7 @@ To try either distribution without installing anything, follow the
 [one-command offline trial](INDEPENDENT-TRIAL.md). It uses disposable
 settings and checks that the original bytes are restored.
 
-The Essentials ZIP contains project search, native configuration, the context
+The Essentials ZIP contains project search, command guards, native configuration, the context
 budget tool and their supporting code. Extract it to a stable, trusted folder.
 The full checkout also includes memory, worker execution, guides, tests and
 optional project-specific tools. To make a small ZIP from the full checkout,
@@ -24,6 +24,14 @@ choose a new destination and run the following.
 [PowerShell or bash]
 
     python -B installer/kit.py bundle --essentials --output ../tools.zip --apply --yes
+
+Check the optional command guard with simulated actions from the extracted folder.
+
+[PowerShell or bash]
+
+    python -B modules/guards/test-dry-run-gate.py
+
+The check does not install a hook. For enforcement, configure your host to send pre-execution events to `modules/guards/dry-run-gate.py` and honor ask and deny responses. Review the adjacent policy before enabling it.
 
 In either distribution, work from the folder that contains `modules`.
 Use a dedicated private folder outside the repository for the index and

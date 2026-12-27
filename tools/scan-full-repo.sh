@@ -12,11 +12,14 @@ sed 's/\r$//' .private-denylist | grep -vE '^[[:space:]]*(#|$)' > "$patterns" ||
 if [ ! -s "$patterns" ]; then
   echo "BLOCKED: empty local privacy policy"; exit 1
 fi
+# Keep public machine-label checks even when a maintainer rotates local rules.
+printf '\n%s\n' '(^|[^[:alnum:]_])(nuc[-_ ]?box|(desktop|laptop)-[a-z0-9]{7})([^[:alnum:]_]|$)' >> "$patterns"
 # These ignored maintainer inputs are never publishable, even in a test repository.
 git ls-files --cached --others --exclude-standard -z -- . ':!/.private-denylist' ':!/.sanitize-rules.local.json' > "$files"
 fail=0
 count=0
 while IFS= read -r tok || [ -n "$tok" ]; do
+  [ -n "$tok" ] || continue
   count=$((count+1))
   code=0; grep -Eqs -e "$tok" /dev/null || code=$?
   if [ "$code" -gt 1 ]; then echo "BLOCKED: invalid privacy rule $count"; exit 1; fi

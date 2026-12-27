@@ -16,10 +16,10 @@ The Master Index is a directory you maintain for the tools, skills and documents
 
 An agent can start in the right place without reading a whole workspace or choosing among outdated duplicates. Populate the template with your own locations. It cannot discover a moved file until you update its entry.
 
-<a href="../figures/master-index.png">
+<a href="../figures/master-index.webp">
   <picture>
-    <source media="(max-width: 740px)" srcset="../figures/master-index-mobile.png">
-    <img src="../figures/master-index.png" alt="Where should the agent look first? The index points each task to a current source. A matching filename alone cannot tell you which copy is current." width="100%">
+    <source media="(max-width: 740px)" srcset="../figures/master-index-mobile.webp">
+    <img src="../figures/master-index.webp" alt="Where should the agent look first? The index points each task to a current source. A matching filename alone cannot tell you which copy is current." width="100%">
   </picture>
 </a>
 

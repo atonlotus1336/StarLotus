@@ -7,11 +7,15 @@ from typing import Any
 
 
 @dataclass(frozen=True)
-class CoreError(Exception):
+class _ErrorFields:
     code: str
     message: str
     retryable: bool = False
     details: dict[str, Any] = field(default_factory=dict)
+
+
+class CoreError(_ErrorFields, Exception):
+    """Keep protocol fields frozen while allowing Python to attach exception metadata."""
 
     def public(self, operation: str) -> dict[str, Any]:
         return {

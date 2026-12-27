@@ -16,10 +16,10 @@ The Messaging Bridge translates messages from a supported chat platform into req
 
 Your harness can serve a second interface while keeping access and reply destinations explicit. Use it when the agent already works locally and you want to reach it through chat. You configure the endpoint, platform credentials and sender permissions.
 
-<a href="../figures/messaging.png">
+<a href="../figures/messaging.webp">
   <picture>
-    <source media="(max-width: 740px)" srcset="../figures/messaging-mobile.png">
-    <img src="../figures/messaging.png" alt="Which chat gets the reply? Two messages arrive at the same agent. Keep the sender and chat together. Keep each reply in the authorized conversation where the request began." width="100%">
+    <source media="(max-width: 740px)" srcset="../figures/messaging-mobile.webp">
+    <img src="../figures/messaging.webp" alt="Which chat gets the reply? Two messages arrive at the same agent. Keep the sender and chat together. Keep each reply in the authorized conversation where the request began." width="100%">
   </picture>
 </a>
 

@@ -8,26 +8,26 @@ StarLotus gives coding assistants a shared set of project rules, local search wi
 
     python -I -S -B installer/lib/trial.py
 
-The trial indexes a sample, checks a citation, follows two links, rejects a missing result and restores temporary settings. It needs no model or account. Choose [Essentials](docs/LOCAL-INTEGRATIONS.md) for just the tools, or add project guidance below. Native host registration is opt-in.
+The trial indexes a sample, checks a citation, follows two links, rejects a missing result and restores temporary settings. It needs no model or account. Start with [Essentials](docs/LOCAL-INTEGRATIONS.md). It includes cited search, a command guard and local setup. The guard needs a host pre-execution hook to enforce decisions. Native host registration is opt-in.
 
-**Does retrieval improve code?** On 30 fixed Python API tasks, [BM25 selected 23 correct replacements](docs/API-REPAIRS.md) and filtered keyword search selected 19. On the [two-file follow-up](docs/PROJECT-TRIALS.md), the best model solved six of eight attempts with either method.
+**Does it help with repairs?** In a [30-issue comparison](docs/PAIRED-ISSUES.md#thirty-upstream-issues) with GPT-OSS 120B, keyword search passed 18 of 90 attempts and Essentials passed 16. Essentials used 14.6% fewer input tokens and 18.5% more output tokens. Both solved seven distinct issues. These results give no reason to expect more passing fixes from Essentials.
 
-In a [repair trial on six upstream bugs](docs/REPAIR-DECISIONS.md#six-upstream-bugs), source alone passed 3 of 12 attempts, behavior examples passed 2 and keyword search passed 1. An extra regression check caught two of those apparent successes. Behavior lookup stays opt-in. Use StarLotus when you need a source digest, relationship paths or reversible client setup.
+**Where does search help?** On [30 other project changes](docs/BLIND-REPAIRS.md#finding-a-file-in-real-projects), indexed search put a changed file in the top three 22 times versus 16 for keyword search. All methods tied at five results. Use Essentials when you need citations, relationship paths or reversible setup. Keep regression tests in the loop.
 
-**Finding the right file is easier than fixing it.** On [30 additional project changes](docs/BLIND-REPAIRS.md#finding-a-file-in-real-projects), indexed search put a changed file in the first three results 22 times, compared with 16 for keyword search. In a separate [bounded repair trial](docs/BLIND-REPAIRS.md#bounded-repair-trial), the models selected the right function more often with one behavior example, yet keyword search produced more passing edits on the first attempt.
+[Five multi-file reference fixes](docs/PAIRED-ISSUES.md#five-multi-file-reference-fixes) · [API selection](docs/API-REPAIRS.md) · [Two-file trials](docs/PROJECT-TRIALS.md) · [Six upstream bugs](docs/REPAIR-DECISIONS.md#six-upstream-bugs) · [Bounded repairs](docs/BLIND-REPAIRS.md#bounded-repair-trial) · [Earlier Click pilots](docs/PAIRED-ISSUES.md#earlier-click-pilot)
 
 [Automatic context](docs/AUTOMATIC-CONTEXT.md) · [DeepSeek Harness](tools/dsh/README.md) · [Integration checks](docs/CRITIQUE-REVIEW.md) · [Local setup comparison](docs/LEVEL-TRIALS.md)
 
 [**Install StarLotus**](#install-starlotus) · [Recommended builds](#recommended-builds) · [Module catalogue](#module-catalogue) · [Configuration and removal](#configuration-and-removal) · [Advanced documentation](#advanced-documentation)
 
-<a href="assets/starlotus-map.png">
+<a href="assets/starlotus-map.webp">
   <picture>
-    <source media="(max-width: 740px)" srcset="assets/starlotus-map-mobile.png">
-    <img src="assets/starlotus-map.png" alt="Eight clients can connect to a shared core. It selects who can work and how to review the result. The client runs permitted work and reports evidence or gaps." width="100%">
+    <source media="(max-width: 740px)" srcset="assets/starlotus-map-mobile.webp">
+    <img src="assets/starlotus-map.webp" alt="Eight clients can connect to a shared core. It selects who can work and how to review the result. The client runs permitted work and reports evidence or gaps." width="100%">
   </picture>
 </a>
 
-[Open the full diagram](assets/starlotus-map.png) · [Walk through a task](docs/ARCHITECTURE.md#when-is-the-task-done)
+[Open the full diagram](assets/starlotus-map.webp) · [Walk through a task](docs/ARCHITECTURE.md#when-is-the-task-done)
 
 **Try it before installing.** [Run the offline demonstrations](docs/DEMONSTRATIONS.md)
 to check individual packs or the full catalog. Start with a missing link in a
@@ -37,11 +37,12 @@ retrieval chain, then try an approved worker task in a temporary project.
 
 ## Install StarLotus
 
-**Download once. Choose one setup.** All three use the [same project installer](docs/UNIVERSAL-INSTALL.md). You can preview the changes before anything is written.
+**Start with Essentials.** Run the tools directly from the checkout or a small ZIP. The three optional project setups use the [same project installer](docs/UNIVERSAL-INSTALL.md). Preview changes before applying them.
 
 | Choose | When to use it | What you get |
 |---|---|---|
-| [**Recommended**](#recommended-builds) | I want a starting point for my local model. | One level with 3 to 11 packs. |
+| [**Essentials**](docs/LOCAL-INTEGRATIONS.md) | I want a small starting point. | Cited search, command guard and native setup. |
+| [**Recommended**](#recommended-builds) guidance presets | I want task instructions. | One optional level with 3 to 11 packs. |
 | [**Custom**](docs/UNIVERSAL-INSTALL.md#custom) | I know which features I want. | Individual packs and their required files. |
 | [**Full**](docs/UNIVERSAL-INSTALL.md#full) | I want every selectable pack and the shared core. | All 37 packs plus the managed core. External services need separate setup. |
 
@@ -51,6 +52,8 @@ retrieval chain, then try an approved worker task in a temporary project.
 <a name="choose-a-level-for-your-local-llm"></a>
 
 ## Recommended builds
+
+Levels 1–5 are optional guidance and token-budget presets. Higher levels carry no accuracy guarantee. In one eight-task Qwen3 1.7B trial, indexed search used 1,429 input tokens and solved 2 tasks. Levels 1 and 3 solved 1 each. Full used 10,621 input tokens (7.4× search) and solved 3.
 
 **Choose by task.** Start with the smallest set that supports the work. Each level includes the earlier packs. [Compare the guidance overhead](docs/LEVEL-TRIALS.md) before adding more.
 
@@ -69,6 +72,12 @@ retrieval chain, then try an approved worker task in a temporary project.
 <a name="start-with-one-part"></a>
 
 ## Module catalogue
+
+The 52 entries include 27 exports with code, 10 guidance or example exports, 12 full-kit components and 3 external or design entries. The 27 include Prime/OMP contract utilities and n8n templates. A script in an export does not imply a working host connection.
+
+Six reference adapters translate requests and responses for Codex, Claude Code, OpenCode, Pi, MOA and Antigravity. Hermes also checks profile surfaces. Cursor ships hook scripts. Native registration, host approval and a successful live call are separate checks.
+
+The orchestration core evaluates policy in memory and can read its catalog, persist session memory and call bound local tools. Worker execution and external review need host callbacks. A provider-free check verifies decisions without running a model.
 
 The **52 parts** are grouped by what they do. Browse the nine categories in any order. The shared interoperability tools connect clients across categories.
 

@@ -462,9 +462,7 @@ def plan_review_stage(template: Mapping[str, Any], *, pipeline: str, selected_me
     activation = template["activation_state"]
     if pipeline == "S0":
         width = 0
-    elif activation in {"inactive", "shadow"}:
-        width = 1 if members else 0
-    elif qualification_verified is not True:
+    elif activation in {"inactive", "shadow"} or qualification_verified is not True:
         width = 1 if members else 0
     else:
         ceiling = template["max_concurrent_reviewers"][pipeline]

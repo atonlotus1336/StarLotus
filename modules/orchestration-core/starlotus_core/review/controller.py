@@ -5,7 +5,7 @@ from pathlib import Path
 import tempfile, math
 from .catalog import load_frozen_catalog
 from .adapters import ReportOnlyProvider
-from .models import Pipeline, Verdict
+from .models import Pipeline
 from .policy import load_policy
 from .proofs import HostCheck, HostTestVerifier
 from .runner import Runner

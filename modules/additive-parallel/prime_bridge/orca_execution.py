@@ -17,7 +17,6 @@ from pathlib import Path
 import re
 import shlex
 import shutil
-import sqlite3
 import subprocess
 import time
 import uuid
@@ -83,11 +82,6 @@ def _utc(value: Any, label: str) -> datetime:
 def _public_error(value: Mapping[str, Any] | None) -> str:
     if not isinstance(value, Mapping):
         return "ORCA_COMMAND_FAILED"
-    error = value.get("error")
-    if isinstance(error, Mapping):
-        code = error.get("code")
-        if isinstance(code, str) and IDENTIFIER.fullmatch(code):
-            return code
     error = value.get("error")
     if isinstance(error, Mapping):
         code = error.get("code")

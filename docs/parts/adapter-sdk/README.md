@@ -16,10 +16,10 @@ The Adapter SDK is a developer library for translating a client's events into th
 
 A developer can connect a new interface while reusing the same policy and validation rules. This limits the custom code to the differences in the client. If your client already has an adapter, start with Harness Adapters.
 
-<a href="../figures/adapter-sdk.png">
+<a href="../figures/adapter-sdk.webp">
   <picture>
-    <source media="(max-width: 740px)" srcset="../figures/adapter-sdk-mobile.png">
-    <img src="../figures/adapter-sdk.png" alt="How does a new app join the system? A classroom app has a button called Send question. The app keeps its own buttons. Unsupported actions must be reported." width="100%">
+    <source media="(max-width: 740px)" srcset="../figures/adapter-sdk-mobile.webp">
+    <img src="../figures/adapter-sdk.webp" alt="How does a new app join the system? A classroom app has a button called Send question. The app keeps its own buttons. Unsupported actions must be reported." width="100%">
   </picture>
 </a>
 

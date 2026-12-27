@@ -4,7 +4,7 @@ import argparse
 import json
 from pathlib import Path
 
-from adaptive_switch import PortableSwitchError, resolve_targets
+from adaptive_switch import resolve_targets
 from orca_observer_switch import HARNESS_REGISTRY, PortableOrcaObserverSwitch
 
 

@@ -18,15 +18,18 @@ def check_diagram(name, text, read):
     assert len(re.search(r'alt="([^"]+)"', picture)[1]) >= 50
     desktop = re.search(r'img src="([^"]+)"', picture)[1]
     mobile = re.search(r'srcset="([^"]+)"', picture)[1]
-    assert mobile == desktop.replace(".png", "-mobile.png"), name
+    assert mobile == desktop.replace(".webp", "-mobile.webp"), name
     assert f'href="{desktop}"' in text, name
     for size, relative in enumerate((desktop, mobile)):
         target = posixpath.normpath(posixpath.join(posixpath.dirname(name), relative))
         assert target.startswith(("docs/parts/figures/", "assets/"))
         data = read(target)
-        assert data[:8] == b"\x89PNG\r\n\x1a\n", target
-        width = int.from_bytes(data[16:20], "big")
-        height = int.from_bytes(data[20:24], "big")
+        assert data[:4] == b"RIFF" and data[8:16] == b"WEBPVP8L", target
+        assert int.from_bytes(data[4:8], "little") + 8 == len(data), target
+        assert data[20] == 0x2F, target
+        dimensions = int.from_bytes(data[21:25], "little")
+        width = (dimensions & 0x3FFF) + 1
+        height = ((dimensions >> 14) & 0x3FFF) + 1
         assert min(width, height) >= 500 and (width < height) == bool(size), target
     return desktop
 
@@ -69,5 +72,5 @@ def test_every_export_contains_its_own_images():
                 check_diagram(path, data.decode("utf-8"), files.__getitem__)
         keys = {item["id"] for item in chosen}
         assert {path for path in files if path.startswith("docs/parts/figures/")} == {
-            f"docs/parts/figures/{key}{suffix}.png" for key in keys for suffix in ("", "-mobile")
+            f"docs/parts/figures/{key}{suffix}.webp" for key in keys for suffix in ("", "-mobile")
         }

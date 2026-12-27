@@ -2,10 +2,10 @@
 
 **Reasoning Shapes** · [Understand](../../docs/parts/reasoning-shapes/README.md#understand) · [Install](../../docs/parts/reasoning-shapes/README.md#install) · [Configure](../../docs/parts/reasoning-shapes/README.md#configure)
 
-<a href="../../docs/parts/figures/reasoning-shapes.png">
+<a href="../../docs/parts/figures/reasoning-shapes.webp">
   <picture>
-    <source media="(max-width: 740px)" srcset="../../docs/parts/figures/reasoning-shapes-mobile.png">
-    <img src="../../docs/parts/figures/reasoning-shapes.png" alt="Can we reach the station by nine? Four ways to examine the same travel plan. Even unanimous answers need a current timetable." width="100%">
+    <source media="(max-width: 740px)" srcset="../../docs/parts/figures/reasoning-shapes-mobile.webp">
+    <img src="../../docs/parts/figures/reasoning-shapes.webp" alt="Can we reach the station by nine? Four ways to examine the same travel plan. Even unanimous answers need a current timetable." width="100%">
   </picture>
 </a>
 

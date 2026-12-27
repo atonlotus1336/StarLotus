@@ -1,7 +1,7 @@
 """Independent host-owned acceptance checks. Model text never becomes a command."""
 from dataclasses import dataclass
 from pathlib import Path
-import hashlib, os, subprocess, sys, tempfile
+import hashlib, tempfile
 import xml.etree.ElementTree as ET
 
 PROOF = "reproducible_failed_test_tied_to_acceptance"

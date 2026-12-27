@@ -2,10 +2,10 @@
 
 **Installer and Rollback** · [Understand](../docs/parts/installer/README.md#understand) · [Install](../docs/parts/installer/README.md#install) · [Configure](../docs/parts/installer/README.md#configure)
 
-<a href="../docs/parts/figures/installer.png">
+<a href="../docs/parts/figures/installer.webp">
   <picture>
-    <source media="(max-width: 740px)" srcset="../docs/parts/figures/installer-mobile.png">
-    <img src="../docs/parts/figures/installer.png" alt="What changes on your computer? Choose the smallest installation that covers your task. Preview first. Detach guidance and remove the managed core separately if needed." width="100%">
+    <source media="(max-width: 740px)" srcset="../docs/parts/figures/installer-mobile.webp">
+    <img src="../docs/parts/figures/installer.webp" alt="What changes on your computer? Choose the smallest installation that covers your task. Preview first. Detach guidance and remove the managed core separately if needed." width="100%">
   </picture>
 </a>
 

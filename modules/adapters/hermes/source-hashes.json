@@ -2,13 +2,13 @@
   "schema": "starlotus.hermes-adapter-source-hashes.v1",
   "algorithm": "sha256",
   "files": {
-    "modules/adapters/hermes/README.md": "b62c5a6bd01cbeb23a375d84f5cbed0a715e47c4ba73f5a16cbc91c4ba99f02a",
+    "modules/adapters/hermes/README.md": "ab0bb510dff4feb8016c8b39529dc2648068feb33e1bf75d6b169f9a4dc0d288",
     "modules/adapters/hermes/conformance_driver.py": "83df9a286b6281affdfa101c7c7d2922db5a6c455ad81f56ec39acbc0141c931",
     "modules/adapters/hermes/harness-manifest.json": "6f58b1abc51e79a37d3e8185bd3af19388b8a927bf3da1d479f6fa4a1208011d",
-    "modules/adapters/hermes/hermes_adapter.py": "8cad34b6ef90a1938fbed05adb847ae1ffc2c94a3a3685ed14f690a317d7ecd1",
-    "modules/adapters/hermes/profile-matrix.json": "a71689bb6b112477cab765af376dc94563a6438144d4a5ac974ebf07597dbfb9",
+    "modules/adapters/hermes/hermes_adapter.py": "79e41f97fabec04afd6304685bad408c4a2961e7109990a5c05e546c57dbd199",
+    "modules/adapters/hermes/profile-matrix.json": "9e63a5db2bfdbda37bad4e55f5533923f23f914edf66ff308b225d4ad4348245",
     "modules/adapters/hermes/reference-contract.json": "85e8355537002f1066fd7feca03896d1b07c969af6653b8da2532082518c6f6f",
     "modules/adapters/hermes/source-map.json": "e458841bd66e394d779d47e1b81f4d8771ab3d40869fe1b89b1502b4e8d362a0",
-    "modules/adapters/hermes/verify-hermes-adapter.py": "f78673f32f91bfc17bb241bc5ad5782ccf18efe34f73ca75cc1ad07630897afe"
+    "modules/adapters/hermes/verify-hermes-adapter.py": "6b63b5ffb277395295f8f2982bdb4e287557ed00077d39245b06dee0e303aa7f"
   }
 }

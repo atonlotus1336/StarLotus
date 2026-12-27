@@ -2,10 +2,10 @@
 
 **Adapter SDK** · [Understand](../../../docs/parts/adapter-sdk/README.md#understand) · [Install](../../../docs/parts/adapter-sdk/README.md#install) · [Configure](../../../docs/parts/adapter-sdk/README.md#configure)
 
-<a href="../../../docs/parts/figures/new-adapter.png">
+<a href="../../../docs/parts/figures/new-adapter.webp">
   <picture>
-    <source media="(max-width: 740px)" srcset="../../../docs/parts/figures/new-adapter-mobile.png">
-    <img src="../../../docs/parts/figures/new-adapter.png" alt="What belongs in a new adapter? Copy the thin adapter templates and give your client a unique identity. Run conformance tests before connecting the adapter to a real account." width="100%">
+    <source media="(max-width: 740px)" srcset="../../../docs/parts/figures/new-adapter-mobile.webp">
+    <img src="../../../docs/parts/figures/new-adapter.webp" alt="What belongs in a new adapter? Copy the thin adapter templates and give your client a unique identity. Run conformance tests before connecting the adapter to a real account." width="100%">
   </picture>
 </a>
 

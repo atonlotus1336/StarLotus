@@ -16,10 +16,10 @@ RAG Orchestrator is an external retrieval service that lets a harness ask severa
 
 Your assistant can combine evidence across collections and tell you when a collection was unreachable. This matters when a missing result might change a decision. The service and access to each collection must be provided separately.
 
-<a href="../figures/rag-orchestrator.png">
+<a href="../figures/rag-orchestrator.webp">
   <picture>
-    <source media="(max-width: 740px)" srcset="../figures/rag-orchestrator-mobile.png">
-    <img src="../figures/rag-orchestrator.png" alt="What did the search actually cover? An external search service asks two sources about order exports. Report partial results. CSV is documented. The reason for choosing it is still unknown." width="100%">
+    <source media="(max-width: 740px)" srcset="../figures/rag-orchestrator-mobile.webp">
+    <img src="../figures/rag-orchestrator.webp" alt="What did the search actually cover? An external search service asks two sources about order exports. Report partial results. CSV is documented. The reason for choosing it is still unknown." width="100%">
   </picture>
 </a>
 

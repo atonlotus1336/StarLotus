@@ -4,6 +4,12 @@
 
 [Choose an installation](../UNIVERSAL-INSTALL.md) · [Recommended builds](../LOCAL-MODELS.md) · [Configure packs](../PACK-CONTROLS.md) · [Compatibility](../../COMPATIBILITY.md) · [Inventory](parts.json) · [Attribution](../../ATTRIBUTION.md)
 
+The 52 entries include 27 exports with code, 10 guidance or example exports, 12 full-kit components and 3 external or design entries. The 27 include Prime/OMP contract utilities and n8n templates. A script in an export does not imply a working host connection.
+
+Six reference adapters translate requests and responses for Codex, Claude Code, OpenCode, Pi, MOA and Antigravity. Hermes also checks profile surfaces. Cursor ships hook scripts. Native registration, host approval and a successful live call are separate checks.
+
+The orchestration core evaluates policy in memory and can read its catalog, persist session memory and call bound local tools. Worker execution and external review need host callbacks. A provider-free check verifies decisions without running a model.
+
 The **52 parts** are grouped by what they do. Browse the nine categories in any order. The shared interoperability tools connect clients across categories.
 
 [Run a local demonstration](../DEMONSTRATIONS.md) to see what you can verify offline and which parts require a manual review or a separate host.
@@ -42,10 +48,10 @@ The guides cover different decisions. Follow [a draft through an n8n workflow](n
 - **Full kit or included in core** — keep shared libraries together. A host is the application that supplies events, permissions and live services.
 - **External host, external service or design only** — the guide describes the requirements. Obtain or build the runtime separately.
 
-<a href="figures/installer.png">
+<a href="figures/installer.webp">
   <picture>
-    <source media="(max-width: 740px)" srcset="figures/installer-mobile.png">
-    <img src="figures/installer.png" alt="What changes on your computer? Choose the smallest installation that covers your task. Preview first. Detach guidance and remove the managed core separately if needed." width="100%">
+    <source media="(max-width: 740px)" srcset="figures/installer-mobile.webp">
+    <img src="figures/installer.webp" alt="What changes on your computer? Choose the smallest installation that covers your task. Preview first. Detach guidance and remove the managed core separately if needed." width="100%">
   </picture>
 </a>
 

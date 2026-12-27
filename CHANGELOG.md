@@ -2,7 +2,12 @@
 
 ## Unreleased
 
+- Include command guard checks in Essentials. Publish lossless WebP diagrams and offer language decks separately.
+- Use a generic local messaging surface in Hermes and remove repeated Orca error handling.
+
 ### Evidence and installation
+
+- Report [450 repair attempts and 75 separate follow-ups](docs/PAIRED-ISSUES.md) with offline score checks. Record the [frozen Windows and Linux runs](docs/EVIDENCE.md#local-verification-on-december-26-2026) and the outstanding independent trial.
 
 - Choose guidance by task. [Compare the five levels](docs/LEVEL-TRIALS.md) and review [benchmark results](docs/EVIDENCE.md) before enabling optional features.
 - Clarify which host files are excluded from public downloads. Add checks for catalogue drift, local links and release metadata.

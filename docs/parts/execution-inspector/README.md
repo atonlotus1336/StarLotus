@@ -16,10 +16,10 @@ Execution Inspector gives you a timeline of the steps your assistant took. Open 
 
 A slow answer can have several causes. In the example below, the assistant had to read a file twice and ask the model a second time. You can identify the failed step, correct the input and repeat the task. Compare the new timeline and check the result itself before deciding whether the change helped.
 
-<a href="../figures/execution-inspector.png">
+<a href="../figures/execution-inspector.webp">
   <picture>
-    <source media="(max-width: 740px)" srcset="../figures/execution-inspector-mobile.png">
-    <img src="../figures/execution-inspector.png" alt="A failed file read and retry add time to the first sample run. The revised run uses one model call." width="100%">
+    <source media="(max-width: 740px)" srcset="../figures/execution-inspector-mobile.webp">
+    <img src="../figures/execution-inspector.webp" alt="A failed file read and retry add time to the first sample run. The revised run uses one model call." width="100%">
   </picture>
 </a>
 

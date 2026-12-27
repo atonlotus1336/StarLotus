@@ -9,10 +9,10 @@ Use this read-only view of agent activity to compare a slow run with a second at
     python -IB modules/execution-inspector/inspector.py --self-test
     python -IB modules/execution-inspector/inspector.py --demo --output trial.html
 
-<a href="../../docs/parts/figures/execution-inspector.png">
+<a href="../../docs/parts/figures/execution-inspector.webp">
   <picture>
-    <source media="(max-width: 740px)" srcset="../../docs/parts/figures/execution-inspector-mobile.png">
-    <img src="../../docs/parts/figures/execution-inspector.png" alt="A failed file read and retry add time to the first sample run. The revised run uses one model call." width="100%">
+    <source media="(max-width: 740px)" srcset="../../docs/parts/figures/execution-inspector-mobile.webp">
+    <img src="../../docs/parts/figures/execution-inspector.webp" alt="A failed file read and retry add time to the first sample run. The revised run uses one model call." width="100%">
   </picture>
 </a>
 

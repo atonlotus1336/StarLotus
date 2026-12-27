@@ -373,7 +373,7 @@ def main():
     else:
         lines += [
             "",
-            "  HIGH = no undo without an external backup. G: has no local backup.",
+            "  HIGH = no undo without an external backup. Verify recovery before approving.",
             "  Approve only if you have read the command and accept the effects above.",
         ]
         emit("ask", lines)

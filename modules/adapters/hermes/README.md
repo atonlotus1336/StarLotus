@@ -2,10 +2,10 @@
 
 **Harness Adapters** · [Understand](../../../docs/parts/adapters/README.md#understand) · [Install](../../../docs/parts/adapters/README.md#install) · [Configure](../../../docs/parts/adapters/README.md#configure)
 
-<a href="../../../docs/parts/figures/client-hermes.png">
+<a href="../../../docs/parts/figures/client-hermes.webp">
   <picture>
-    <source media="(max-width: 740px)" srcset="../../../docs/parts/figures/client-hermes-mobile.png">
-    <img src="../../../docs/parts/figures/client-hermes.png" alt="Where does a Hermes request belong? The adapter keeps the active conversation and profile with the request. Test each connected profile separately before relying on a live integration." width="100%">
+    <source media="(max-width: 740px)" srcset="../../../docs/parts/figures/client-hermes-mobile.webp">
+    <img src="../../../docs/parts/figures/client-hermes.webp" alt="Where does a Hermes request belong? The adapter keeps the active conversation and profile with the request. Test each connected profile separately before relying on a live integration." width="100%">
   </picture>
 </a>
 
@@ -15,7 +15,7 @@ shared core continues to own routing, authority, capability discovery, context
 selection, provider policy, accounting, activation, rollback, and verification.
 
 The adapter is source-qualified for four protected surfaces: Home, Workspace,
-NucBox Telegram, and VPS Telegram. Installing or testing this module does not
+Local Telegram, and VPS Telegram. Installing or testing this module does not
 modify, restart, migrate, or activate any live profile. Runtime migration needs
 a separate, profile-specific qualification and authorization.
 

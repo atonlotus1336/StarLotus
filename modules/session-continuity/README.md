@@ -4,10 +4,10 @@
 
 Use this Python 3.11+ module to move one approved task between trusted assistants on one machine. It creates a short summary from selected fields, checks current artifacts and records which assistant claimed the task. It needs no model, external service or additional package.
 
-<a href="../../docs/parts/figures/session-continuity.png">
+<a href="../../docs/parts/figures/session-continuity.webp">
   <picture>
-    <source media="(max-width: 740px)" srcset="../../docs/parts/figures/session-continuity-mobile.png">
-    <img src="../../docs/parts/figures/session-continuity.png" alt="One assistant saves a scoped task. The next checks the draft before resuming. Permission to publish stays with the owner." width="100%">
+    <source media="(max-width: 740px)" srcset="../../docs/parts/figures/session-continuity-mobile.webp">
+    <img src="../../docs/parts/figures/session-continuity.webp" alt="One assistant saves a scoped task. The next checks the draft before resuming. Permission to publish stays with the owner." width="100%">
   </picture>
 </a>
 

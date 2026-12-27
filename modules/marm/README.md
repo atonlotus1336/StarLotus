@@ -6,10 +6,10 @@ For larger collections, use [the SQLite indexer](../../docs/LOCAL-INTEGRATIONS.m
 `index.py` accepts Markdown, plain text, JSON and JSON Lines and returns ranked passages with source hashes.
 The small JSON examples below still work without an index.
 
-<a href="../../docs/parts/figures/marm.png">
+<a href="../../docs/parts/figures/marm.webp">
   <picture>
-    <source media="(max-width: 740px)" srcset="../../docs/parts/figures/marm-mobile.png">
-    <img src="../../docs/parts/figures/marm.png" alt="Fern uses the Import service according to G1. G2 names the Data team as its owner. Both records are needed to support the answer." width="100%">
+    <source media="(max-width: 740px)" srcset="../../docs/parts/figures/marm-mobile.webp">
+    <img src="../../docs/parts/figures/marm.webp" alt="Fern uses the Import service according to G1. G2 names the Data team as its owner. Both records are needed to support the answer." width="100%">
   </picture>
 </a>
 

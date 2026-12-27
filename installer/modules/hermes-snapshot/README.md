@@ -2,10 +2,10 @@
 
 **Installer and Rollback** · [Understand](../../../docs/parts/installer/README.md#understand) · [Install](../../../docs/parts/installer/README.md#install) · [Configure](../../../docs/parts/installer/README.md#configure)
 
-<a href="../../../docs/parts/figures/install-hermes-snapshot.png">
+<a href="../../../docs/parts/figures/install-hermes-snapshot.webp">
   <picture>
-    <source media="(max-width: 740px)" srcset="../../../docs/parts/figures/install-hermes-snapshot-mobile.png">
-    <img src="../../../docs/parts/figures/install-hermes-snapshot.png" alt="What does a Hermes snapshot reproduce? Use the snapshot to understand the expected setup before connecting a profile. A reference snapshot alone cannot demonstrate that the active profile works." width="100%">
+    <source media="(max-width: 740px)" srcset="../../../docs/parts/figures/install-hermes-snapshot-mobile.webp">
+    <img src="../../../docs/parts/figures/install-hermes-snapshot.webp" alt="What does a Hermes snapshot reproduce? Use the snapshot to understand the expected setup before connecting a profile. A reference snapshot alone cannot demonstrate that the active profile works." width="100%">
   </picture>
 </a>
 

@@ -16,10 +16,10 @@ The Writing Standard is a guide for technical prose, especially manuals and proc
 
 Different agents can write instructions that use the same names for controls and give readers a clear starting point. This helps when people need to follow a procedure without asking the author for clarification.
 
-<a href="../figures/writing-standard.png">
+<a href="../figures/writing-standard.webp">
   <picture>
-    <source media="(max-width: 740px)" srcset="../figures/writing-standard-mobile.png">
-    <img src="../figures/writing-standard.png" alt="Is it safe to restart the app? Turn “restart as necessary” into a procedure a reader can follow. Name the control, give one action per step and state when to stop." width="100%">
+    <source media="(max-width: 740px)" srcset="../figures/writing-standard-mobile.webp">
+    <img src="../figures/writing-standard.webp" alt="Is it safe to restart the app? Turn “restart as necessary” into a procedure a reader can follow. Name the control, give one action per step and state when to stop." width="100%">
   </picture>
 </a>
 

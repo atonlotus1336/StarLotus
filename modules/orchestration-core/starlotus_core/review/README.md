@@ -2,10 +2,10 @@
 
 **Review Evaluator · S0–S4** · [Understand](../../../../docs/parts/review/README.md#understand) · [Install](../../../../docs/parts/review/README.md#install) · [Configure](../../../../docs/parts/review/README.md#configure)
 
-<a href="../../../../docs/parts/figures/review.png">
+<a href="../../../../docs/parts/figures/review.webp">
   <picture>
-    <source media="(max-width: 740px)" srcset="../../../../docs/parts/figures/review-mobile.png">
-    <img src="../../../../docs/parts/figures/review.png" alt="How much review does a change need? Risk and evidence can outweigh the number of lines changed. A worker’s success message cannot replace the required checks." width="100%">
+    <source media="(max-width: 740px)" srcset="../../../../docs/parts/figures/review-mobile.webp">
+    <img src="../../../../docs/parts/figures/review.webp" alt="How much review does a change need? Risk and evidence can outweigh the number of lines changed. A worker’s success message cannot replace the required checks." width="100%">
   </picture>
 </a>
 

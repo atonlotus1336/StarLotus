@@ -16,10 +16,10 @@ The Orchestration Core is the library that applies shared rules for authority, a
 
 When you switch interfaces, the same policy can govern a request even if each app exposes different tools. A client needs a working adapter and accurate capability declarations for this protection to apply.
 
-<a href="../figures/orchestration-core.png">
+<a href="../figures/orchestration-core.webp">
   <picture>
-    <source media="(max-width: 740px)" srcset="../figures/orchestration-core-mobile.png">
-    <img src="../figures/orchestration-core.png" alt="Which rules follow you across apps? Two clients ask to use the same project notes. The shared core checks each action against the same read-only rule." width="100%">
+    <source media="(max-width: 740px)" srcset="../figures/orchestration-core-mobile.webp">
+    <img src="../figures/orchestration-core.webp" alt="Which rules follow you across apps? Two clients ask to use the same project notes. The shared core checks each action against the same read-only rule." width="100%">
   </picture>
 </a>
 

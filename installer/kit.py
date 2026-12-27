@@ -28,6 +28,7 @@ from installer.lib.redaction import redact
 
 STATUSES = {"PASS", "FAIL", "BLOCKED", "SKIPPED", "DRY-RUN"}
 SECRET_PATTERNS = {
+    "machine_label": re.compile(r"(?i)\b(?:nuc[-_ ]?box|(?:desktop|laptop)-[a-z0-9]{7})\b"),
     "private_key": re.compile(r"-----BEGIN (?:RSA |EC |OPENSSH )?PRIVATE KEY-----"),
     "credential_assignment": re.compile(r"(?i)(?:api[_-]?key|password|secret|bearer[_-]?token)\s*[=:]\s*['\"]?[A-Za-z0-9_./+\-=]{16,}"),
     "home_path": re.compile(r"(?i)(?:[A-Z]:[\\/](?:Users|Documents and Settings)[\\/][^\\/\s]+|/(?:home|Users)/[^/\s]+)"),
@@ -732,6 +733,8 @@ def command_bundle(args) -> int:
                     f"{package}/stdio.py", f"{package}/errors.py", "modules/adapters/native_server.py",
                     "modules/adapters/native_pi.ts", "modules/marm/index.py", "modules/marm/marm.py",
                     "modules/marm/context.py",
+                    "modules/guards/dry-run-gate.py", "modules/guards/destructive-patterns.json",
+                    "modules/guards/test-dry-run-gate.py",
                     "modules/marm/example.json", "modules/worker-transport/worker_port/mcp.py",
                     "modules/execution-efficiency/efficiency.py"}
             files = []
@@ -748,6 +751,8 @@ def command_bundle(args) -> int:
             files.append(f"{package}/__init__.py")
             (stage / "README.md").write_text(
                 "# StarLotus local tools\n\nStart with the [offline trial](docs/INDEPENDENT-TRIAL.md).\n\n"
+                "Check the optional command guard with `python -B modules/guards/test-dry-run-gate.py`. "
+                "This runs simulated inputs. Enforcement requires a host pre-execution hook.\n\n"
                 "[Project search and setup](docs/LOCAL-INTEGRATIONS.md). "
                 "Run the native installer directly with python -B installer/lib/native.py.\n", encoding="utf8",
                 newline="\n")
@@ -801,7 +806,7 @@ def parser() -> argparse.ArgumentParser:
     privacy.add_argument("--scope", choices=["repository", "public-payload"], default="repository")
     privacy.set_defaults(func=command_privacy)
     bundle = mut("bundle", command_bundle); bundle.add_argument("--output", type=Path, required=True)
-    bundle.add_argument("--essentials", action="store_true", help="Export only project tools and native setup")
+    bundle.add_argument("--essentials", action="store_true", help="Export search, native setup and command guards")
     from installer.lib import native
     native.arguments(mut("native", native.execute))
     return root

@@ -1,5 +1,7 @@
 """The core must distinguish real worker evidence from an unbound operation."""
 from pathlib import Path
+from contextlib import contextmanager
+from dataclasses import FrozenInstanceError
 import sys
 import pytest
 
@@ -14,6 +16,21 @@ from worker_port.runtime import LocalWorker
 MODULE = ROOT / "modules/orchestration-core"
 JOB = {"job_reference": "demo", "task": "edit", "context_reference": "sample",
        "capability_limits": {"apply_changes": False}}
+
+
+def test_core_error_survives_context_manager_cleanup():
+    @contextmanager
+    def scope():
+        yield
+
+    error = CoreError("MCP_REQUEST_FAILED", "Search failed")
+    with pytest.raises(CoreError) as caught:
+        with scope():
+            raise error
+    assert caught.value is error and error.__traceback__ is not None
+    assert error.public("search")["code"] == "MCP_REQUEST_FAILED"
+    with pytest.raises(FrozenInstanceError):
+        error.code = "OTHER"
 
 
 def test_approved_proposal_real_bytes_and_recheck():

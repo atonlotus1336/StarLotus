@@ -1,6 +1,5 @@
 #!/usr/bin/env python3
 """Portable negative tests for goalposts and independent execution/review routing."""
-from copy import deepcopy
 import hashlib
 import json
 from pathlib import Path

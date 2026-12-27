@@ -2,10 +2,10 @@
 
 [Understand](../../docs/parts/change-preview/README.md#understand) · [Install](../../docs/parts/change-preview/README.md#install) · [Configure](../../docs/parts/change-preview/README.md#configure)
 
-<a href="../../docs/parts/figures/change-preview.png">
+<a href="../../docs/parts/figures/change-preview.webp">
   <picture>
-    <source media="(max-width: 740px)" srcset="../../docs/parts/figures/change-preview-mobile.png">
-    <img src="../../docs/parts/figures/change-preview.png" alt="Exactly what would change? The request names note.txt and the version that was reviewed. If the file changed or the match is ambiguous, stop and request a fresh preview." width="100%">
+    <source media="(max-width: 740px)" srcset="../../docs/parts/figures/change-preview-mobile.webp">
+    <img src="../../docs/parts/figures/change-preview.webp" alt="Exactly what would change? The request names note.txt and the version that was reviewed. If the file changed or the match is ambiguous, stop and request a fresh preview." width="100%">
   </picture>
 </a>
 

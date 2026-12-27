@@ -4,10 +4,10 @@
 
 This Python 3.11+ module lets a trusted host switch the active role for one user in one project session. The host decides which profiles the user may select. The module checks requests routed through it. It never logs into an account, changes a system permission or starts another assistant.
 
-<a href="../../docs/parts/figures/profile-manager.png">
+<a href="../../docs/parts/figures/profile-manager.webp">
   <picture>
-    <source media="(max-width: 740px)" srcset="../../docs/parts/figures/profile-manager-mobile.png">
-    <img src="../../docs/parts/figures/profile-manager.png" alt="A writer can edit the page. The reviewer can comment only after approval. Switching back restores the writer's note and blocks old requests." width="100%">
+    <source media="(max-width: 740px)" srcset="../../docs/parts/figures/profile-manager-mobile.webp">
+    <img src="../../docs/parts/figures/profile-manager.webp" alt="A writer can edit the page. The reviewer can comment only after approval. Switching back restores the writer's note and blocks old requests." width="100%">
   </picture>
 </a>
 

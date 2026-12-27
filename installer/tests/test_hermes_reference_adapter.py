@@ -30,7 +30,7 @@ def test_hermes_reference_adapter_passes_provider_free_conformance():
 def test_all_protected_profiles_are_source_only_and_unchanged():
     value = json.loads((HERMES / "profile-matrix.json").read_text(encoding="utf-8"))
     assert {row["id"] for row in value["profiles"]} == {
-        "home", "workspace", "nucbox-telegram", "vps-telegram",
+        "home", "workspace", "local-telegram", "vps-telegram",
     }
     assert all(row["qualification"] == "source-qualified" for row in value["profiles"])
     assert all(row["runtime_state"] == "unchanged" for row in value["profiles"])

@@ -14,6 +14,17 @@ from installer import parts
 
 
 class PackTests(unittest.TestCase):
+    def test_catalogue_delivery_counts(self):
+        rows = parts.catalog()["parts"]
+        packs = [row for row in rows if row["pack_files"]]
+        code = {".py", ".js", ".mjs", ".ts", ".ps1", ".sh"}
+        scripted = [row for row in packs if any(Path(name).suffix in code for name in row["pack_files"])]
+        external = [row for row in rows if row["delivery"] in
+                    {"External service", "External host", "Design only"}]
+        assert (len(scripted), len(packs) - len(scripted), len(rows) - len(packs) - len(external),
+                len(external)) == (27, 10, 12, 3)
+        assert {row["id"] for row in external} == {"rag-orchestrator", "herdr", "ontology"}
+
     def test_essentials_runs_without_the_checkout_or_site_packages(self):
         with tempfile.TemporaryDirectory() as td:
             base = Path(td).resolve()
@@ -21,13 +32,17 @@ class PackTests(unittest.TestCase):
             subprocess.run([sys.executable, "-B", "installer/kit.py", "bundle", "--essentials",
                             "--output", str(archive), "--apply", "--yes"], cwd=parts.ROOT, check=True)
             with zipfile.ZipFile(archive) as bundle:
-                self.assertFalse(any(k.endswith((".png", ".zip", "/core.py")) for k in bundle.namelist()))
+                self.assertFalse(any(k.endswith((".png", ".webp", ".zip", "/core.py")) for k in bundle.namelist()))
                 bundle.extractall(base)
             run = [sys.executable, "-B", "-S"]
             scope = ["--database", "../state/fern.db", "--project", "Fern"]
             host = ["--harness", "codex", "--config", "../config.toml", "--state", "../state"]
             (base / "state").mkdir(mode=0o700)
             root = base / "StarLotus"
+            guard = root / "modules/guards"
+            self.assertTrue((guard / "destructive-patterns.json").is_file())
+            self.assertTrue((guard / "dry-run-gate.py").is_file())
+            subprocess.run([*run, str(guard / "test-dry-run-gate.py")], cwd=root, check=True)
             subprocess.run([*run, "modules/marm/index.py", *scope, "--build",
                             "modules/marm/example.json", "--apply"], cwd=root, check=True)
             self.assertIn(b"D-17", subprocess.check_output(

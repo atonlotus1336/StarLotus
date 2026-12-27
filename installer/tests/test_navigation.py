@@ -133,6 +133,8 @@ def test_project_installs_share_one_guide_and_levels_keep_their_pack_counts():
         "Install StarLotus", "Recommended builds", "Module catalogue",
         "Configuration and removal", "Advanced documentation",
     ]
+    assert home.index("| [**Essentials**]") < home.index("| [**Recommended**]")
+    assert "[Essentials](LOCAL-INTEGRATIONS.md)" in guide
     for page in (home, guide):
         assert re.findall(r"^\| \[?\*\*(Recommended|Custom|Full)\*\*", page, re.M) == [
             "Recommended", "Custom", "Full",

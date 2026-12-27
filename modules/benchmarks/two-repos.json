@@ -1,0 +1,533 @@
+{
+  "config": {
+    "model": "gpt-oss:120b-cloud",
+    "think": "low",
+    "stream": false,
+    "options": {
+      "temperature": 0,
+      "seed": 417,
+      "num_predict": 3000
+    }
+  },
+  "tasks": {
+    "packaging": "When passing a failure to a multiprocessing parent, unpickling InvalidMetadata and CyclicDependencyGroup raises TypeError. Both exceptions should round-trip using standard pickle with their type, fields, message and args intact. Preserve their existing construction and string representation.",
+    "click": "Help indentation is inconsistent when creating options and commands directly. Apply docstring-style indentation cleanup to command help, short_help, epilog and option help inside the constructors. The decorators must pass explicit help through unchanged so custom subclasses see raw input. Preserve docstring fallback, form-feed truncation and empty or missing help."
+  },
+  "arms": [
+    "stock",
+    "keyword",
+    "essentials",
+    "level3"
+  ],
+  "runner": "7ec4a1dfdc16bf1f96e50ebaa11c49874f456a1dba0ddd50de09842a0b43d10f",
+  "checks": "dab3e0894b15bcb6705763b6532d20bd2787bf8dd6892fc40e3f0e428ae4abc4",
+  "revs": {
+    "packaging": [
+      "458b0ae53e5a4261df851657d147e590b4546eb2",
+      "1a9c4cb6b6aac7fb6137fcdc4f440af912d8d87f"
+    ],
+    "click": [
+      "c9c406bebdf2b027864216fb881278a8bfa14bb8",
+      "22d3886f47feab6c3bfa93810fbd2bfb13f513c3"
+    ]
+  },
+  "controls": {
+    "packaging": {
+      "base": {
+        "target0": false,
+        "target1": false,
+        "target2": false,
+        "target3": false,
+        "metadata-fields": true,
+        "metadata-text": true,
+        "cycle-fields": true,
+        "cycle-message": true,
+        "parent": true
+      },
+      "reference": {
+        "target0": true,
+        "target1": true,
+        "target2": true,
+        "target3": true,
+        "metadata-fields": true,
+        "metadata-text": true,
+        "cycle-fields": true,
+        "cycle-message": true,
+        "parent": true
+      }
+    },
+    "click": {
+      "base": {
+        "target-help": false,
+        "target-short_help": false,
+        "target-epilog": false,
+        "target-opt": false,
+        "target-command-raw": false,
+        "target-option-raw": false,
+        "decorator": true,
+        "empty": true,
+        "none": true,
+        "formfeed": true,
+        "doc": true
+      },
+      "reference": {
+        "target-help": true,
+        "target-short_help": true,
+        "target-epilog": true,
+        "target-opt": true,
+        "target-command-raw": true,
+        "target-option-raw": true,
+        "decorator": true,
+        "empty": true,
+        "none": true,
+        "formfeed": true,
+        "doc": true
+      }
+    }
+  },
+  "trials": [
+    {
+      "project": "packaging",
+      "arm": "stock",
+      "extra": [],
+      "usage": [
+        [
+          354,
+          39
+        ],
+        [
+          2673,
+          46
+        ],
+        [
+          3502,
+          857
+        ]
+      ],
+      "lookups": [
+        [
+          "InvalidMetadata",
+          true
+        ],
+        [
+          "CyclicDependencyGroup",
+          true
+        ]
+      ],
+      "seconds": 2.88,
+      "proposed_sha256": "48f883925c1b174ccef55ed4434dd80c4d564fedfafa21b1867dd3541693b4af",
+      "checks": {
+        "target0": true,
+        "target1": true,
+        "target2": true,
+        "target3": true,
+        "metadata-fields": true,
+        "metadata-text": true,
+        "cycle-fields": true,
+        "cycle-message": true,
+        "parent": true
+      },
+      "outcome": "passed",
+      "edits": [
+        {
+          "file": "metadata.py",
+          "before": "0fb1cfeec236e786f6b0a0d4f3cfa0050a1c5c70fea841e3cff92f8ffe0e8a02",
+          "offset": 1089,
+          "insert": "\n\n    def __reduce__(self):\n        # Preserve the field name and the original message for pickling.\n        # ``self.args`` contains the message passed to ``ValueError``.\n        return (self.__class__, (self.field, self.args[0] if self.args else \"\"))"
+        },
+        {
+          "file": "dependency_groups.py",
+          "before": "d705a0489fe10a57f769dab7e678288a8059b35f3ec540836f6c4545d58d18e6",
+          "offset": 1311,
+          "insert": "\n\n    def __reduce__(self):\n        # Preserve the three identifying attributes for pickling.\n        return (self.__class__, (self.requested_group, self.group, self.include_group))"
+        }
+      ]
+    },
+    {
+      "project": "packaging",
+      "arm": "keyword",
+      "extra": [
+        "metadata.py:316",
+        "metadata.py:451",
+        "metadata.py:766"
+      ],
+      "usage": [
+        [
+          1975,
+          43
+        ],
+        [
+          2351,
+          46
+        ],
+        [
+          3180,
+          767
+        ]
+      ],
+      "lookups": [
+        [
+          "class InvalidMetadata",
+          true
+        ],
+        [
+          "CyclicDependencyGroup",
+          true
+        ]
+      ],
+      "seconds": 2.39,
+      "proposed_sha256": "e4a97f5f018b8f2986e0d6357b500506c7dfbd744c9aee11c039adc0cfce50d3",
+      "checks": {
+        "target0": true,
+        "target1": true,
+        "target2": true,
+        "target3": true,
+        "metadata-fields": true,
+        "metadata-text": true,
+        "cycle-fields": true,
+        "cycle-message": true,
+        "parent": true
+      },
+      "outcome": "passed",
+      "edits": [
+        {
+          "file": "metadata.py",
+          "before": "0fb1cfeec236e786f6b0a0d4f3cfa0050a1c5c70fea841e3cff92f8ffe0e8a02",
+          "offset": 1090,
+          "insert": "\n    def __reduce__(self):\n        # Preserve the field attribute and the original message for pickling\n        return (self.__class__, (self.field, self.args[0] if self.args else \"\"))\n"
+        },
+        {
+          "file": "dependency_groups.py",
+          "before": "d705a0489fe10a57f769dab7e678288a8059b35f3ec540836f6c4545d58d18e6",
+          "offset": 1312,
+          "insert": "\n    def __reduce__(self):\n        # Preserve all custom attributes and the original message for pickling\n        return (\n            self.__class__,\n            (self.requested_group, self.group, self.include_group),\n        )\n"
+        }
+      ]
+    },
+    {
+      "project": "packaging",
+      "arm": "essentials",
+      "extra": [
+        "metadata.py:766",
+        "metadata.py:811",
+        "_manylinux.py:91"
+      ],
+      "usage": [
+        [
+          1800,
+          42
+        ],
+        [
+          2176,
+          47
+        ],
+        [
+          2481,
+          739
+        ]
+      ],
+      "lookups": [
+        [
+          "class InvalidMetadata",
+          true
+        ],
+        [
+          "class CyclicDependencyGroup",
+          true
+        ]
+      ],
+      "seconds": 2.33,
+      "proposed_sha256": "e363cfb141be2d7be0655a7185b7e3ad75a12ce834614bf3a003ebf7a2d2b3ad",
+      "checks": {
+        "target0": true,
+        "target1": true,
+        "target2": true,
+        "target3": true,
+        "metadata-fields": true,
+        "metadata-text": true,
+        "cycle-fields": true,
+        "cycle-message": true,
+        "parent": true
+      },
+      "outcome": "passed",
+      "edits": [
+        {
+          "file": "metadata.py",
+          "before": "0fb1cfeec236e786f6b0a0d4f3cfa0050a1c5c70fea841e3cff92f8ffe0e8a02",
+          "offset": 1090,
+          "insert": "\n    def __reduce__(self):\n        return (self.__class__, (self.field, self.args[0] if self.args else \"\"))\n"
+        },
+        {
+          "file": "dependency_groups.py",
+          "before": "d705a0489fe10a57f769dab7e678288a8059b35f3ec540836f6c4545d58d18e6",
+          "offset": 1312,
+          "insert": "\n    def __reduce__(self):\n        return (self.__class__, (self.requested_group, self.group, self.include_group))\n"
+        }
+      ]
+    },
+    {
+      "project": "packaging",
+      "arm": "level3",
+      "extra": [
+        "metadata.py:766",
+        "metadata.py:811",
+        "_manylinux.py:91"
+      ],
+      "usage": [
+        [
+          2134,
+          43
+        ],
+        [
+          2510,
+          47
+        ],
+        [
+          2815,
+          904
+        ]
+      ],
+      "lookups": [
+        [
+          "class InvalidMetadata",
+          true
+        ],
+        [
+          "class CyclicDependencyGroup",
+          true
+        ]
+      ],
+      "seconds": 2.84,
+      "proposed_sha256": "29eeb30976c523b538f0611c2fd54c3d7ea8ee9eeadf7addbeff7ab6c0e02c6d",
+      "checks": {
+        "target0": true,
+        "target1": true,
+        "target2": true,
+        "target3": true,
+        "metadata-fields": true,
+        "metadata-text": true,
+        "cycle-fields": true,
+        "cycle-message": true,
+        "parent": true
+      },
+      "outcome": "passed",
+      "edits": [
+        {
+          "file": "metadata.py",
+          "before": "0fb1cfeec236e786f6b0a0d4f3cfa0050a1c5c70fea841e3cff92f8ffe0e8a02",
+          "offset": 1090,
+          "insert": "\n    def __reduce__(self):\n        \"\"\"Support pickling by returning the constructor arguments.\n\n        ``InvalidMetadata`` stores the ``field`` attribute separately from the\n        message passed to ``ValueError``.  ``ValueError`` itself is pickleable\n        when instantiated with the message, so we need to ensure the ``field``\n        attribute is restored on unpickling.  Returning the class together with\n        the original ``field`` and message arguments allows ``pickle`` to recreate\n        an equivalent instance with the same ``field``, ``args`` and string\n        representation.\n        \"\"\"\n        return (self.__class__, (self.field, self.args[0] if self.args else \"\"))\n"
+        },
+        {
+          "file": "dependency_groups.py",
+          "before": "d705a0489fe10a57f769dab7e678288a8059b35f3ec540836f6c4545d58d18e6",
+          "offset": 1312,
+          "insert": "\n    def __reduce__(self):\n        \"\"\"Enable pickling of ``CyclicDependencyGroup``.\n\n        The exception stores three attributes that are required to reconstruct\n        the original instance.  By returning the class together with those three\n        arguments, ``pickle`` can recreate an equivalent object preserving the\n        original message, ``args`` and attribute values.\n        \"\"\"\n        return (\n            self.__class__,\n            (self.requested_group, self.group, self.include_group),\n        )\n"
+        }
+      ]
+    },
+    {
+      "project": "click",
+      "arm": "level3",
+      "extra": [
+        "core.py:1171",
+        "core.py:1126",
+        "core.py:1351"
+      ],
+      "usage": [
+        [
+          2168,
+          61
+        ],
+        [
+          4445,
+          92
+        ],
+        [
+          5255,
+          134
+        ]
+      ],
+      "lookups": [
+        [
+          "help =",
+          true
+        ],
+        [
+          "dedent",
+          true
+        ]
+      ],
+      "seconds": 1.84,
+      "proposed_sha256": "4b11fde840285dbf2b4f624130e04769b771616aa4a615351d489284a0792040",
+      "checks": {
+        "target-help": false,
+        "target-short_help": false,
+        "target-epilog": false,
+        "target-opt": false,
+        "target-command-raw": false,
+        "target-option-raw": false,
+        "decorator": true,
+        "empty": true,
+        "none": true,
+        "formfeed": true,
+        "doc": true
+      },
+      "outcome": "failed",
+      "edits": [
+        {
+          "file": "core.py",
+          "before": "f5c709c7efb992ba4d8957df4fc61e62c6fa44998253a79a09b360c4c8bece91",
+          "offset": 46892,
+          "insert": ""
+        }
+      ]
+    },
+    {
+      "project": "click",
+      "arm": "essentials",
+      "extra": [
+        "core.py:1171",
+        "core.py:1126",
+        "core.py:1351"
+      ],
+      "usage": [
+        [
+          1834,
+          75
+        ],
+        [
+          1869,
+          59
+        ],
+        [
+          3030,
+          63
+        ],
+        [
+          3317,
+          58
+        ]
+      ],
+      "lookups": [
+        [
+          "def __init__(self, name",
+          false
+        ],
+        [
+          "class Option",
+          true
+        ],
+        [
+          "if help and \"\\f\"",
+          true
+        ],
+        [
+          "help =",
+          true
+        ]
+      ],
+      "seconds": 2.55,
+      "proposed_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+      "checks": null,
+      "outcome": "no_submission",
+      "edits": []
+    },
+    {
+      "project": "click",
+      "arm": "keyword",
+      "extra": [
+        "core.py:1171",
+        "core.py:1936",
+        "decorators.py:271"
+      ],
+      "usage": [
+        [
+          1896,
+          338
+        ],
+        [
+          2627,
+          112
+        ],
+        [
+          3788,
+          167
+        ],
+        [
+          6225,
+          132
+        ]
+      ],
+      "lookups": [
+        [
+          "class Command",
+          true
+        ],
+        [
+          "class Option",
+          true
+        ],
+        [
+          "inspect",
+          true
+        ],
+        [
+          "",
+          false
+        ]
+      ],
+      "seconds": 3.73,
+      "proposed_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+      "checks": null,
+      "outcome": "no_submission",
+      "edits": []
+    },
+    {
+      "project": "click",
+      "arm": "stock",
+      "extra": [],
+      "usage": [
+        [
+          339,
+          38
+        ],
+        [
+          2536,
+          44
+        ],
+        [
+          3267,
+          62
+        ],
+        [
+          5537,
+          90
+        ]
+      ],
+      "lookups": [
+        [
+          "help",
+          true
+        ],
+        [
+          "class Command",
+          true
+        ],
+        [
+          "help:",
+          true
+        ],
+        [
+          "make_str",
+          true
+        ]
+      ],
+      "seconds": 1.95,
+      "proposed_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+      "checks": null,
+      "outcome": "no_submission",
+      "edits": []
+    }
+  ]
+}

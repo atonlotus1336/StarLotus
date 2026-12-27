@@ -16,10 +16,10 @@ The Ontology Sidecar is a design for a map of projects, people, documents and th
 
 A harness that implements the design can recognize aliases and trace dependencies across documents. When a name changes, you can correct the source and rebuild the map. This entry documents the design only.
 
-<a href="../figures/ontology.png">
+<a href="../figures/ontology.webp">
   <picture>
-    <source media="(max-width: 740px)" srcset="../figures/ontology-mobile.png">
-    <img src="../figures/ontology.png" alt="Did a rename create a second team? A proposed relationship index keeps the same team ID across names. Both records point to T-04. Keep both sources so the link can be checked." width="100%">
+    <source media="(max-width: 740px)" srcset="../figures/ontology-mobile.webp">
+    <img src="../figures/ontology.webp" alt="Did a rename create a second team? A proposed relationship index keeps the same team ID across names. Both records point to T-04. Keep both sources so the link can be checked." width="100%">
   </picture>
 </a>
 

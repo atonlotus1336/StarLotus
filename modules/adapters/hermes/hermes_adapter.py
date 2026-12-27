@@ -7,7 +7,7 @@ from typing import Any
 from starlotus_adapter import AdapterRequest, HarnessAdapter
 
 
-SURFACES = {"home", "workspace", "nucbox-telegram", "vps-telegram"}
+SURFACES = {"home", "workspace", "local-telegram", "vps-telegram"}
 
 
 class HermesOSAdapter(HarnessAdapter):

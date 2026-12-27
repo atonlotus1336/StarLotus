@@ -2,10 +2,10 @@
 
 **Messaging Bridge** · [Understand](../../docs/parts/messaging/README.md#understand) · [Install](../../docs/parts/messaging/README.md#install) · [Configure](../../docs/parts/messaging/README.md#configure)
 
-<a href="../../docs/parts/figures/messaging.png">
+<a href="../../docs/parts/figures/messaging.webp">
   <picture>
-    <source media="(max-width: 740px)" srcset="../../docs/parts/figures/messaging-mobile.png">
-    <img src="../../docs/parts/figures/messaging.png" alt="Which chat gets the reply? Two messages arrive at the same agent. Keep the sender and chat together. Keep each reply in the authorized conversation where the request began." width="100%">
+    <source media="(max-width: 740px)" srcset="../../docs/parts/figures/messaging-mobile.webp">
+    <img src="../../docs/parts/figures/messaging.webp" alt="Which chat gets the reply? Two messages arrive at the same agent. Keep the sender and chat together. Keep each reply in the authorized conversation where the request began." width="100%">
   </picture>
 </a>
 

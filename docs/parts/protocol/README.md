@@ -16,10 +16,10 @@ The Orchestration Protocol defines how a connected client describes a request, i
 
 An agent can move between compatible clients without each pair of applications inventing a separate message format. Session identity and explicit capabilities make mismatched replies and unsupported operations easier to detect.
 
-<a href="../figures/protocol.png">
+<a href="../figures/protocol.webp">
   <picture>
-    <source media="(max-width: 740px)" srcset="../figures/protocol-mobile.png">
-    <img src="../figures/protocol.png" alt="Two chats ask “Is it ready?” The same words can refer to two different jobs. Carry the session and message ID through the full exchange." width="100%">
+    <source media="(max-width: 740px)" srcset="../figures/protocol-mobile.webp">
+    <img src="../figures/protocol.webp" alt="Two chats ask “Is it ready?” The same words can refer to two different jobs. Carry the session and message ID through the full exchange." width="100%">
   </picture>
 </a>
 

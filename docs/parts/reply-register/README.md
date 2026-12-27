@@ -16,10 +16,10 @@ The Reply Register Router is the selector inside the communication layer. It int
 
 A harness can adapt the amount and organization of detail to the reader's task. Use this part alone if you want a style decision for each turn and already have your own writing guides.
 
-<a href="../figures/reply-register.png">
+<a href="../figures/reply-register.webp">
   <picture>
-    <source media="(max-width: 740px)" srcset="../figures/reply-register-mobile.png">
-    <img src="../figures/reply-register.png" alt="Which style wins when two cues match? Consider the request “Write a report with a checklist.” The host receives a writing hint. The task and permissions stay unchanged." width="100%">
+    <source media="(max-width: 740px)" srcset="../figures/reply-register-mobile.webp">
+    <img src="../figures/reply-register.webp" alt="Which style wins when two cues match? Consider the request “Write a report with a checklist.” The host receives a writing hint. The task and permissions stay unchanged." width="100%">
   </picture>
 </a>
 

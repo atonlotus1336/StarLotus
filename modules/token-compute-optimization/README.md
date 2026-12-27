@@ -2,10 +2,10 @@
 
 **Token and Compute Controls** · [Understand](../../docs/parts/token-compute/README.md#understand) · [Install](../../docs/parts/token-compute/README.md#install) · [Configure](../../docs/parts/token-compute/README.md#configure)
 
-<a href="../../docs/parts/figures/token-compute.png">
+<a href="../../docs/parts/figures/token-compute.webp">
   <picture>
-    <source media="(max-width: 740px)" srcset="../../docs/parts/figures/token-compute-mobile.png">
-    <img src="../../docs/parts/figures/token-compute.png" alt="Why can a short answer cost so much? The final reply says “All clear.” What else used the budget? Count the input, replies and review calls. Mark missing measurements as unknown." width="100%">
+    <source media="(max-width: 740px)" srcset="../../docs/parts/figures/token-compute-mobile.webp">
+    <img src="../../docs/parts/figures/token-compute.webp" alt="Why can a short answer cost so much? The final reply says “All clear.” What else used the budget? Count the input, replies and review calls. Mark missing measurements as unknown." width="100%">
   </picture>
 </a>
 

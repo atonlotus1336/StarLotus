@@ -11,10 +11,10 @@ Start with [Install StarLotus](UNIVERSAL-INSTALL.md). Choose **Recommended** for
 | Try examples or export a portable pack | [Examples and standalone ZIPs](../GETTING-STARTED.md) |
 | Trace a request through the harness | [Architecture](ARCHITECTURE.md) |
 
-<a href="../assets/starlotus-map.png">
+<a href="../assets/starlotus-map.webp">
   <picture>
-    <source media="(max-width: 740px)" srcset="../assets/starlotus-map-mobile.png">
-    <img src="../assets/starlotus-map.png" alt="Eight clients can connect to a shared core. It selects who can work and how to review the result. The client runs permitted work and reports evidence or gaps." width="100%">
+    <source media="(max-width: 740px)" srcset="../assets/starlotus-map-mobile.webp">
+    <img src="../assets/starlotus-map.webp" alt="Eight clients can connect to a shared core. It selects who can work and how to review the result. The client runs permitted work and reports evidence or gaps." width="100%">
   </picture>
 </a>
 

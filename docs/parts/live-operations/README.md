@@ -16,10 +16,10 @@ Live Operations is a small program that keeps checking one local service while y
 
 An installation check tells you what worked at setup time. A running monitor lets you catch a later outage during a long task. It groups repeated failures into one incident. Your agent can read the latest status before suggesting a retry, even if you have closed the original chat.
 
-<a href="../figures/live-operations.png">
+<a href="../figures/live-operations.webp">
   <picture>
-    <source media="(max-width: 740px)" srcset="../figures/live-operations-mobile.png">
-    <img src="../figures/live-operations.png" alt="A first failure schedules another check. A second failure raises one alert. A successful check closes the incident." width="100%">
+    <source media="(max-width: 740px)" srcset="../figures/live-operations-mobile.webp">
+    <img src="../figures/live-operations.webp" alt="A first failure schedules another check. A second failure raises one alert. A successful check closes the incident." width="100%">
   </picture>
 </a>
 

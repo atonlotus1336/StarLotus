@@ -1,5 +1,26 @@
 # Does StarLotus improve coding results?
 
+The [largest paired study](PAIRED-ISSUES.md#thirty-upstream-issues) tested
+GPT-OSS 120B on 30 upstream issues with three seeds. Keyword search passed
+18/90 attempts and Essentials passed 16/90. Each solved seven issues at
+least once. Essentials used fewer input tokens and more output tokens.
+Of the edits that reached testing, 16/63 with Essentials and 12/57 with
+keyword broke a previously passing check.
+
+In [five additional cases](PAIRED-ISSUES.md#five-multi-file-reference-fixes)
+the original fixes changed multiple files. Both passing proposals came
+from Level 3 on a single Click issue. Each changed just one file.
+
+## Earlier comparisons
+
+On [two separate upstream changes](PAIRED-ISSUES.md#two-upstream-changes),
+all four configurations fixed Packaging and missed Click. Essentials used
+the fewest tokens. Two issues cannot establish an accuracy or cost advantage.
+
+In a [two-task Click pilot](PAIRED-ISSUES.md#earlier-click-pilot), GPT-OSS 120B completed
+zero of eight repairs across stock, keyword, Essentials and Level 3.
+Five proposals could be scored against the regression checks.
+
 The [30-task API selection study](API-REPAIRS.md) found a narrow advantage
 for BM25 over keyword overlap. It used a deterministic selector. The following
 study and the [two-file repairs](PROJECT-TRIALS.md) used language models.

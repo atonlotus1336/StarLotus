@@ -16,10 +16,10 @@ A knowledge graph connects things by named relationships. A handbook might tell 
 
 Your assistant can follow an answer across files even when a department has changed names. Document retrieval finds the passage. MARM follows the links you specify. An ontology gives each project, service and team a stable ID and defines which kinds of things a link may connect. The result includes the current name and the older wording from the source.
 
-<a href="../figures/knowledge-graph.png">
+<a href="../figures/knowledge-graph.webp">
   <picture>
-    <source media="(max-width: 740px)" srcset="../figures/knowledge-graph-mobile.png">
-    <img src="../figures/knowledge-graph.png" alt="Handbook line 1 connects order exports to Fern. G1 links Fern to Import. G2 identifies the owner. Team T-04 supplies the current name." width="100%">
+    <source media="(max-width: 740px)" srcset="../figures/knowledge-graph-mobile.webp">
+    <img src="../figures/knowledge-graph.webp" alt="Handbook line 1 connects order exports to Fern. G1 links Fern to Import. G2 identifies the owner. Team T-04 supplies the current name." width="100%">
   </picture>
 </a>
 

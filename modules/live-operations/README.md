@@ -4,10 +4,10 @@
 
 A foreground monitor for one local HTTP health endpoint. It reconnects for each check and keeps a small incident history even if you restart the monitor. No scheduled task, service manager, account login or messaging service is required.
 
-<a href="../../docs/parts/figures/live-operations.png">
+<a href="../../docs/parts/figures/live-operations.webp">
   <picture>
-    <source media="(max-width: 740px)" srcset="../../docs/parts/figures/live-operations-mobile.png">
-    <img src="../../docs/parts/figures/live-operations.png" alt="A first failure schedules another check. A second failure raises one alert. A successful check closes the incident." width="100%">
+    <source media="(max-width: 740px)" srcset="../../docs/parts/figures/live-operations-mobile.webp">
+    <img src="../../docs/parts/figures/live-operations.webp" alt="A first failure schedules another check. A second failure raises one alert. A successful check closes the incident." width="100%">
   </picture>
 </a>
 

@@ -4,10 +4,10 @@
 
 This Python 3.11+ module helps a trusted host decide whether to offer a job to a specific provider. It carries no private runtime, account, executable path or credential.
 
-<a href="../../docs/parts/figures/execution-providers.png">
+<a href="../../docs/parts/figures/execution-providers.webp">
   <picture>
-    <source media="(max-width: 740px)" srcset="../../docs/parts/figures/execution-providers-mobile.png">
-    <img src="../../docs/parts/figures/execution-providers.png" alt="If no worker started, the host can authorize a serial attempt. If the reply was lost, check the original job to avoid running it twice." width="100%">
+    <source media="(max-width: 740px)" srcset="../../docs/parts/figures/execution-providers-mobile.webp">
+    <img src="../../docs/parts/figures/execution-providers.webp" alt="If no worker started, the host can authorize a serial attempt. If the reply was lost, check the original job to avoid running it twice." width="100%">
   </picture>
 </a>
 

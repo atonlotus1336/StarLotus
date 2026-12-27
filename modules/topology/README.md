@@ -2,10 +2,10 @@
 
 **Machine Roles** · [Understand](../../docs/parts/topology/README.md#understand) · [Install](../../docs/parts/topology/README.md#install) · [Configure](../../docs/parts/topology/README.md#configure)
 
-<a href="../../docs/parts/figures/topology.png">
+<a href="../../docs/parts/figures/topology.webp">
   <picture>
-    <source media="(max-width: 740px)" srcset="../../docs/parts/figures/topology-mobile.png">
-    <img src="../../docs/parts/figures/topology.png" alt="Can the laptop sleep during an export? Follow the job from the device that starts it to the machine that finishes it. The laptop can sleep only if the runner can still reach the files it needs." width="100%">
+    <source media="(max-width: 740px)" srcset="../../docs/parts/figures/topology-mobile.webp">
+    <img src="../../docs/parts/figures/topology.webp" alt="Can the laptop sleep during an export? Follow the job from the device that starts it to the machine that finishes it. The laptop can sleep only if the runner can still reach the files it needs." width="100%">
   </picture>
 </a>
 

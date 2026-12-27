@@ -8,10 +8,10 @@ This mode returns complete directed paths with evidence. The original JSON trave
 
 Ask a question about a document and follow up to three relationships through existing MARM records. The result is a cited chain your assistant can inspect. Each run builds a fresh index in memory. It leaves the source files unchanged.
 
-<a href="../../docs/parts/figures/knowledge-graph.png">
+<a href="../../docs/parts/figures/knowledge-graph.webp">
   <picture>
-    <source media="(max-width: 740px)" srcset="../../docs/parts/figures/knowledge-graph-mobile.png">
-    <img src="../../docs/parts/figures/knowledge-graph.png" alt="Handbook line 1 connects order exports to Fern. G1 links Fern to Import. G2 identifies the owner. Team T-04 supplies the current name." width="100%">
+    <source media="(max-width: 740px)" srcset="../../docs/parts/figures/knowledge-graph-mobile.webp">
+    <img src="../../docs/parts/figures/knowledge-graph.webp" alt="Handbook line 1 connects order exports to Fern. G1 links Fern to Import. G2 identifies the owner. Team T-04 supplies the current name." width="100%">
   </picture>
 </a>
 

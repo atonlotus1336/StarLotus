@@ -2,10 +2,10 @@
 
 **Harness Adapters** · [Understand](../../../docs/parts/adapters/README.md#understand) · [Install](../../../docs/parts/adapters/README.md#install) · [Configure](../../../docs/parts/adapters/README.md#configure)
 
-<a href="../../../docs/parts/figures/client-opencode.png">
+<a href="../../../docs/parts/figures/client-opencode.webp">
   <picture>
-    <source media="(max-width: 740px)" srcset="../../../docs/parts/figures/client-opencode-mobile.png">
-    <img src="../../../docs/parts/figures/client-opencode.png" alt="How does an OpenCode hook return a result? Start with a plugin event and keep its session identity attached. The shared core selects tools and applies policy. The plugin translates events." width="100%">
+    <source media="(max-width: 740px)" srcset="../../../docs/parts/figures/client-opencode-mobile.webp">
+    <img src="../../../docs/parts/figures/client-opencode.webp" alt="How does an OpenCode hook return a result? Start with a plugin event and keep its session identity attached. The shared core selects tools and applies policy. The plugin translates events." width="100%">
   </picture>
 </a>
 

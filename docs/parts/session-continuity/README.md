@@ -16,10 +16,10 @@ Session Continuity gives the next assistant a short, approved record of one unfi
 
 Imagine checking a comic caption in one assistant and continuing in another. The first assistant already checked spelling. It still needs your answer about publishing. The second assistant can pick up the lettering check without repeating the spelling review or treating publication as approved. If someone replaced the draft, the handoff pauses until the sender checks the new version.
 
-<a href="../figures/session-continuity.png">
+<a href="../figures/session-continuity.webp">
   <picture>
-    <source media="(max-width: 740px)" srcset="../figures/session-continuity-mobile.png">
-    <img src="../figures/session-continuity.png" alt="One assistant saves a scoped task. The next checks the draft before resuming. Permission to publish stays with the owner." width="100%">
+    <source media="(max-width: 740px)" srcset="../figures/session-continuity-mobile.webp">
+    <img src="../figures/session-continuity.webp" alt="One assistant saves a scoped task. The next checks the draft before resuming. Permission to publish stays with the owner." width="100%">
   </picture>
 </a>
 

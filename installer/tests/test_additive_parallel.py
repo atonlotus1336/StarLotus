@@ -1,5 +1,6 @@
 from __future__ import annotations
 
+import ast
 import copy
 from datetime import datetime, timezone
 import importlib.util
@@ -16,6 +17,19 @@ from maintainer_inputs import require_input
 ROOT = Path(__file__).resolve().parents[2]
 MODULE = ROOT / "modules/additive-parallel"
 CONFORMANCE = ROOT / "modules/conformance-kit/verify-additive-parallel.py"
+
+
+def test_orca_public_error_reads_error_once():
+    # The portable projection has no host job ledger. Inspect the helper
+    # without importing the private execution runtime.
+    tree = ast.parse((MODULE / "prime_bridge/orca_execution.py").read_bytes())
+    helper = next(node for node in tree.body
+                  if isinstance(node, ast.FunctionDef) and node.name == "_public_error")
+    reads = [node for node in ast.walk(helper) if isinstance(node, ast.Call)
+             and isinstance(node.func, ast.Attribute) and node.func.attr == "get"
+             and node.args and isinstance(node.args[0], ast.Constant)
+             and node.args[0].value == "error"]
+    assert len(reads) == 1
 
 
 def load_feature():

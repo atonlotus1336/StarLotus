@@ -2,10 +2,10 @@
 
 **Adaptive Communication Layer** · [Understand](../../docs/parts/adaptive-communication/README.md#understand) · [Install](../../docs/parts/adaptive-communication/README.md#install) · [Configure](../../docs/parts/adaptive-communication/README.md#configure)
 
-<a href="../../docs/parts/figures/reply-register.png">
+<a href="../../docs/parts/figures/reply-register.webp">
   <picture>
-    <source media="(max-width: 740px)" srcset="../../docs/parts/figures/reply-register-mobile.png">
-    <img src="../../docs/parts/figures/reply-register.png" alt="Which style wins when two cues match? Consider the request “Write a report with a checklist.” The host receives a writing hint. The task and permissions stay unchanged." width="100%">
+    <source media="(max-width: 740px)" srcset="../../docs/parts/figures/reply-register-mobile.webp">
+    <img src="../../docs/parts/figures/reply-register.webp" alt="Which style wins when two cues match? Consider the request “Write a report with a checklist.” The host receives a writing hint. The task and permissions stay unchanged." width="100%">
   </picture>
 </a>
 

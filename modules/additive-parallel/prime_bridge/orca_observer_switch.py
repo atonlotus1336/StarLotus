@@ -9,7 +9,6 @@ import json
 from pathlib import Path
 
 from .harness_registry import UNIVERSAL_HARNESS_REGISTRY as HARNESS_REGISTRY
-from .orca_control import OrcaControl
 from .orchestration_switch import (
     OrchestrationSwitch,
     SwitchControlError,
