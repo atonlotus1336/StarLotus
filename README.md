@@ -12,7 +12,11 @@ The trial indexes a sample, checks a citation, follows two links, rejects a miss
 
 **Does it find relevant files?** On [120 additional changes](docs/BLIND-REPAIRS.md#extension-with-120-additional-changes), indexed search found a changed file in the top three 107 times, keyword 91 and weighted search 95. Most of the gain came from pytest.
 
-**Does it help with repairs?** In a [30-issue comparison](docs/PAIRED-ISSUES.md#thirty-upstream-issues) with GPT-OSS 120B, keyword search passed 18 of 90 attempts and Essentials passed 16. Essentials used 14.6% fewer input tokens and 18.5% more output tokens. Both solved seven distinct issues. These results give no reason to expect more passing fixes from Essentials. [Matched controls](docs/PAIRED-ISSUES.md#guard-only-regression-audit) also show a regression warning for guard guidance.
+**Does it help with repairs?** In a [rerun on 100 historical Python issues](docs/REPAIR-RESULTS.md), three models each tried every issue. Original Essentials solved 37 of 300 attempts, revised Essentials solved 28, and keyword search solved 19. The revised policy withheld more patches and reduced observed regressions from 50 to 3. Its estimated gain over keyword was 3 percentage points, with a 95% interval from −1.67 to +8.00.
+
+A [conditional retry](docs/REPAIR-RESULTS.md#conditional-retry-follow-up) solved 36 attempts with four observed regressions. This follow-up reused first responses from the rerun. Performance on unseen issues remains open. [Check the scores offline](docs/REPAIR-RESULTS.md#check-the-numbers-offline).
+
+Earlier results were mixed. In a [30-issue comparison](docs/PAIRED-ISSUES.md#thirty-upstream-issues) with GPT-OSS 120B, keyword search passed 18 of 90 attempts and Essentials passed 16. Both solved seven distinct issues. [Matched controls](docs/PAIRED-ISSUES.md#guard-only-regression-audit) also show a regression warning for guard guidance.
 
 In a separate [32-task local study](docs/UNSEEN-REPAIRS.md), indexed search retrieved the changed file 22 times and keyword search 16 times. Each method solved the same one task.
 

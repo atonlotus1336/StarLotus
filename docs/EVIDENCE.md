@@ -9,6 +9,7 @@ reproducible integration check. It does not require an assistant account.
 
 | Decision | Observed result | Limit |
 | --- | --- | --- |
+| How does the revised policy perform? | In the [100-issue rerun](REPAIR-RESULTS.md), original Essentials passed 37/300, revised Essentials 28/300 and keyword 19/300. The conditional retry passed 36/300. | The main comparison was inconclusive. The follow-up reused first responses. [Recompute the counts and intervals](REPAIR-RESULTS.md#check-the-numbers-offline). |
 | Does Essentials improve repair accuracy? | [30 upstream issues](PAIRED-ISSUES.md#thirty-upstream-issues) gave keyword 18/90 passes and Essentials 16/90. Both solved seven distinct issues. | One model, three seeds, maintainer-selected tasks. The paired result is inconclusive. |
 | Does better file retrieval lead to more repairs? | In [32 tasks from five additional projects](UNSEEN-REPAIRS.md), indexed search retrieved the file 22 times and keyword 16. Both solved the same single task. | One-shot Qwen3 1.7B edits. Half the proposals failed basic format or syntax checks. |
 | Can the model coordinate multi-file edits? | On [five additional changes](PAIRED-ISSUES.md#five-multi-file-reference-fixes) Level 3 passed twice on one issue. | Both passing proposals changed a single file. The only tested edit spanning files failed. |

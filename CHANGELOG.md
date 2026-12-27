@@ -2,6 +2,9 @@
 
 ## Unreleased
 
+- Add [safe index migration, project context and optional daily counters](docs/REPAIR-WORKFLOW.md). Review proposed Python repairs against visible tests before grading them.
+- Publish [three-model repair results](docs/REPAIR-RESULTS.md), including failed and withheld attempts, the conditional retry follow-up and an offline score check.
+
 - Include command guard checks in Essentials. Publish lossless WebP diagrams and offer language decks separately.
 - Use a generic local messaging surface in Hermes and remove repeated Orca error handling.
 
