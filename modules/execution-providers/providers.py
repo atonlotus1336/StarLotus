@@ -65,12 +65,15 @@ def evidence_ok(request, expected, response):
 class Providers:
     """One instance per harness and OS runtime. Bind callbacks from trusted host code only."""
 
-    def __init__(self, harness, runtime, *, ttl=900, clock=time.monotonic, mode="auto"):
+    def __init__(self, harness, runtime, *, ttl=900, clock=time.monotonic, mode="auto", controls=()):
         if not all(isinstance(x, str) and x.strip() for x in (harness, runtime)):
             raise ValueError("Name the harness and runtime")
         if type(ttl) is not int or not 1 <= ttl <= 3600 or mode not in ("auto", "on", "watch", "off"):
             raise ValueError("Invalid lifetime or mode")
         self.harness, self.runtime, self.ttl, self.clock = harness, runtime, ttl, clock
+        self.controls = tuple(controls)
+        if not all(callable(check) for check in self.controls):
+            raise ValueError("Host controls must be callable")
         self.mode = mode
         self._bindings, self._passes, self._attempts = {}, {}, {}
 
@@ -159,6 +162,12 @@ class Providers:
         self._passes[name] = (token, started)
         return self.status(name)
 
+    def _permitted(self, offer):
+        try:
+            return all(check(dict(offer)) is True for check in self.controls)
+        except Exception:
+            return False
+
     def dispatch(self, job, lane, provider, *, authorize, independent=False, serial=False):
         """Offer an opaque host job ID once. The host owns the durable launch ledger."""
         if not isinstance(job, str) or not job.strip() or job.strip() != job:
@@ -187,11 +196,15 @@ class Providers:
                          runtime=self.runtime, identity=token[2], role=ROLES[name])
             binding = self._bindings[name]
             try:
+                if not self._permitted(offer):
+                    return dict(result="blocked", reason="control_denied", attempts=attempts)
                 if authorize(dict(offer)) is not True:
                     return dict(result="blocked", reason="not_authorized", attempts=attempts)
                 fresh, latest = self._current(name)
                 if latest != token or not fresh["eligible"] or self._bindings.get(name) is not binding:
                     return dict(result="blocked", reason="changed_before_start", attempts=attempts)
+                if not self._permitted(offer):
+                    return dict(result="blocked", reason="control_denied", attempts=attempts)
                 reply = binding[2](dict(offer))
                 if (type(reply) is dict and set(reply) == {"state", "job", "started"}
                         and reply["state"] == "refused" and reply["job"] == job

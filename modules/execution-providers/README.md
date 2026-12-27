@@ -83,3 +83,24 @@ Use Prime for T3 and T4 coordination. OMP accepts T2 through T4 coding offers un
 For an independent batch the host may opt into `serial=True` on an Orca offer. Only set it when the same job has an approved serial interpretation. If Orca is unavailable before handoff or returns exactly `{"state":"refused","started":false,"job":"job-id"}` with the matching ID, the pool can offer one serial attempt to an eligible OMP worker. The host must authorize that offer independently. A denied permission never triggers fallback.
 
 A timeout, partial launch or ambiguous response returns `hold`. Stop or reconcile known workers through the host. Never create another ID to retry an uncertain job. The pool's memory covers this session only. The host ledger must prevent duplicate work after a crash or restart. Drain pending jobs before calling `unbind`.
+
+## Optional owner controls
+
+The trusted host can import the modules in this directory. Pass a tuple of checks to
+`Providers("editor", "local", controls=(grants.allows,))`. A check receives a copy of
+the offer before authorization and again just before submission. Any error or result
+other than literal true blocks the job. Keep the final launch and revocation check
+together in the host ledger if concurrent revocation must be atomic with launch.
+
+Use `owner.Grants(database)` in an owner-only location outside the project. The
+host must protect the database against replacement, edits and rollback. Only the
+owner writes decisions. No grant expires on a timer. A host must still qualify
+the provider, honor its switches and authorize every job. Losing the database
+blocks access. Never restore a grant automatically.
+
+```python
+scope = dict(harness="editor", runtime="local", provider="omp",
+             identity="sample", role="patch", lane="T3")
+grants.decide(scope, grant=True, confirmed=True)   # explicit enrollment
+grants.decide(scope, grant=False, confirmed=True)  # explicit revocation
+```
