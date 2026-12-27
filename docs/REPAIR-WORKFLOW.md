@@ -44,6 +44,8 @@ The report counts calls, hits and identified sessions per host per UTC day. Raw 
 
 ## Request a patch for one Python task
 
+The command uses Essentials ranking and reports concrete validation failures on retry. A failed retry cannot displace an earlier passing proposal.
+
 The [repair command](../modules/benchmarks/repair_assist.py) accepts a reviewed public task and returns a unified diff for human review. It never edits a checkout. Supply UTF-8 JSON with four fields named `issue`, `sources`, `visible` and `hidden`. The source field maps relative Python filenames to their LF-terminated contents. Each test field holds one separate, LF-terminated pytest module. Both modules must reproduce a failure and pass a control on the base. The [offline test](../installer/tests/test_repair_assist.py) includes a small example named `TASK`.
 
 Use the [disposable Linux test environment](UNSEEN-REPAIRS.md) with the approved pytest dependencies at `env/bin/python`. The command sends issue text, source excerpts, imports and visible test excerpts to the subscription endpoint. Keep all inputs public. Review test code before running it. Use a fresh output directory for every invocation.
@@ -78,6 +80,21 @@ Each condition receives the same model, two calls, a 1,600-token output limit pe
 The development cohort can include previously seen tasks. Keep all historical and development cases out of future holdouts. The scheduler refuses incomplete comparisons and checks provenance fields before accepting a multilingual holdout schedule. Independent review of provenance is still required. The repository runner supports Python development cases. A separate runner handles reviewed single-file extracts in five languages. A fresh multilingual holdout, outside replication and a general repair advantage remain open.
 
 The primary comparison is full versus keyword. Report paired wins and losses, regression and unscored counts, latency and tokens separately. The descriptive bootstrap groups observations by issue. It cannot remove repository selection effects. A superiority claim requires a predeclared effect, confidence interval above zero, acceptable regression and cost results and replication across models. Do not choose the best arm after reading the outcome.
+
+## Repeat the Essentials comparison
+
+The [revised policy](../modules/benchmarks/essentials_repair.py) preserves Essentials' source windows. It asks for a short edit, accepts exact numeric line strings, and retries the same span with corrected indentation only after a syntax failure. Duplicate fields, ambiguous proposals, unshown lines, import changes and formatting-only edits cannot become successful repairs. The second prompt uses diagnostics from parsing and the parent test suite. The revised policy withholds edits that lose passing checks or lack a working parent suite. Withheld attempts stay in the denominator and have unknown grading outcomes.
+
+The [comparison runner](../modules/benchmarks/essentials_compare.py) repeats keyword, original Essentials and revised Essentials with new calls on the same reviewed historical development cases. It preserves the original runner for the two controls. It fixes the issue order, shuffles arm order per issue and model, and locks the source digests, schedules, models and budgets. Each attempt allows two model calls and at most one selected single-file change. The standalone command separately supports two files. The benchmark cannot estimate that capability.
+
+[WSL/bash] Use the reviewed Python mirror directory with its original `tasks.json`, `projects.json`, `mirrors/` and `env/` under a private temporary directory. Use one writer. The first command sends public source to hosted models and executes sandboxed tests. Repeating it resumes from the saved responses. The second command checks completed records offline.
+
+```bash
+python3 -B -I -S modules/benchmarks/essentials_compare.py /tmp/reviewed-study ../private-comparison --public-source-approved
+python3 -B -I -S modules/benchmarks/essentials_compare.py /tmp/reviewed-study ../private-comparison
+```
+
+The primary comparison is revised Essentials versus keyword. Original Essentials is the secondary control. Compare successful repairs per scheduled attempt, invalid proposals per model call, regressions per graded patch, withholding and total submission counts together. A stricter gate can avoid regressions by submitting fewer patches. Selected-patch precision alone cannot establish better task-level performance. Keep these historical tasks out of a later holdout.
 
 ## Fresh issues and toolchain checks
 

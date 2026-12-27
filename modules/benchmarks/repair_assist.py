@@ -11,6 +11,7 @@ import time
 HERE = Path(__file__).resolve().parent
 sys.path.insert(0, str(HERE))
 import autonomous as agent
+import essentials_repair as essentials
 from autonomous_study import MODELS, sha
 
 
@@ -50,7 +51,7 @@ def changed(files, proposal):
     return {**files,path:data}
 
 
-def candidate_for(files, shown, content):
+def candidate_for(files, shown, content, diagnostics=None):
     """Accept up to two explicit, disjoint single-block edits. No free-form extraction."""
     raw = content.strip()
     try:
@@ -72,7 +73,9 @@ def candidate_for(files, shown, content):
         for entry in entries:
             if not isinstance(entry,dict):
                 return "invalid",None
-            proposal = agent.repair(files,shown,json.dumps(entry))
+            proposal, reason = essentials.repair(files,shown,json.dumps(entry))
+            if reason and diagnostics is not None:
+                diagnostics.append(reason)
             if isinstance(proposal,str):
                 return proposal,None
             if proposal[0] in touched:
@@ -103,9 +106,10 @@ def solve(root, task, model, *, approved=False):
     current = files
     history, candidates = [], []
     failing = [k for k,v in visible.items() if v=="fail"]
+    feedback = ""
     for step in range(2):
         query = task["issue"]+" "+" ".join(failing[:4])
-        shown, source = agent.windows(current,query,"dependency")
+        shown, source = agent.windows(current,query,"essentials")
         imports = []
         for path in sorted(current):
             names = [ast.unparse(n) for n in ast.walk(ast.parse(current[path]))
@@ -120,9 +124,11 @@ def solve(root, task, model, *, approved=False):
                    +"\nModules: "+"\n".join(imports)[:1200]+"\nVisible tests:\n"
                    +task["visible"][:1800]+"\nCurrent source:\n"+source)
         if history:
-            message += "\nFirst attempt: "+history[0]["status"]+". Resolve remaining failures."
+            message += "\nFirst attempt: "+history[0]["status"]+". "+feedback
         response = agent.query(model,message)
-        status,candidate = candidate_for(current,shown,response["content"])
+        diagnostics = []
+        status,candidate = candidate_for(current,shown,response["content"],diagnostics)
+        feedback = " ".join(diagnostics) or "Use exact paths and line numbers. Return JSON only."
         if candidate and sum(candidate[p]!=files[p] for p in files)>2:
             status,candidate = "restricted",None
         record = dict(response=sha(response),prompt=sha(message),tokens=response["tokens"],
@@ -134,9 +140,13 @@ def solve(root, task, model, *, approved=False):
         score = agent.classify(visible,observed)
         record.update(score)
         if score["status"] in ("unscored","regression"):
+            lost = [k for k,v in visible.items() if v=="pass" and (observed or {}).get(k)!="pass"]
+            feedback = "Rejected. Preserve passing tests including "+str(lost[:3])[:300]
             continue
+        feedback = "Resolve remaining failures without breaking passing tests."
         if score["status"]=="success":
             candidates.append((len(patch(files,candidate)),step,candidate))
+            feedback = "Reconsider the original issue independently. Keep changes minimal."
             # Compare a second independent proposal from the same base.
             current = files
             failing = [k for k,v in visible.items() if v=="fail"]
