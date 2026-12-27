@@ -178,6 +178,12 @@ def verify_operations() -> list[str]:
         if response["kind"] != "response":
             failures.append(f"{envelope['operation']} returned {response.get('error', {}).get('code', 'error')}")
             continue
+        if envelope["operation"] == "activation.transition" and response["payload"]["activated"] is not False:
+            failures.append("Disconnected shadow must be a simulation")
+        if envelope["operation"] == "rollback.execute":
+            result = response["payload"]["verification"]
+            if result["status"] != "IN_MEMORY_ONLY" or result["external_verified"] is not False:
+                failures.append("Rollback overstated its scope")
         errors = protocol.validate_envelope(response, catalog, schema)
         if errors:
             failures.append(f"{envelope['operation']} response invalid: {'; '.join(errors)}")
@@ -203,6 +209,7 @@ def verify_negative_cases() -> list[str]:
     cases = [
         ("policy injection", request("health.readiness", {"components": [], "policy_override": {}}), "POLICY_INJECTION_DENIED"),
         ("credential value", request("tool.invoke", {"tool_id": "example.tool", "arguments": {"api_key": "forbidden"}, "approval_reference": "approval"}), "CREDENTIAL_VALUE_DENIED"),
+        ("labels only", request("activation.transition", {"profile": "isolated-test", "previous_state": "inactive", "requested_state": "review", "approval_reference": "approval", "gates": ["quality", "calls", "latency", "rollback", "tokens"], "rollback_reference": "rollback-production"}), "ACTIVATION_UNVERIFIED"),
         ("production activation", request("activation.transition", {"profile": "isolated-test", "previous_state": "inactive", "requested_state": "production", "approval_reference": "approval", "gates": ["quality", "calls", "latency", "rollback", "tokens"], "rollback_reference": "rollback-production"}), "PRODUCTION_ACTIVATION_DISABLED"),
         ("required context missing", request("optimization.plan", {"request_reference": "bad", "constraints": {"task_tier": "atomic", "items": context["items"][1:]}}), "REQUIRED_CONTEXT_MISSING"),
         ("content-bearing telemetry", request("telemetry.report", {"operation_reference": "bad", "metrics": {"prompt": "forbidden"}}), "TELEMETRY_INVALID"),

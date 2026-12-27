@@ -147,3 +147,19 @@ Run the installer goal/review tests and the worker module's `verify.py` to check
 these contracts. Synthetic fixtures validate the code boundaries, not live
 harness activation. Host-test refusal is tested separately from actual isolated
 host-test execution, which requires the recipient's compatible evidence owner.
+
+## Activation evidence
+
+Without host bindings, only the inactive to shadow simulation works. It returns
+`activated: false`. Review requires a trusted host to construct `CoreState` with
+three dependencies. Keep these functions and their data outside request control.
+
+- `source_hashes()` reads current SHA-256 hex digests keyed by source path, before and after checks.
+- `resolve_approval(reference)` looks up a host-authenticated approval. It must verify ownership, expiry and revocation before returning the profile, previous_state, requested_state, approval_reference, rollback_reference, policy fingerprint under `policy`, source map under `sources` and required gate names mapped to true under `checks`.
+- Each callback in `promotion_checks` receives the evidence and reruns a real check against the same inputs and must return Boolean true. Never use the constant callbacks from tests.
+
+The host lookup is the trust boundary. The kit ships no approval issuer.
+Reference reuse protection lasts for this state object's lifetime. The host must
+handle durable replay protection across restarts. Production stays disabled.
+Rollback consumes only the latest point per profile. A result of
+`IN_MEMORY_ONLY` says nothing about deployed files, processes or host settings.

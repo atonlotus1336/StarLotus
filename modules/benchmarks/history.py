@@ -156,8 +156,12 @@ def summarize(rows):
     return summary
 
 
-def evaluate(root):
+def evaluate(root, extended=False):
     buckets = {"original": [], "holdout": []}
+    limit = ORIGINAL + HOLDOUT
+    if extended:
+        buckets["extension"] = []
+        limit += 40
     for name, pin in PIN.items():
         repo = root / ("history-" + name + ".git")
         cache = {}
@@ -179,11 +183,14 @@ def evaluate(root):
                 kit=kit,
                 rarity=rarity(docs, query),
             )
-            buckets["original" if len(seen) < ORIGINAL else "holdout"].append(row)
+            cohort = "original" if len(seen) < ORIGINAL else "holdout"
+            if len(seen) >= ORIGINAL + HOLDOUT:
+                cohort = "extension"
+            buckets[cohort].append(row)
             seen.add(rev)
-            if len(seen) == ORIGINAL + HOLDOUT:
+            if len(seen) == limit:
                 break
-        if len(seen) != ORIGINAL + HOLDOUT:
+        if len(seen) != limit:
             raise ValueError("insufficient history for " + name)
     return buckets
 
@@ -194,11 +201,12 @@ if __name__ == "__main__":
     parser = argparse.ArgumentParser(description=__doc__)
     parser.add_argument("repos", type=Path, help="parent of the three pinned local Git mirrors")
     parser.add_argument("--save", type=Path, help="optional new file for per-change rankings")
+    parser.add_argument("--extended", action="store_true", help="score the next 40 eligible changes per project")
     args = parser.parse_args()
     sys.path.insert(0, str(Path(__file__).resolve().parents[1] / "marm"))
     from index import Index, build
 
-    result = evaluate(args.repos.resolve())
+    result = evaluate(args.repos.resolve(), args.extended)
     for cohort, rows in result.items():
         for name in PIN:
             subset = [r for r in rows if r["repo"] == name]

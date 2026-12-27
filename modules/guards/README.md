@@ -1,6 +1,11 @@
-# guards — the destructive-command safety gate
+# Command Guards — advisory command review
 
 **Command Guards** · [Understand](../../docs/parts/guards/README.md#understand) · [Install](../../docs/parts/guards/README.md#install) · [Configure](../../docs/parts/guards/README.md#configure)
+
+Patterns can miss destructive operations. A clear result gives no assurance
+that a command is safe. Use least privilege, isolated workspaces and backups.
+Only a host that intercepts the operation and honors the decision can block it.
+Hermes MCP registration alone provides no enforcement.
 
 <a href="../../docs/parts/figures/guards.webp">
   <picture>
@@ -9,13 +14,9 @@
   </picture>
 </a>
 
-**What it is:** a small Python hook that intercepts dangerous commands *before your
-AI agent runs them*. It recognizes destructive patterns (recursive deletes, disk
-formats, force-pushes, database drops…), predicts what would happen, and asks you
-to approve — or flat-out refuses command classes you've marked as forbidden.
-
-**Why you'd want it:** one approved-too-fast keystroke can delete a vault with no
-backup. A hook helps only when the host calls it and enforces its answer.
+The Python hook compares command text and supplied arguments with a policy.
+It can request review or return a denial for configured patterns. It cannot
+predict the effects of arbitrary programs.
 
 The hook accepts a command string or a host-supplied argument list in `tool_input.argv`.
 Use one representation. The hook checks recursive removal operands separately and
@@ -29,18 +30,17 @@ the host actually stops an action when the hook requests approval.
 
 - `destructive-patterns.json` — the policy. 19 ready-made rules plus an example
   showing how to add your own "never again" rules (each cites the incident behind it).
-- `dry-run-gate.py` — the hook. Reads the policy, checks every shell command and
-  file write, stays silent for safe ones, asks/denies for dangerous ones.
-- `test-dry-run-gate.py` — the proof. 67 cases: every rule fires on its named
-  trigger, safe commands pass untouched, read-only or document-only
-  commands that merely *mention* a dangerous string stay silent (policy
-  `1.1.0-template` + hook v3, 2026-10-15), and `MultiEdit` / `NotebookEdit`
-  targets get the same protected-write check as `Write` / `Edit`.
+- `dry-run-gate.py` reads host events and checks supported operations.
+  It stays silent when no pattern matches.
+- `test-dry-run-gate.py` defines the scope of the proof. 67 cases cover
+  named triggers, benign examples and protected write targets. Additional
+  tests in the checkout cover `find -delete`, inline Python directory removal,
+  `shred` and `mv` in both text and argument lists.
 
 ## Install just this part (Claude Code, ~2 minutes)
 
 1. Copy this folder anywhere (e.g. `~/.claude/guards/`).
-2. Run the self-test — it must pass before you trust it:
+2. Run the policy self-test.
    ```bash
    python test-dry-run-gate.py
    ```
@@ -49,12 +49,16 @@ the host actually stops an action when the hook requests approval.
    "hooks": {"PreToolUse": [{"matcher": "Bash|PowerShell|Write|Edit|MultiEdit|NotebookEdit",
      "hooks": [{"type": "command", "command": "python /path/to/dry-run-gate.py", "timeout": 10}]}]}
    ```
-4. Open a NEW session (hooks load at startup) and try `rm -rf something-precious` —
-   you'll see the gate's prediction and an approval prompt.
+4. Test the analyzer with a simulated tool event. The input below is JSON
+   data. No removal operation runs. Expect an `ask` decision.
 
-**Then personalize:** edit the `example-vault` patterns in the JSON to your real
-protected paths, and re-run the self-test.
+   [bash]
 
-Other harnesses (Codex, Hermes) can't intercept mechanically — for them, add a
-standing rule to consult the policy before destructive commands (see the kit's
-AGENTS.md pattern). Advisory is weaker than mechanical; the file is the same.
+       printf '%s\n' '{"tool_name":"Bash","tool_input":{"argv":["find","sample","-delete"]}}' | python dry-run-gate.py
+
+5. Test host enforcement separately on disposable data. Keep the hook
+   disabled for any workflow where you cannot confirm how the host handles
+   its decisions.
+
+Customize the example patterns to match your protected paths and rerun the
+self-test. Other hosts need their own supported pre-action integration.

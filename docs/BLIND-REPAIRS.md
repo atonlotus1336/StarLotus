@@ -79,3 +79,27 @@ The [JavaScript checker](../modules/benchmarks/check_repairs.mjs) implements a s
     python -I -S -B modules/benchmarks/repair_trial.py --capture qwen3:1.7b --retry-from ../first.jsonl --output ../second.jsonl
 
 This benchmark tests bounded autonomous edits in small synthetic projects. It provides no evidence about open-ended repository exploration, repeated tool use or human review time. For real bugs with a known function, see the [upstream test results](REPAIR-DECISIONS.md#six-upstream-bugs). For an outside evaluation use the [independent trial](INDEPENDENT-TRIAL.md#evaluate-a-repair).
+
+## Extension with 120 additional changes
+
+[PowerShell or bash] After cloning the same mirrors, run this from the repository root.
+
+    python -I -S -B modules/benchmarks/history.py ../history-mirrors --extended --save ../extended.json
+
+The extension takes eligible positions 41 through 80 per project in the same
+fixed order. It uses the unchanged ranking functions and inclusion criteria.
+Windows and WSL produced byte-identical results, including the two earlier digests.
+The new ranking digest is `eff5c9ab90a04f4983bf4d9ef3ea359dfaf0404141ea9c98b8b2308a86ecd3a2`.
+
+| At least one changed file in top three | Keyword | Weighted | StarLotus | Wins / losses vs keyword |
+| --- | ---: | ---: | ---: | ---: |
+| Click | 33 | 34 | 34 | 3 / 2 |
+| Packaging | 32 | 33 | 36 | 4 / 0 |
+| pytest | 26 | 28 | 37 | 12 / 1 |
+| Total out of 120 | 91 | 95 | 107 | 19 / 3 |
+
+At rank one the counts were 60, 62 and 72. At five they were 106, 105 and 114.
+The gain over keyword at three was 16 changes, 11 from pytest alone. The kit
+also lost three pairs against weighted search. These are additional changes
+from familiar projects with retrospective titles. They do not establish repair
+success, prospective issue performance or an advantage on a new project.

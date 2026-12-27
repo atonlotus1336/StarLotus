@@ -6,7 +6,7 @@
 
 **Start with [Essentials](LOCAL-INTEGRATIONS.md).** Try cited search and test the command guard before adding instructions. Hook registration is optional.
 
-Levels 1–5 are optional guidance and token-budget presets. Higher levels carry no accuracy guarantee. In one eight-task Qwen3 1.7B trial, indexed search used 1,429 input tokens and solved 2 tasks. Levels 1 and 3 solved 1 each. Full used 10,621 input tokens (7.4× search) and solved 3.
+Levels 1–5 are experimental guidance and token-budget presets. Choose by task. Model size has no validated mapping to a level. Higher levels carry no accuracy guarantee. In one eight-task Qwen3 1.7B trial, indexed search used 1,429 input tokens and solved 2 tasks. Levels 1 and 3 solved 1 each. Full used 10,621 input tokens (7.4× search) and solved 3.
 
 | Preset | Search | L1 | L2 | L3 | L4 | L5 | Full |
 |---|---:|---:|---:|---:|---:|---:|---:|
@@ -19,13 +19,13 @@ Levels 1–5 are optional guidance and token-budget presets. Higher levels carry
 
 ## Compare the five levels
 
-| Task | Level | Total packs | What you gain | Guidance words |
+| Task | Level | Total packs | Guidance included | Guidance words |
 |---|---|---:|---|---:|
-| Follow a brief | [Level 1 · Focus](#size-3b) | 3 | Keep one task in focus | 123 |
-| Validate a draft | [Level 2 · Checks](#size-8b) | 5 | Check a small edit | 186 |
-| Find evidence | [Level 3 · Retrieval](#size-14b) | 7 | Find the right source | 242 |
-| Review a change | [Level 4 · Review](#size-32b) | 9 | Review edits before writing | 309 |
-| Compare approaches | [Level 5 · Reasoning](#size-large) | 11 | Compare competing options | 333 |
+| Follow a brief | [Level 1 · Focus](#level-1) | 3 | Keep one task in focus | 123 |
+| Validate a draft | [Level 2 · Checks](#level-2) | 5 | Check a small edit | 186 |
+| Find evidence | [Level 3 · Retrieval](#level-3) | 7 | Find the right source | 242 |
+| Review a change | [Level 4 · Review](#level-4) | 9 | Review edits before writing | 309 |
+| Compare approaches | [Level 5 · Reasoning](#level-5) | 11 | Compare competing options | 333 |
 
 **How to read the numbers.** Word counts measure the complete generated `STARLOTUS.md` for a clean generic install with default settings, split on whitespace including markup. Your tokenizer, conversation, files and tool output determine how much context you actually use.
 
@@ -36,13 +36,16 @@ Levels 1–5 are optional guidance and token-budget presets. Higher levels carry
 
 <a name="download-once-and-preview-your-level"></a>
 
-## Preview a Recommended build
+<a name="preview-a-recommended-build"></a>
+
+## Preview an experimental preset
 
 Use [the project installer](UNIVERSAL-INSTALL.md#run-it-yourself) from the extracted StarLotus folder. Replace `"../my-project"` with the quoted path to your project. If an agent is installing for you, use [the setup request](UNIVERSAL-INSTALL.md#give-this-to-a-coding-agent) with your level.
 
 The examples choose a generic client so you can attach the rules yourself. For a [supported client](UNIVERSAL-INSTALL.md), use its harness ID instead of `generic`. On an existing install, omit `--harness generic` to keep the current clients. Selections add to earlier packs, so check the preview for the actual total. You can omit any unwanted `--part NAME` pair.
 
 <a name="size-3b"></a>
+<a name="level-1"></a>
 
 ## Level 1 · Focus
 
@@ -61,6 +64,7 @@ Use this when the model loses track of the question after reading a long file. [
 [Apply and test Level 1](#apply-and-test)
 
 <a name="size-8b"></a>
+<a name="level-2"></a>
 
 ## Level 2 · Checks
 
@@ -79,6 +83,7 @@ A coding assistant may follow a short task well and still run out of room for th
 [Apply and test Level 2](#apply-and-test)
 
 <a name="size-14b"></a>
+<a name="level-3"></a>
 
 ## Level 3 · Retrieval
 
@@ -97,6 +102,7 @@ Choose this when the model can explain a document but keeps opening the wrong on
 [Apply and test Level 3](#apply-and-test)
 
 <a name="size-32b"></a>
+<a name="level-4"></a>
 
 ## Level 4 · Review
 
@@ -115,6 +121,7 @@ Use this for projects where a plausible revision to the wrong paragraph is costl
 [Apply and test Level 4](#apply-and-test)
 
 <a name="size-large"></a>
+<a name="level-5"></a>
 
 ## Level 5 · Reasoning
 

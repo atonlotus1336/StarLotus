@@ -558,6 +558,7 @@ class OrchestrationCore:
         return {"overall": "ready" if all(values.values()) else "degraded", "components": values}
 
     def _activation_transition(self, payload: dict[str, Any]) -> dict[str, Any]:
+        # Approval resolution and gate execution are exclusive to host-bound state.
         return self.state.transition_activation(payload, self.policy)
 
     def _rollback_execute(self, payload: dict[str, Any]) -> dict[str, Any]:

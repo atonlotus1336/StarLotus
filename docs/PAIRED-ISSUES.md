@@ -258,3 +258,29 @@ wall time and paired wins and losses. Separate retrieval from the guard
 effect in an additional guard-only control. Estimate uncertainty across
 issues before claiming an advantage. Report how many successful patches
 actually changed multiple files. See the [independent trial](INDEPENDENT-TRIAL.md).
+
+## Guard-only regression audit
+
+Match the primary study on issue and seed before comparing controls.
+The same audit command prints this table as `stock_rows_guard_columns` and
+lists discordant cases under `guard_only_breaks`. Clean means the controls
+passed, even if the targeted repair failed. Unknown means no test outcome.
+
+| Stock outcome | Guard clean | Guard broke a control | Guard unknown |
+| --- | ---: | ---: | ---: |
+| Clean | 27 | 5 | 8 |
+| Broke a control | 1 | 2 | 2 |
+| Unknown | 9 | 3 | 33 |
+
+Both edits reached tests in 35 of 90 pairs. Five broke controls only with
+guard guidance, one only with stock and two with both. The five cases are
+`5b583e3` (417), `1a4d8c1b` (1637), `1ea82a7` (417) and `d92f081`
+(417 and 823). In the separate multi-file cohort only four pairs were
+jointly tested, all clean. The table preserves all 55 incomplete primary
+pairs. Counting untested edits as clean would distort this comparison.
+
+These observations warrant caution about adding guidance to coding prompts.
+They cannot identify which edit or instruction caused a regression. The
+published receipts lack full edits and per-control logs. A prospective rerun
+must preserve both, separately vary the prompt and host intervention, and
+report every attempt. Keep command review separate from patch-quality claims.

@@ -28,14 +28,13 @@ jobs:
         with:
           python-version: '3.12'
       - name: Install test dependencies
-        run: >-
-          python -m pip install "pytest>=8,<9" "jsonschema>=4.23,<5"
-          "PyYAML>=6,<7" "rfc8785>=0.1,<1" "numpy>=2,<3" "mcp>=1.20,<2"
+        run: python -m pip install -r requirements-test.txt
       - name: Check isolated setup and rollback
         run: python -I -S -B installer/lib/trial.py
       - name: Exercise command guards
         run: python -B modules/guards/test-dry-run-gate.py
       - name: Check policy, protocol, adapters and worker transport
+        id: contracts
         run: |
           python -B modules/orchestration-core/verify-core.py
           python -B modules/orchestration-protocol/verify-protocol.py
@@ -43,7 +42,18 @@ jobs:
           python -B modules/worker-transport/verify.py
       - name: Verify documentation and release metadata
         run: |
+          python -B tools/check-public-guides.py
           python -B tools/check-doc-counts.py
           python -B tools/check-release.py
       - name: Run installer and system tests with skip reasons
-        run: python -B -m pytest -q -rs --tb=short -p no:cacheprovider installer/tests system/tests
+        run: python -B -m pytest -q -rs --tb=short -p no:cacheprovider --junitxml=results.xml installer/tests system/tests
+      - name: Summarize test and host coverage
+        if: always()
+        run: python -B tools/host-coverage.py results.xml coverage.json --contracts "${{ steps.contracts.outcome }}"
+      - name: Publish counts, skip reasons and host matrix
+        if: always()
+        uses: actions/upload-artifact@ea165f8d65b6e75b540449e92b4886f43607fa02 # v4
+        with:
+          name: coverage-${{ matrix.os }}
+          path: coverage.json
+          if-no-files-found: error

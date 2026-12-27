@@ -8,17 +8,19 @@ StarLotus gives coding assistants a shared set of project rules, local search wi
 
     python -I -S -B installer/lib/trial.py
 
-The trial indexes a sample, checks a citation, follows two links, rejects a missing result and restores temporary settings. It needs no model or account. Start with [Essentials](docs/LOCAL-INTEGRATIONS.md). It includes cited search, a command guard and local setup. The guard needs a host pre-execution hook to enforce decisions. Native host registration is opt-in.
+The trial indexes a sample, checks a citation, follows two links, rejects a missing result and restores temporary settings. It needs no model or account. Start with [Essentials](docs/LOCAL-INTEGRATIONS.md). It includes cited search, an advisory list of known destructive command patterns and local setup. A host hook must enforce any denial. Hermes enforcement is unsupported. The patterns can be bypassed. An unflagged command can still be destructive. Native host registration is opt-in.
 
-**Does it help with repairs?** In a [30-issue comparison](docs/PAIRED-ISSUES.md#thirty-upstream-issues) with GPT-OSS 120B, keyword search passed 18 of 90 attempts and Essentials passed 16. Essentials used 14.6% fewer input tokens and 18.5% more output tokens. Both solved seven distinct issues. These results give no reason to expect more passing fixes from Essentials.
+**Does it find relevant files?** On [120 additional changes](docs/BLIND-REPAIRS.md#extension-with-120-additional-changes), indexed search found a changed file in the top three 107 times, keyword 91 and weighted search 95. Most of the gain came from pytest.
 
-**Where does search help?** On [30 other project changes](docs/BLIND-REPAIRS.md#finding-a-file-in-real-projects), indexed search put a changed file in the top three 22 times versus 16 for keyword search. All methods tied at five results. Use Essentials when you need citations, relationship paths or reversible setup. Keep regression tests in the loop.
+**Does it help with repairs?** In a [30-issue comparison](docs/PAIRED-ISSUES.md#thirty-upstream-issues) with GPT-OSS 120B, keyword search passed 18 of 90 attempts and Essentials passed 16. Essentials used 14.6% fewer input tokens and 18.5% more output tokens. Both solved seven distinct issues. These results give no reason to expect more passing fixes from Essentials. [Matched controls](docs/PAIRED-ISSUES.md#guard-only-regression-audit) also show a regression warning for guard guidance.
+
+Use Essentials when you need [citations, relationship paths](docs/EVIDENCE.md#when-provenance-changes-the-answer) or reversible setup. Keep regression tests in the loop.
 
 [Five multi-file reference fixes](docs/PAIRED-ISSUES.md#five-multi-file-reference-fixes) · [API selection](docs/API-REPAIRS.md) · [Two-file trials](docs/PROJECT-TRIALS.md) · [Six upstream bugs](docs/REPAIR-DECISIONS.md#six-upstream-bugs) · [Bounded repairs](docs/BLIND-REPAIRS.md#bounded-repair-trial) · [Earlier Click pilots](docs/PAIRED-ISSUES.md#earlier-click-pilot)
 
 [Automatic context](docs/AUTOMATIC-CONTEXT.md) · [DeepSeek Harness](tools/dsh/README.md) · [Integration checks](docs/CRITIQUE-REVIEW.md) · [Local setup comparison](docs/LEVEL-TRIALS.md)
 
-[**Install StarLotus**](#install-starlotus) · [Recommended builds](#recommended-builds) · [Module catalogue](#module-catalogue) · [Configuration and removal](#configuration-and-removal) · [Advanced documentation](#advanced-documentation)
+[**Install StarLotus**](#install-starlotus) · [Experimental presets](#experimental-presets) · [Module catalogue](#module-catalogue) · [Configuration and removal](#configuration-and-removal) · [Advanced documentation](#advanced-documentation)
 
 <a href="assets/starlotus-map.webp">
   <picture>
@@ -41,8 +43,8 @@ retrieval chain, then try an approved worker task in a temporary project.
 
 | Choose | When to use it | What you get |
 |---|---|---|
-| [**Essentials**](docs/LOCAL-INTEGRATIONS.md) | I want a small starting point. | Cited search, command guard and native setup. |
-| [**Recommended**](#recommended-builds) guidance presets | I want task instructions. | One optional level with 3 to 11 packs. |
+| [**Essentials**](docs/LOCAL-INTEGRATIONS.md) | I want a small starting point. | Cited search, advisory command review and native setup. |
+| [**Experimental**](#experimental-presets) guidance presets | I want task instructions. | One optional level with 3 to 11 packs. |
 | [**Custom**](docs/UNIVERSAL-INSTALL.md#custom) | I know which features I want. | Individual packs and their required files. |
 | [**Full**](docs/UNIVERSAL-INSTALL.md#full) | I want every selectable pack and the shared core. | All 37 packs plus the managed core. External services need separate setup. |
 
@@ -51,19 +53,21 @@ retrieval chain, then try an approved worker task in a temporary project.
 <a name="how-many-layers-should-a-local-model-start-with"></a>
 <a name="choose-a-level-for-your-local-llm"></a>
 
-## Recommended builds
+<a name="recommended-builds"></a>
 
-Levels 1–5 are optional guidance and token-budget presets. Higher levels carry no accuracy guarantee. In one eight-task Qwen3 1.7B trial, indexed search used 1,429 input tokens and solved 2 tasks. Levels 1 and 3 solved 1 each. Full used 10,621 input tokens (7.4× search) and solved 3.
+## Experimental presets
+
+Levels 1–5 are experimental prompt text and token-budget presets. Choose by task. Model size has no validated mapping to a level. Higher levels carry no accuracy guarantee. In one eight-task Qwen3 1.7B trial, indexed search used 1,429 input tokens and solved 2 tasks. Levels 1 and 3 solved 1 each. Full used 10,621 input tokens (7.4× search) and solved 3.
 
 **Choose by task.** Start with the smallest set that supports the work. Each level includes the earlier packs. [Compare the guidance overhead](docs/LEVEL-TRIALS.md) before adding more.
 
-| Task | Setup instructions | Total packs | What you gain |
+| Task | Setup instructions | Total packs | Guidance included |
 |---|---|---:|---|
-| Follow a brief | [Level 1 · Focus](docs/LOCAL-MODELS.md#size-3b) | 3 | Keep one task in focus |
-| Validate a draft | [Level 2 · Checks](docs/LOCAL-MODELS.md#size-8b) | 5 | Check a small edit |
-| Find evidence | [Level 3 · Retrieval](docs/LOCAL-MODELS.md#size-14b) | 7 | Find the right source |
-| Review a change | [Level 4 · Review](docs/LOCAL-MODELS.md#size-32b) | 9 | Review edits before writing |
-| Compare approaches | [Level 5 · Reasoning](docs/LOCAL-MODELS.md#size-large) | 11 | Compare competing options |
+| Follow a brief | [Level 1 · Focus](docs/LOCAL-MODELS.md#level-1) | 3 | Keep one task in focus |
+| Validate a draft | [Level 2 · Checks](docs/LOCAL-MODELS.md#level-2) | 5 | Check a small edit |
+| Find evidence | [Level 3 · Retrieval](docs/LOCAL-MODELS.md#level-3) | 7 | Find the right source |
+| Review a change | [Level 4 · Review](docs/LOCAL-MODELS.md#level-4) | 9 | Review edits before writing |
+| Compare approaches | [Level 5 · Reasoning](docs/LOCAL-MODELS.md#level-5) | 11 | Compare competing options |
 
 [Compare levels and copy a command](docs/LOCAL-MODELS.md) · These are suggestions for coding tasks. Choose a smaller setup if your client has limited tools or context. **Level 5** includes 11 packs. Choose **Full** for all 37 and the core.
 
@@ -75,7 +79,7 @@ Levels 1–5 are optional guidance and token-budget presets. Higher levels carry
 
 The 52 entries include 27 exports with code, 10 guidance or example exports, 12 full-kit components and 3 external or design entries. The 27 include Prime/OMP contract utilities and n8n templates. A script in an export does not imply a working host connection.
 
-Six reference adapters translate requests and responses for Codex, Claude Code, OpenCode, Pi, MOA and Antigravity. Hermes also checks profile surfaces. Cursor ships hook scripts. Native registration, host approval and a successful live call are separate checks.
+The eight adapter entries include request translators for Codex, Claude Code, OpenCode, Pi, MOA and Antigravity, Hermes profile checks and Cursor hook scripts. Native registration, host approval and a successful live call are separate checks.
 
 The orchestration core evaluates policy in memory and can read its catalog, persist session memory and call bound local tools. Worker execution and external review need host callbacks. A provider-free check verifies decisions without running a model.
 
@@ -290,7 +294,7 @@ For the complete managed installation, follow the [full quick start](docs/QUICK-
 
 See [how a request moves through the shared core](docs/ARCHITECTURE.md#how-the-harness-works) and [what each adapter supports](modules/adapters/README.md).
 
-[PowerShell] Check Command Guards with its own 67 tests before connecting it. In its self-test, 67 cases exercise the included policy. Test enforcement separately on your host.
+[PowerShell] Run advisory command review through its own 67 tests before connecting it. In its self-test, 67 cases exercise the included policy. Test enforcement separately on your host.
 
 ```powershell
 python -B modules/guards/test-dry-run-gate.py

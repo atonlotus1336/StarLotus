@@ -80,3 +80,15 @@ models from the same family. A broader claim would require previously unseen
 tasks with independent tests and other model families. A separate
 [Python API selection study](API-REPAIRS.md) measured a narrower gain over
 two keyword baselines. The optional LSA variant lagged both.
+
+## What remains open after the three reviews
+
+The [core](../modules/orchestration-core/README.md#activation-evidence) separates
+simulated activation from host evidence. A disconnected adapter cannot approve
+review. Rollback changes session memory only. A live deployment still needs a
+trusted host, real checks and independent verification of any external change.
+
+The [follow-up evidence](EVIDENCE.md#follow-up-measurements) distinguishes
+finding a file from improving a fix. Keep indexed retrieval optional. The
+[external trial](INDEPENDENT-TRIAL.md) remains outstanding, including ordinary
+unprompted tool use, independent edits and end-to-end host enforcement.

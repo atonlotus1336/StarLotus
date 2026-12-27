@@ -4,7 +4,7 @@ Start with [Install StarLotus](UNIVERSAL-INSTALL.md). Choose **Recommended** for
 
 | I want to… | Open |
 |---|---|
-| Choose a starting level for my model | [Recommended builds](LOCAL-MODELS.md) |
+| Choose a preset by task | [Experimental presets](LOCAL-MODELS.md) |
 | Understand a feature before installing it | [Module catalogue](parts/README.md) |
 | Change a pack's mode or remove it | [Project controls](UNIVERSAL-INSTALL.md#change-your-mind) · [Pack settings](PACK-CONTROLS.md) |
 | Tell a coding agent exactly what to install | [Copy the setup request](UNIVERSAL-INSTALL.md#give-this-to-a-coding-agent) |

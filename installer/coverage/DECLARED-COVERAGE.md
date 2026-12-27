@@ -31,14 +31,14 @@
 - Prime/OMP provenance preparation and backup-gated maintenance self-tests.
 - Private system snapshot file hashes, source boundary, and restore dry-run.
 - Hermes snapshot provenance and checksums.
-- Clone-eval public subset contains only `code-fix` and `agentic-file-op`.
+- Offline repair replay uses `modules/benchmarks/repair_trial.py` and the shipped captures.
 - Privacy scrub over the M11 kit surface.
 
 ## Requires Human-Provided Target
 
 - Clean VM/container full install.
 - Full module execution in a fresh environment.
-- Recipient clone-eval within 10 points of shipped reference.
+- Recipient model performance needs separate fresh measurements.
 - Live Telegram send/receive using recipient credentials.
 - Remote-side VPS or second-PC reachability and firewall checks.
 

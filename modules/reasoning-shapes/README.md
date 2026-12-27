@@ -1,4 +1,4 @@
-# reasoning-shapes — reliability techniques any model can follow
+# reasoning-shapes — experimental reasoning procedures
 
 **Reasoning Shapes** · [Understand](../../docs/parts/reasoning-shapes/README.md#understand) · [Install](../../docs/parts/reasoning-shapes/README.md#install) · [Configure](../../docs/parts/reasoning-shapes/README.md#configure)
 
@@ -9,16 +9,11 @@
   </picture>
 </a>
 
-**What they are:** four step-by-step reasoning procedures written as skill files.
-Each one is a "shape" — a structure that forces a model to work more carefully than
-a single stream of text. No code, no dependencies: they're documents a model reads
-and follows.
-
-**Why you'd want them:** big frontier models are careful by default; small local
-models aren't. These shapes move the reliability *into the procedure*, so a
-7B–8B local model can be trusted with real work. Tested result on an 8B model:
-with the vote-and-refuse shape, every answer it committed to was correct, and it
-correctly *refused* on exactly the questions it would have gotten wrong.
+These four experimental procedures are written instructions. They can prompt
+a model to compare answers, look for disagreement or ask for evidence.
+Repeated answers may share the same mistake. Verify important conclusions
+against a source or an executable test. No model size or accuracy threshold
+has been established for these procedures.
 
 ## The four shapes (use the smallest that works)
 

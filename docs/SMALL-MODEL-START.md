@@ -2,7 +2,7 @@
 
 **Installing into a project?** Use [the universal installer](UNIVERSAL-INSTALL.md) for all compatible packs, a profile or individual parts. It previews project changes and includes rollback.
 
-Use this page when the agent has limited context or is roughly 7B–14B. Give it
+Use this page when the agent has limited context. Give it
 this file first. Do not ask it to read the whole repository.
 
 ## Goal
@@ -68,18 +68,15 @@ not part of the three-command client install.
 
 6. Follow `docs/REPLICATION-GUIDE.md` sections 0–4 only.
 7. Run `python modules/guards/test-dry-run-gate.py`.
-8. Run one local clone evaluation. Replace `<installed-model>` with a value
-   shown by `ollama list`:
+8. From the checkout root, replay the recorded repair trials offline.
 
-   [PowerShell]
+   [PowerShell or bash]
 
-   ```powershell
-   $env:M11_EVAL_ROUTE='local-ollama:<installed-model>'
-   powershell -File installer\clone-eval\eval-run.ps1 --class agentic-file-op
-   ```
+       python -I -S -B modules/benchmarks/repair_trial.py
 
-9. Read `installer/clone-eval/small-model-reference.json` before interpreting
-   the result. A small model may be useful while still failing code-fix parity.
+9. Compare the counts with [the repair report](BLIND-REPAIRS.md). A completed
+   replay checks the saved evidence. It does not test your installed model.
+   Record fresh inference separately with its model digest and failures.
 
 ## Reliability ladder
 
@@ -97,7 +94,7 @@ Return this exact shape:
   "solo_core": "PASS|FAIL|BLOCKED",
   "local_model": "<installed name>",
   "guard_test": "PASS|FAIL|BLOCKED",
-  "clone_eval": "PASS|FAIL|BLOCKED",
+  "repair_replay": "PASS|FAIL|BLOCKED",
   "next_optional_module": "none|telegram|vps|second-pc|prime-omp|maintenance"
 }
 ```

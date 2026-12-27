@@ -8,7 +8,7 @@ Choose one setup, preview it, then apply and verify that same selection. All thr
 
 | Setup | Choose it when… | Preview |
 |---|---|---|
-| **Recommended** | You want a task-specific guidance preset. | [Choose one level](#recommended) |
+| **Experimental** | You want a task-specific guidance preset. | [Choose one level](#experimental) |
 | **Custom** | You want specific features such as retrieval or shorter replies. | [Select individual packs](#custom) |
 | **Full** | You want all 37 selectable packs and the managed core. | [Preview the full install](#full) |
 
@@ -16,9 +16,9 @@ A **level** suggests a combination of packs. A [catalogue category](parts/README
 
 ## Give this to a coding agent
 
-Open the project in your coding client. Start a chat, provide the repository link and paste the request below. Replace **Recommended Level 2** with your choice, such as **Custom with only constitution and icm** or **Full**.
+Open the project in your coding client. Start a chat, provide the repository link and paste the request below. Replace **Experimental Level 2** with your choice, such as **Custom with only constitution and icm** or **Full**.
 
-> Set up StarLotus in my current project. My choice is Recommended Level 2. Follow docs/UNIVERSAL-INSTALL.md from a separate trusted checkout. Preview only my selection. Show the project path, packs, core, clients and files that would change. Stop if the selection is unclear or blocked. Wait for my approval before writing. Then apply that exact choice, verify it and explain any manual steps. Preserve my settings and leave credentials and external services alone.
+> Set up StarLotus in my current project. My choice is Experimental Level 2. Follow docs/UNIVERSAL-INSTALL.md from a separate trusted checkout. Preview only my selection. Show the project path, packs, core, clients and files that would change. Stop if the selection is unclear or blocked. Wait for my approval before writing. Then apply that exact choice, verify it and explain any manual steps. Preserve my settings and leave credentials and external services alone.
 
 The agent needs file and terminal access. If you only have chat, [try a written example](../GETTING-STARTED.md#start-without-a-terminal).
 
@@ -29,9 +29,13 @@ The agent needs file and terminal access. If you only have chat, [try a written 
 3. Use Python 3.11 or newer. Replace `"../my-project"` in every command with your quoted project path. Setup requires no provider key, package manager or paid model.
 4. Pick **one** preview below. The installer detects clients unless you specify a target. Check [where guidance goes](#what-the-host-reads) before approving changes.
 
-### Recommended
+<a name="recommended"></a>
 
-[Choose by task](LOCAL-MODELS.md#compare-the-five-levels). Copy just its preview command. Each level includes the earlier packs. For example, [Level 2](LOCAL-MODELS.md#size-8b) includes five packs for checking a small edit. The level commands use the generic client for manual attachment. Follow the client instructions on that page if you already have a project setup.
+### Experimental
+
+Experimental presets group instructions by task. Their effect on accuracy is unproven.
+
+[Choose by task](LOCAL-MODELS.md#compare-the-five-levels). Copy just its preview command. Each level includes the earlier packs. For example, [Level 2](LOCAL-MODELS.md#level-2) includes five packs for checking a small edit. The level commands use the generic client for manual attachment. Follow the client instructions on that page if you already have a project setup.
 
 After the preview, [apply and verify](#apply-and-verify).
 
@@ -123,7 +127,7 @@ The profiles are **foundation**, **context**, **memory**, **reasoning**, **safet
 ## Instructions for a small model
 
 1. Resolve the user's project folder before changing directories. Work from a separate checkout. Find Python 3.11+. Keep the project path quoted.
-2. Respect the chosen scope. For Recommended, use the exact pack IDs for the requested level in [the level table](LOCAL-MODELS.md#compare-the-five-levels). For Custom, resolve each requested ID or profile. Use `--all` only for Full. Ask for a missing choice or unknown ID. When only a ZIP is requested, use [the pack selector](../GETTING-STARTED.md).
+2. Respect the chosen scope. For Experimental, use the exact pack IDs for the requested level in [the level table](LOCAL-MODELS.md#compare-the-five-levels). For Custom, resolve each requested ID or profile. Use `--all` only for Full. Ask for a missing choice or unknown ID. When only a ZIP is requested, use [the pack selector](../GETTING-STARTED.md).
 3. Run a preview. Read its JSON and check the actual destinations, hosts and selection. For `BLOCKED`, stop and report `next_step`. For `DRY-RUN`, show the proposed changes.
 4. With approval, repeat the same arguments plus `--apply --yes`. Never run installation commands from the destination project or copy private credentials.
 5. After `PASS`, run the command with just the same project and `--verify`. Report the selected parts, changed files, backup, manual steps and verification result. Verify live connections separately.

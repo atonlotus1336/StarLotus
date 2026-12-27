@@ -67,7 +67,7 @@ def study(data, group):
     require(len(cases) == len({case["base"] for case in cases.values()}) == size,
             "missing or repeated issue")
     expected = {(key, seed, arm) for key in cases for seed in SEEDS for arm in STUDY_ARMS}
-    scores, receipts = {}, set()
+    scores, receipts, controls = {}, set(), {}
     totals = {arm: Counter() for arm in STUDY_ARMS}
     for values in data[group]["attempts"]:
         row = dict(zip(data["columns"], values, strict=True))
@@ -97,6 +97,7 @@ def study(data, group):
             require(status in UNSCORED and tests is None and regressions is None,
                     "invented test result")
         scores[pair] = int(status == "pass")
+        controls[pair] = ("broken" if regressions else "clean") if tested else "unknown"
         totals[arm].update(passed=scores[pair], tested=int(tested),
                            regressions=int(bool(regressions)), lookup=int(row["lookup_requested"] > 0),
                            inputs=row["input_tokens"], outputs=row["output_tokens"])
@@ -113,6 +114,19 @@ def study(data, group):
                     for s in SEEDS] for k in cases]
     pairs = Counter(v for issue in differences for v in issue)
     result = {"table": lines, "wins": pairs[1], "losses": pairs[-1], "ties": pairs[0]}
+    # Matching on issue and seed avoids counting an untested submission as clean.
+    grid = Counter((controls[k, s, "stock"], controls[k, s, "guard"])
+                   for k in cases for s in SEEDS)
+    states = ("clean", "broken", "unknown")
+    result["stock_rows_guard_columns"] = {
+        left: {right: grid[left, right] for right in states} for left in states
+    }
+    result["guard_only_breaks"] = {
+        k: [s for s in SEEDS if controls[k, s, "stock"] == "clean"
+            and controls[k, s, "guard"] == "broken"] for k in cases
+        if any(controls[k, s, "stock"] == "clean" and controls[k, s, "guard"] == "broken"
+               for s in SEEDS)
+    }
     if group == "primary":
         # Resample issues as units to keep all seeds of a given issue together.
         rng = random.Random(905)

@@ -33,7 +33,35 @@ def installed(name):
         pytest.skip(f"Supply {key} for this runtime check")
     path = Path(os.environ[key])
     assert path.is_absolute() and path.is_file()
-    return path.resolve()
+    # Resolving a POSIX venv symlink can silently switch to system Python.
+    return path if name == "HERMES_PYTHON" else path.resolve()
+
+
+def hermes_source(interpreter):
+    configured = os.environ.get("STARLOTUS_TEST_HERMES_ROOT")
+    folder = Path(configured) if configured else interpreter.parent.parent.parent
+    if folder.is_absolute() and all((folder / "tools" / filename).is_file()
+                                    for filename in ("mcp_tool.py", "registry.py")):
+        return str(folder.resolve())
+    if configured:
+        raise ValueError("STARLOTUS_TEST_HERMES_ROOT must point to a trusted Hermes checkout")
+    return ""
+
+
+def test_hermes_source_path(monkeypatch, tmp_path):
+    interpreter = tmp_path / "venv" / "bin" / "python"
+    monkeypatch.setenv("STARLOTUS_TEST_HERMES_ROOT", "relative")
+    with pytest.raises(ValueError):
+        hermes_source(interpreter)
+    monkeypatch.setenv("STARLOTUS_TEST_HERMES_ROOT", str(tmp_path))
+    with pytest.raises(ValueError):
+        hermes_source(interpreter)
+    (tmp_path / "tools").mkdir()
+    for name in ("mcp_tool.py", "registry.py"):
+        (tmp_path / "tools" / name).touch()
+    assert hermes_source(interpreter) == str(tmp_path.resolve())
+    monkeypatch.delenv("STARLOTUS_TEST_HERMES_ROOT")
+    assert hermes_source(interpreter) == str(tmp_path.resolve())
 
 
 @contextmanager
@@ -156,8 +184,18 @@ def test_hermes_registry(tmp_path, host):
     interpreter = installed("HERMES_PYTHON")
     script = """
 import json
+import sys
+from pathlib import Path
+source = sys.argv[1]
+if source:
+    sys.path.insert(0, source)
 from tools import mcp_tool
 from tools.registry import registry
+if source:
+    for name in ("mcp_tool", "registry"):
+        origin = Path(sys.modules["tools." + name].__file__).resolve()
+        if origin != Path(source) / "tools" / (name + ".py"):
+            raise RuntimeError("Hermes module outside selected checkout")
 
 if set(mcp_tool._load_mcp_config()) != {"starlotus"}:
     raise RuntimeError("expected a single temporary server")
@@ -172,7 +210,9 @@ finally:
     mcp_tool.shutdown_mcp_servers()
 """
     with project(tmp_path, host) as (cwd, env, digest):
-        output = subprocess.check_output([interpreter, "-B", "-c", script], cwd=cwd, env=env, timeout=240)
+        output = subprocess.check_output(
+            [interpreter, "-I", "-B", "-c", script, hermes_source(interpreter)],
+            cwd=cwd, env=env, timeout=240)
         line, = [line for line in output.splitlines() if line.startswith(b"RESULT ")]
         result, = json.loads(line[7:])
         assert result["id"] == "D-17" and result["sha256"] == digest

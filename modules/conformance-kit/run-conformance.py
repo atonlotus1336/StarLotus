@@ -216,8 +216,13 @@ def execute(harness_dir: Path, suite_path: Path = SUITE_PATH) -> dict[str, Any]:
         "optimization.plan": "context_attribution" in observations.get("optimization.plan", {}),
         "context.attribute": "context_attribution" in observations.get("context.attribute", {}),
         "retrieval.query": bool(observations.get("retrieval.query", {}).get("payload", {}).get("sources")),
-        "activation.transition": observations.get("activation.transition", {}).get("payload", {}).get("state") == "shadow",
-        "rollback.execute": observations.get("rollback.execute", {}).get("payload", {}).get("restored_state") == "inactive",
+        "activation.transition": (
+            observations.get("activation.transition", {}).get("payload", {}).get("state") == "shadow"
+            and observations["activation.transition"]["payload"].get("activated") is False),
+        "rollback.execute": (
+            observations.get("rollback.execute", {}).get("payload", {}).get("restored_state") == "inactive"
+            and observations["rollback.execute"]["payload"].get("verification", {}).get("status")
+            == "IN_MEMORY_ONLY"),
         "provider.resolve": observations.get("provider.resolve", {}).get("payload", {}).get("route_class") == "subscription",
         # A list of claimed gates is insufficient without a host-owned evidence check.
         "verification.run": observations.get("verification.run", {}).get("payload", {}).get("decision") == "HOLD",

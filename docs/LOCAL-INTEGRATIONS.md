@@ -74,6 +74,10 @@ Use the same Python environment and stable kit path for each invocation.
 The next commands use a trial config. They leave your real profile alone.
 The preview shows the exact interpreter and server arguments.
 
+**Before applying**, choose a private state directory. Rollback records can
+contain the entire original configuration, including credentials. Keep state
+out of Git, shared folders, screenshots and CI artifacts.
+
 [PowerShell or bash]
 
     python -B installer/lib/native.py attach --harness codex --config ../trial-host/config.toml --state ../trial-state --database ../trial-state/fern.db --project Fern
@@ -181,7 +185,7 @@ There is no paid inference. Run these tests on a disposable development machine.
 | --- | --- |
 | Codex | `STARLOTUS_TEST_CODEX` points to the executable with app-server tool call support |
 | Pi | `STARLOTUS_TEST_PI` points to the installed SDK's dist/index.js and `STARLOTUS_TEST_NODE` to the Node executable |
-| Hermes and hosted MOA | `STARLOTUS_TEST_HERMES_PYTHON` points to Python in the Hermes environment. Both cases exercise the Hermes registry |
+| Hermes and hosted MOA | `STARLOTUS_TEST_HERMES_PYTHON` points to Python in the Hermes environment. Both cases exercise the Hermes registry. For a source install, point `STARLOTUS_TEST_HERMES_ROOT` to the absolute path of a trusted checkout containing `tools/mcp_tool.py` and `tools/registry.py`. The test also looks beside the virtual environment, then uses installed packages. It runs isolated Python with a temporary profile |
 | Claude Code | `STARLOTUS_TEST_CLAUDE` points to the CLI executable |
 | OpenCode | `STARLOTUS_TEST_OPENCODE` points to the CLI executable |
 | Antigravity | `STARLOTUS_TEST_AGY` points to the agy executable |

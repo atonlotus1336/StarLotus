@@ -6,7 +6,8 @@ Start from the interface your application exposes. A client can adopt part of th
 |---|---|---|
 | Reads instructions | Constitution, Master Index, ICM, reasoning guides | The sample produces the expected decision. |
 | Runs local Python | MemoryWeaver, Recipe Miner, Practice Loop | A disposable store or draft works offline. |
-| Can block an action before execution | Command Guards | A simulated denied action never reaches the executor. |
+| Pre-execution hook | Advisory command review | Confirm an actual denied operation never reaches the executor. |
+| Hermes and hosted MOA | MCP registry search | A real registry call returned a citation. Command enforcement is unsupported. |
 | Emits a session-start event | Memory Digest | A test entry appears once and a missing digest is harmless. |
 | Calls MCP tools | MemoryWeaver with its MCP extra | A scoped query returns the sample record. |
 | Connects to a workflow or API | n8n templates, Messaging Bridge | A local test succeeds with external delivery disabled. |
@@ -19,7 +20,7 @@ Start from the interface your application exposes. A client can adopt part of th
 
 The 52 entries include 27 exports with code, 10 guidance or example exports, 12 full-kit components and 3 external or design entries. The 27 include Prime/OMP contract utilities and n8n templates. A script in an export does not imply a working host connection.
 
-Six reference adapters translate requests and responses for Codex, Claude Code, OpenCode, Pi, MOA and Antigravity. Hermes also checks profile surfaces. Cursor ships hook scripts. Native registration, host approval and a successful live call are separate checks.
+The eight adapter entries include six request translators, Hermes profile checks and Cursor hook scripts. Native registration, host approval and a successful live call are separate checks.
 
 The orchestration core evaluates policy in memory and can read its catalog, persist session memory and call bound local tools. Worker execution and external review need host callbacks. A provider-free check verifies decisions without running a model.
 

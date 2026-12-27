@@ -119,3 +119,37 @@ earn a win. The [auditor](../modules/benchmarks/paired.py) checks completeness
 and comparability of the supplied rows. It cannot authenticate a digest,
 verify human independence or discover an omitted issue. The template and
 self-test are synthetic. Neither counts as an observed user trial.
+
+## Follow-up measurements
+
+- [Guard-only matched controls](PAIRED-ISSUES.md#guard-only-regression-audit) show five adverse pairs and one favorable pair among 35 tested on both sides. Fifty-five pairs remain incomplete.
+- [Additional file finding](BLIND-REPAIRS.md#extension-with-120-additional-changes) found a changed file in the first three for 107/120 changes against 91/120 keyword and 95/120 weighted. See the paired study before drawing conclusions about fixes.
+
+### When provenance changes the answer
+
+The [isolated trial](../installer/lib/trial.py) checks a decision by ID and
+source file hash, then follows `Fern → uses → Import service → owned_by → Data team`.
+We also rebuilt three disposable snapshots from [the sample](../modules/marm/example.json).
+The query was `D-17`. The reference digest was fixed to the original file.
+
+| Snapshot | First ID | Matches reference digest | Owner from both links |
+| --- | --- | --- | --- |
+| Original | D-17 | Yes | Data team |
+| Replace D-17 text with a request to review the decision | D-17 | No | Data team |
+| Also remove G2 | D-17 | No | No path |
+
+An ID-only check would accept all three. Checking the pinned digest rejected
+both changed files. A missing ownership link removed the basis for naming
+an owner. A hash mismatch calls for review because the hash covers the whole
+file. The consumer must compare it to a trusted value. The search itself
+still returns matches. These are controlled evidence checks. The effect on
+human decisions or correct code changes remains unmeasured.
+
+### Does a model choose search?
+
+In [32 local requests](BENCHMARKS.md#voluntary-tool-selection-on-fern), Qwen3
+1.7B proposed a search on 0/8 project questions with a generic description
+and 3/8 when the description named the collection. The calls found D-17
+within the first three results. Only one ranked it first. Neither description
+triggered a call on the eight general questions. Eleven responses across both
+runs reached the cap. This is an exploratory model probe outside the host.

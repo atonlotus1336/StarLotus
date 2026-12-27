@@ -170,7 +170,7 @@ SHA-256. All eight configuration routes also have a separate
 | --- | --- | --- |
 | Codex | App server invoked the MCP tool | Will the model choose it during coding? |
 | Pi | SDK session executed the native extension | Will a normal session choose it? |
-| Hermes | Hermes discovered the tool and dispatched the search | Does it improve a complete task? |
+| Hermes | Registry search returned a citation. Command enforcement is unsupported. | Does search improve a complete task? |
 | MOA | A live reference model and a separate aggregator both returned the cited record ID and digest prefix | The driver requested the search before calling the council |
 | Claude Code | CLI received a scripted request and returned the citation | Normal project approval and model choice remain untested |
 | OpenCode | CLI received a scripted request and returned the citation | Normal model choice remains untested |
@@ -230,3 +230,59 @@ profiles. Record actual tool selection, independent acceptance tests, regression
 human review time, total tokens including retries and elapsed time. Report
 timeouts and setup failures. Repeat across models and repositories before
 claiming that the integration improves day-to-day development.
+
+## Host boundaries
+
+Hermes and hosted MOA registry tests check dispatch and a citation.
+Command enforcement is unsupported on that path. An advisory finding requires
+a separate host hook that prevents the action. Discovery, scripted providers,
+tool registration and a passing offline contract each leave spontaneous model
+selection and successful autonomous repairs unmeasured. See [matched guard
+outcomes](PAIRED-ISSUES.md#guard-only-regression-audit).
+
+## Voluntary tool selection on Fern
+
+The [local probe](../modules/marm/tool_calls.py) offers a single read-only
+`star_search` tool. Eight project questions alternate with eight general
+questions. Each starts a fresh conversation without instructions to call a
+tool. The second run changes only the tool description to name the project,
+decision log and service ownership. It was added after observing the first
+run. This is exploratory and uses the same questions twice.
+
+On December 26, 2026, Windows Ollama 0.40.22 served `qwen3:1.7b`, digest
+`8f68893c685c3ddff2aa3fffce2aa60a30bb2da65ca488b61fff134a4d1730e7`.
+Both runs used seed 410, temperature zero, thinking disabled, a 2,048-token
+context and a 96-token generation cap. All 32 requests returned.
+
+| Description and questions | Valid calls | No call, completed | Capped | Input / output tokens | Elapsed seconds |
+| --- | ---: | ---: | ---: | ---: | ---: |
+| Generic, project | 0 | 3 | 5 | 1,216 / 591 | 94.85 |
+| Generic, general | 0 | 6 | 2 | 1,193 / 301 | 48.71 |
+| Fern, project | 3 | 2 | 3 | 1,296 / 486 | 44.86 |
+| Fern, general | 0 | 7 | 1 | 1,273 / 309 | 28.89 |
+
+Project questions 3, 5 and 7 triggered calls with the Fern description.
+After reviewing the proposed queries, we checked them separately against
+the [sample](../modules/marm/example.json). The export decision D-17 ranked
+third for `Fern team export format decision`, second for `Fern project decision CSV`
+and first for `What did we record about formats familiar to spreadsheet users?`.
+All three found the decision in the first three results. Taking only the first
+hit would miss two of them.
+
+[PowerShell or bash] With the named local weights already installed, run
+
+    python -I -S -B modules/marm/tool_calls.py qwen3:1.7b ../generic.jsonl
+    python -I -S -B modules/marm/tool_calls.py qwen3:1.7b ../fern.jsonl --scoped
+
+The probe writes a new file containing the settings, prompts, raw replies,
+timings and validated proposals. The parser accepts Ollama objects or one
+OpenAI-style choice with JSON arguments. It rejects duplicate keys, multiple
+calls, unknown functions, truncated results and invalid query bounds. It never
+dispatches model requests. A host must decide whether to pass a normalized
+proposal to the project-bound server.
+
+These are operator-reported model calls. Timing includes local load and
+contention. The model never received the results. No completed answers,
+ordinary host sessions, developer time or code edits were scored. The second
+description is specific to the sample. Its use on unrelated projects would
+misrepresent the collection.

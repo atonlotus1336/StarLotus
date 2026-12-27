@@ -211,6 +211,14 @@ def analyze_argv(argv, policy):
             targets.append(arg)
     if program in ("remove-item", "ri", "del", "erase") and "-recurse" in options:
         return review("Recursive item removal")
+    if program == "find" and "-delete" in options:
+        return review("Find can delete an entire set of matched paths")
+    if program in {"shred", "mv"} and targets:
+        return review("Review file destruction, relocation or replacement")
+    if re.fullmatch(r"(?:python|pypy)(?:[0-9]+(?:[.][0-9]+)*)?|py", program):
+        if any(arg.startswith("-c") for arg in argv[1:]) and any(
+                re.search(r"\brmtree\s*\(", arg) for arg in argv[1:]):
+            return review("Inline recursive directory removal")
     if program != "rm":
         return None
     recursive = any(opt == "--recursive" or (not opt.startswith("--") and "r" in opt)

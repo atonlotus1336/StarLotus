@@ -2,7 +2,7 @@
 
 # Module catalogue
 
-[Choose an installation](../UNIVERSAL-INSTALL.md) · [Recommended builds](../LOCAL-MODELS.md) · [Configure packs](../PACK-CONTROLS.md) · [Compatibility](../../COMPATIBILITY.md) · [Inventory](parts.json) · [Attribution](../../ATTRIBUTION.md)
+[Choose an installation](../UNIVERSAL-INSTALL.md) · [Experimental presets](../LOCAL-MODELS.md) · [Configure packs](../PACK-CONTROLS.md) · [Compatibility](../../COMPATIBILITY.md) · [Inventory](parts.json) · [Attribution](../../ATTRIBUTION.md)
 
 The 52 entries include 27 exports with code, 10 guidance or example exports, 12 full-kit components and 3 external or design entries. The 27 include Prime/OMP contract utilities and n8n templates. A script in an export does not imply a working host connection.
 

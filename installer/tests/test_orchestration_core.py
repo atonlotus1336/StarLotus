@@ -246,3 +246,68 @@ def test_module_manifest_installs_protocol_then_shared_core():
     assert manifest["default_path"][:2] == ["orchestration-protocol", "orchestration-core"]
     assert entries["orchestration-core"]["required"] is True
     assert entries["orchestration-core"]["stage"] == 1
+
+def test_review_requires_host_evidence_and_rollback_has_no_external_verdict():
+    from starlotus_core.state import CoreState
+
+    core = make_core()
+    gates = sorted(core.policy.required_promotion_gates)
+    payload = dict(profile="trial", previous_state="inactive", requested_state="review",
+                   approval_reference="receipt", rollback_reference="restore", gates=gates)
+
+    def activate(**changes):
+        return core.handle(request("activation.transition", {**payload, **changes}))
+
+    def rollback(reference="restore"):
+        return core.handle(request("rollback.execute", dict(
+            rollback_reference=reference, target_state="inactive", reason="test")))
+
+    assert activate()["error"]["code"] == "ACTIVATION_UNVERIFIED"
+    assert rollback()["error"]["code"] == "ROLLBACK_NOT_FOUND"
+    source = {"file": "a" * 64}
+    receipt = {k: v for k, v in payload.items() if k != "gates"}
+    receipt.update(policy=core.policy.fingerprint, sources=source.copy(), checks=dict.fromkeys(gates, True))
+    checks = dict.fromkeys(gates, lambda evidence: evidence["sources"] == source)
+    core.state = CoreState(source_hashes=source.copy, resolve_approval=lambda key: receipt,
+                           promotion_checks=checks)
+    for key, bad in (("policy", "stale"), ("profile", "someone-else"), ("checks", {}),
+                     ("requested_state", "shadow"), ("approval_reference", "other"),
+                     ("rollback_reference", "another"), ("previous_state", "review")):
+        old, receipt[key] = receipt[key], bad
+        assert activate()["error"]["code"] == "ACTIVATION_UNVERIFIED"
+        receipt[key] = old
+    source["file"] = "b" * 64
+    assert activate()["error"]["code"] == "ACTIVATION_UNVERIFIED"
+    source.update(receipt["sources"])
+    for check in (lambda evidence: False, lambda evidence: 1, lambda evidence: 1 / 0,
+                  lambda evidence: source.clear() is None):
+        core.state.promotion_checks["tokens"] = check
+        assert activate()["error"]["code"] == "ACTIVATION_UNVERIFIED"
+        source.update(receipt["sources"])
+    core.state.promotion_checks.update(checks)
+    assert activate()["payload"]["activated"] is True
+    assert rollback()["payload"]["verification"] == {
+        "status": "IN_MEMORY_ONLY", "profile": "trial", "external_verified": False}
+    assert rollback()["error"]["code"] == "ROLLBACK_NOT_FOUND"
+    assert activate()["error"]["code"] == "ACTIVATION_REPLAY"
+
+
+def test_older_rollback_point_cannot_undo_newer_transition():
+    from starlotus_core.state import CoreState
+
+    core = make_core()
+    gates = sorted(core.policy.required_promotion_gates)
+    sources = {"file": "a" * 64}
+    approvals = {}
+    core.state = CoreState(source_hashes=sources.copy, resolve_approval=approvals.get,
+                           promotion_checks=dict.fromkeys(gates, lambda evidence: True))
+    for ref, before, after in (("first", "inactive", "shadow"), ("second", "shadow", "review")):
+        data = dict(profile="trial", previous_state=before, requested_state=after,
+                    approval_reference=ref, rollback_reference=ref)
+        approvals[ref] = dict(data, policy=core.policy.fingerprint, sources=sources,
+                              checks=dict.fromkeys(gates, True))
+        assert core.handle(request("activation.transition", dict(data, gates=gates)))["payload"]["activated"]
+    result = core.handle(request("rollback.execute", dict(
+        rollback_reference="first", target_state="inactive", reason="test")))
+    assert result["error"]["code"] == "ROLLBACK_NOT_FOUND"
+    assert core.state.activation["trial"] == "review"

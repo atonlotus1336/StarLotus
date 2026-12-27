@@ -130,20 +130,20 @@ def test_project_installs_share_one_guide_and_levels_keep_their_pack_counts():
     guide = (ROOT / "docs/UNIVERSAL-INSTALL.md").read_text(encoding="utf-8")
     levels = (ROOT / "docs/LOCAL-MODELS.md").read_text(encoding="utf-8")
     assert re.findall(r"^## (.+)$", home, re.M)[:5] == [
-        "Install StarLotus", "Recommended builds", "Module catalogue",
+        "Install StarLotus", "Experimental presets", "Module catalogue",
         "Configuration and removal", "Advanced documentation",
     ]
-    assert home.index("| [**Essentials**]") < home.index("| [**Recommended**]")
+    assert home.index("| [**Essentials**]") < home.index("| [**Experimental**]")
     assert "[Essentials](LOCAL-INTEGRATIONS.md)" in guide
     for page in (home, guide):
-        assert re.findall(r"^\| \[?\*\*(Recommended|Custom|Full)\*\*", page, re.M) == [
-            "Recommended", "Custom", "Full",
+        assert re.findall(r"^\| \[?\*\*(Experimental|Custom|Full)\*\*", page, re.M) == [
+            "Experimental", "Custom", "Full",
         ]
     assert "installer/integrate.py" not in home
     assert guide.count("## Apply and verify\n") == 1
     assert guide.index("### Full\n") < guide.index(" --all\n")
     assert guide.index("## Advanced profiles") > guide.index("## Apply and verify")
-    assert re.findall(r"^### (.+)$", guide, re.M) == ["Recommended", "Custom", "Full"]
+    assert re.findall(r"^### (.+)$", guide, re.M) == ["Experimental", "Custom", "Full"]
     expected = []
     for number, (anchor, additions) in enumerate([
         ("3b", ["constitution", "icm", "caveman"]),
@@ -153,11 +153,12 @@ def test_project_installs_share_one_guide_and_levels_keep_their_pack_counts():
         ("large", ["reasoning-effort", "reasoning-shapes"]),
     ], 1):
         expected.extend(additions)
-        section = levels.split(f'<a name="size-{anchor}"></a>', 1)[1].split("<a name=", 1)[0]
+        assert f'<a name="size-{anchor}"></a>' in levels
+        section = levels.split(f'<a name="level-{number}"></a>', 1)[1].split("<a name=", 1)[0]
         label = section.strip().splitlines()[0].removeprefix("## ")
         assert label.startswith(f"Level {number} ")
         for page, path in ((home, "docs/LOCAL-MODELS.md"), (levels, "")):
-            assert f"[{label}]({path}#size-{anchor}) | {len(expected)} |" in page
+            assert f"[{label}]({path}#level-{number}) | {len(expected)} |" in page
         command, = [line for line in section.splitlines() if "installer/integrate.py" in line]
         assert re.findall(r"--part ([\w-]+)", command) == expected
         assert "--all" not in command and "--apply" not in command

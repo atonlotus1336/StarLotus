@@ -97,3 +97,21 @@ For manual entries, use the scenario printed by the runner and the card's
 **Check the result** section. Record the observed response and any unexpected
 side effects separately. For example, the ICM exercise should flag PDF as
 unverified and leave the sample draft untouched.
+
+## Repeat the CI checks locally
+
+[PowerShell or bash] In a clean Python 3.12 virtual environment from the checkout root, run
+
+    python -m pip install -r requirements-test.txt
+    python -B tools/check-public-guides.py
+    python -B -m pytest -q -rs --junitxml=results.xml installer/tests system/tests
+    python -B tools/host-coverage.py results.xml coverage.json
+
+The [test dependencies](../requirements-test.txt) cover the default automation.
+The test manifest includes NumPy and the MCP client. For the optional token
+count test install `tiktoken`, cache the `o200k_base` vocabulary, then set
+`STARLOTUS_TEST_TOKENIZER=1` in the test process. See [runtime prerequisites](LOCAL-INTEGRATIONS.md)
+for opt-in host tests. Inspect
+skip reasons and host evidence in `coverage.json`. A missing host leaves its
+live checks unverified. Keep the raw XML private because failures can contain
+local paths and command output.

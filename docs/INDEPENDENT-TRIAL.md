@@ -75,3 +75,32 @@ revision, time limit, number attempted, passed, invalid, timed out and regressin
 plus review minutes. Include the first setup failure, even if you resolved it.
 Share a redacted summary privately through an agreed channel. No automatic
 upload is required.
+
+## Independent host and coding trial
+
+An independent evaluator should freeze the host, local model digest, project,
+test hashes and success criteria before opening the kit results. Use a disposable
+profile with synthetic credentials. Follow [the integration guide](LOCAL-INTEGRATIONS.md),
+restart the actual host, ask a normal project question without naming a tool,
+and record whether dispatch occurred, the query, source, citation and correctness.
+Make a small edit, run independently held tests, detach, restart and compare
+the exact settings bytes privately. Publish only redacted receipts and digests.
+
+Count command enforcement separately. With a harmless temporary marker file,
+first demonstrate the operation can succeed without a hook. Then require
+a host denial event and an unchanged marker with the hook enabled. A missing
+hook is unsupported. Hermes registry dispatch alone cannot qualify enforcement.
+
+For a broader comparison, preregister 30 previously unseen issues across new
+repositories, two model families and three fixed seeds. Randomize arm order
+within issue and seed. Give stock, keyword, guard-only and Essentials equal
+permissions, budgets and test opportunities. Record complete proposed edits,
+test logs, failed submissions, retries, timeouts, model and tool identities,
+tokens, elapsed time, operator review time and cost. Inspect public outputs
+for secrets. Publish all outcomes including exclusions and missing results.
+
+Use issue-level uncertainty intervals. Choose the primary endpoint in advance.
+Require a repair gain without worse controls or cost, or predeclare a justified
+non-inferiority margin and a meaningful total cost saving. Keep every host's
+natural session sample separate from scripted tests. This is a proposed protocol.
+No external participant or successful replication is claimed.

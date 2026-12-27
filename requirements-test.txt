@@ -1,0 +1,7 @@
+# CI test environment. Optional host binaries are configured separately.
+pytest>=8,<9
+jsonschema>=4.23,<5
+PyYAML>=6,<7
+rfc8785>=0.1,<1
+numpy>=2,<3
+mcp>=1.20,<2
