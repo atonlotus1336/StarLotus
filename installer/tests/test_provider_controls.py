@@ -125,3 +125,52 @@ def test_invalid_mirror_and_failed_replace_preserve_prior_files(tmp_path, monkey
 
     monkeypatch.setattr(rules, "_replace", fail)
     assert not policy.allows(OFFER) and first.read_bytes() == second.read_bytes() == old
+
+
+sandbox = load("sandbox")
+
+
+def sandbox_fixture(tmp_path, **changes):
+    root = tmp_path / "work"
+    workspace = root / "project"
+    workspace.mkdir(parents=True, exist_ok=True)
+    image = "sha256:" + "a" * 64
+
+    def inspect(job, challenge):
+        state = dict.fromkeys(sandbox.CHECKS, True)
+        state.update(job=job, scope=OFFER, image=image, challenge=challenge, workspace=workspace)
+        state.update(changes)
+        return state
+
+    return sandbox.Sandbox(OFFER, root, image, inspect, confirmed=True)
+
+
+@pytest.mark.parametrize("field", sandbox.CHECKS)
+def test_sandbox_rejects_non_boolean_attestation(tmp_path, field):
+    box = sandbox_fixture(tmp_path, **{field: 1})
+    assert not box.allows(dict(OFFER, job="trial"))
+
+
+def test_sandbox_scope_and_root_are_checked_again(tmp_path):
+    box = sandbox_fixture(tmp_path)
+    job = dict(OFFER, job="trial")
+    assert box.allows(job)
+    assert not box.allows(dict(job, identity="different"))
+    for changes in [dict(workspace=tmp_path), dict(workspace=box.root),
+                    dict(workspace=box.root / "missing"), dict(workspace="relative"),
+                    dict(challenge="old"), dict(job="wrong"), dict(image="latest"),
+                    dict(scope=dict(OFFER, runtime="other"))]:
+        assert not sandbox_fixture(tmp_path, **changes).allows(job)
+    p, sent = pool(box.allows)
+
+    def remove_workspace(_):
+        (box.root / "project").rmdir()
+        return True
+
+    result = p.dispatch("trial", "T3", "omp", authorize=remove_workspace)
+    assert result["reason"] == "control_denied" and not sent
+
+
+def test_sandbox_requires_confirmation(tmp_path):
+    with pytest.raises(ValueError):
+        sandbox.Sandbox(OFFER, tmp_path, "sha256:" + "a" * 64, lambda *_: {})

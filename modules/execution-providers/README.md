@@ -125,3 +125,18 @@ Each file is replaced atomically with rollback attempted on error. A crash can
 leave different versions across files, so rerun sync and require fresh policy
 checks. Hosts that cache instructions may need a reload. Disconnected hosts
 cannot receive updates until the owner source is available again.
+
+## Sandbox enrollment and readiness
+
+Construct `sandbox.Sandbox(scope, root, image, inspect, confirmed=True)` only
+from the owner's current enrollment. Add `box.allows` to the controls. Use a
+pinned lowercase SHA-256 image digest prefixed with `sha256:`. Each workspace
+must be a real, direct directory underneath the enrolled root. The root itself,
+an unrelated checkout or a redirected directory will block the job.
+
+The trusted host's `inspect(job, challenge)` returns a fresh mapping with the
+same job and challenge, actual scope, image and absolute workspace. It must
+verify `rootless`, `isolated`, `resources_ready`, `cleanup_ready` and `enabled`.
+Each must be true. Never echo requested values in place of live observations.
+The adapter checks evidence only. The host must enforce isolation, lock the
+checked workspace at launch, clean up and invalidate revoked enrollments.
