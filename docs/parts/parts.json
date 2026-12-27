@@ -398,6 +398,9 @@
         "modules/marm/index.py",
         "docs/LOCAL-INTEGRATIONS.md",
         "modules/marm/context.py",
+        "modules/marm/activity.py",
+        "modules/marm/catalog.py",
+        "modules/marm/migrate.py",
         "docs/AUTOMATIC-CONTEXT.md"
       ],
       "pack_requires": [],
@@ -1977,6 +1980,9 @@
     "modules/marm/index.py": "91163d2f343652793b1ed86b65ba026839cd3738a26c6346463b713d33ed3fd9",
     "docs/LOCAL-INTEGRATIONS.md": "7da64d43bfce6724c9b8073741a4a45889ac2a44a975924237a4dbc6f4a4f855",
     "modules/marm/context.py": "2f5a04acf2ffcdcaabff5b33b1170951230f349639e2af5451db597cf9cd1a3f",
+    "modules/marm/activity.py": "790a7026caf162360b67bc038a7f2e8163e5971ea47b3439f70383497794e971",
+    "modules/marm/catalog.py": "f2b6c71ae846f50342bd7ea52373228feba6bf9b6b57b183055ab9f5111a34f2",
+    "modules/marm/migrate.py": "5aae0c6bc0b043f5320f1e8d7add1cada69411ae2b9ada1f65f6bb2ac444b9bb",
     "docs/AUTOMATIC-CONTEXT.md": "e65006ecfd36b1abdbeffe92a930c3a97acb6d3ccfc6096cd71f27660a0faefc"
   }
 }

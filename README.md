@@ -16,6 +16,8 @@ The trial indexes a sample, checks a citation, follows two links, rejects a miss
 
 In a separate [32-task local study](docs/UNSEEN-REPAIRS.md), indexed search retrieved the changed file 22 times and keyword search 16 times. Each method solved the same one task.
 
+For a coding task, [attach a project snapshot](docs/REPAIR-WORKFLOW.md), look up an exact symbol or related tests, and check the proposed edit against the project. Daily counters are opt-in and local.
+
 Use Essentials when you need [citations, relationship paths](docs/EVIDENCE.md#when-provenance-changes-the-answer) or reversible setup. Keep regression tests in the loop.
 
 [Test feedback and one retry](docs/REPAIR-LOOP.md) · [Five multi-file reference fixes](docs/PAIRED-ISSUES.md#five-multi-file-reference-fixes) · [API selection](docs/API-REPAIRS.md) · [Two-file trials](docs/PROJECT-TRIALS.md) · [Six upstream bugs](docs/REPAIR-DECISIONS.md#six-upstream-bugs) · [Bounded repairs](docs/BLIND-REPAIRS.md#bounded-repair-trial) · [Earlier Click pilots](docs/PAIRED-ISSUES.md#earlier-click-pilot)

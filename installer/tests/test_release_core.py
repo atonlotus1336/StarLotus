@@ -258,6 +258,36 @@ def test_catalog_scan_preserves_ports_and_rejects_false_digests(tmp_path):
         _catalog_scan_text(tmp_path, json.dumps(catalog))
 
 
+def _holdout_scan_text(content):
+    # Verify all 64 public reply digests against the frozen ledger before
+    # excluding just these values. A hexadecimal substring is not a TCP port.
+    def distinct(pairs):
+        result = dict(pairs)
+        assert len(result) == len(pairs), "duplicate result key"
+        return result
+
+    ledger = json.loads(content, object_pairs_hook=distinct)
+    values = [(r["fix"], arm, r[arm]["reply"]) for r in ledger["cases"]
+              for arm in ("keyword", "indexed")]
+    expected = "cc4705f4371dc8be169abafc692826145ecec15a460699f1aa269b8212b4fccb"
+    assert hashlib.sha256(json.dumps(values).encode()).hexdigest() == expected, "changed response digest"
+    for row in ledger["cases"]:
+        for arm in ("keyword", "indexed"):
+            row[arm]["reply"] = ""
+    return json.dumps(ledger, ensure_ascii=False).lower()
+
+
+def test_ledger_scan_checks_real_endpoints():
+    data = json.loads((ROOT / "modules/benchmarks/holdout_results.json").read_bytes())
+    port = "96" + "21"
+    assert port not in _holdout_scan_text(json.dumps(data))
+    data["endpoint"] = "localhost:" + port
+    assert port in _holdout_scan_text(json.dumps(data))
+    data["cases"][0]["keyword"]["reply"] = "0" * 64
+    with pytest.raises(AssertionError, match="changed response digest"):
+        _holdout_scan_text(json.dumps(data))
+
+
 def test_release_has_no_active_retired_document_backend():
     forbidden = (
         "light" + "rag",
@@ -279,6 +309,8 @@ def test_release_has_no_active_retired_document_backend():
         relative = path.relative_to(ROOT)
         if relative == Path("docs/parts/parts.json"):
             content = _catalog_scan_text(ROOT, path.read_text(encoding="utf-8-sig"))
+        elif relative == Path("modules/benchmarks/holdout_results.json"):
+            content = _holdout_scan_text(path.read_text(encoding="utf-8-sig"))
         elif relative == Path("system-snapshot/SNAPSHOT-MANIFEST.json"):
             manifest = json.loads(path.read_text(encoding="utf-8"))
             content = "\n".join(item["path"] for item in manifest["files"]).lower()

@@ -411,6 +411,7 @@ def command_connect(args) -> int:
             # Compare runtime sources to this trusted kit as well as the installed manifest.
             for relative in ("modules/adapters/native_server.py", "modules/adapters/native_pi.ts",
                              "modules/marm/index.py", "modules/marm/context.py", "modules/marm/marm.py",
+                             "modules/marm/catalog.py", "modules/marm/migrate.py", "modules/marm/activity.py",
                              "modules/worker-transport/worker_port/mcp.py"):
                 path = target / relative
                 if (relative not in manifest.get("sha256", {}) or path.resolve() != path
@@ -733,6 +734,7 @@ def command_bundle(args) -> int:
                     f"{package}/stdio.py", f"{package}/errors.py", "modules/adapters/native_server.py",
                     "modules/adapters/native_pi.ts", "modules/marm/index.py", "modules/marm/marm.py",
                     "modules/marm/context.py",
+                    "modules/marm/catalog.py", "modules/marm/migrate.py", "modules/marm/activity.py",
                     "modules/guards/dry-run-gate.py", "modules/guards/destructive-patterns.json",
                     "modules/guards/test-dry-run-gate.py",
                     "modules/marm/example.json", "modules/worker-transport/worker_port/mcp.py",

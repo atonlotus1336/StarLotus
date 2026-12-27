@@ -96,7 +96,8 @@ class PackTests(unittest.TestCase):
         self.assertIn("docs/parts/examples/icm-demo/START.md", files)
         self.assertIn("docs/parts/examples/marm.md", files)
         self.assertEqual({"modules/marm/marm.py", "modules/marm/connect.py", "modules/marm/index.py",
-                          "modules/marm/context.py"},
+                          "modules/marm/context.py", "modules/marm/activity.py",
+                          "modules/marm/catalog.py", "modules/marm/migrate.py"},
                          {f for f in files if f.endswith(".py")})
         self.assertIn("modules/marm/example.json", files)
 
