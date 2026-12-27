@@ -1,0 +1,1361 @@
+{
+  "plan": {
+    "freeze": "0bfba9d3d82306c8873c32d10605ec4b98dc2dcdc06f0a0b38f4b885b6a8344c",
+    "model": "qwen3:1.7b",
+    "digest": "8f68893c685c3ddff2aa3fffce2aa60a30bb2da65ca488b61fff134a4d1730e7",
+    "options": {
+      "seed": 410,
+      "temperature": 0,
+      "num_ctx": 4096,
+      "num_predict": 112,
+      "num_thread": 4
+    },
+    "runtime": {
+      "version": "0.40.22"
+    },
+    "arms": [
+      "keyword",
+      "indexed"
+    ],
+    "tasks": 32,
+    "runner": "f4075a7fc2b37baf671485b28656d6502f83d195c5108d55dc34cb2563d7aa05"
+  },
+  "packages": [
+    "attrs==26.1.0",
+    "blinker==1.9.0",
+    "click==8.5.1",
+    "ephemeral-port-reserve==1.1.4",
+    "hypothesis==6.179.0",
+    "idna==3.22",
+    "iniconfig==2.3.1",
+    "itsdangerous==2.2.0",
+    "Jinja2==3.1.6",
+    "markdown-it-py==4.4.0",
+    "MarkupSafe==3.0.4",
+    "mdurl==0.1.2",
+    "outcome==1.3.0.post0",
+    "packaging==26.4",
+    "pluggy==1.7.0",
+    "Pygments==2.21.1",
+    "pytest==8.4.2",
+    "pytest-asyncio==1.5.0",
+    "pytest-mock==3.17.0",
+    "pytest-trio==0.8.0",
+    "python-dateutil==4.0.0",
+    "rich==15.0.0",
+    "sniffio==1.3.1",
+    "sortedcontainers==2.4.0",
+    "trio==0.35.0",
+    "typing_extensions==4.16.0",
+    "tzdata==2026.6",
+    "Werkzeug==3.1.9"
+  ],
+  "counts": {
+    "keyword": {
+      "status": {
+        "invalid": 16,
+        "restricted": 3,
+        "unsolved": 5,
+        "regression": 3,
+        "success": 1,
+        "unscored": 1,
+        "unchanged": 3
+      },
+      "target_retrieved": 16,
+      "anchor_retrieved": 7,
+      "target_edited": 6,
+      "input_tokens": 22416,
+      "output_tokens": 1278
+    },
+    "indexed": {
+      "status": {
+        "invalid": 16,
+        "unsolved": 7,
+        "unchanged": 2,
+        "restricted": 4,
+        "success": 1,
+        "regression": 2
+      },
+      "target_retrieved": 22,
+      "anchor_retrieved": 11,
+      "target_edited": 7,
+      "input_tokens": 20807,
+      "output_tokens": 1221
+    },
+    "hit": {
+      "keyword": 4,
+      "both": 12,
+      "indexed": 10,
+      "neither": 6
+    },
+    "anchor": {
+      "neither": 20,
+      "both": 6,
+      "indexed": 5,
+      "keyword": 1
+    },
+    "success": {
+      "neither": 31,
+      "both": 1
+    }
+  },
+  "cases": [
+    {
+      "repo": "attrs",
+      "base": "89350d09c3756e115917cf5c472cdb1313a239fd",
+      "fix": "35eb9d15f8ed9523426c4179016e82fb40b29ea0",
+      "issue": "Handle weakref.proxy in asdict()",
+      "test": "tests/test_funcs.py",
+      "target": "src/attr/_funcs.py",
+      "inputs": "dc5fdacdd158feb0d0660afc5833d17d4344b9f2ebe1114eefad7ca36f926730",
+      "reference": "b36f21961213bc46ded9e1ce5dad4909770a120e5c7dab747790b2b80b336b23",
+      "baseline": {
+        "pass": 62,
+        "fail": 1
+      },
+      "keyword": {
+        "input_tokens": 554,
+        "tokens": 21,
+        "ms": 18750,
+        "stop": "stop",
+        "prompt": "978b6b760af4e528349a137d3dc1ff04b9e2720ec6e2384becda0733ba6b08b5",
+        "reply": "191617ea90ac5fc030d256e162aa1d0cc4f645b68f07805801d9eeaab244dfae",
+        "hit": true,
+        "anchor": false,
+        "status": "invalid"
+      },
+      "indexed": {
+        "input_tokens": 588,
+        "tokens": 20,
+        "ms": 7915,
+        "stop": "stop",
+        "prompt": "7d5fb740308bc96828eb38ca6c3164532a2f27a412db6f8d71a44b9fbab61106",
+        "reply": "0a5a698f2594b61550f7d27fef864638632e8d26aa49f11bfdf25c2d9a7a8f13",
+        "hit": false,
+        "anchor": false,
+        "status": "invalid"
+      }
+    },
+    {
+      "repo": "attrs",
+      "base": "6851ab593cd25f3c14393e9355d57d22bec2a074",
+      "fix": "97f8d175656bc03c373a1c9038048a4d312c307c",
+      "issue": "Fix ClassVar forward reference detection",
+      "test": "tests/test_annotations.py",
+      "target": "src/attr/_make.py",
+      "inputs": "785a05c3aeb968536813f1cc2a6854b15ba3e53ec8afd2fc7bfbb70aaa55a909",
+      "reference": "051a76151ceeccb5ea9f26ebeba4edf6f7e06da8f9123d0ed6e776e2a84c45ce",
+      "baseline": {
+        "pass": 47,
+        "skip": 2,
+        "fail": 1
+      },
+      "keyword": {
+        "input_tokens": 599,
+        "tokens": 64,
+        "ms": 8899,
+        "stop": "stop",
+        "prompt": "8ca65fb13ccfa728e07e5339ea88fa707b602b334715532ddb76f0226c9e5f76",
+        "reply": "215a50afa340d9324a853b08102c5575fec39e80316cf997c389a37181bd3d7d",
+        "hit": true,
+        "anchor": false,
+        "status": "invalid"
+      },
+      "indexed": {
+        "input_tokens": 635,
+        "tokens": 81,
+        "ms": 13578,
+        "stop": "stop",
+        "prompt": "8c06d4bef25a5750b37e7c2c5cd9cb8505a028cc3e74072a1a791596142aa382",
+        "reply": "660e9cc1c71d84941882feac5f7132997bf3ff852eff41366e2be9a0af881531",
+        "hit": true,
+        "anchor": false,
+        "status": "invalid"
+      }
+    },
+    {
+      "repo": "attrs",
+      "base": "3a68d4913221abc6f8ad3be50937f7ae49300a98",
+      "fix": "48b8611c27779811d161200e17de8da24aae7feb",
+      "issue": "Add instance support to attrs.fields()",
+      "test": "tests/test_make.py",
+      "target": "src/attr/_make.py",
+      "inputs": "930c3bb0683b5c9be25f311ec1e56ad141da43ebc4330ae8a50a82260e083189",
+      "reference": "a47e12e3c95416a62829f2d5313deac9b3306631d993e54d48c03bffaa726c0d",
+      "baseline": {
+        "pass": 273,
+        "fail": 2,
+        "skip": 1
+      },
+      "keyword": {
+        "input_tokens": 786,
+        "tokens": 27,
+        "ms": 12117,
+        "stop": "stop",
+        "prompt": "e8bed8b420b32d853d3420389e2270b539542764f421531011207136e55a6b7e",
+        "reply": "fd0d7c05b9bd53bac217832948f7c53586df16b20fadf41e30e95c736d698ad2",
+        "hit": true,
+        "anchor": true,
+        "status": "restricted"
+      },
+      "indexed": {
+        "input_tokens": 705,
+        "tokens": 40,
+        "ms": 10250,
+        "stop": "stop",
+        "prompt": "70cde0599f74b33b66218f8a364bfb19344814d4fe970fbf5786832f7e1eb453",
+        "reply": "9617a7dee08632e8b08d9b0655ede831f39aca2b6e48727a4390824d0cb12386",
+        "hit": true,
+        "anchor": true,
+        "on_target": true,
+        "edited": "src/attr/_make.py",
+        "patch": "216e15368646368d58b33e0342d2b1e33288836b0c4df58dfa84a1840f58e559",
+        "status": "unsolved",
+        "regressions": 0,
+        "fixed": 0
+      }
+    },
+    {
+      "repo": "attrs",
+      "base": "af9c510912ce604a94896cc35c27368d5baf6ae6",
+      "fix": "a572c3a4c558a8b9b48cf989fcd956ab1a279439",
+      "issue": "Allow field(on_setattr=NO_OP) on frozen classes",
+      "test": "tests/test_setattr.py",
+      "target": "src/attr/_make.py",
+      "inputs": "7a199e0ad525f1f236344bc6b983a05bf697e4f937ce20b6ab09bf1c2dd4a3de",
+      "reference": "a55a46b1c22c0a7ab80c51a1aecdc453cf8a6388b67efca9e002b418bd9ff804",
+      "baseline": {
+        "pass": 37,
+        "fail": 1,
+        "skip": 1
+      },
+      "keyword": {
+        "input_tokens": 644,
+        "tokens": 43,
+        "ms": 11763,
+        "stop": "stop",
+        "prompt": "92c9498f491c03f1019fb8074127c54d68c2bf76331e50f70f4b33ac4f93f131",
+        "reply": "78e5e19bff5489595f82b6393c9d75a6ed73c66182897cfb0d146db151f2bef2",
+        "hit": true,
+        "anchor": true,
+        "status": "invalid"
+      },
+      "indexed": {
+        "input_tokens": 645,
+        "tokens": 24,
+        "ms": 10556,
+        "stop": "stop",
+        "prompt": "d3e244cdfbcc4042248e38f62f85af17e535e2d3a2dcdff814019819c71e0d0a",
+        "reply": "3a9afba2bb40ff272ec64abc2d4496623f0c050ca2ca63c1949b6495c762c147",
+        "hit": true,
+        "anchor": true,
+        "status": "unchanged"
+      }
+    },
+    {
+      "repo": "attrs",
+      "base": "ab7f8b2f4c0f747d5b1575247ce35e5adaad182e",
+      "fix": "af9c510912ce604a94896cc35c27368d5baf6ae6",
+      "issue": "Fix validators.disabled() to save/restore state on nesting",
+      "test": "tests/test_validators.py",
+      "target": "src/attr/validators.py",
+      "inputs": "d11873ac87dadef60bba04f19b6c824250b103abf384bda95782b856c91d6268",
+      "reference": "33693ce8905979ed0ba85c57534cb7ed2bb763c61e7718e2ae3d1694626ada70",
+      "baseline": {
+        "pass": 162,
+        "fail": 1
+      },
+      "keyword": {
+        "input_tokens": 644,
+        "tokens": 43,
+        "ms": 11583,
+        "stop": "stop",
+        "prompt": "82e5ecabd4918f761d2b09fa3b17c0763e5dc4eaac3a3f5dc1966b734f7f2d2d",
+        "reply": "d03f38a2f6a563961c2196cb028ed1d56f9e42cb03ecebf2d8ab51af6e929572",
+        "hit": false,
+        "anchor": false,
+        "on_target": false,
+        "edited": "src/attr/_config.py",
+        "patch": "adf2b07fd8c32f018c5f15d91af4f6c94edcc369a043640f14094c10ed8f5e11",
+        "status": "unsolved",
+        "regressions": 0,
+        "fixed": 0
+      },
+      "indexed": {
+        "input_tokens": 485,
+        "tokens": 96,
+        "ms": 13431,
+        "stop": "stop",
+        "prompt": "5262a1ddf101766da1bd1e85e023567a891b5be11f5ddb5b044ca75faa4ff121",
+        "reply": "a195abfe9e36db830710385aaf59c488b9b3ac6b86bdd659767d82bbe816e6f4",
+        "hit": true,
+        "anchor": false,
+        "status": "invalid"
+      }
+    },
+    {
+      "repo": "attrs",
+      "base": "eccd966d80aff5196efc959316961cfa780439f9",
+      "fix": "ce89f5d11feb0805da9ed10bb165238cc959f1bb",
+      "issue": "Fix message passing in frozen errors",
+      "test": "tests/test_functional.py",
+      "target": "src/attr/exceptions.py",
+      "inputs": "22538eb0478b2870105373c66689a68f56ecde1453cae8d02a50ef60a02687d6",
+      "reference": "0ee0e44a1476fdb3b8a9090e876b4a5ef7c3d7c192872329d0f4bae709fec045",
+      "baseline": {
+        "pass": 405,
+        "fail": 2,
+        "skip": 3
+      },
+      "keyword": {
+        "input_tokens": 551,
+        "tokens": 23,
+        "ms": 6188,
+        "stop": "stop",
+        "prompt": "ede681274bb79d81893cae08495e4ca3aeb4d3a7f14b85895e4f22c2f0e487e8",
+        "reply": "89cb5c85dabe215764c66e09fbdf4ce4a26f543ef4cebcf91bef022d4e0ffe6b",
+        "hit": false,
+        "anchor": false,
+        "on_target": false,
+        "edited": "src/attr/_make.py",
+        "patch": "2312fb2190a32a947e2aa4b5d1d1044b43e46f707bc59dbf7e439ece6cbab982",
+        "status": "regression",
+        "regressions": 193,
+        "fixed": 0
+      },
+      "indexed": {
+        "input_tokens": 574,
+        "tokens": 21,
+        "ms": 9029,
+        "stop": "stop",
+        "prompt": "7443ddf1f9a17416049ad19a6026b3023b965e20ad501bbf35d61f98a50b12f9",
+        "reply": "8ae3df8402d9d17f2262cdb90caa51f144e2d4e1a3c45c737dc50bf8c3fcc57f",
+        "hit": true,
+        "anchor": true,
+        "status": "restricted"
+      }
+    },
+    {
+      "repo": "attrs",
+      "base": "19943b775d40c018e844f2cb1728442f58112a3b",
+      "fix": "3b0378dd66d33ebddb52be85b8c4aac6a914b1a2",
+      "issue": "Cope with `field_transformer` being a generator",
+      "test": "tests/test_hooks.py",
+      "target": "src/attr/_make.py",
+      "inputs": "10269dbc27cc061de2874be9d25dbaeb5fa37d11c2e870795a3bdc87ed9384ef",
+      "reference": "a95346711786be9771043793fb2210df5f5881090ec06851364859a4ebadf47a",
+      "baseline": {
+        "pass": 13,
+        "fail": 1
+      },
+      "keyword": {
+        "input_tokens": 801,
+        "tokens": 25,
+        "ms": 13263,
+        "stop": "stop",
+        "prompt": "ec9f90ae7d83e058dde7ad004d965fcaaa8492e8966dbd7fc46cdf02f8880af5",
+        "reply": "72b5262460d4a487c5c72af99962ec15dafb88efd25c24ad118f5260ea9501e0",
+        "hit": true,
+        "anchor": true,
+        "on_target": true,
+        "edited": "src/attr/_make.py",
+        "patch": "4107315bd9686e0ac56b352f721e18b5558f91bdd178ba203ef5750fbd48bb07",
+        "status": "success",
+        "regressions": 0,
+        "fixed": 1
+      },
+      "indexed": {
+        "input_tokens": 684,
+        "tokens": 25,
+        "ms": 6982,
+        "stop": "stop",
+        "prompt": "4128f660adadcfb93a4eefc4c79501ff7bfd36fe258ba2752ae24a12b881e5fc",
+        "reply": "ca0f3c55b5ab5335ceea1e268870085911298abde321c4ec3758ef41e87ac7d6",
+        "hit": true,
+        "anchor": true,
+        "on_target": true,
+        "edited": "src/attr/_make.py",
+        "patch": "4107315bd9686e0ac56b352f721e18b5558f91bdd178ba203ef5750fbd48bb07",
+        "status": "success",
+        "regressions": 0,
+        "fixed": 1
+      }
+    },
+    {
+      "repo": "attrs",
+      "base": "75723b7720952ac0a4c7d3e277b6714ba55ded18",
+      "fix": "e048efcb395443608d184a149c0adbca166cb833",
+      "issue": "Perform attr order checks after field transformer.",
+      "test": "tests/test_hooks.py",
+      "target": "src/attr/_make.py",
+      "inputs": "21ab2d191178860e82f0910fae27e997cce05462cde29a80647511196b28a5a2",
+      "reference": "27a52f164e8949ab2dc14e42bac3d5c8038a9de4e4d00b8480d82165739c5f34",
+      "baseline": {
+        "pass": 11,
+        "fail": 2
+      },
+      "keyword": {
+        "input_tokens": 726,
+        "tokens": 22,
+        "ms": 6859,
+        "stop": "stop",
+        "prompt": "ed642285bdf859aff01780599a8281274fe28e853eb400f99945850b31c2948c",
+        "reply": "39755fc0fdc84dd0d3bb3f36dbcc89039ce47dc8b6ec2e449b20bccecad33456",
+        "hit": true,
+        "anchor": true,
+        "on_target": true,
+        "edited": "src/attr/_make.py",
+        "patch": "27a9daaf00c668e5a7891b1d8de444f5284d249ef4f25f8b8f212488a7180e49",
+        "status": "regression",
+        "regressions": 8,
+        "fixed": 0
+      },
+      "indexed": {
+        "input_tokens": 710,
+        "tokens": 26,
+        "ms": 11187,
+        "stop": "stop",
+        "prompt": "0a29cb85ec11b464bdb87b84b603651603c7533113bf3697013cd7e181dcb494",
+        "reply": "49958bb6850e7d8b459597947fbcec80e4eb9698bd65f71ae76996ae69e6c2a3",
+        "hit": true,
+        "anchor": true,
+        "on_target": true,
+        "edited": "src/attr/_make.py",
+        "patch": "b0214d006c2d946720737fb0a8e5b603d52f873646c080e708a617d80569715b",
+        "status": "regression",
+        "regressions": 8,
+        "fixed": 0
+      }
+    },
+    {
+      "repo": "flask",
+      "base": "3596b1ab61cea85edb8970e83ff61daa073facf8",
+      "fix": "89992954ec71b594b1b911f98977cdc8ad46a057",
+      "issue": "add app.query route decorator",
+      "test": "tests/test_basic.py",
+      "target": "src/flask/sansio/scaffold.py",
+      "inputs": "44752d14aa9562f9bd58599b866c3d2e69872a9fb4ab8138e2658ac187da1488",
+      "reference": "2d58821f02a41d394a3625993f9e17d8218be20c785a0bc21e86f9e30af89b66",
+      "baseline": {
+        "pass": 133,
+        "fail": 1
+      },
+      "keyword": {
+        "input_tokens": 707,
+        "tokens": 39,
+        "ms": 12008,
+        "stop": "stop",
+        "prompt": "0757ba17d3d503ba20a7bc08a288cda711e5308be9f02d3feb388d5fa9e833ec",
+        "reply": "e0d9e0f114e3feeabe5af3395b533c9e00e766e980b310bfd489a0840199630d",
+        "hit": false,
+        "anchor": false,
+        "status": "invalid"
+      },
+      "indexed": {
+        "input_tokens": 693,
+        "tokens": 28,
+        "ms": 9610,
+        "stop": "stop",
+        "prompt": "c136af59e393cfc6081311101a8708331f6e3e1d2fc815f28a4dd97174291af1",
+        "reply": "fa1d8585db024241cd69e7243f1ab651b234d5db2cf82fe1933ad47804cb8116",
+        "hit": true,
+        "anchor": true,
+        "status": "invalid"
+      }
+    },
+    {
+      "repo": "flask",
+      "base": "de8429ffda8cfb54db175529e2bae72a24e1fa7e",
+      "fix": "7203feabf723edae0286ae5dc64fec8ac4c91735",
+      "issue": "Fix IPv6 server name parsing",
+      "test": "tests/test_basic.py",
+      "target": "src/flask/app.py",
+      "inputs": "c6e6bcadc6d6f57e2509e3280e44385e6c6f36384b8a18e43edb42fdb90578c0",
+      "reference": "909095828fb90bdc5e5f540cb363e924af77a48c108cfd154d83d6745d08d350",
+      "baseline": {
+        "pass": 132,
+        "fail": 1
+      },
+      "keyword": {
+        "input_tokens": 783,
+        "tokens": 112,
+        "ms": 18113,
+        "stop": "length",
+        "prompt": "3140285909936d218ec4463a3cc5435a9a0cab50a9cd45b84f01dffaa3c21050",
+        "reply": "ecad9bdb7af279c990b8acb0319cad853ce977068157c32d38caf66644d1e98c",
+        "hit": true,
+        "anchor": false,
+        "status": "invalid"
+      },
+      "indexed": {
+        "input_tokens": 681,
+        "tokens": 20,
+        "ms": 11037,
+        "stop": "stop",
+        "prompt": "eb3d7f6e974086c002e860ede4cb207048ae8bc05dcd41063d3298644089b2dc",
+        "reply": "6981582f9573b63946705cacbbf4034c8c38b329bafb7a90d2e61f7a307bda1d",
+        "hit": true,
+        "anchor": false,
+        "status": "invalid"
+      }
+    },
+    {
+      "repo": "flask",
+      "base": "514fc6b3e8402e4c646d5284e97a4f0ab50a7c4b",
+      "fix": "de8429ffda8cfb54db175529e2bae72a24e1fa7e",
+      "issue": "Fix IPv6 session transactions",
+      "test": "tests/test_testing.py",
+      "target": "src/flask/testing.py",
+      "inputs": "7b16dd1eb4360bababb37cf2f4ec42c8bd0e597649dc651fda3b18a5bff7a10f",
+      "reference": "2b6f6127a92e8e90958ba5bfcaeb2a99b4e6dd21c7366db2e9a7fcbdf625fb9d",
+      "baseline": {
+        "pass": 25,
+        "fail": 1
+      },
+      "keyword": {
+        "input_tokens": 710,
+        "tokens": 25,
+        "ms": 10625,
+        "stop": "stop",
+        "prompt": "5d0057cd8b84a56341704fecdea05d5d65b9fc28062cd2ad23531e6475da9e1a",
+        "reply": "1f5b7fdfadb16d9c94d6b2a6b336ae2132c4c5d139872d411d78508e3233d0ef",
+        "hit": false,
+        "anchor": false,
+        "status": "restricted"
+      },
+      "indexed": {
+        "input_tokens": 630,
+        "tokens": 87,
+        "ms": 14287,
+        "stop": "stop",
+        "prompt": "95e55a6836f8674f785499b735d3aa6a4ee9665ece072e67efa86efb5688b911",
+        "reply": "b70c25de618412d68afb55123ede06dcb1e24ff67b3a05a86296686d0af6461f",
+        "hit": true,
+        "anchor": true,
+        "status": "invalid"
+      }
+    },
+    {
+      "repo": "flask",
+      "base": "5addaf833b2e8c7a616f89dd8ad5a44b07d7c000",
+      "fix": "53b8f08218796d95764c5252bccd8a50a173a6fb",
+      "issue": "push preserved contexts in correct order",
+      "test": "tests/test_testing.py",
+      "target": "src/flask/testing.py",
+      "inputs": "659aca1f1abdad656af53e6e3b1b5381c2d0392041c3783829a3ab07fcee891a",
+      "reference": "b0339d23b1213fd919be6067751d2b49035e170507b4035129f975b92710b1e5",
+      "baseline": {
+        "pass": 24,
+        "fail": 1
+      },
+      "keyword": {
+        "input_tokens": 726,
+        "tokens": 25,
+        "ms": 7468,
+        "stop": "stop",
+        "prompt": "ec277e967e5c03ba455eb5f318c6eb22779b6140168b0585a16f5cb589c39fdd",
+        "reply": "434c98f53087725273b02ed80f30637fe0cc721f3c8d78d1df5faea970859bc3",
+        "hit": true,
+        "anchor": true,
+        "on_target": true,
+        "edited": "src/flask/testing.py",
+        "patch": "63f0601ee68ff656a6bed34d95b681bcfff50cb7650d975add3d8ef37021fa81",
+        "status": "unscored",
+        "regressions": null,
+        "fixed": null
+      },
+      "indexed": {
+        "input_tokens": 651,
+        "tokens": 23,
+        "ms": 10117,
+        "stop": "stop",
+        "prompt": "79c0152a7df7247a39b509d3315bdcbcc436c6b0e6a441690a670d394382a847",
+        "reply": "8b8b519cf1c12a498e1489ca71b983b3404a3e87c3408461c1325230c874bac2",
+        "hit": true,
+        "anchor": true,
+        "status": "unchanged"
+      }
+    },
+    {
+      "repo": "flask",
+      "base": "b7c1290528f907c9f41afcdfd33a2227c73e26d3",
+      "fix": "438edcdf01c392619449a6bdbb18f6cf72ef7bb9",
+      "issue": "Allow self as an argument to url_for",
+      "test": "tests/test_helpers.py",
+      "target": "src/flask/app.py",
+      "inputs": "34e49501893bc94719a1fa695e09b44dd8ddc60f688ade0ab2e22f26ef477184",
+      "reference": "c5963e205a8d50e426eea90300481cb09f2ba1ba1e30bb06958c110b77f8b5e3",
+      "baseline": {
+        "pass": 31,
+        "fail": 1
+      },
+      "keyword": {
+        "input_tokens": 693,
+        "tokens": 30,
+        "ms": 9412,
+        "stop": "stop",
+        "prompt": "c1c5c51b7781d79b0414241747e91bfc55a3c398b316efe113d1e635de9a7d58",
+        "reply": "7528aff5c9ae462d2aec2e6d9a349c3af8afbc37b96bffc9908e01b441f0d742",
+        "hit": true,
+        "anchor": false,
+        "status": "unchanged"
+      },
+      "indexed": {
+        "input_tokens": 720,
+        "tokens": 34,
+        "ms": 9876,
+        "stop": "stop",
+        "prompt": "94da816292f2b0c5dd22f1e64b59afc12b11f7230c7d7d6425aac828a7c8de92",
+        "reply": "a4c5356f50449d9398bbcfff7dda9f6e9498cb25a634ea6777fc861c55a10266",
+        "hit": false,
+        "anchor": false,
+        "status": "invalid"
+      }
+    },
+    {
+      "repo": "jinja",
+      "base": "fbc3a696c729d177340cc089531de7e2e5b6f065",
+      "fix": "66587ce989e5a478e0bb165371fa2b9d42b7040f",
+      "issue": "Fix bug where set would sometimes fail within if",
+      "test": "tests/test_regression.py",
+      "target": "src/jinja2/idtracking.py",
+      "inputs": "ef5b161526f53629e327ec7d56fbf87d80ed32684bc526230f0df558d7f3e059",
+      "reference": "f584c25fd214d820dd049d0a5952aeb43c74e1b0b6405f061c4b1e60cfacc435",
+      "baseline": {
+        "pass": 53,
+        "fail": 1
+      },
+      "keyword": {
+        "input_tokens": 797,
+        "tokens": 84,
+        "ms": 14571,
+        "stop": "stop",
+        "prompt": "5e3f942e3c3ac8c0415317117fcfe24c0c8861df3d2b4f14318883bfbc766202",
+        "reply": "e329ce5a0c36d766573003961787eea69b6c8cc0fb627cb9ba36ed291838c27c",
+        "hit": false,
+        "anchor": false,
+        "status": "invalid"
+      },
+      "indexed": {
+        "input_tokens": 821,
+        "tokens": 38,
+        "ms": 12073,
+        "stop": "stop",
+        "prompt": "9e9b405fd4eba2d10b75ff9072e45484b3e86b28dd3bfd01c346dfe23cbf82fc",
+        "reply": "f6c8a4a2cbe859866d392f6183291a8718c2c204bb724b66f332efcda428b6d2",
+        "hit": false,
+        "anchor": false,
+        "on_target": false,
+        "edited": "src/jinja2/runtime.py",
+        "patch": "37d5c6c3d61e4f2057d64c1694acda19aeeb2c1aa5085cd83cb35f3eb037d522",
+        "status": "unsolved",
+        "regressions": 0,
+        "fixed": 0
+      }
+    },
+    {
+      "repo": "jinja",
+      "base": "7a41ddb915a540c7a35c6cf823a8b50a2553e46b",
+      "fix": "d05bd3858c3f4990e91201dae058147caf317462",
+      "issue": "Pass context when using select",
+      "test": "tests/test_regression.py",
+      "target": "src/jinja2/filters.py",
+      "inputs": "624ec648e1a1009642cd68a0f399b9e536aedd7b127d1db8f604aeaff9c47043",
+      "reference": "cf0662a347577c5ba71e3a0d5fc34187ae74ca4a2df6d569274addd1deb4d8dc",
+      "baseline": {
+        "pass": 52,
+        "fail": 1
+      },
+      "keyword": {
+        "input_tokens": 762,
+        "tokens": 47,
+        "ms": 11649,
+        "stop": "stop",
+        "prompt": "fe6fc97dff3280c84575348c3403acfcfa94144d0838ec3a64369692b29fa9a2",
+        "reply": "f5f0edad54b46b86fd9b94f4f165708039cfb76da8af269c697b44e5ed3d7188",
+        "hit": false,
+        "anchor": false,
+        "status": "invalid"
+      },
+      "indexed": {
+        "input_tokens": 734,
+        "tokens": 48,
+        "ms": 5610,
+        "stop": "stop",
+        "prompt": "72bebd869d052c923241e7ac41318eec474beafb0df630aafad437110067dd4f",
+        "reply": "9736f65f69e42a91c7df29abebe94afd759bcf1c76fbac72eb2759e924b8a783",
+        "hit": false,
+        "anchor": false,
+        "status": "invalid"
+      }
+    },
+    {
+      "repo": "jinja",
+      "base": "106d61cba58e3ca0ecd176712f187c6685d6d76d",
+      "fix": "0cd6948192591b2c31e3dba294ed9300813d1d44",
+      "issue": "don't apply `urlize` to `@a@b`",
+      "test": "tests/test_utils.py",
+      "target": "src/jinja2/utils.py",
+      "inputs": "fd03aeff74de2afa17c73aafdac4f14f34a6892674a05c565d076a78b1a977cd",
+      "reference": "567070abb6ca0fbc3045e1968fea1301d812362ed5e047d26c4f4accacc0a621",
+      "baseline": {
+        "pass": 27,
+        "fail": 1
+      },
+      "keyword": {
+        "input_tokens": 728,
+        "tokens": 23,
+        "ms": 9758,
+        "stop": "stop",
+        "prompt": "fd3e2e0c23f13585c32516b935c9933c517f9e462b4ae029062e404c1d9d71f4",
+        "reply": "8075244fe7edac44ed98abea761abb23a48fa3601feb1983dedb6e99f0d16af3",
+        "hit": false,
+        "anchor": false,
+        "status": "unchanged"
+      },
+      "indexed": {
+        "input_tokens": 601,
+        "tokens": 21,
+        "ms": 8458,
+        "stop": "stop",
+        "prompt": "d45f57f0ef0e8c4ceb1cc6e31e8af3852c38b533b19427d311223b785fd7d400",
+        "reply": "e60d48578fb8a0a3f1b774e2d54f43e7722194e7c9306ccc202415f1a490b0e6",
+        "hit": true,
+        "anchor": false,
+        "status": "invalid"
+      }
+    },
+    {
+      "repo": "jinja",
+      "base": "ed5f76206aa0a1e86ef087a18bc69643b484f029",
+      "fix": "227edfd372f174fdae1ff74972de6a532af6c76e",
+      "issue": "clean up message, add test",
+      "test": "tests/test_loader.py",
+      "target": "src/jinja2/loaders.py",
+      "inputs": "e6987818a7169e305c7dad3b8bbe9a26687fca4ab9c25379c9c17d42d015f006",
+      "reference": "bf66979f3618b9a594ffa1de0d5f9b2913e9fa7bf8347db903d9af0b11d013a8",
+      "baseline": {
+        "pass": 41,
+        "fail": 1
+      },
+      "keyword": {
+        "input_tokens": 672,
+        "tokens": 31,
+        "ms": 11105,
+        "stop": "stop",
+        "prompt": "279e33196495c7ff012b942f2f45436143cefce449194e3aa2dece247cda813d",
+        "reply": "137615d9892db753068b3c17db34444f66f27f0cbdac577af0dbf62049d3cd80",
+        "hit": false,
+        "anchor": false,
+        "status": "invalid"
+      },
+      "indexed": {
+        "input_tokens": 640,
+        "tokens": 36,
+        "ms": 8708,
+        "stop": "stop",
+        "prompt": "9e23f3201d8f58405b7a8f820afb9bf9b63d84213c67cfdd08dcce3aab08751b",
+        "reply": "7cc170dc63906df69ed2d41c2c8bd9ec421d9c246368165d2e84d22653b2dd9d",
+        "hit": false,
+        "anchor": false,
+        "on_target": false,
+        "edited": "src/jinja2/exceptions.py",
+        "patch": "f37015db0af9f472ae99d86e97e4b9310d4d7ecdd7bf3bffcebfc4f979a73bdc",
+        "status": "unsolved",
+        "regressions": 0,
+        "fixed": 0
+      }
+    },
+    {
+      "repo": "jinja",
+      "base": "48b0687e05a5466a91cd5812d604fa37ad0943b4",
+      "fix": "56a724644b1ad9cb03745c10cca732715cdc79e9",
+      "issue": "fix f-string syntax error in code generation",
+      "test": "tests/test_compile.py",
+      "target": "src/jinja2/compiler.py",
+      "inputs": "0979a6eaba69dc5d626c07f5e298a664222ffd050626ad69b33a5bdc188e7b5a",
+      "reference": "0939a0dcbe2a63a5a40cd91ac6b605f482461e1bc02d22ab3514aa1d8ed0b2de",
+      "baseline": {
+        "pass": 5,
+        "fail": 1
+      },
+      "keyword": {
+        "input_tokens": 733,
+        "tokens": 27,
+        "ms": 8708,
+        "stop": "stop",
+        "prompt": "0478ab239756e59268ec6383d8f962ed52e28b77262a3d1bcc19d43e8ecab94f",
+        "reply": "9f303452d0fc89cdf5f183c76d79954043b5bb0245d5be1a998c335930913c30",
+        "hit": true,
+        "anchor": false,
+        "on_target": true,
+        "edited": "src/jinja2/compiler.py",
+        "patch": "0a0a2501ecadd9b8999bd08d72f5c5fd20d46636111f43375f47a2c61de72c71",
+        "status": "unsolved",
+        "regressions": 0,
+        "fixed": 0
+      },
+      "indexed": {
+        "input_tokens": 686,
+        "tokens": 22,
+        "ms": 8849,
+        "stop": "stop",
+        "prompt": "bee9546b18e7511ad6d5262a19e9123086f7fd77ae8c7396999777c2053fd51d",
+        "reply": "be2408420cd37fb3e063b6338f9e96ee1d6d69f879d47d891f556301fe31d598",
+        "hit": false,
+        "anchor": false,
+        "on_target": false,
+        "edited": "src/jinja2/exceptions.py",
+        "patch": "db0476aa5cb671b030a9c94d2c896235a42a1ff66ea6fa447e30efe0ea997684",
+        "status": "unsolved",
+        "regressions": 0,
+        "fixed": 0
+      }
+    },
+    {
+      "repo": "jinja",
+      "base": "3ef3ba885bc7a465b022abfd525d6bb4a1c8dd3c",
+      "fix": "4936e4d48207c449f7713392e1ae83a1407aec1d",
+      "issue": "make tuple unpacking deterministic in compiler",
+      "test": "tests/test_compile.py",
+      "target": "src/jinja2/compiler.py",
+      "inputs": "f888955de5a1cc205f42fb4c6efce756642a0273946fafeef6239a266ae5b52d",
+      "reference": "b2569b55eb0244d18e00ea20fdbdd452301e0c42f9fce93607e1e6a3673215da",
+      "baseline": {
+        "pass": 2,
+        "fail": 3
+      },
+      "keyword": {
+        "input_tokens": 691,
+        "tokens": 20,
+        "ms": 8054,
+        "stop": "stop",
+        "prompt": "b50970cc2b78e7f578527ff89d7727fe5fedfff6c008ac2d3eaad6704ebf094e",
+        "reply": "dbe1b0c44ae101e3284723128fec16a18e040688cd5573ccb2c45d493454df8c",
+        "hit": true,
+        "anchor": false,
+        "on_target": true,
+        "edited": "src/jinja2/compiler.py",
+        "patch": "895fc16d26b4565a7ad3fd34490119a9adc77282ca798c5f790a2581fb9f91c9",
+        "status": "unsolved",
+        "regressions": 0,
+        "fixed": 0
+      },
+      "indexed": {
+        "input_tokens": 709,
+        "tokens": 28,
+        "ms": 7931,
+        "stop": "stop",
+        "prompt": "4976df21b90ac6514a307b7bf330ea92290767f8e2ad38ce3c09e3d6993a5a49",
+        "reply": "51a67466870dbab56e003b4a0b859572750f94aa3329d17a2b7af6e100368c45",
+        "hit": true,
+        "anchor": false,
+        "on_target": true,
+        "edited": "src/jinja2/compiler.py",
+        "patch": "2bc070e2dbd2befb29484980fc6ce9acb9e35b9c9a0e027d9982dea0be3c7f3e",
+        "status": "unsolved",
+        "regressions": 0,
+        "fixed": 0
+      }
+    },
+    {
+      "repo": "jinja",
+      "base": "20be10e566a505cc47bdec5fa6ad56d5fbdfb4ae",
+      "fix": "2eb4542cbab101910d220229a8f09c94f76c19d1",
+      "issue": "int filter handles OverflowError to handle scientific notation",
+      "test": "tests/test_filters.py",
+      "target": "src/jinja2/filters.py",
+      "inputs": "d38e0fb7c2a36a78c87bb39b55d78aaaeadf6bf0b3cbd49c71b199129b5ba476",
+      "reference": "5ea8bbd2057a5b907329f936cf2bb515739e6fafe836605bc87fc673370064bb",
+      "baseline": {
+        "pass": 131,
+        "fail": 1
+      },
+      "keyword": {
+        "input_tokens": 648,
+        "tokens": 47,
+        "ms": 11021,
+        "stop": "stop",
+        "prompt": "c461e460a293dfafed712163d8ae939c98ab4acdaa308809ebfc18733a657886",
+        "reply": "dda235f54bba7ec987604a00ab98337f0de7903e68d2abf6fe6c2c0444ff4a9a",
+        "hit": false,
+        "anchor": false,
+        "status": "invalid"
+      },
+      "indexed": {
+        "input_tokens": 635,
+        "tokens": 45,
+        "ms": 9870,
+        "stop": "stop",
+        "prompt": "e980911d52fa41f8a65a3b050de812e59dacffafb04aab9625d6d78b7a1c0210",
+        "reply": "9954be4944ddaa53b0be1155273908ab5749da094b44a81da7e74f9d5efde4bd",
+        "hit": true,
+        "anchor": false,
+        "status": "invalid"
+      }
+    },
+    {
+      "repo": "jinja",
+      "base": "a4abbfd7538e9ff216244266579232585033136c",
+      "fix": "76af7110ead6083e75072f9e76242c9ce79b76ed",
+      "issue": "make unique filter async-aware",
+      "test": "tests/test_async_filters.py",
+      "target": "src/jinja2/filters.py",
+      "inputs": "679e0b04e43ab9b3500da08c323c36cb9f88a24016fbe84e0990ded5846ce3c8",
+      "reference": "54ca55fb3110bbaaaaaceadfb62e23ca735947b764e73cd001e2c8ebf9698c75",
+      "baseline": {
+        "pass": 48,
+        "fail": 1
+      },
+      "keyword": {
+        "input_tokens": 699,
+        "tokens": 23,
+        "ms": 10073,
+        "stop": "stop",
+        "prompt": "4972b7c9afb4f62353216e1acbc7da5b010d7c74006bdb6087d627ce998a52d9",
+        "reply": "ab647f9b6d086916366c6c394075b55f7aa121e3d8659c7a7d7e698e7ef06581",
+        "hit": true,
+        "anchor": false,
+        "status": "invalid"
+      },
+      "indexed": {
+        "input_tokens": 626,
+        "tokens": 28,
+        "ms": 7110,
+        "stop": "stop",
+        "prompt": "62dbcad464b48e2bb3da30119fa32b5d95c8357c4f2b7f4ebdd342731a90c9e6",
+        "reply": "38e705a0c5a865d9e46bac0346bb95ba13c63abb9b09f4d4f36ead8701a9fa3d",
+        "hit": true,
+        "anchor": true,
+        "on_target": true,
+        "edited": "src/jinja2/filters.py",
+        "patch": "3362052215af964809deb2a7306b822039a37edcd08b84fc31c4eadf6641000a",
+        "status": "unsolved",
+        "regressions": 0,
+        "fixed": 0
+      }
+    },
+    {
+      "repo": "rich",
+      "base": "58ac15120fe254886c10d6253667733c83604cb4",
+      "fix": "0e952c3cb760168f9e9af626b9a8b2c4d8188f6a",
+      "issue": "proxy isatty",
+      "test": "tests/test_file_proxy.py",
+      "target": "rich/file_proxy.py",
+      "inputs": "fae2215f53156522045a9617853ce436d89cff5199d2051dbec67408aa3b3a57",
+      "reference": "3a763c43a3ac6725ed53a93eb94d998feea9f65ceafbee3dea3c377edede2c25",
+      "baseline": {
+        "pass": 3,
+        "fail": 1
+      },
+      "keyword": {
+        "input_tokens": 612,
+        "tokens": 25,
+        "ms": 9647,
+        "stop": "stop",
+        "prompt": "212ad4ded4e15e19f271cb89c5228866053b668dfc4e67516d9ce604502de3c7",
+        "reply": "7313fd99643a5b5fbbfdcedf52e0dc49afaa3c62ce685f13158a32d705dd6faa",
+        "hit": false,
+        "anchor": false,
+        "status": "invalid"
+      },
+      "indexed": {
+        "input_tokens": 438,
+        "tokens": 37,
+        "ms": 8023,
+        "stop": "stop",
+        "prompt": "c7852f8098b02c5dfcf92681446000f48ee6d49168b5219507179eecdce23752",
+        "reply": "ee5b12c9f5e0c66afc76afb55b3ae78845b2884e2847a297d4de949d33115a35",
+        "hit": true,
+        "anchor": true,
+        "status": "restricted"
+      }
+    },
+    {
+      "repo": "rich",
+      "base": "05ff970926cbd0b5d0acb6fc18cdbd1fc971e582",
+      "fix": "39ee57dfe70614381c3ebce34cb35cab557af2f5",
+      "issue": "fix background style with soft wrap",
+      "test": "tests/test_text.py",
+      "target": "rich/console.py",
+      "inputs": "764c56222f161e459bc5ebc007fe8ac8ef773baf6c7e547a442d9df4558cbfa5",
+      "reference": "8cf45523e01bf7be9fbf7be13577606c5665be6bc033d253e7403b1111bca1bd",
+      "baseline": {
+        "pass": 112,
+        "fail": 1
+      },
+      "keyword": {
+        "input_tokens": 668,
+        "tokens": 31,
+        "ms": 11028,
+        "stop": "stop",
+        "prompt": "1292644072a7e36dc6b7f7f9eb2526c13f910b872f43e11aec8b04457474ce86",
+        "reply": "821fce72f407e9946369405f9311d385ee17f42bdf04c7a3e643a7a3bf8b03dc",
+        "hit": false,
+        "anchor": false,
+        "on_target": false,
+        "edited": "rich/ansi.py",
+        "patch": "9ac7769ac916e6f25e37aebc91578c7ea054c50889cf06fada063205b452597c",
+        "status": "unsolved",
+        "regressions": 0,
+        "fixed": 0
+      },
+      "indexed": {
+        "input_tokens": 665,
+        "tokens": 41,
+        "ms": 10551,
+        "stop": "stop",
+        "prompt": "72194512186b1e57eb7559581880e24ba6d6cfd0125cc3703d7bd4f12728db5f",
+        "reply": "019b2612d84ad6c5a683191465dce2ee00931e5e330e106a4024190ae0c73bfe",
+        "hit": true,
+        "anchor": false,
+        "on_target": true,
+        "edited": "rich/console.py",
+        "patch": "5fed0b94e9c286580d6a388cfb2acc95c3d8b65a5ab07e7c5bfc2fb3df8b69c8",
+        "status": "unsolved",
+        "regressions": 0,
+        "fixed": 0
+      }
+    },
+    {
+      "repo": "rich",
+      "base": "4d6d631a3d2deddf8405522d4b8c976a6d35726c",
+      "fix": "0c271d5bb67292806b8fea1c2e08f9c5a7e7f928",
+      "issue": "Handle unusual __qualname__ in inspect",
+      "test": "tests/test_inspect.py",
+      "target": "rich/_inspect.py",
+      "inputs": "b1eeb161302717dd6c52cf08e72adb0399b05e055a4a6f004b0316ff9e77588a",
+      "reference": "12ad628a6f44c141d823d7070c6545afe928dc3c984f225d856f95f765c9ee76",
+      "baseline": {
+        "pass": 41,
+        "skip": 4,
+        "fail": 1
+      },
+      "keyword": {
+        "input_tokens": 640,
+        "tokens": 30,
+        "ms": 7800,
+        "stop": "stop",
+        "prompt": "e8e98d09cb70729a16583783bfa92ad6a7127ab7c6cd9db209838ad14b6092eb",
+        "reply": "8690ad56975a2ec00ba21aeb4a0c3237c738ddefae9c85378c991e01d7c0efec",
+        "hit": true,
+        "anchor": true,
+        "status": "restricted"
+      },
+      "indexed": {
+        "input_tokens": 645,
+        "tokens": 37,
+        "ms": 11553,
+        "stop": "stop",
+        "prompt": "36393f87bb601db6da398a08d6f5e02d25f224890ad6c08d7579e0b83ade2916",
+        "reply": "6b45d7dae5e02942e36fe58f619621004651f509f9fd1b67a2b3f2d31c230eba",
+        "hit": true,
+        "anchor": true,
+        "status": "restricted"
+      }
+    },
+    {
+      "repo": "rich",
+      "base": "4d6d631a3d2deddf8405522d4b8c976a6d35726c",
+      "fix": "95fe8ff59249d9ac0534a82af7c746826a5999f4",
+      "issue": "Fix raw markup printed on prompt errors sometimes",
+      "test": "tests/test_prompt.py",
+      "target": "rich/prompt.py",
+      "inputs": "e5b916998e04775d6f0155b62f0dd7f9985d03caf58a4a77dae0f76326c3e05c",
+      "reference": "444f0c747d1977b4ebffec6b5017c920a9b2597c57d46abfbb42ef8368789965",
+      "baseline": {
+        "pass": 7,
+        "fail": 1
+      },
+      "keyword": {
+        "input_tokens": 934,
+        "tokens": 112,
+        "ms": 19434,
+        "stop": "length",
+        "prompt": "2b6ff73a1a760768b605dccd312a39dfd1e510ae53c3d6621afe393091880dcd",
+        "reply": "2a7fa4eba2c64eddcdb469451d35eabe6a021013f1dda269e6cedcc92124a333",
+        "hit": false,
+        "anchor": false,
+        "status": "invalid"
+      },
+      "indexed": {
+        "input_tokens": 656,
+        "tokens": 38,
+        "ms": 8409,
+        "stop": "stop",
+        "prompt": "dd932636dc30dae87afdaddb7524b3cb4f2da0c273121a1b1f5763c06339f8af",
+        "reply": "3bc67d0d7a5e210ca601bd48cc84879f200ebaf1e2cba7032c152cdd1302598e",
+        "hit": true,
+        "anchor": false,
+        "status": "invalid"
+      }
+    },
+    {
+      "repo": "rich",
+      "base": "69e1618f1f3aae6589cd6210d9d318ab0cdf91da",
+      "fix": "30e5ed61a6064220fe2ff40f4713463488ee6d07",
+      "issue": "fix(panel): fix title missing panel background",
+      "test": "tests/test_panel.py",
+      "target": "rich/panel.py",
+      "inputs": "5ec8c126a2068350f91c1876ab5a5f733ff7a1fa72d1f3f03b4dc0cd6589c69b",
+      "reference": "185b66f109858c0808a001896793fc22c9fc933d9e2fe51f1f1cca2aba3f06d6",
+      "baseline": {
+        "pass": 12,
+        "fail": 1
+      },
+      "keyword": {
+        "input_tokens": 584,
+        "tokens": 35,
+        "ms": 6403,
+        "stop": "stop",
+        "prompt": "5800e59ea80f76a1d0ab3ef1338a5aaf60194949da7d6ec732941e31a5600240",
+        "reply": "ac94498ee5125272723166a9038fa080a23b216d7717c8fc58d3ffce36f4cb57",
+        "hit": false,
+        "anchor": false,
+        "status": "invalid"
+      },
+      "indexed": {
+        "input_tokens": 572,
+        "tokens": 22,
+        "ms": 7557,
+        "stop": "stop",
+        "prompt": "2c4713849f61b2e386e93d248d0e12922a2292e493261e31e83ca6e9d709e522",
+        "reply": "1362268ffb5e963171ac24d74357090e1c082fa4096d3072a0319b42f55af4e5",
+        "hit": true,
+        "anchor": false,
+        "status": "invalid"
+      }
+    },
+    {
+      "repo": "rich",
+      "base": "ad6b8865ff88bcaddb42573befd32ce1c0ae170d",
+      "fix": "be42f1b082477f1ec4bdf5d05da7145c78418cda",
+      "issue": "test and added box drawing characters",
+      "test": "tests/test_segment.py",
+      "target": "rich/cells.py",
+      "inputs": "f6645f294b64cfc64781a69b55a2098f7432591246a7ae41fdc4a95b9504d469",
+      "reference": "a57baa9edceb74a63c0cc0a6900fc1c9efb2238524fc5e3a03ccdcc1c39e1a01",
+      "baseline": {
+        "pass": 59,
+        "fail": 1
+      },
+      "keyword": {
+        "input_tokens": 853,
+        "tokens": 35,
+        "ms": 12116,
+        "stop": "stop",
+        "prompt": "13fd0eb080577631376927f923e73f5f7eb5e0205bc5a4e4ddb6873bce111c04",
+        "reply": "37c7052a5a827f6ae4cb36811bc5d3a21fa3c6fee5ebd75c7238c11a433fd064",
+        "hit": false,
+        "anchor": false,
+        "on_target": false,
+        "edited": "rich/panel.py",
+        "patch": "c8f8cd2fa7446022bf799e302adbea24515362cfaa7142594894106c782d385f",
+        "status": "unsolved",
+        "regressions": 0,
+        "fixed": 0
+      },
+      "indexed": {
+        "input_tokens": 626,
+        "tokens": 73,
+        "ms": 10614,
+        "stop": "stop",
+        "prompt": "c1db38de5d545addea5f2d34deafe71e7459ff6ef27367ae61869b4f7c55ffb9",
+        "reply": "9f3d46af91ab5606febdfc3db8aa45bca44b1a0639a4723b6a9143ee2dbe9d47",
+        "hit": false,
+        "anchor": false,
+        "status": "invalid"
+      }
+    },
+    {
+      "repo": "rich",
+      "base": "5ba9cb56e68dcdf2db50c214d8f1412c8a50761b",
+      "fix": "16b3830408df98db41967774e59175a1f919ce25",
+      "issue": "fix(table): highlight columns added by add_row",
+      "test": "tests/test_table.py",
+      "target": "rich/table.py",
+      "inputs": "d736b4acb9fe0664e2a39e05b7c552a864a525b4a47372ee396f6efbd67ac5bf",
+      "reference": "ad4ea4497dd737d316e7bb5970271637759eb60f3fd27ef32c25a1dbc08dae7b",
+      "baseline": {
+        "pass": 19,
+        "fail": 1
+      },
+      "keyword": {
+        "input_tokens": 609,
+        "tokens": 24,
+        "ms": 7442,
+        "stop": "stop",
+        "prompt": "b21006788d9e33a19afad3c9f4ffa74269c4740a5c8d79a4d896b4f7c10f5a89",
+        "reply": "c33beedfdaf0ed25866c523851f4d55998360a5422085f6b77e125fe555c4453",
+        "hit": true,
+        "anchor": false,
+        "on_target": true,
+        "edited": "rich/table.py",
+        "patch": "049d5344b05b45e5b7340dda133d2e2ff6ee2c413822587f429d5c39741134db",
+        "status": "regression",
+        "regressions": 1,
+        "fixed": 0
+      },
+      "indexed": {
+        "input_tokens": 574,
+        "tokens": 30,
+        "ms": 8018,
+        "stop": "stop",
+        "prompt": "f3850eaf13b5271dbb4bb29efb0cf9fb978233d56a4a1cf70f2d46493351e689",
+        "reply": "acc57fc75bd566eb4b49b2279b7a9a36364d20463d3ec52e163248c48799ea0a",
+        "hit": false,
+        "anchor": false,
+        "status": "invalid"
+      }
+    },
+    {
+      "repo": "rich",
+      "base": "4101991898ee7a09fe1706daca24af5e1e054862",
+      "fix": "a8c3b8700bc05222b8e6ca855c618f30a8c8eac8",
+      "issue": "fix split cells",
+      "test": "tests/test_segment.py",
+      "target": "rich/segment.py",
+      "inputs": "ac026cda6426d8e2a1f9bb688aa0a8553708e936d54fdae8faaf59f550f5e937",
+      "reference": "b853b560c4146adb0262e991be0776cbdb2d25fe29c3bcb1d15b8954e3513b90",
+      "baseline": {
+        "pass": 49,
+        "fail": 1
+      },
+      "keyword": {
+        "input_tokens": 662,
+        "tokens": 27,
+        "ms": 8635,
+        "stop": "stop",
+        "prompt": "1ddcd9af690223e90cec927d3bd8aa4ba2b91a0d7396b2b3a440b2c13deb3f71",
+        "reply": "687812147fb603e0312ea3dca3cc39ce586d8e9afdb7e1220f2b9d8120d4b198",
+        "hit": true,
+        "anchor": true,
+        "status": "invalid"
+      },
+      "indexed": {
+        "input_tokens": 568,
+        "tokens": 28,
+        "ms": 7221,
+        "stop": "stop",
+        "prompt": "1f05d31ebac5796b8748f6f4db35e338cf8272f18e1ff5753cc55e1f0e7accd3",
+        "reply": "178055d99795a754752e3287c06187129ddca995bf82bc87909f5c02387b3e57",
+        "hit": true,
+        "anchor": false,
+        "on_target": true,
+        "edited": "rich/segment.py",
+        "patch": "0ed6bc50fc1300c9c4157238e8839d942b24b5ad59d40d7f0bb62560e544b7e9",
+        "status": "regression",
+        "regressions": 3,
+        "fixed": 0
+      }
+    },
+    {
+      "repo": "werkzeug",
+      "base": "44be63c264ad63ac36fff2d8610086a609c629a8",
+      "fix": "1e0371aaed0d2e8ec73ca5250848a8e6e0b56470",
+      "issue": "leave invalid bytes encoded in args",
+      "test": "tests/test_wrappers.py",
+      "target": "src/werkzeug/sansio/request.py",
+      "inputs": "129e39633686f22c4164c3a1ea5faabf971fbbf8c930f0934f478831063966f7",
+      "reference": "72d24543ceff484c488122ff31a892a0adf46a30a52e19847dcc09496f3fa6c6",
+      "baseline": {
+        "pass": 81,
+        "fail": 1
+      },
+      "keyword": {
+        "input_tokens": 808,
+        "tokens": 103,
+        "ms": 7362,
+        "stop": "stop",
+        "prompt": "5a56144cd52f3cc82a6c28174bc460f083ebb4cafea12722d41a4e708f582df2",
+        "reply": "621825650c876cd58ff29227b3ab768e996aa85ae0ae623254f290e032f33ea1",
+        "hit": false,
+        "anchor": false,
+        "status": "invalid"
+      },
+      "indexed": {
+        "input_tokens": 808,
+        "tokens": 42,
+        "ms": 11364,
+        "stop": "stop",
+        "prompt": "5a56144cd52f3cc82a6c28174bc460f083ebb4cafea12722d41a4e708f582df2",
+        "reply": "2eaf357861a8c3af782492e209045b1d38eae7e695c3a2e6c8ca22cd5e3d55d5",
+        "hit": false,
+        "anchor": false,
+        "status": "invalid"
+      }
+    },
+    {
+      "repo": "werkzeug",
+      "base": "f7e37f0bf510fa355fdac3e922cc2078916b021f",
+      "fix": "594452f6a4fe4de38a544962fbf04bfc9d37fbc2",
+      "issue": "put sign in correct place for small negative float",
+      "test": "tests/test_routing.py",
+      "target": "src/werkzeug/routing/converters.py",
+      "inputs": "9b18feaa4455068fc6b82efcb135a9a91379cd0f74058f0510fba6dc26531cc5",
+      "reference": "67fdb557e80f132d3170b2ce4b838a797f4713257270355e79240c4dd53014b4",
+      "baseline": {
+        "pass": 187,
+        "fail": 1
+      },
+      "keyword": {
+        "input_tokens": 677,
+        "tokens": 28,
+        "ms": 16518,
+        "stop": "stop",
+        "prompt": "70684f8b9c3dd0331f54435d02c06c9e91c485458cd33f6a98d9874886af88a8",
+        "reply": "ebb1326c4b5a4001c5873f2dda719f3cb7842d0edfe3e8088be200b8dff1081a",
+        "hit": true,
+        "anchor": false,
+        "status": "invalid"
+      },
+      "indexed": {
+        "input_tokens": 687,
+        "tokens": 59,
+        "ms": 10470,
+        "stop": "stop",
+        "prompt": "e6f6251db5cde86f49ca1954957d9a1199d4f0e442ab7c0e906556ce77e9d61a",
+        "reply": "b25d5525be16c815bbdfcf6d355271924c0c63af5f3ac338340ab7b33dde02a0",
+        "hit": true,
+        "anchor": false,
+        "status": "restricted"
+      }
+    },
+    {
+      "repo": "werkzeug",
+      "base": "05ff3fe46845c8650e74c71b34f3f881392c478b",
+      "fix": "6d7c0b4e2f78c337f55a8a87c34fbb936a608f70",
+      "issue": "sort converter matches numerically",
+      "test": "tests/test_routing.py",
+      "target": "src/werkzeug/routing/matcher.py",
+      "inputs": "feac8cf76fc530746c3bb6691fc6c0ef8bd4f5a6a6862eb092a2fae9287f4fe6",
+      "reference": "5240bdb67e1acef1c7581fc2ecca8fc6deace360ce20f21d6338b0df97d7b009",
+      "baseline": {
+        "pass": 118,
+        "fail": 1
+      },
+      "keyword": {
+        "input_tokens": 715,
+        "tokens": 27,
+        "ms": 8060,
+        "stop": "stop",
+        "prompt": "9a8381e4f0e40cb6e76a906a8b034d9f906ac2b02acda5bc0cebf6dfa180386d",
+        "reply": "e4f071255dc71e781755db65732b528aaf827cc3c63ec53c2f09c23ee3f31be9",
+        "hit": false,
+        "anchor": false,
+        "status": "unchanged"
+      },
+      "indexed": {
+        "input_tokens": 715,
+        "tokens": 23,
+        "ms": 8665,
+        "stop": "stop",
+        "prompt": "4abb3c1703ef4fe4d3a1c5a39d412678a90603e82b29748c63d78439ba20c1e2",
+        "reply": "b394b59dcc852e1f090e6eb7fcc500de259ec90448f3cc82f29c960782dfb198",
+        "hit": false,
+        "anchor": false,
+        "status": "invalid"
+      }
+    }
+  ]
+}

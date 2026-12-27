@@ -14,6 +14,8 @@ The trial indexes a sample, checks a citation, follows two links, rejects a miss
 
 **Does it help with repairs?** In a [30-issue comparison](docs/PAIRED-ISSUES.md#thirty-upstream-issues) with GPT-OSS 120B, keyword search passed 18 of 90 attempts and Essentials passed 16. Essentials used 14.6% fewer input tokens and 18.5% more output tokens. Both solved seven distinct issues. These results give no reason to expect more passing fixes from Essentials. [Matched controls](docs/PAIRED-ISSUES.md#guard-only-regression-audit) also show a regression warning for guard guidance.
 
+In a separate [32-task local study](docs/UNSEEN-REPAIRS.md), indexed search retrieved the changed file 22 times and keyword search 16 times. Each method solved the same one task.
+
 Use Essentials when you need [citations, relationship paths](docs/EVIDENCE.md#when-provenance-changes-the-answer) or reversible setup. Keep regression tests in the loop.
 
 [Test feedback and one retry](docs/REPAIR-LOOP.md) · [Five multi-file reference fixes](docs/PAIRED-ISSUES.md#five-multi-file-reference-fixes) · [API selection](docs/API-REPAIRS.md) · [Two-file trials](docs/PROJECT-TRIALS.md) · [Six upstream bugs](docs/REPAIR-DECISIONS.md#six-upstream-bugs) · [Bounded repairs](docs/BLIND-REPAIRS.md#bounded-repair-trial) · [Earlier Click pilots](docs/PAIRED-ISSUES.md#earlier-click-pilot)
