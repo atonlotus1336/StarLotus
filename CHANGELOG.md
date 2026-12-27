@@ -2,6 +2,9 @@
 
 ## Unreleased
 
+- Add [optional provider controls](modules/execution-providers/README.md#optional-owner-controls) for owner grants and revocation, shared instructions, sandbox enrollment and pinned reviewers. Block incomplete Orca worker diagnostics.
+- Add a [prospective multilingual repair protocol and intake tools](docs/PROSPECTIVE-RETRY.md). Report [historical results and provider timing checks](docs/REPAIR-RESULTS.md) separately from the pending study.
+
 - Add [safe index migration, project context and optional daily counters](docs/REPAIR-WORKFLOW.md). Review proposed Python repairs against visible tests before grading them.
 - Publish [three-model repair results](docs/REPAIR-RESULTS.md), including failed and withheld attempts, the conditional retry follow-up and an offline score check.
 

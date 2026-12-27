@@ -76,3 +76,18 @@ python -I -S -B modules/benchmarks/verify_outcomes.py
 The [verifier](../modules/benchmarks/verify_outcomes.py) checks the [CSV](../modules/benchmarks/repair_outcomes.csv) digest, validates one record per scheduled combination, and recomputes the counts and paired intervals. It uses only the standard library. The issue numbers are stable ordinals across studies. The first and second columns of proposal outcomes distinguish parsed, invalid, restricted and unchanged responses. An unused slot means the runner stopped before calling the model again.
 
 The public table contains categorical outcomes only. It permits an audit of the arithmetic. Recreating proposals or independently verifying tests would require the source snapshots, task manifest, environments and captures. The maintainers replayed the passing patches locally against the same tests. All 143 passing attempts in the initial run, 84 in the rerun and 36 in the follow-up passed again. Repeated trials on the same issues and shared responses cannot be pooled as independent evidence.
+
+## Prospective study status
+
+The [frozen conditional-retry protocol](PROSPECTIVE-RETRY.md) compares conditional retry with keyword search and includes a keyword control with matched retries. On 27 December 2026 the screening snapshot contained 74 candidates and zero accepted issues. The target is 60 accepted issues per language. No prospective repair score or independent replication is available. The 300 historical attempts above cannot fill the 300 places.
+
+## Provider timing checks
+
+A separate host integration exercise ran two small independent repairs per batch. Both parallel batches passed both fixture checks in one environment. The comparison reused validated serial baselines. Times below are elapsed seconds rounded to one decimal place.
+
+| Lane | Serial native | Parallel Orca | Parallel checks passed |
+| --- | ---: | ---: | ---: |
+| T3 | 80.0 | 388.2 | 2 / 2 |
+| T4 | 80.7 | 151.2 | 2 / 2 |
+
+Both parallel runs took longer. In another environment worker sign-in prevented completion in both lanes. These are maintainer observations from an upstream host with different verification conditions. The fixtures overlap and the timings cannot establish a general speed or repair advantage. The public pack tests check the handoff rules offline. They do not reproduce these live timings.

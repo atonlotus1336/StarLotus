@@ -14,7 +14,11 @@ The trial indexes a sample, checks a citation, follows two links, rejects a miss
 
 **Does it help with repairs?** In a [rerun on 100 historical Python issues](docs/REPAIR-RESULTS.md), three models each tried every issue. Original Essentials solved 37 of 300 attempts, revised Essentials solved 28, and keyword search solved 19. The revised policy withheld more patches and reduced observed regressions from 50 to 3. Its estimated gain over keyword was 3 percentage points, with a 95% interval from −1.67 to +8.00.
 
-A [conditional retry](docs/REPAIR-RESULTS.md#conditional-retry-follow-up) solved 36 attempts with four observed regressions. This follow-up reused first responses from the rerun. Performance on unseen issues remains open. [Check the scores offline](docs/REPAIR-RESULTS.md#check-the-numbers-offline).
+A [conditional retry](docs/REPAIR-RESULTS.md#conditional-retry-follow-up) passed **36 of 300 attempts across 19 distinct issues**. Nine passes came from a correction. Four of 164 graded patches caused regressions. This exploratory follow-up reused earlier first responses. [Recompute the scores offline](docs/REPAIR-RESULTS.md#check-the-numbers-offline).
+
+The [prospective multilingual study](docs/PROSPECTIVE-RETRY.md) targets 300 distinct issues across five languages. As of 27 December 2026, **0 of 300 issues were enrolled**. Performance on unseen issues remains unmeasured.
+
+**How does a host control workers?** The [execution provider pack](modules/execution-providers/README.md#optional-owner-controls) supports revocable grants without scheduled expiry, shared restrictions, sandbox checks and verified reviewer instructions. Hosts opt in and still approve each job. [Read the limits of the provider trials](docs/REPAIR-RESULTS.md#provider-timing-checks).
 
 Earlier results were mixed. In a [30-issue comparison](docs/PAIRED-ISSUES.md#thirty-upstream-issues) with GPT-OSS 120B, keyword search passed 18 of 90 attempts and Essentials passed 16. Both solved seven distinct issues. [Matched controls](docs/PAIRED-ISSUES.md#guard-only-regression-audit) also show a regression warning for guard guidance.
 
