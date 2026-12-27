@@ -9,6 +9,7 @@ from unittest.mock import patch
 previous = sys.path.copy()
 sys.path.insert(0, str(Path(__file__).resolve().parents[2]/"modules"/"benchmarks"))
 import essentials_repair as engine
+from essentials_retry import retry
 import essentials_compare as compare
 import repair_assist as command
 sys.path[:] = previous
@@ -20,6 +21,26 @@ class TestEssentials(unittest.TestCase):
         self.shown = {"calc.py":{1,2}}
         self.edit = dict(path="calc.py",start=2,end=2,replacement="    return n+1")
         self.visible = {"base":"pass","other":"pass"}
+
+    def test_retry_only_on_rejection(self):
+        from unittest.mock import Mock
+        good = dict(content=json.dumps(self.edit),tokens=22)
+        clean = Mock(return_value=("ok",(0,0)))
+        ask = Mock(return_value=good)
+        choice,calls = retry(good,self.src,self.shown,clean,ask)
+        self.assertEqual(choice[0],"calc.py")
+        self.assertEqual(len(calls),1)
+        ask.assert_not_called()
+        for bad in (dict(content="not JSON",tokens=5),good):
+            check = Mock(side_effect=[("lost",(1,0)),("ok",(0,0))] if bad==good else [("ok",(0,0))])
+            ask.reset_mock()
+            choice,calls = retry(bad,self.src,self.shown,check,ask)
+            self.assertEqual(choice[0],"calc.py")
+            self.assertEqual(len(calls),2)
+            ask.assert_called_once()
+        choice,calls = retry(good,self.src,self.shown,lambda _:("lost",(1,0)),ask)
+        self.assertIsNone(choice)
+        self.assertEqual(len(calls),2)
 
     def test_anchored_edit(self):
         for start in (2,"2"):
