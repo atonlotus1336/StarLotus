@@ -104,3 +104,72 @@ Require a repair gain without worse controls or cost, or predeclare a justified
 non-inferiority margin and a meaningful total cost saving. Keep every host's
 natural session sample separate from scripted tests. This is a proposed protocol.
 No external participant or successful replication is claimed.
+
+## Reproducible review ZIP
+
+[PowerShell or bash] From the complete checkout build a fresh archive.
+Keep the two printed SHA-256 values outside the ZIP.
+
+    python -I -S -B tools/replication-kit.py build ../StarLotus-Independent-Test.zip
+
+The archive contains only an explicit list of public files. It includes
+the five-step trial, the [bounded repair comparison](REPAIR-LOOP.md), the
+receipt checker and the paired ledger auditor. It excludes local session
+databases, Git history and project settings.
+
+After checking the archive digest, extract it and work from its StarLotus
+folder. Run the following command. Use a new path on each attempt.
+
+    python -I -S -B tools/replication-kit.py check ../result.json
+
+Review the JSON before voluntarily returning it. It contains the manifest
+digest, OS family, Python version, elapsed milliseconds and results. Keep
+all failures. The receiving reviewer can audit a copy from the matching
+trusted checkout or extracted ZIP.
+
+    python -I -S -B tools/replication-kit.py audit ../result.json
+
+A consistent return establishes replay agreement only. It cannot identify
+the operator or prove fresh inference. For a separately run coding trial,
+use `modules/benchmarks/paired.py --template` to inspect the three-arm
+format and `--audit PATH` to check a filled JSONL. Use a separate ledger
+per seed and model. Preserve the execution logs privately. A template or
+replaying an existing submission is never evidence of outside adoption.
+
+## Opt-in ordinary sessions
+
+The [diary](../modules/benchmarks/field_sessions.py) is manual. No hooks
+are installed. No data is collected until an operator creates a database
+and records a session. Keep it in a private directory outside Git with
+owner-only permissions. The examples use a relative path. Replace it and
+the example model name. Use an actual host session identifier at both
+prompts. Never supply a credential or transcript.
+
+[PowerShell or bash] Initialize once and start timing at the beginning of
+a real task. Only use `--normal-search` if the usual search tools are available.
+
+    python -I -S -B modules/benchmarks/field_sessions.py ../private.db init
+    python -I -S -B modules/benchmarks/field_sessions.py ../private.db start hermes essentials ordinary model-version --normal-search
+
+After working, select the actual outcome, how StarLotus search was invoked,
+human review seconds and citation assessment. The example below illustrates
+the argument order. Substitute the observed facts.
+
+    python -I -S -B modules/benchmarks/field_sessions.py ../private.db finish hermes unverified unused 0 unchecked
+    python -I -S -B modules/benchmarks/field_sessions.py ../private.db report
+
+- Rotate stock, keyword and Essentials across comparable real tasks. Keep
+  permissions, normal search and budgets matched. Track model versions.
+- Mark demonstrations `demo` and scripted observations `scripted`. They
+  stay outside the 50 ordinary sessions per host, as do sessions without
+  normal search. Open sessions are reported separately. Failures,
+  abandonments and unverified work count, with distinct outcomes.
+- Record `voluntary` only for model-initiated selection. Use `requested` for
+  explicit user instructions, `automatic` for injected retrieval, `unused`
+  for no use and `unavailable` when no tool was offered. The voluntary
+  rate excludes unavailable sessions. Compare arms only for matched models.
+- Stable identifiers are keyed locally for deduplication. The key remains
+  in the database, so treat the database as private. Times, conditions and
+  outcomes are stored, prompts and answers are omitted. Stop by making no
+  more entries. Share only reviewed aggregates. Counts are self-reported,
+  and 50 sessions alone cannot demonstrate comparative benefit.

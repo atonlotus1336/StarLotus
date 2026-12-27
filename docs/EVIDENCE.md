@@ -153,3 +153,17 @@ and 3/8 when the description named the collection. The calls found D-17
 within the first three results. Only one ranked it first. Neither description
 triggered a call on the eight general questions. Eleven responses across both
 runs reached the cap. This is an exploratory model probe outside the host.
+
+## Test feedback and regression prevention
+
+A [fresh 48-call comparison](REPAIR-LOOP.md) recovered four of twelve
+bounded defects with indexed retrieval and three with keyword after a
+single retry. Neither first pass solved a case. One format-sensitive
+difference separates the two methods. A separate More Itertools test
+reproduced the five-regression pattern with a known incomplete edit.
+The [choice experiment](REPAIR-LOOP.md#does-pre-edit-advice-change-the-choice)
+found that swapping patch order changed every matched outcome for this one
+case. The review instruction changed none. Original proposal causality,
+broader coding performance and independent
+replication remain open. The [review ZIP and local session diary](INDEPENDENT-TRIAL.md#reproducible-review-zip)
+support new measurements.

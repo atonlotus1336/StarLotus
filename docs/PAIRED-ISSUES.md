@@ -284,3 +284,13 @@ They cannot identify which edit or instruction caused a regression. The
 published receipts lack full edits and per-control logs. A prospective rerun
 must preserve both, separately vary the prompt and host intervention, and
 report every attempt. Keep command review separate from patch-quality claims.
+
+## Separating target fixes from safe repairs
+
+The offline auditor now reports `target_complete` for every configuration.
+In the primary study both keyword and Essentials fixed all target checks in
+19/90 attempts. One keyword attempt and three Essentials attempts then
+failed controls. All three Essentials losses were on `d92f081`, one per
+seed. At seed 1637 all five arms fixed the target and broke five controls.
+The arms did not solve identical sets of cases. See the [controlled
+reproduction](REPAIR-LOOP.md#a-real-regression-on-more-itertools).

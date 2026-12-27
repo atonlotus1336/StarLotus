@@ -68,6 +68,7 @@ def study(data, group):
             "missing or repeated issue")
     expected = {(key, seed, arm) for key in cases for seed in SEEDS for arm in STUDY_ARMS}
     scores, receipts, controls = {}, set(), {}
+    spoiled = {arm: [] for arm in STUDY_ARMS}
     totals = {arm: Counter() for arm in STUDY_ARMS}
     for values in data[group]["attempts"]:
         row = dict(zip(data["columns"], values, strict=True))
@@ -96,6 +97,8 @@ def study(data, group):
         else:
             require(status in UNSCORED and tests is None and regressions is None,
                     "invented test result")
+        if tested and tests == cases[key]["targets"] and regressions:
+            spoiled[arm].append(dict(issue=key, seed=seed, controls_broken=regressions))
         scores[pair] = int(status == "pass")
         controls[pair] = ("broken" if regressions else "clean") if tested else "unknown"
         totals[arm].update(passed=scores[pair], tested=int(tested),
@@ -114,6 +117,11 @@ def study(data, group):
                     for s in SEEDS] for k in cases]
     pairs = Counter(v for issue in differences for v in issue)
     result = {"table": lines, "wins": pairs[1], "losses": pairs[-1], "ties": pairs[0]}
+    result["target_complete"] = {
+        arm: dict(total=totals[arm]["passed"] + len(spoiled[arm]), clean=totals[arm]["passed"],
+                  lost_to_regressions=spoiled[arm])
+        for arm in STUDY_ARMS
+    }
     # Matching on issue and seed avoids counting an untested submission as clean.
     grid = Counter((controls[k, s, "stock"], controls[k, s, "guard"])
                    for k in cases for s in SEEDS)
