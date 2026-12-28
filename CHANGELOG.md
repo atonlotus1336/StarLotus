@@ -2,6 +2,9 @@
 
 ## Unreleased
 
+- Improve document retrieval using section boundaries, intent terms and heading matches. Publish the [100-question comparison, host probes and field reporting instructions](docs/SEARCH-REVIEW.md).
+- Request advisory review for destructive Git operations, truncation, dynamic executables and shell pipelines. Support both Hermes registry layouts in the optional host tests.
+
 - Add [optional provider controls](modules/execution-providers/README.md#optional-owner-controls) for owner grants and revocation, shared instructions, sandbox enrollment and pinned reviewers. Block incomplete Orca worker diagnostics.
 - Add a [prospective multilingual repair protocol and intake tools](docs/PROSPECTIVE-RETRY.md). Report [historical results and provider timing checks](docs/REPAIR-RESULTS.md) separately from the pending study.
 

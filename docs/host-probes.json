@@ -1,0 +1,89 @@
+{
+  "revision": "7c08843",
+  "systems": 2,
+  "scope": "Same probe outcomes on both systems. No claim of voluntary tool selection.",
+  "windows": {
+    "codex": {
+      "runtime": "live host passed",
+      "checks": [
+        {
+          "test": "test_codex_app_server",
+          "scope": "app server",
+          "result": "passed"
+        }
+      ]
+    },
+    "pi": {
+      "runtime": "live host passed",
+      "checks": [
+        {
+          "test": "test_pi_session[False]",
+          "scope": "SDK",
+          "result": "passed"
+        },
+        {
+          "test": "test_pi_session[True]",
+          "scope": "SDK",
+          "result": "passed"
+        }
+      ]
+    },
+    "claude-code": {
+      "runtime": "live host passed",
+      "checks": [
+        {
+          "test": "test_scripted_model_with_live_cli[claude-code-CLAUDE]",
+          "scope": "scripted CLI",
+          "result": "passed"
+        },
+        {
+          "test": "test_claude_pre_tool_evidence",
+          "scope": "pre-tool hook",
+          "result": "passed"
+        }
+      ]
+    },
+    "opencode": {
+      "runtime": "live host passed",
+      "checks": [
+        {
+          "test": "test_scripted_model_with_live_cli[opencode-OPENCODE]",
+          "scope": "scripted CLI",
+          "result": "passed"
+        }
+      ]
+    },
+    "antigravity": {
+      "runtime": "discovery passed",
+      "checks": [
+        {
+          "test": "test_antigravity_lists_managed_entry",
+          "scope": "discovery",
+          "result": "passed"
+        }
+      ]
+    }
+  },
+  "linux": {
+    "hermes": {
+      "runtime": "live host passed",
+      "checks": [
+        {
+          "test": "test_hermes_registry[hermes]",
+          "scope": "registry",
+          "result": "passed"
+        }
+      ]
+    },
+    "moa": {
+      "runtime": "live host passed",
+      "checks": [
+        {
+          "test": "test_hermes_registry[moa]",
+          "scope": "shared registry",
+          "result": "passed"
+        }
+      ]
+    }
+  }
+}

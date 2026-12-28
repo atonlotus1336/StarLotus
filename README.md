@@ -10,13 +10,15 @@ StarLotus gives coding assistants a shared set of project rules, local search wi
 
 The trial indexes a sample, checks a citation, follows two links, rejects a missing result and restores temporary settings. It needs no model or account. Start with [Essentials](docs/LOCAL-INTEGRATIONS.md). It includes cited search, an advisory list of known destructive command patterns and local setup. A host hook must enforce any denial. Hermes enforcement is unsupported. The patterns can be bypassed. An unflagged command can still be destructive. Native host registration is opt-in.
 
+**Can it find the right guide?** On [100 development questions](docs/SEARCH-REVIEW.md), the intended guide ranked first 87 times, up from 75. Five first-place hits were lost. Build a fresh snapshot from the original documents to use the new passage boundaries. The [host checks](docs/SEARCH-REVIEW.md#host-evidence) distinguish scripted calls, discovery and missing editor evidence.
+
 **Does it find relevant files?** On [120 additional changes](docs/BLIND-REPAIRS.md#extension-with-120-additional-changes), indexed search found a changed file in the top three 107 times, keyword 91 and weighted search 95. Most of the gain came from pytest.
 
 **Does it help with repairs?** In a [rerun on 100 historical Python issues](docs/REPAIR-RESULTS.md), three models each tried every issue. Original Essentials solved 37 of 300 attempts, revised Essentials solved 28, and keyword search solved 19. The revised policy withheld more patches and reduced observed regressions from 50 to 3. Its estimated gain over keyword was 3 percentage points, with a 95% interval from −1.67 to +8.00.
 
 A [conditional retry](docs/REPAIR-RESULTS.md#conditional-retry-follow-up) passed **36 of 300 attempts across 19 distinct issues**. Nine passes came from a correction. Four of 164 graded patches caused regressions. This exploratory follow-up reused earlier first responses. [Recompute the scores offline](docs/REPAIR-RESULTS.md#check-the-numbers-offline).
 
-The [prospective multilingual study](docs/PROSPECTIVE-RETRY.md) targets 300 distinct issues across five languages. As of 27 December 2026, **0 of 300 issues were enrolled**. Performance on unseen issues remains unmeasured.
+The [prospective multilingual study](docs/PROSPECTIVE-RETRY.md) targets 300 distinct issues across five languages. As of 28 December 2026, **0 of 300 issues were enrolled**. Performance on unseen issues remains unmeasured.
 
 **How does a host control workers?** The [execution provider pack](modules/execution-providers/README.md#optional-owner-controls) supports revocable grants without scheduled expiry, shared restrictions, sandbox checks and verified reviewer instructions. Hosts opt in and still approve each job. [Read the limits of the provider trials](docs/REPAIR-RESULTS.md#provider-timing-checks).
 
