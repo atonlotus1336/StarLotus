@@ -68,6 +68,11 @@ def migrate(source, target, project, additions=()):
                         for table, cols in COLUMNS.items():
                             marks = ",".join("?" for _ in cols.split(","))
                             new.executemany(f"INSERT INTO {table}({cols}) VALUES({marks})", rows(addon, table))
+                        if addon.execute("SELECT 1 FROM sqlite_master WHERE type='table' "
+                                         "AND name='passages'").fetchone():
+                            new.execute("CREATE TABLE IF NOT EXISTS passages(id TEXT PRIMARY KEY, title TEXT)")
+                            new.executemany("INSERT INTO passages(id,title) VALUES(?,?)",
+                                            addon.execute("SELECT id,title FROM passages"))
                         new.execute("UPDATE meta SET total=total+?", (stats["records"],))
                 total = validate(new, project)
                 for table in COLUMNS:

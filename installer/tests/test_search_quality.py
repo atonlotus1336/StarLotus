@@ -58,3 +58,17 @@ def test_titles_phrases_and_literal_identifiers(tmp_path):
     index = Index(db, "Review")
     assert index.search("agent setup")[0]["excerpt"].startswith("# Agent setup")
     assert index.search("add_user")[0]["excerpt"].startswith("# Setup")
+
+
+def test_migration_with_document_addition(tmp_path):
+    from migrate import migrate
+
+    original = tmp_path / "source.db"
+    target = tmp_path / "target.db"
+    build(original, "Fern", [ROOT / "modules/marm/example.json"])
+    before = original.read_bytes()
+    migrate(original, target, "Fern", [ROOT / "docs/UPDATE-AND-REMOVE.md"])
+    assert original.read_bytes() == before
+    index = Index(target, "Fern")
+    assert index.search("undo installation")[0]["source"] == "UPDATE-AND-REMOVE.md"
+    assert index.search("spreadsheets")[0]["id"] == "D-17"
