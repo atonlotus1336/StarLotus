@@ -195,12 +195,63 @@ def review(message):
     return [(message, "HIGH")], "HIGH", [], "ask", []
 
 
-def analyze_argv(argv, policy):
+def shell_segments(command):
+    """Yield simple argv and pipe context. Never evaluate expansions or decode data."""
+    lexer = shlex.shlex(command, posix=True, punctuation_chars=";|&\n")
+    lexer.whitespace = " \t\r"
+    lexer.whitespace_split = True
+    lexer.commenters = ""
+    piped, args = False, []
+    for word in lexer:
+        if re.fullmatch(r"[;|&\n]+", word):
+            if args:
+                yield piped, args
+            piped, args = word in ("|", "|&"), []
+        else:
+            args.append(word)
+    if args:
+        yield piped, args
+
+
+def git_review(args):
+    # Skip Git global options with values before looking for the subcommand.
+    pos = 0
+    while pos < len(args) and args[pos].startswith("-"):
+        pos += 2 if args[pos] in ("-C", "-c", "--git-dir", "--work-tree", "--namespace") else 1
+    if pos >= len(args):
+        return None
+    action, rest = args[pos], args[pos+1:]
+    if action == "push" and any(x.startswith(("+", ":", "--force", "--delete"))
+                                or x in {"-f", "-d", "--mirror"} for x in rest):
+        return review("Push may replace or delete remote history")
+    if action == "restore" or (action == "checkout" and
+                               ("--" in rest or "." in rest or "-f" in rest or "--force" in rest)):
+        return review("Checkout or restore can discard working changes")
+    return None
+
+
+def analyze_argv(argv, policy, *, piped=False):
     """Supplement policy matches with literal argument checks. Never run the input."""
     if (not isinstance(argv, list) or not argv or not all(
             isinstance(arg, str) and "\x00" not in arg for arg in argv) or not argv[0].strip()):
         return review("Unrecognized command arguments")
+    pos = 0
+    while pos < len(argv) and (re.fullmatch(r"[A-Za-z_]\w*=.*", argv[pos]) or
+                               argv[pos] in ("command", "env", "exec", "sudo")):
+        pos += 1
+    if pos == len(argv):
+        return None
+    argv = argv[pos:]
     program = argv[0].replace("\\", "/").rsplit("/", 1)[-1].lower().removesuffix(".exe")
+    if "$" in argv[0] or chr(96) in argv[0]:
+        return review("The executable is selected by shell expansion")
+    if program in {"sh", "bash", "dash", "zsh", "ksh", "pwsh", "powershell"}:
+        if piped or "-c" in argv or "-Command" in argv:
+            return review("Review commands supplied to a nested shell")
+    if program == "git":
+        return git_review(argv[1:])
+    if program == "truncate" and any(x not in ("--version", "--help") for x in argv[1:]):
+        return review("Changing a file size can discard data")
     options, targets, end = [], [], False
     for arg in argv[1:]:
         if not end and arg == "--":
@@ -242,18 +293,19 @@ def analyze_command(command, policy):
     if result and result[3] == "deny":
         return result
     if "<<" in command:
-        return result
+        command = strip_inert_text(command)
     try:
-        argv = shlex.split(command, comments=False, posix=True)
+        segments = list(shell_segments(command))
     except ValueError:
         return result or review("Unbalanced command syntax")
-    if not argv:
+    if not segments:
         return result or review("Empty command")
-    # Normalization can reveal a policy match hidden by quoted arguments.
-    normalized = pattern_check(" ".join(argv), policy)
-    if normalized and normalized[3] == "deny":
-        return normalized
-    return result or normalized or analyze_argv(argv, policy)
+    for piped, argv in segments:
+        normalized = pattern_check(" ".join(argv), policy)
+        if normalized and normalized[3] == "deny":
+            return normalized
+        result = result or normalized or analyze_argv(argv, policy, piped=piped)
+    return result
 
 
 def pattern_check(command, policy):

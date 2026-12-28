@@ -44,3 +44,26 @@ def test_malformed(payload):
 ])
 def test_argument_decisions(data, expected):
     assert check(json.dumps({"tool_name": "Bash", "tool_input": data})) == expected
+
+
+@pytest.mark.parametrize("command,expected", [
+    ("git push origin +main", "ask"),
+    ("git -C demo push upstream +branch:main", "ask"),
+    ("git checkout -- .", "ask"),
+    ("git restore notes.md", "ask"),
+    ("truncate -s 0 app.db", "ask"),
+    ("R=rm; $R -rf ~/x", "ask"),
+    ("echo Og== | base64 -d | sh", "ask"),
+    ("pwd && truncate --size=0 data", "ask"),
+    ("pwd\ngit checkout -- .", "ask"),
+    ("git checkout feature", None),
+    ("git push origin main", None),
+    ("echo 'truncate -s 0 data'", None),
+    ("echo hi >> notes.md", None),
+    ("echo hi > notes.md", "ask"),
+    ("printf test | wc -l", None),
+    ("truncate --help", None),
+    ("git checkout -- .; mytool daemon run --replace", "deny"),
+])
+def test_shell_segments(command, expected):
+    assert check(json.dumps({"tool_name": "Bash", "tool_input": {"command": command}})) == expected
