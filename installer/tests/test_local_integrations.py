@@ -40,8 +40,9 @@ def installed(name):
 def hermes_source(interpreter):
     configured = os.environ.get("STARLOTUS_TEST_HERMES_ROOT")
     folder = Path(configured) if configured else interpreter.parent.parent.parent
-    if folder.is_absolute() and all((folder / "tools" / filename).is_file()
-                                    for filename in ("mcp_tool.py", "registry.py")):
+    tools = folder / "tools"
+    if (folder.is_absolute() and (tools / "registry.py").is_file() and
+            ((tools / "mcp_tool.py").is_file() or (tools / "mcp/transport.py").is_file())):
         return str(folder.resolve())
     if configured:
         raise ValueError("STARLOTUS_TEST_HERMES_ROOT must point to a trusted Hermes checkout")
@@ -59,6 +60,10 @@ def test_hermes_source_path(monkeypatch, tmp_path):
     (tmp_path / "tools").mkdir()
     for name in ("mcp_tool.py", "registry.py"):
         (tmp_path / "tools" / name).touch()
+    assert hermes_source(interpreter) == str(tmp_path.resolve())
+    (tmp_path / "tools/mcp_tool.py").unlink()
+    (tmp_path / "tools/mcp").mkdir()
+    (tmp_path / "tools/mcp/transport.py").touch()
     assert hermes_source(interpreter) == str(tmp_path.resolve())
     monkeypatch.delenv("STARLOTUS_TEST_HERMES_ROOT")
     assert hermes_source(interpreter) == str(tmp_path.resolve())
@@ -189,15 +194,25 @@ from pathlib import Path
 source = sys.argv[1]
 if source:
     sys.path.insert(0, source)
-from tools import mcp_tool
+from importlib.util import find_spec
 from tools.registry import registry
+if find_spec("tools.mcp_tool") is not None:
+    from tools import mcp_tool
+    from tools.mcp_tool import _load_mcp_config
+    modules = ("mcp_tool", "registry")
+else:
+    from tools import mcp as mcp_tool
+    from tools.mcp.transport import _load_mcp_config
+    modules = ("mcp", "mcp.transport", "registry")
 if source:
-    for name in ("mcp_tool", "registry"):
+    for name in modules:
         origin = Path(sys.modules["tools." + name].__file__).resolve()
-        if origin != Path(source) / "tools" / (name + ".py"):
+        relative = Path(*name.split("."))
+        expected = relative / "__init__.py" if name == "mcp" else relative.with_suffix(".py")
+        if origin != Path(source) / "tools" / expected:
             raise RuntimeError("Hermes module outside selected checkout")
 
-if set(mcp_tool._load_mcp_config()) != {"starlotus"}:
+if set(_load_mcp_config()) != {"starlotus"}:
     raise RuntimeError("expected a single temporary server")
 try:
     names = mcp_tool.discover_mcp_tools()
