@@ -21,6 +21,52 @@ def digest(data):
     return hashlib.sha256(data).hexdigest()
 
 
+def document_chunks(text, suffix):
+    """Offsets in the decoded source. Prefer whole sections and top-level definitions."""
+    start = 0
+    fence = None
+    for match in re.finditer(r"(?m)^.+$", text):
+        line = match[0]
+        if suffix == ".md":
+            marker = re.match(r" {0,3}(`{3,}|~{3,})", line)
+            if fence:
+                if marker and marker[1].startswith(fence) and not line[marker.end():].strip():
+                    fence = None
+                continue
+            if marker:
+                fence = marker[1]
+            boundary = re.match(r" {0,3}#{1,6}\s", line)
+        else:
+            boundary = re.match(r"(?:async )?(?:def|class|function|fn|func)\s", line)
+        if boundary and match.start() > start:
+            yield from split_passage(text, start, match.start())
+            start = match.start()
+    yield from split_passage(text, start, len(text))
+
+
+def split_passage(text, start, end):
+    """Keep normal blocks intact. Only split a token if it exceeds the maximum."""
+    while start < end:
+        if end - start <= 2000:
+            stop = end
+        else:
+            stop = start + 2000
+            for sep in ("\n\n", "\n", " ", "\t"):
+                pos = text.rfind(sep, start + 600, stop + 1)
+                if pos >= 0:
+                    stop = pos
+                    break
+            else:
+                # An oversized word may follow a short introductory line.
+                pos = max(text.rfind(c, start + 1, stop + 1) for c in " \n\t")
+                if pos > start:
+                    stop = pos
+        content = text[start:stop]
+        if content.strip():
+            yield start + len(content) - len(content.lstrip()), content.strip()
+        start = stop
+
+
 def records(path, project):
     path = Path(path)
     if path.is_symlink() or not path.is_file() or path.stat().st_size > 64 * 1024**2:
@@ -29,12 +75,10 @@ def records(path, project):
     tag = digest(data)
     text = data.decode("utf-8-sig")
     suffix = path.suffix.lower()
-    if suffix in {".md", ".txt"}:
-        for offset in range(0, len(text), 2000):
-            chunk = text[offset:offset+2000].strip()
-            if chunk:
-                yield tag, dict(id=f"{path.name}#{offset}", kind="document", source=path.name,
-                                state="active", project=project, text=chunk, offset=offset)
+    if suffix in {".md", ".txt", ".py", ".js", ".ts", ".rs", ".go"}:
+        for offset, chunk in document_chunks(text, suffix):
+            yield tag, dict(id=f"{path.name}#{offset}", kind="document", source=path.name,
+                            state="active", project=project, text=chunk, offset=offset)
     elif suffix == ".jsonl":
         for line in text.splitlines():
             if line.strip():
@@ -46,7 +90,7 @@ def records(path, project):
         for row in obj["records"]:
             yield tag, row
     else:
-        raise ValueError("use Markdown, plain text, MARM JSON or JSON Lines")
+        raise ValueError("use Markdown, text, source code, MARM JSON or JSON Lines")
 
 
 def build(database, project, inputs):
