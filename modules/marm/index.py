@@ -110,6 +110,9 @@ def build(database, project, inputs):
             """)
             count = seen = 0
             for path in inputs:
+                passage = Path(path).suffix.lower() not in {".json", ".jsonl"}
+                if passage:
+                    db.execute("CREATE TABLE IF NOT EXISTS passages(id TEXT PRIMARY KEY, title TEXT)")
                 for sha, row in records(path, project):
                     seen += 1
                     if seen > LIMIT or len(json.dumps(row)) > 262144:
@@ -121,6 +124,10 @@ def build(database, project, inputs):
                     key = row["id"].casefold()
                     db.execute("INSERT INTO docs VALUES(?,?,?,?)",
                                (key, json.dumps(row, ensure_ascii=False), Path(path).name, sha))
+                    if passage:
+                        line = row["text"].split("\n", 1)[0]
+                        title = Path(path).stem + (" " + line if line.startswith("#") else "")
+                        db.execute("INSERT INTO passages VALUES(?,?)", (key, title))
                     db.execute("INSERT INTO words VALUES(?,?)",
                                (key, " ".join([row["id"], row["text"], *row.get("aliases", [])])))
                     if row["kind"] == "link":
@@ -132,6 +139,40 @@ def build(database, project, inputs):
             db.execute("INSERT INTO meta VALUES(?,?,?)", (SCHEMA, project, count))
         os.link(staged, database)
     return {"project": project, "records": count, "skipped": seen-count}
+
+
+# Expand complete terms only. Preserve single symbols and literal code identifiers.
+FILLER = set("a an the and or can could do does did i my me we our is are how what when where "
+             "which why would should to for on of by from with in it this that please you".split())
+CONCEPTS = (
+    {"uninstall", "remove", "removal", "uninstalling"},
+    {"install", "installation", "installing", "setup"},
+    {"rollback", "restore", "revert"},
+    {"upgrade", "update", "upgrading"},
+    {"troubleshooting", "troubleshoot", "diagnose", "diagnostics"},
+    {"citation", "citations", "cite"},
+    {"credentials", "secrets", "tokens"},
+    {"benchmark", "benchmarks", "evaluation"},
+)
+
+
+def query_terms(words):
+    content = [word for word in words if word.casefold() not in FILLER] or words
+    primary = {word.casefold() for word in content}
+    if "undo" in primary and primary & CONCEPTS[1]:
+        primary = (primary - CONCEPTS[1] - {"undo"}) | {"uninstall"}
+    elif "undo" in primary and primary & CONCEPTS[3]:
+        primary.add("rollback")
+    related = set().union(*(group for group in CONCEPTS if primary & group)) - primary
+    return primary, related
+
+
+def passage_score(text, title, primary, related, phrase, rank):
+    tokens = set(re.findall(r"\w+", text.casefold()))
+    labels = set(re.findall(r"\w+", title.casefold()))
+    return (4 * len(primary & tokens) + 2 * len(related & tokens)
+            + 3 * len(primary & labels) + 2 * len(related & labels)
+            + 4 * bool(phrase and phrase in text.casefold()) + 2 / (rank + 1))
 
 
 class Index:
@@ -154,11 +195,23 @@ class Index:
             raise
 
     @staticmethod
-    def evidence(db, key):
+    def evidence(db, key, focus=()):
         data, origin, sha = db.execute("SELECT body,origin,sha FROM docs WHERE id=?", (key,)).fetchone()
         record = json.loads(data)
+        text = record["text"]
+        start = 0
+        if focus and len(text) > 800:
+            match = next((m for m in re.finditer(r"\w+", text) if m[0].casefold() in focus), None)
+            if match and match.end() > 800:
+                start = text.rfind("\n", 0, match.start()) + 1
+                if match.end() - start > 800:
+                    start = match.start()
+        excerpt = text[start:start+800]
+        if focus and start + 800 < len(text) and text[start+800].isalnum():
+            excerpt = re.sub(r"\s+\S+$", "", excerpt)
         return {"id": record["id"], "source": record["source"], "input": origin, "sha256": sha,
-                "excerpt": record["text"][:800],
+                "excerpt": excerpt,
+                **({"excerpt_offset": record["offset"] + start} if start else {}),
                 **{k: record[k] for k in ("subject", "predicate", "object", "offset") if k in record}}
 
     def search(self, query, limit=5):
@@ -171,12 +224,32 @@ class Index:
         words = list(dict.fromkeys(re.findall(r"\w+", query)))
         if not 1 <= len(words) <= 32:
             raise ValueError("supply one to 32 search terms")
-        expression = " OR ".join('"' + word + '"' for word in words)
         with closing(self.open()) as db:
             wanted = {w.casefold() for w in words}
-            return [(self.evidence(db, key), wanted.intersection(re.findall(r"[^\W_]+", text.casefold())))
-                    for key, text in db.execute(
-                "SELECT id,content FROM words WHERE words MATCH ? ORDER BY rank,id LIMIT ?", (expression, limit))]
+            # Legacy snapshots and JSON record collections keep their original BM25
+            # ordering. The side table exists only on new file-based indexes.
+            passages = db.execute("SELECT 1 FROM sqlite_master WHERE type='table' "
+                                  "AND name='passages'").fetchone()
+            if not passages:
+                expression = " OR ".join('"' + word + '"' for word in words)
+                return [(self.evidence(db, key), wanted.intersection(re.findall(r"[^\W_]+", text.casefold())))
+                        for key, text in db.execute(
+                    "SELECT id,content FROM words WHERE words MATCH ? ORDER BY rank,id LIMIT ?", (expression, limit))]
+
+            primary, related = query_terms(words)
+            phrase = " ".join(w.casefold() for w in words if w.casefold() in primary)
+            expression = " OR ".join('"' + w + '"' for w in sorted(primary | related))
+            rows = db.execute("""SELECT id,content FROM words WHERE words MATCH ?
+                               ORDER BY rank,id LIMIT 100""", (expression,))
+            scored = []
+            for rank, (key, text) in enumerate(rows):
+                title = db.execute("SELECT title FROM passages WHERE id=?", (key,)).fetchone()
+                score = passage_score(text, title[0] if title else "", primary, related,
+                                      phrase if " " in phrase else "", rank)
+                matched = (primary | related).intersection(re.findall(r"\w+", text.casefold()))
+                scored.append((-score, rank, key, matched, bool(title)))
+            return [(self.evidence(db, key, primary if passage else ()), matched)
+                    for _, _, key, matched, passage in sorted(scored)[:limit]]
 
     def path_to(self, start, predicates):
         if (not isinstance(start, str) or not start.strip() or len(start) > 512

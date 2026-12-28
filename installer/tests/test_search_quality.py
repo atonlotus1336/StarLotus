@@ -34,3 +34,27 @@ def test_source_definitions(tmp_path):
 def test_long_line_no_loss():
     text = "x" * 4011
     assert "".join(x for _, x in document_chunks(text, ".txt")) == text
+
+
+def test_removal(tmp_path):
+    db = tmp_path / "docs.db"
+    guides = ["ARCHITECTURE", "QUICK-START", "UPDATE-AND-REMOVE"]
+    build(db, "Docs", [ROOT / "docs" / (s + ".md") for s in guides])
+    index = Index(db, "Docs")
+    hit = index.search("how do I undo an installation")[0]
+    assert hit["source"] == "UPDATE-AND-REMOVE.md"
+    assert "Uninstall" in hit["excerpt"]
+    raw = (ROOT / "docs" / hit["source"]).read_bytes().decode()
+    assert raw.startswith(hit["excerpt"], hit.get("excerpt_offset", hit["offset"]))
+    assert not index.search("nonexistent_identifier")
+
+
+def test_titles_phrases_and_literal_identifiers(tmp_path):
+    src = tmp_path / "notes.md"
+    src.write_text("# Setup\nLookup add_user\n# Other\nSetup costs\n# Agent setup\nadd user",
+                   encoding="utf8")
+    db = tmp_path / "test.db"
+    build(db, "Review", [src])
+    index = Index(db, "Review")
+    assert index.search("agent setup")[0]["excerpt"].startswith("# Agent setup")
+    assert index.search("add_user")[0]["excerpt"].startswith("# Setup")
