@@ -1,0 +1,142 @@
+{
+  "UPDATE-AND-REMOVE.md": [
+    "How do I undo an installation?",
+    "What stays in the data directory after uninstall?",
+    "How does an upgrade recover from a failed copy?",
+    "What length is a rollback snapshot identifier?",
+    "Will uninstall erase my memory?"
+  ],
+  "QUICK-START.md": [
+    "Where is the ten minute provider free trial?",
+    "How can I run a task in Codex on Windows?",
+    "How do I start the client in Windows PowerShell?",
+    "What are the Linux and macOS quick start commands?",
+    "Show me the quick upgrade and rollback commands."
+  ],
+  "TROUBLESHOOTING.md": [
+    "Why does doctor report missing files after an interrupted install?",
+    "I got BLOCKED before install. What should I check?",
+    "Memory imports fail in Python. How do I install the package?",
+    "Why are Prime tools missing even though the configuration exists?",
+    "Will optional GPU modules affect core doctor status?"
+  ],
+  "PRIVACY.md": [
+    "Does the kit include personal memories or credentials?",
+    "Where should I store credentials outside the kit directory?",
+    "Can an update delete the memory data directory?",
+    "What privacy checks should I run before sharing a bundle?",
+    "Are Git history and the owner snapshot included in the client?"
+  ],
+  "CLIENT-THREAT-MODEL.md": [
+    "How is a symlink escape prevented in the payload?",
+    "What control blocks path traversal?",
+    "Which assets does the release protect?",
+    "How are secrets redacted from diagnostics?",
+    "What prevents broad globs in the payload contract?"
+  ],
+  "LOCAL-INTEGRATIONS.md": [
+    "How can I inspect a project snapshot?",
+    "How do I count real tokens with tiktoken?",
+    "How do I set up native registration on an installed copy?",
+    "Which memory backend should I choose?",
+    "How can I check a real host runtime?"
+  ],
+  "PACK-CONTROLS.md": [
+    "How do I turn an optional pack off?",
+    "What does watch mode do on an eligible event?",
+    "How do I reset a saved pack override?",
+    "What is the default mode for connected packs?",
+    "Can a pack preference grant permission to spend money?"
+  ],
+  "UNIVERSAL-INSTALL.md": [
+    "How can a coding agent install selected parts in my project?",
+    "How do I preview a custom project installation?",
+    "Which instructions does my host read after setup?",
+    "How do I install a full profile?",
+    "How do I change my mind about installed project packs?"
+  ],
+  "AUTOMATIC-CONTEXT.md": [
+    "How do I include project evidence before a tool call?",
+    "Can I select a known code symbol?",
+    "How can Pi attach project context automatically?",
+    "How do I inspect evidence before sending a prompt?",
+    "How do I find a behavior to test from the context?"
+  ],
+  "REPAIR-WORKFLOW.md": [
+    "How do I migrate an existing SQLite index?",
+    "Which sources can the catalog generator read?",
+    "How do I opt into daily activity counters?",
+    "How do I request a patch for a single Python task?",
+    "What must a reviewed extract contain?"
+  ],
+  "INDEPENDENT-TRIAL.md": [
+    "What should I send back privately after a clean machine trial?",
+    "What is the independent host trial procedure?",
+    "How do I log an ordinary coding session?",
+    "How do I make a reproducible review ZIP?",
+    "How can an outside tester evaluate a repair?"
+  ],
+  "PROSPECTIVE-RETRY.md": [
+    "How many new issues per language qualify?",
+    "When must the prospective protocol be frozen?",
+    "What are the criteria for the retry comparison?",
+    "Which five languages are in the prospective study?",
+    "How does the issue bootstrap handle repeated models?"
+  ],
+  "BLIND-REPAIRS.md": [
+    "What was the top three result on the additional 120 changes?",
+    "Where are the blind repair scores?",
+    "How did weighted search perform on pytest?",
+    "How do I reproduce historical file localization?",
+    "What is the ranking digest for the extension?"
+  ],
+  "REPAIR-RESULTS.md": [
+    "How many invalid replies did revised Essentials produce?",
+    "Which proposals were reused for conditional retry?",
+    "What were the regressions per graded patch?",
+    "How many distinct Python issues passed in the main rerun?",
+    "How can I check the repair scores offline?"
+  ],
+  "LEVEL-TRIALS.md": [
+    "How much did extra guidance cost in input tokens?",
+    "How did the nine prompt conditions compare?",
+    "How many expression tasks did Level 5 solve?",
+    "How often did the level trial return an invalid answer?",
+    "How can I reproduce the Qwen3 guidance trial?"
+  ],
+  "PROJECT-TRIALS.md": [
+    "Did better notes lead to more correct repairs?",
+    "Did keyword overlap retrieve both intended notes?",
+    "Where are the 160 project trials?",
+    "How did the automatic selector do on seeded tasks?",
+    "How do I replay the project trials without a model?"
+  ],
+  "LOCAL-MODELS.md": [
+    "How do I preview an experimental preset?",
+    "How do I compare the five local setup levels?",
+    "Which level is for reasoning?",
+    "How do I scale back local guidance?",
+    "Does model size determine the best preset?"
+  ],
+  "PRIME-OMP-CLIENT-SETUP.md": [
+    "Does a recipient supply the worker runtime?",
+    "How do I run the Prime and OMP diagnostic self test?",
+    "What should I do if worker delivery is uncertain?",
+    "How do I confirm that withdrawing the worker binding stops submissions?",
+    "What should I verify after requesting a disposable change?"
+  ],
+  "ARCHITECTURE.md": [
+    "What do the architecture terms mean?",
+    "Which instructions apply to release review?",
+    "How does the harness choose who may do the work?",
+    "What does S select for a review?",
+    "How do I decide when a task is done?"
+  ],
+  "RETRIEVAL-PLAYBOOK.md": [
+    "Where should I check who owns a service?",
+    "How do I verify a project decision ID?",
+    "Which procedure should I consult for a task?",
+    "How do I compare a document excerpt and hash?",
+    "Where do I check a skill prerequisite?"
+  ]
+}
