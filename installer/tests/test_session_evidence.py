@@ -4,6 +4,7 @@ from pathlib import Path
 import sqlite3
 from types import SimpleNamespace
 import sys
+import tempfile
 
 import pytest
 
@@ -14,13 +15,14 @@ sys.path[:] = before
 
 
 @pytest.fixture
-def diary(tmp_path, monkeypatch):
-    folder, path = tmp_path/"activity", tmp_path/"private.db"
-    sessions.activity.enable(folder)
-    sessions.diary.init(path)
-    monkeypatch.setattr(sessions, "os", SimpleNamespace(environ={}))
-    with closing(sessions.diary.connect(path)) as db:
-        yield db, folder
+def diary(monkeypatch):
+    with tempfile.TemporaryDirectory() as temp:
+        folder, path = Path(temp)/"activity", Path(temp)/"private.db"
+        sessions.activity.enable(folder)
+        sessions.diary.init(path)
+        monkeypatch.setattr(sessions, "os", SimpleNamespace(environ={}))
+        with closing(sessions.diary.connect(path)) as db:
+            yield db, folder
 
 
 def test_join_is_scoped_and_private(diary):

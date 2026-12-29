@@ -3,6 +3,7 @@ from __future__ import annotations
 import hashlib
 import json
 import os
+import re
 import subprocess
 import sys
 from pathlib import Path
@@ -288,7 +289,33 @@ def test_ledger_scan_checks_real_endpoints():
         _holdout_scan_text(json.dumps(data))
 
 
+def _local_receipt_text(content):
+    # Only for ignored local planning receipts. Never filter release files.
+    return re.sub(r'(?<=[:"])(?:[0-9a-f]{40}|[0-9a-f]{64})(?=")', "", content)
+
+
+def test_local_receipt_keeps_real_endpoint():
+    port = "96" + "21"
+    digest = "a"*19 + port + "b"*17
+    raw = json.dumps(["revision:" + digest, digest + "c"*24, "localhost:" + port, port])
+    assert _local_receipt_text(raw).count(port) == 2
+
+
+def _ignored_receipts():
+    if not (ROOT/".planning").is_dir() or not (ROOT/".git").exists():
+        return set()
+    # Use Git's classification. Tracked or unclassified files get the full scan.
+    try:
+        files = subprocess.check_output(
+            ["git","ls-files","-z","--others","--ignored","--exclude-standard","--",".planning"],
+            cwd=ROOT, timeout=15)
+    except (OSError, subprocess.SubprocessError):
+        return set()
+    return {Path(os.fsdecode(p)) for p in files.split(b"\0") if p.endswith(b".json")}
+
+
 def test_release_has_no_active_retired_document_backend():
+    local_receipts = _ignored_receipts()
     forbidden = (
         "light" + "rag",
         "96" + "21",
@@ -316,6 +343,8 @@ def test_release_has_no_active_retired_document_backend():
             content = "\n".join(item["path"] for item in manifest["files"]).lower()
         else:
             content = path.read_text(encoding="utf-8-sig", errors="ignore").lower()
+        if relative in local_receipts:
+            content = _local_receipt_text(content)
         for token in forbidden:
             if token in content:
                 hits.append(f"{relative}: {token}")

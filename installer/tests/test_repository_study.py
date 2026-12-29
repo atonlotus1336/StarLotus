@@ -2,6 +2,7 @@
 import json
 from pathlib import Path
 import sys
+import tempfile
 from unittest.mock import Mock
 
 import pytest
@@ -27,6 +28,13 @@ SECOND = dict(EDIT, path="pkg/b.py", replacement="return scale(x)+2")
 
 def reply(*items):
     return json.dumps(dict(edits=items))
+
+
+@pytest.fixture
+def scratch():
+    # Pytest's numbered-directory links can be inaccessible in remote Windows sessions.
+    with tempfile.TemporaryDirectory() as folder:
+        yield Path(folder)
 
 
 def test_selectors_use_parent_symbols_and_complete_lines():
@@ -79,7 +87,7 @@ def test_retry_only_after_visible_rejection(arm):
     assert "Correct the original" in ask.call_args.args[0]
 
 
-def test_all_decisions_locked_before_grading(tmp_path, monkeypatch):
+def test_all_decisions_locked_before_grading(scratch, monkeypatch):
     visible = {"tests/test_a.py": b"parent"}
     hidden = {"tests/test_a.py": b"held back"}
     ref = {**FILES, EDIT["path"]: b"def scale(x):\n    return x*2\n"}
@@ -91,29 +99,29 @@ def test_all_decisions_locked_before_grading(tmp_path, monkeypatch):
     def run(root, case, files):
         if files["tests/test_a.py"] == b"parent":
             return ROW["controls"]
-        choice = json.loads((tmp_path/(ROW["fix"]+".choice")).read_bytes())
+        choice = json.loads((scratch/(ROW["fix"]+".choice")).read_bytes())
         assert len(choice["decisions"]) == 7
         return {"bug":"pass","control":"fail"}
     monkeypatch.setattr(study, "run", run)
     def ask(prompt, paths):
         assert "held back" not in prompt and "parent" not in prompt
         return dict(content=reply(EDIT), ms=1, tokens=1, stop="stop")
-    result = study.evaluate(tmp_path, row, tmp_path, ask, "plan")
+    result = study.evaluate(scratch, row, scratch, ask, "plan")
     assert all(r["line_hit"] and r["target_edit"] and r["status"]=="regression"
                and len(r["calls"])==1 for r in result.values())
 
 
-def test_roster_and_replay_fail_closed(tmp_path):
+def test_roster_and_replay_fail_closed(scratch):
     with pytest.raises(ValueError):
-        study.protocol(tmp_path, [ROW, ROW])
+        study.protocol(scratch, [ROW, ROW])
     with pytest.raises(ValueError):
-        study.generate(tmp_path, "local", 1, "test", FILES, True)
-    path = tmp_path/"lock.json"
+        study.generate(scratch, "local", 1, "test", FILES, True)
+    path = scratch/"lock.json"
     study.lock(path, {"version":1})
     with pytest.raises(ValueError, match="drift"):
         study.lock(path, {"version":2})
     with pytest.raises(ValueError):
-        cases.checkout(tmp_path, dict(ROW,repo="../other"), ROW["fix"], "pkg/")
+        cases.checkout(scratch, dict(ROW,repo="../other"), ROW["fix"], "pkg/")
 
 
 def test_public_comparison_only(monkeypatch):
