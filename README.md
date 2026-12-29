@@ -20,6 +20,8 @@ The trial indexes a sample, checks a citation, follows two links, rejects a miss
 
 A [conditional retry](docs/REPAIR-RESULTS.md#conditional-retry-follow-up) passed **36 of 300 attempts across 19 distinct issues**. Nine passes came from a correction. Four of 164 graded patches caused regressions. This exploratory follow-up reused earlier first responses. [Recompute the scores offline](docs/REPAIR-RESULTS.md#check-the-numbers-offline).
 
+**Do better excerpts lead to fixes?** In a [30-change repository pilot](docs/REPOSITORY-STUDY.md), indexed search showed a changed file in 26 cases and keyword search in 18. Essentials changed the selected patch in 7 of 60 paired comparisons against keyword. **None of the 420 condition outcomes solved the task.** The two local models produced 50 edits that passed the parent checks but failed hidden grading. The [paired measurements](docs/repository-pilot.json) include rejections and matched retries.
+
 The [prospective multilingual study](docs/PROSPECTIVE-RETRY.md) targets 300 distinct issues across five languages. As of 28 December 2026, **0 of 300 issues were enrolled**. Performance on unseen issues remains unmeasured.
 
 **How does a host control workers?** The [execution provider pack](modules/execution-providers/README.md#optional-owner-controls) supports revocable grants without scheduled expiry, shared restrictions, sandbox checks and verified reviewer instructions. Hosts opt in and still approve each job. [Read the limits of the provider trials](docs/REPAIR-RESULTS.md#provider-timing-checks).

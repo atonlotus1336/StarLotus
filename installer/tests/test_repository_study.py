@@ -174,3 +174,20 @@ def test_report_preserves_losses_and_refuses_missing_or_mismatched_pairs():
     del model["0"*40]
     with pytest.raises(ValueError):
         report.report(data)
+
+
+def test_published_table_matches_every_condition():
+    docs = Path(__file__).resolve().parents[2]/"docs"
+    results = report.report(report.read(docs/"repository-pilot.json"))
+    table = (docs/"REPOSITORY-STUDY.md").read_text(encoding="utf8")
+    labels = ["Stock with lookup", "Keyword", "Indexed", "Automatic context",
+              "Essentials", "Keyword with retry", "Essentials with retry"]
+    for name,label in zip(report.NAMES, labels):
+        arm = results["arms"][name]
+        row = [label, arm["file_hit"]//2, arm["line_hit"]//2, arm["invalid"], arm["accepted"],
+               arm["target_edit"], arm.get("success",0)]
+        assert "| " + " | ".join(map(str,row)) + " |" in table
+    assert sum(r["attempts"] for r in results["arms"].values()) == 420
+    assert sum(r.get("success",0) for r in results["arms"].values()) == 0
+    assert results["focus"]["line_hit"] == 13
+    assert results["probes"] == {"no_failure":2, "reference_failed":28}

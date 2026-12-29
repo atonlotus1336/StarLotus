@@ -2,6 +2,8 @@
 
 ## Unreleased
 
+- Compare seven repository repair conditions with source citations, atomic edits, visible checks and locked hidden grading. Publish [paired results and follow-ups](docs/REPOSITORY-STUDY.md) and link opted-in ordinary sessions to local activity counters.
+
 - Return complete file passages in search, preserve matched text within the context budget and refresh managed MCP readers across in-place upgrades. See [passage results and upgrade limits](docs/SEARCH-REVIEW.md#complete-passages).
 
 - Improve document retrieval using section boundaries, intent terms and heading matches. Publish the [100-question comparison, host probes and field reporting instructions](docs/SEARCH-REVIEW.md).
