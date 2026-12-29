@@ -11,7 +11,9 @@ import tempfile
 
 ROOT = Path(__file__).resolve().parents[2]
 sys.path.insert(0, str(ROOT / "modules/marm"))
-from index import Index, build
+from index import Index, build, document_chunks
+from catalog import decision
+from context import MAX_BYTES, encoded
 
 LABELS = Path(__file__).with_suffix(".json")
 
@@ -52,6 +54,11 @@ def evaluate():
     if any(not re.fullmatch(r"[A-Z0-9-]+\.md", name) for name in labels):
         raise ValueError("expected a local guide name")
     scores = []
+    sources = {p.name: p.read_bytes() for p in files}
+    texts = {k: v.decode("utf-8-sig") for k, v in sources.items()}
+    passages = {(name, offset): chunk for name, text in texts.items()
+                for offset, chunk in document_chunks(text, ".md")}
+    counts = dict(search_hits=0, over_800=0, context_hits=0, same_top_five=0)
     with tempfile.TemporaryDirectory() as tmp, closing(sqlite3.connect(":memory:")) as db:
         legacy(db, files)
         database = Path(tmp) / "guides.db"
@@ -60,6 +67,24 @@ def evaluate():
         for expected, q in cases:
             old = rank(previous(db, q), expected)
             hits = index.search(q, 10)
+            compact = index.ranked(q)
+            counts["same_top_five"] += [h["id"] for h, _ in compact] == [h["id"] for h in hits[:5]]
+            context = decision(index, q)
+            evidence = context["evidence"]
+            if not context["evidence_bytes"] == len(encoded(evidence)) <= MAX_BYTES:
+                raise ValueError("context budget mismatch")
+            counts["context_hits"] += len(evidence)
+            for hit in hits[:5] + evidence:
+                name = hit["source"]
+                start = hit.get("excerpt_offset", hit["offset"])
+                if (hit["sha256"] != hashlib.sha256(sources[name]).hexdigest()
+                        or not texts[name].startswith(hit["excerpt"], start)):
+                    raise ValueError("inconsistent source citation")
+            for hit in hits[:5]:
+                if hit["excerpt"] != passages[hit["source"], hit["offset"]]:
+                    raise ValueError("incomplete passage")
+                counts["search_hits"] += 1
+                counts["over_800"] += len(hit["excerpt"]) > 800
             new = rank([r["source"] for r in hits], expected)
             scores.append(dict(question=q, expected=expected, previous=old, current=new))
     inputs = hashlib.sha256()
@@ -67,6 +92,7 @@ def evaluate():
         inputs.update(path.name.encode())
         inputs.update(hashlib.sha256(path.read_bytes()).digest())
     return dict(questions=len(cases), guides=len(files), inputs=inputs.hexdigest(),
+                passages=counts,
                 previous=metrics([r["previous"] for r in scores]),
                 current=metrics([r["current"] for r in scores]),
                 gained=sum(r["current"] == 1 != r["previous"] for r in scores),

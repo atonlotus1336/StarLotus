@@ -10,13 +10,42 @@ The [100 questions](../modules/benchmarks/document_queries.json) cover 20 projec
 | Intended guide in the first three passages | 90/100 | 93/100 |
 | Mean reciprocal rank through ten | 0.8374 | 0.9122 |
 
-Seventeen questions gained a first-place hit and five lost one. The losses concern memory retention, automatic Pi context, retry criteria, reproducing the guidance trial and selecting a procedure. Both systems returned the same ranking for every question. The combined input SHA-256 was `b5a3ab38784383d0c5118f0739a43fa316529d4fc0652812e509e0ad88a7f592`.
+Seventeen questions gained a first-place hit and five lost one. The losses concern memory retention, automatic Pi context, retry criteria, reproducing the guidance trial and selecting a procedure. The two original test environments agreed on each ranking. The combined input SHA-256 was `b5a3ab38784383d0c5118f0739a43fa316529d4fc0652812e509e0ad88a7f592`.
 
-The [runner](../modules/benchmarks/document_queries.py) uses identical source bytes for both arms. It reproduces the 2,000-character windows, OR query and FTS5 ranking of `7739b3b`. It scores the first passage from the intended file, with zero for a miss in ten. For ?How do I undo an installation?? the removal guide moved from outside ten to first. On the smaller architecture, quick start and removal example it moved from ninth to first.
+The [runner](../modules/benchmarks/document_queries.py) uses identical source bytes for both arms. It reproduces the 2,000-character windows, OR query and FTS5 ranking of `7739b3b`. It scores the first passage from the intended file, with zero for a miss in ten. For “How do I undo an installation?” the removal guide moved from outside ten to first. On the smaller architecture, quick start and removal example it moved from ninth to first.
 
 **Build a fresh snapshot from the original files** to get new boundaries. Use a new output path and verify citations before switching the host. Existing snapshots retain their stored text. Migration copies existing rows and only chunks newly supplied sources. Plain JSON record collections keep their BM25 path. The historical code benchmark again located a changed file in the first three for 107 of 120 changes, versus 91 for keyword search. [Study limits](BLIND-REPAIRS.md#extension-with-120-additional-changes)
 
 The file reader prefers headings and simple top-level definition patterns. Long sections still split at paragraph, line or word boundaries. A single token longer than the limit can split. The reader uses simple heuristics. Offsets count decoded characters. When a matching excerpt starts later, `excerpt_offset` gives its position and `offset` still identifies the passage. The query uses a small English vocabulary and reranks up to 100 candidates by terms, headings, phrases and initial rank.
+
+## Complete passages
+
+Search now returns the complete indexed passage for each file hit, up to 2,000 characters. For the installation question, search and automatic context returned all 1,330 characters of the removal guide, including the uninstall instructions. Longer documents can span multiple passages. JSON records retain bounded previews. The behavior selector still rejects potentially incomplete examples.
+
+Automatic context first selects focused matches and related citations. It then expands file passages within the remaining space. The 4,096-byte limit counts the UTF-8 evidence array, including citation metadata. Check the source if the relevant section falls outside that budget.
+
+| Measure over the same 100 questions | 20 public guides | Mixed snapshot with 399 records |
+| --- | ---: | ---: |
+| Intended guide first | 87 | 86 |
+| Intended guide in the first three | 93 | 92 |
+| Search hits longer than 800 characters | 376 of 499 | 370 of 500 |
+| Questions with unchanged top-five order | 100 | 100 |
+| Automatic context citations | 143 | 148 |
+
+Each query contributed up to five search hits. The order check compares full passages with the same ranker's focused previews. The earlier 75-to-87 gain came from the search changes described above. Returning more text did not improve rank. These results do not measure repair success.
+
+[PowerShell or bash] Reproduce the public column and compare the earlier ranker with the current one
+
+    python -B modules/benchmarks/document_queries.py --details
+    python -B -m pytest -q installer/tests/test_search_quality.py installer/tests/test_reader_refresh.py
+
+The runner checks source hashes, character offsets, complete passages and context byte counts. The second column summarizes a separate local check that also included code and relationship records. All 166 indexed file passages matched the source text. The mixed snapshot is outside the public fixture. Only aggregate counts are included.
+
+## Reader updates
+
+A server running older code needs one MCP reconnect to load this adapter. After that, the managed stdio server keeps the connection open during compatible in-place kit upgrades. On each call it checks the installed reader files against the local installer manifest and runs the reader in a fresh Python process. This adds process startup time. The installation directory and manifest must be trusted. The checks can detect a partial update but cannot authenticate a publisher.
+
+Two disposable MCP connections picked up a reader change and rollback. Both refused a mismatched file, a missing manifest and a database for another project. The [connection test](../installer/tests/test_reader_refresh.py) uses no model or live profile. The project, database path and enabled tools remain fixed for the connection. Reconnect after changing those settings or the tool schema. Source checkouts without an installer manifest retain the ordinary in-process reader.
 
 ## Command review
 

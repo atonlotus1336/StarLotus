@@ -2,6 +2,8 @@
 
 ## Unreleased
 
+- Return complete file passages in search, preserve matched text within the context budget and refresh managed MCP readers across in-place upgrades. See [passage results and upgrade limits](docs/SEARCH-REVIEW.md#complete-passages).
+
 - Improve document retrieval using section boundaries, intent terms and heading matches. Publish the [100-question comparison, host probes and field reporting instructions](docs/SEARCH-REVIEW.md).
 - Request advisory review for destructive Git operations, truncation, dynamic executables and shell pipelines. Support both Hermes registry layouts in the optional host tests.
 
