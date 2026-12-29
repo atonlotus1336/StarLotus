@@ -51,6 +51,8 @@ def test_each_guide_has_a_specific_diagram():
 def test_technical_readmes_and_overviews():
     for folder in ("installer", "modules", "system", "n8n-integration", "practice-loop", "docs"):
         for path in (root / folder).rglob("README.md"):
+            if ".pytest_cache" in path.relative_to(root).parts:
+                continue
             if path.relative_to(root).parts[0] == "installer" and path.parent != root / "installer" and not path.is_relative_to(root / "installer/modules"):
                 continue
             check_diagram(path.relative_to(root).as_posix(), path.read_text(encoding="utf-8"),
