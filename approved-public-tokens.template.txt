@@ -25,7 +25,7 @@ github.com
 n8n.io
 json-schema.org
 config.local
-pass@example.com
+alice@example.com
 docker.io
 starlotus.local
 prefix:/opt/prime-agent
