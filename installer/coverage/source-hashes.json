@@ -37,7 +37,7 @@
   "modules/adapters/cursor/cursor-plugin/scripts/session_start.py": "b5e51fe2a1394d95c259f0a279f14c610712c13103827b554ebd0f756aed7971",
   "modules/adapters/cursor/source-hashes.json": "56c1bcd89396c0aae5651256c2d5aaa182a1dd40dd73e9afa4f07bf93c932b15",
   "modules/adapters/native_pi.ts": "3c0b1af6b37920c4ab54fa64d66514200d4e8f6c7c41bfe32d6d294c8713225d",
-  "modules/adapters/native_server.py": "6ce10fe0b0221ed32032719fcb95b9b8089ab88e0aff481eb6c58d0eb701d272",
+  "modules/adapters/native_server.py": "b8d4c4f3c959af1fe33943827a9e1f26f6f05407a0e2178b7fa7cb8a9f286222",
   "modules/additive-parallel/README.md": "aeaf4e6d53c45caecf1bb2194ecdbf7e5e89bb40c0023a9275b24de02156437a",
   "modules/additive-parallel/adaptive-switch.py": "7efb342eb28c02833543df24d6a7b1e4c8973d7e5a4c4c85eea133b0be34a557",
   "modules/additive-parallel/adaptive-v2-policy.schema.json": "75b829bca335a5a7396f54c6d3a31f52cc910f54d1e6e023fd5dad14113b905e",

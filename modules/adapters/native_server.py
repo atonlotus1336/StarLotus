@@ -1,8 +1,10 @@
 """Project-bound read-only MCP tools. The host chooses one existing, trusted snapshot."""
 import argparse
 from contextlib import closing
+import hashlib
 import json
 from pathlib import Path
+import subprocess
 import sys
 
 MODULES = Path(__file__).resolve().parents[1]
@@ -67,6 +69,46 @@ class KnowledgeServer(Server):
         raise ValueError("unsupported operation")
 
 
+class ManagedServer(KnowledgeServer):
+    """Keep the MCP connection, but use the installed reader for each call."""
+
+    root = MODULES.parent
+    manifest = root / "managed-files.json"
+    sources = ("modules/adapters/native_server.py", "modules/marm/index.py",
+               "modules/marm/marm.py", "modules/marm/context.py", "modules/marm/catalog.py",
+               "modules/marm/activity.py", "modules/worker-transport/worker_port/mcp.py")
+
+    def verify_reader(self):
+        # The installation is trusted. Refuse partial updates or a missing manifest.
+        if self.manifest.resolve(strict=True) != self.manifest:
+            raise ValueError("invalid manifest path")
+        data = json.loads(self.manifest.read_bytes())
+        if Path(data["install_root"]).resolve(strict=True) != self.root:
+            raise ValueError("wrong installation")
+        for name in self.sources:
+            path = self.root / name
+            if (path.resolve(strict=True) != path or name not in data["files"]
+                    or hashlib.sha256(path.read_bytes()).hexdigest() != data["sha256"][name]):
+                raise ValueError("inconsistent reader")
+
+    def invoke(self, name, arguments):
+        self.verify_reader()
+        # No paths, flags or executable names come from tool arguments or the manifest.
+        command = [sys.executable, "-IB", str(self.root / self.sources[0]),
+                   "--database", str(self.index.path), "--project", self.index.project, "--tool", name]
+        if self.assist:
+            command.append("--assist")
+        if self.activity:
+            command.extend(["--activity", str(self.activity)])
+        if self.host:
+            command.extend(["--host", self.host])
+        payload = json.dumps(arguments, ensure_ascii=False, separators=(",", ":")).encode("utf8")
+        worker = subprocess.run(command, input=payload, capture_output=True, timeout=12, check=True)
+        if len(worker.stdout) > 1024 * 1024:
+            raise ValueError("oversized reader response")
+        return json.loads(worker.stdout)
+
+
 if __name__ == "__main__":
     parser = argparse.ArgumentParser(description=__doc__)
     parser.add_argument("--database", required=True)
@@ -78,8 +120,10 @@ if __name__ == "__main__":
     parser.add_argument("--hook-root", type=Path)
     parser.add_argument("--context", action="store_true", help="Choose evidence for one prompt on stdin")
     args = parser.parse_args()
-    server = KnowledgeServer(args.database, args.project, assist=args.assist,
-                             activity=args.activity, host=args.host)
+    managed = not (args.tool or args.context or args.hook_root) and ManagedServer.manifest.exists()
+    server_type = ManagedServer if managed else KnowledgeServer
+    server = server_type(args.database, args.project, assist=args.assist,
+                         activity=args.activity, host=args.host)
     if args.hook_root:
         result = {}
         try:
