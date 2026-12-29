@@ -1,0 +1,136 @@
+"""Join opted-in ordinary sessions to host counter deltas without reading transcripts."""
+import argparse
+from contextlib import closing
+from datetime import date, datetime, timedelta, timezone
+import hashlib
+import hmac
+import json
+import os
+from pathlib import Path
+import sqlite3
+import sys
+
+sys.path.insert(0, str(Path(__file__).resolve().parents[1] / "marm"))
+import activity
+import field_sessions as diary
+
+HOSTS = ("codex", "hermes", "claude-code")
+
+
+def snapshot(folder, host, session, first):
+    switch, path = folder/"enabled", folder/"daily.sqlite"
+    if (host not in HOSTS or not session or session.strip() != session or len(session) > 512
+            or os.environ.get("STARLOTUS_NO_METRICS") or os.environ.get("PYTEST_CURRENT_TEST")
+            or folder.is_symlink() or path.is_symlink() or switch.is_symlink() or not switch.is_file()):
+        raise ValueError("disabled or missing stable session identifier")
+    key = switch.read_bytes()
+    days = (datetime.now(timezone.utc).date() - first).days
+    if len(key) != 32 or not 0 <= days <= 31:
+        raise ValueError("invalid switch or observation window")
+    counts = [0, 0, 0]
+    if path.exists():
+        with closing(sqlite3.connect(path.resolve().as_uri()+"?mode=ro", uri=True)) as db:
+            for delta in range(days+1):
+                day = (first+timedelta(days=delta)).isoformat()
+                tag = hmac.new(key, "\0".join((host, day, session)).encode(), hashlib.sha256).hexdigest()
+                for tool, calls, hits in db.execute(
+                        "SELECT tool,calls,hits FROM counts WHERE day=? AND host=? AND session=?",
+                        (day, host, tag)):
+                    if tool not in activity.TOOLS or not 0 <= hits <= calls:
+                        raise ValueError("bad counter")
+                    counts[0] += calls
+                    counts[1] += hits
+                    if tool == "auto_context":
+                        counts[2] += calls
+    return hashlib.sha256(key).hexdigest(), counts
+
+
+def start(db, folder, host, session, arm, model):
+    first = datetime.now(timezone.utc).date()
+    switch, counts = snapshot(folder, host, session, first)
+    key = diary.alias(db, host, session)
+    with db:
+        db.execute("""CREATE TABLE IF NOT EXISTS observations(
+            id TEXT PRIMARY KEY, day TEXT, switch TEXT, baseline TEXT,
+            calls INTEGER, hits INTEGER, automatic INTEGER)""")
+    diary.start(db, session, host, arm, "ordinary", model, True)
+    with db:
+        db.execute("INSERT INTO observations VALUES(?,?,?,?,NULL,NULL,NULL)",
+                   (key, first.isoformat(), switch, json.dumps(counts)))
+
+
+def finish(db, folder, host, session, outcome, choice, seconds, citation):
+    key = diary.alias(db, host, session)
+    baseline = db.execute("SELECT day,switch,baseline FROM observations WHERE id=? AND calls IS NULL",
+                          (key,)).fetchone()
+    if not baseline:
+        raise ValueError("missing or closed observation")
+    day, previous, counts = baseline
+    switch, current = snapshot(folder, host, session, date.fromisoformat(day))
+    calls, hits, automatic = (new-old for new,old in zip(current, json.loads(counts)))
+    if switch != previous or not (0 <= hits <= calls and 0 <= automatic <= calls):
+        raise ValueError("activity reset or key changed")
+    with db:
+        written = db.execute("""UPDATE observations SET calls=?, hits=?, automatic=?
+                                WHERE id=? AND calls IS NULL""", (calls, hits, automatic, key))
+        if written.rowcount != 1:
+            raise ValueError("concurrent close")
+        diary.finish(db, session, host, outcome, choice, seconds, citation)
+
+
+def report(db):
+    groups = {h: dict(closed=0, linked=0, without_linked_calls=0, remaining=diary.TARGET,
+                      arms={}) for h in HOSTS}
+    if not db.execute("SELECT 1 FROM sqlite_master WHERE type='table' AND name='observations'").fetchone():
+        return groups
+    for host, arm, calls, hits, auto, outcome, choice, elapsed, review, correct in db.execute(
+            """SELECT host,arm,calls,hits,automatic,outcome,choice,elapsed,review,correct
+               FROM sessions JOIN observations USING(id) WHERE kind='ordinary' AND normal_search=1
+               AND elapsed IS NOT NULL AND calls IS NOT NULL"""):
+        group = groups[host]
+        group["closed"] += 1
+        group["remaining"] = max(0, diary.TARGET-group["closed"])
+        group["linked" if calls else "without_linked_calls"] += 1
+        bucket = group["arms"].setdefault(arm, {})
+        for key,value in dict(sessions=1, calls=calls, hits=hits, automatic_calls=auto,
+                              passed=int(outcome=="passed"), unverified=int(outcome=="unverified"),
+                              abandoned=int(outcome=="abandoned"), failed=int(outcome=="failed"),
+                              voluntary=int(choice=="voluntary"), seconds=elapsed, review=review,
+                              checked=int(correct is not None), correct=correct or 0).items():
+            bucket[key] = bucket.get(key, 0) + value
+    return groups
+
+
+def main():
+    cli = argparse.ArgumentParser(description=__doc__)
+    cli.add_argument("database", type=Path)
+    subs = cli.add_subparsers(dest="command", required=True)
+    subs.add_parser("report")
+    begin = subs.add_parser("start")
+    close = subs.add_parser("finish")
+    for sub in (begin, close):
+        sub.add_argument("folder", type=Path)
+        sub.add_argument("host", choices=HOSTS)
+        sub.add_argument("--ordinary", required=True, action="store_true",
+                         help="attest ordinary coding with normal search available")
+    begin.add_argument("arm", choices=diary.ARMS)
+    begin.add_argument("model")
+    close.add_argument("outcome", choices=diary.OUTCOMES)
+    close.add_argument("choice", choices=diary.CHOICES)
+    close.add_argument("review_seconds", type=int)
+    close.add_argument("citation", choices=("correct", "wrong", "unchecked"))
+    args = cli.parse_args()
+    with closing(diary.connect(args.database)) as db:
+        if args.command == "report":
+            print(json.dumps(report(db), indent=2))
+            return
+        session = os.environ.get(activity.IDS[args.host])
+        if args.command == "start":
+            start(db, args.folder, args.host, session, args.arm, args.model)
+        else:
+            finish(db, args.folder, args.host, session, args.outcome, args.choice,
+                   args.review_seconds, args.citation)
+
+
+if __name__ == "__main__":
+    main()
