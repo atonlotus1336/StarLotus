@@ -6,7 +6,7 @@ import json
 from pathlib import Path
 import re
 
-from context import contextualize, encoded
+from context import MAX_BYTES, contextualize, encoded, expand_passages
 
 
 def catalog(project, files):
@@ -54,7 +54,7 @@ def catalog(project, files):
 
 
 def decision(index, prompt):
-    result = contextualize(index, prompt)
+    result = contextualize(index, prompt, compact=True)
     if not result["evidence"] or prompt.lstrip().lower().startswith(("[symbol:", "[behavior]")):
         return result
     seen = {item["id"].casefold() for item in result["evidence"]}
@@ -68,11 +68,11 @@ def decision(index, prompt):
                     continue
                 candidate = index.evidence(db, other)
                 full = result["evidence"] + [candidate]
-                if len(full) <= 4 and len(encoded(full)) <= 4096:
+                if len(full) <= 4 and len(encoded(full)) <= MAX_BYTES:
                     result["evidence"] = full
                     result["evidence_bytes"] = len(encoded(full))
                     seen.add(other)
-    return result
+    return expand_passages(index, result)
 
 
 if __name__ == "__main__":

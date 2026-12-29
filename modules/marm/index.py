@@ -195,19 +195,21 @@ class Index:
             raise
 
     @staticmethod
-    def evidence(db, key, focus=()):
+    def evidence(db, key, focus=(), *, whole=False):
         data, origin, sha = db.execute("SELECT body,origin,sha FROM docs WHERE id=?", (key,)).fetchone()
         record = json.loads(data)
         text = record["text"]
         start = 0
-        if focus and len(text) > 800:
+        if whole and len(text) > 2000:
+            raise ValueError("invalid indexed passage length")
+        if not whole and focus and len(text) > 800:
             match = next((m for m in re.finditer(r"\w+", text) if m[0].casefold() in focus), None)
             if match and match.end() > 800:
                 start = text.rfind("\n", 0, match.start()) + 1
                 if match.end() - start > 800:
                     start = match.start()
-        excerpt = text[start:start+800]
-        if focus and start + 800 < len(text) and text[start+800].isalnum():
+        excerpt = text if whole else text[start:start+800]
+        if not whole and focus and start + 800 < len(text) and text[start+800].isalnum():
             excerpt = re.sub(r"\s+\S+$", "", excerpt)
         return {"id": record["id"], "source": record["source"], "input": origin, "sha256": sha,
                 "excerpt": excerpt,
@@ -215,9 +217,9 @@ class Index:
                 **{k: record[k] for k in ("subject", "predicate", "object", "offset") if k in record}}
 
     def search(self, query, limit=5):
-        return [hit for hit, _ in self.ranked(query, limit)]
+        return [hit for hit, _ in self.ranked(query, limit, whole=True)]
 
-    def ranked(self, query, limit=5):
+    def ranked(self, query, limit=5, *, whole=False):
         """Return ranked evidence and matching query terms, including alias matches."""
         if not isinstance(query, str) or len(query) > 1024 or type(limit) is not int or not 1 <= limit <= 20:
             raise ValueError("invalid search bounds")
@@ -248,7 +250,7 @@ class Index:
                                       phrase if " " in phrase else "", rank)
                 matched = (primary | related).intersection(re.findall(r"\w+", text.casefold()))
                 scored.append((-score, rank, key, matched, bool(title)))
-            return [(self.evidence(db, key, primary if passage else ()), matched)
+            return [(self.evidence(db, key, primary if passage else (), whole=whole and passage), matched)
                     for _, _, key, matched, passage in sorted(scored)[:limit]]
 
     def path_to(self, start, predicates):

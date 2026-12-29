@@ -72,3 +72,60 @@ def test_migration_with_document_addition(tmp_path):
     index = Index(target, "Fern")
     assert index.search("undo installation")[0]["source"] == "UPDATE-AND-REMOVE.md"
     assert index.search("spreadsheets")[0]["id"] == "D-17"
+
+
+def test_complete_passage_and_bounded_decision(tmp_path):
+    from catalog import decision
+    from context import contextualize, encoded
+
+    source = ROOT / "docs/UPDATE-AND-REMOVE.md"
+    db = tmp_path / "docs.db"
+    build(db, "Docs", [source])
+    index = Index(db, "Docs")
+    query = "how do I undo an installation"
+    raw = source.read_bytes()
+    hit = index.search(query)[0]
+    assert len(hit["excerpt"]) > 800
+    assert hit["excerpt"] == raw.decode().strip()
+    assert hit["sha256"] == hashlib.sha256(raw).hexdigest()
+    for select in (contextualize, decision):
+        result = select(index, query)
+        assert result["evidence"] == [hit]
+        assert result["evidence_bytes"] == len(encoded([hit])) <= 4096
+
+
+def test_focus_survives_limited_space(tmp_path):
+    from context import contextualize, encoded
+
+    text = "# Notes\n" + "café " * 290 + "\norchard harvest\n" + "pear " * 70
+    source = tmp_path / "fruit.md"
+    source.write_bytes(text.encode())
+    db = tmp_path / "fruit.db"
+    build(db, "Fruit", [source])
+    index = Index(db, "Fruit")
+    query = "orchard harvest"
+    assert index.search(query)[0]["excerpt"] == text.strip()
+    result = contextualize(index, query, budget=750)
+    hit, = result["evidence"]
+    start = hit["excerpt_offset"]
+    assert start > hit["offset"] == 0
+    assert "orchard harvest" in hit["excerpt"]
+    assert text.startswith(hit["excerpt"], start)
+    assert text[start - 1].isspace()
+    assert result["evidence_bytes"] == len(encoded([hit])) <= 750
+
+
+def test_mixed_collection_keeps_record_preview(tmp_path):
+    import json
+
+    source = tmp_path / "guide.txt"
+    source.write_text("apricot " * 225, encoding="utf8")
+    records = tmp_path / "notes.jsonl"
+    records.write_text(json.dumps(dict(id="recipe", project="Fruit", state="active",
+                                      source="notes", kind="document", text="nectarine " * 200)),
+                       encoding="utf8")
+    db = tmp_path / "fruit.db"
+    build(db, "Fruit", [source, records])
+    index = Index(db, "Fruit")
+    assert len(index.search("nectarine")[0]["excerpt"]) == 800
+    assert len(index.search("apricot")[0]["excerpt"]) == 1799

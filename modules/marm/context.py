@@ -139,7 +139,49 @@ def choose(index, prompt, *, limit=2, budget=MAX_BYTES):
     return dict(reason=reason, evidence=selected, evidence_bytes=len(encoded(selected)))
 
 
-def contextualize(index, prompt, **limits):
+def expand_passages(index, result, budget=MAX_BYTES):
+    """Spend remaining space only after selecting all citations and matched windows."""
+    hits = result["evidence"]
+    if not hits or not any("offset" in hit for hit in hits):
+        return result
+    with closing(index.open()) as db:
+        if not db.execute("SELECT 1 FROM sqlite_master WHERE type='table' AND name='passages'").fetchone():
+            return result
+        for pos, hit in enumerate(hits):
+            key = hit["id"].casefold()
+            if "offset" not in hit or not db.execute("SELECT 1 FROM passages WHERE id=?", (key,)).fetchone():
+                continue
+            full = index.evidence(db, key, whole=True)
+            text = full["excerpt"]
+            left = hit.get("excerpt_offset", hit["offset"]) - hit["offset"]
+            right = left + len(hit["excerpt"])
+            if (any(full[k] != hit[k] for k in ("id", "input", "source", "sha256", "offset"))
+                    or left < 0 or text[left:right] != hit["excerpt"]):
+                raise ValueError("inconsistent passage citation")
+            available = budget - len(encoded(hits)) + len(encoded(hit))
+            if len(encoded(full)) <= available:
+                hits[pos] = full
+                continue
+            # Grow around the focused match. Measure serialized UTF-8, including offset metadata.
+            for forward in (True, False):
+                while True:
+                    match = (re.match(r"\s*\S+", text[right:]) if forward
+                             else re.search(r"\S+\s*$", text[:left]))
+                    if not match:
+                        break
+                    a, b = (left, right + match.end()) if forward else (match.start(), right)
+                    candidate = dict(full, excerpt=text[a:b])
+                    if a:
+                        candidate["excerpt_offset"] = full["offset"] + a
+                    if len(encoded(candidate)) > available:
+                        break
+                    hits[pos] = candidate
+                    left, right = a, b
+    result["evidence_bytes"] = len(encoded(hits))
+    return result
+
+
+def contextualize(index, prompt, *, compact=False, **limits):
     if isinstance(prompt, str):
         prefix = prompt.lstrip().casefold()
         if prefix.startswith("[no-context]"):
@@ -148,7 +190,8 @@ def contextualize(index, prompt, **limits):
             return symbol_context(index, prompt, **limits)
         if prefix.startswith("[behavior]"):
             return behavior_context(index, prompt, **limits)
-    return choose(index, prompt, **limits)
+    result = choose(index, prompt, **limits)
+    return result if compact else expand_passages(index, result, limits.get("budget", MAX_BYTES))
 
 
 def hook(index, event, workspace, **limits):
