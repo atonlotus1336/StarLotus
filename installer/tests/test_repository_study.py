@@ -12,6 +12,8 @@ import repository_cases as cases
 import repository_edits as edits
 import repository_evidence as evidence
 import repository_probe as probe
+import repository_focus as focus
+import repository_report as report
 import repository_study as study
 sys.path[:] = before
 
@@ -122,3 +124,53 @@ def test_public_comparison_only(monkeypatch):
     monkeypatch.setattr(probe, "run", Mock(side_effect=[{"a":"fail"}, {"a":"pass"}]))
     content = json.dumps(dict(comparison="pkg.fn(1) == 2"))
     assert probe.grade(None, dict(package="pkg/"), {}, {}, content) == "distinguishes"
+
+
+def test_labels_resolve_to_the_exact_source_line():
+    ev = evidence.spans(FILES, "fix offset")["keyword"]
+    context, labels = focus.focus(FILES, "fix offset", ev)
+    raw = json.dumps(dict(label="2", replacement="return x*2"))
+    patch = focus.normalize(raw, labels)
+    assert json.loads(patch)["edits"][0]["path"] == labels["2"][0]
+    assert "2|" in context["source"]
+    assert focus.normalize(raw, {}) == "{}"
+    assert focus.normalize('{"label":"1","label":"2","replacement":""}', labels) == "{}"
+
+
+def synthetic_results():
+    fixes = [f"{i:040x}" for i in range(30)]
+    data = dict(roster=[["humanize", f"{i+100:040x}", fix, 1] for i,fix in enumerate(fixes)],
+                fields=["status", *report.FIELDS], arms=list(report.NAMES), plan="0"*64,
+                probes={f:"invalid" for f in fixes},
+                focus={f:["invalid",1,0,0] for f in fixes}, models={})
+    for model in study.MODELS:
+        results = {}
+        for fix in fixes:
+            results[fix] = []
+            for arm in report.NAMES:
+                attempts = 2 if arm.endswith("_retry") else 1
+                results[fix].append(["invalid",1,0,0,0,0,0,0,0,attempts,10,42,0,0,0])
+        data["models"][model] = dict(weights="a"*64, results=results)
+    return data
+
+
+def test_report_preserves_losses_and_refuses_missing_or_mismatched_pairs():
+    data = synthetic_results()
+    model = data["models"][study.MODELS[0]]["results"]
+    row = model["0"*40]
+    row[report.NAMES.index("keyword_retry")] = ["success",1,0,1,1,0,0,0,0,2,10,42,0,1,0]
+    row[report.NAMES.index("essentials_retry")][8] = 1
+    summary = report.report(data)
+    assert summary["arms"]["essentials_retry"]["losses"] == 1
+    assert summary["arms"]["essentials_retry"]["attempts"] == 60
+    assert summary["arms"]["keyword_retry"]["calls"] == 120
+    row[0][2] = 1
+    with pytest.raises(ValueError):
+        report.report(data)
+    row[0][2] = 0
+    row.pop()
+    with pytest.raises(ValueError):
+        report.report(data)
+    del model["0"*40]
+    with pytest.raises(ValueError):
+        report.report(data)
