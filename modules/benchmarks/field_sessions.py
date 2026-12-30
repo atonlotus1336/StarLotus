@@ -12,7 +12,7 @@ import time
 from contextlib import closing, nullcontext
 
 HOSTS = ("codex", "claude-code", "hermes", "moa", "pi", "opencode", "antigravity", "cursor",
-         "deepseek-harness")
+         "deepseek-harness", "workspace")
 ARMS = ("stock", "keyword", "essentials")
 KINDS = ("ordinary", "scripted", "demo")
 OUTCOMES = ("passed", "failed", "abandoned", "unverified")

@@ -1,5 +1,6 @@
 """Synthetic, opt-in diary tests. Never consult the calling host's identity."""
 from contextlib import closing
+import os
 from pathlib import Path
 import sys
 import tempfile
@@ -19,7 +20,7 @@ def private(monkeypatch):
         folder = Path(temp)
         field.activity.enable(folder)
         field.diary.init(folder/"diary")
-        monkeypatch.setattr(field, "os", SimpleNamespace(environ={}))
+        monkeypatch.setattr(field, "os", SimpleNamespace(environ={}, name=os.name))
         with closing(field.diary.connect(folder/"diary")) as db:
             yield db, folder
 
@@ -78,3 +79,33 @@ def test_native_id_and_comparable_arms(private):
         field.start(*args, arm, "one model")
         field.finish(*args, "failed", "unused", 0, "unchecked")
     assert field.report(db)["codex"]["models_with_all_arms"] == 1
+
+
+def test_audit_separates_raw_calls_and_outcomes(private):
+    db, folder = private
+    diary = folder / "diary"
+    assert set(field.HOSTS) == set(field.activity.HOSTS)
+    empty = field.audit(diary, folder)
+    assert empty["counter_enabled"] and not (folder / "daily.sqlite").exists()
+    assert all(not any(group.values()) for group in empty["hosts"].values())
+    field.activity.record(folder, "codex", "star_search", True, environ={})
+    field.diary.start(db, "script", "codex", "stock", "scripted", "sample-m", True)
+    field.start(db, folder, "pi", "open-id", "stock", "sample-m")
+    field.start(db, folder, "workspace", "private-id", "keyword", "sample-m")
+    field.activity.record(folder, "workspace", "star_search", True,
+                          environ={"HERMES_SESSION_ID": "private-id"})
+    field.finish(db, folder, "workspace", "private-id", "passed", "voluntary", 0, "correct",
+                 impact="changed")
+    field.start(db, folder, "hermes", "other-id", "keyword", "sample-m")
+    field.finish(db, folder, "hermes", "other-id", "passed", "unused", 0, "unchecked")
+    files = [diary, folder / "daily.sqlite"]
+    before = [p.read_bytes() for p in files]
+    report = field.audit(diary, folder)["hosts"]
+    assert before == [p.read_bytes() for p in files]
+    assert report["codex"]["unlinked_calls"] == 1
+    assert report["codex"]["enrolled"] == report["codex"]["linked"] == 0
+    assert report["pi"]["enrolled"] == 1 and report["pi"]["closed"] == 0
+    assert report["hermes"]["closed"] == 1 and report["hermes"]["linked"] == 0
+    assert report["workspace"] == dict(enrolled=1, closed=1, linked=1, calls=1,
+                                      unlinked_calls=0, with_hit=1, changed_with_hit=1)
+    assert "private-id" not in str(report) and "sample-m" not in str(report)

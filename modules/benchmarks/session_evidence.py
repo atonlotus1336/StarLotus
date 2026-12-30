@@ -10,7 +10,8 @@ from pathlib import Path
 import sqlite3
 import sys
 
-sys.path.insert(0, str(Path(__file__).resolve().parents[1] / "marm"))
+HERE = Path(__file__).resolve().parent
+sys.path[:0] = [str(HERE), str(HERE.parent / "marm")]
 import activity
 import field_sessions as diary
 
@@ -126,6 +127,7 @@ def report(db):
                                     correction_seconds=rework or 0, measured=int(rework is not None)).items():
                 detail[name] = detail.get(name, 0) + count
         for key,value in dict(sessions=1, calls=calls, hits=hits, automatic_calls=auto,
+                              with_hit=int(hits > 0),
                               available=int(choice != "unavailable"),
                               voluntary_with_direct_call=int(choice == "voluntary" and calls > auto),
                               changed=int(decision == "changed"), confirmed=int(decision == "confirmed"),
@@ -145,11 +147,44 @@ def report(db):
     return groups
 
 
+def audit(database, folder):
+    """Separate reported outcomes from raw activity. Never infer sessions from calls."""
+    if (database.is_symlink() or not database.is_file() or folder.is_symlink() or not folder.is_dir()
+            or (folder / "daily.sqlite").is_symlink() or (folder / "enabled").is_symlink()):
+        raise ValueError("expected a private diary and counter directory")
+    if os.name == "posix" and database.stat().st_mode & 0o077:
+        raise ValueError("session diary must be owner-only")
+    with closing(sqlite3.connect(database.resolve().as_uri() + "?mode=ro", uri=True)) as db:
+        db.execute("BEGIN")
+        verified = report(db)
+        totals = {host: dict(enrolled=0, closed=0, linked=verified[host]["linked"],
+                             calls=0, unlinked_calls=0, with_hit=0, changed_with_hit=0)
+                  for host in HOSTS}
+        for host, started, closed in db.execute(
+                "SELECT host,count(*),count(elapsed) FROM sessions "
+                "WHERE kind='ordinary' AND normal_search=1 GROUP BY host"):
+            if host not in totals:
+                raise ValueError("unknown diary host")
+            totals[host].update(enrolled=started, closed=closed)
+        for host, group in verified.items():
+            for key in ("with_hit", "changed_with_hit"):
+                totals[host][key] = sum(arm[key] for arm in group["arms"].values())
+    for row in activity.summary(folder):
+        if row["host"] not in totals:
+            raise ValueError("unknown activity host")
+        for key in ("calls", "unlinked_calls"):
+            totals[row["host"]][key] += row[key]
+    switch = folder / "enabled"
+    return dict(counter_enabled=switch.is_file() and switch.stat().st_size == 32, hosts=totals)
+
+
 def main():
     cli = argparse.ArgumentParser(description=__doc__)
     cli.add_argument("database", type=Path)
     subs = cli.add_subparsers(dest="command", required=True)
     subs.add_parser("report")
+    inspect = subs.add_parser("audit", help="Read-only counts, separating activity from ordinary sessions")
+    inspect.add_argument("folder", type=Path)
     begin = subs.add_parser("start")
     close = subs.add_parser("finish")
     for sub in (begin, close):
@@ -168,6 +203,9 @@ def main():
     close.add_argument("--impact", choices=IMPACT, default="unknown")
     close.add_argument("--rework-seconds", type=int, help="correction time excluding review")
     args = cli.parse_args()
+    if args.command == "audit":
+        print(json.dumps(audit(args.database, args.folder), indent=2))
+        return
     with closing(diary.connect(args.database)) as db:
         if args.command == "report":
             print(json.dumps(report(db), indent=2))
