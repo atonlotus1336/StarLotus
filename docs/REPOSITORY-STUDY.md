@@ -80,5 +80,8 @@ The separate diary is for genuine work with normal search available. The operato
     python3 -B "$reader" "$diary" start "$activity" codex essentials "$model" --ordinary
     python3 -B "$reader" "$diary" finish "$activity" codex passed voluntary 25 correct --ordinary
     python3 -B "$reader" "$diary" report
+    python3 -B "$reader" "$diary" audit "$activity"
+
+The read-only audit lists every reader host, including workspace, even when a diary is empty. Enrolled and closed counts cover ordinary work with normal search available. Linked sessions have a measured call between enrollment and completion. A hit and a reported change in the same session cannot establish causation. Raw calls without an ID appear under `unlinked_calls`. When a client supplies no native ID, set a unique `STARLOTUS_SESSION_ID` before starting that session and share it with the reader and diary commands. Never reuse an ID across tasks.
 
 Recording remains local. The diary stores keyed aliases, outcomes and counts. The new join subtracts the opening counters and accounts for UTC date changes. It separates closed sessions with and without matching calls. Zero matching calls cannot tell us whether search was unused or the reader lacked the session identity. Removing the enabled switch stops recording. Changing the key invalidates an open linkage. Test and benchmark traffic must use `STARLOTUS_NO_METRICS=1`. Never enter simulated work, scripted trials or demonstrations as ordinary sessions. No adoption result is claimed here.

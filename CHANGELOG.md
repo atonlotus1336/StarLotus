@@ -2,7 +2,7 @@
 
 ## Unreleased
 
-- [Guide search](docs/SEARCH-REVIEW.md) recognizes simple word endings in headings and gives closely ranked sources more room in the first three hits. The [session audit](docs/SEARCH-REVIEW.md#ordinary-coding-evidence) separates reported outcomes from anonymous calls and covers the workspace reader.
+- [Guide search](docs/SEARCH-REVIEW.md) recognizes simple word endings in headings and gives closely ranked sources more room in the first three hits. The [session audit](docs/REPOSITORY-STUDY.md#ordinary-sessions) separates reported outcomes from anonymous calls and covers the workspace reader.
 
 - Choose Essentials or Advanced and opt into [five task levels](docs/LOCAL-MODELS.md). Existing recipes and explicit pack controls remain available. The [local pilot](docs/ADAPTIVE-RESULTS.md) found no consistent gain over search. Ordinary sessions can record setup and level separately.
 

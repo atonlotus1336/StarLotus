@@ -28,14 +28,6 @@ When a heading matches one query term exactly, another term can match a simple E
 
     python -I -B -S modules/benchmarks/document_queries.py --snapshot "../knowledge.sqlite" --project "StarLotus"
 
-### Ordinary coding evidence
-
-[Either] Point the [audit](../modules/benchmarks/session_evidence.py) at the existing diary and the corresponding reader counter directory. Follow the [opt-in procedure](REPOSITORY-STUDY.md#ordinary-sessions) for real work.
-
-    python -I -B -S modules/benchmarks/session_evidence.py "../sessions.db" audit "../usage"
-
-Each host has separate counts for enrolled and closed ordinary sessions with normal search available. Linked sessions have a measured call between enrollment and completion. A hit and a reported change in the same session cannot establish causation. Raw and unlinked calls appear separately. Never count anonymous activity, test runs or benchmark responses as ordinary sessions.
-
 ### Historical guide corpus
 
 The following table and passage measurements use the earlier guide text. The coding guide itself is part of the corpus, so changing instructions can affect both rankings.
