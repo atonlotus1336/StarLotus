@@ -72,6 +72,20 @@ The [complete catalogue](docs/parts/README.md) covers **52 parts**, 37 selection
 
 ## Advanced documentation
 
+<details>
+<summary>See how clients connect to the shared core</summary>
+
+<a href="assets/starlotus-map.webp">
+  <picture>
+    <source media="(max-width: 740px)" srcset="assets/starlotus-map-mobile.webp">
+    <img src="assets/starlotus-map.webp" alt="Clients connect to the shared core for routing and review. The client runs permitted work and reports its results." width="100%">
+  </picture>
+</a>
+
+[Open the full diagram](assets/starlotus-map.webp)
+
+</details>
+
 [Architecture](docs/ARCHITECTURE.md) · [Documentation](docs/README.md) · [Research and limitations](docs/EVIDENCE.md) · [Compatibility](COMPATIBILITY.md) · [Attribution](ATTRIBUTION.md)
 
 StarLotus is distributed under [GNU GPL version 3](LICENSE). See the [distribution guide](PRIVATE-DISTRIBUTION.md) and [third-party notices](THIRD-PARTY-NOTICES.md). Maintainers should read [AGENTS.md](AGENTS.md) and the Git-only file `KIT-MAINTENANCE.md`.
