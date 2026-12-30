@@ -80,3 +80,48 @@ def test_real_hook_and_context(project):
     assert request(dict(query=text), "--tool", "star_context") == ws.lookup(*project, text)
     (root/"items.py").unlink()
     assert request(event, "--hook-root", str(root)) == {}
+
+
+def test_managed_connection_tracks_citations_and_rejects_drift(project):
+    from shutil import copyfile
+    from test_reader_refresh import rpc
+
+    db, name, root = project
+    kit = root.parent/"kit"
+    notes = root.parent/"notes.db"
+    build(notes, name, [ROOT/"docs/QUICK-START.md"])
+    server = "modules/adapters/native_server.py"
+    required = [server, "modules/worker-transport/worker_port/mcp.py"]
+    required += ["modules/marm/"+n+".py" for n in
+                 ("index", "context", "catalog", "activity", "marm", "workspace")]
+    hashes = {}
+    for item in required:
+        (kit/item).parent.mkdir(parents=True, exist_ok=True)
+        copyfile(ROOT/item, kit/item)
+        hashes[item] = ws.sha256((kit/item).read_bytes()).hexdigest()
+    (kit/"managed-files.json").write_text(json.dumps(dict(
+        install_root=str(kit), files=required, sha256=hashes)))
+    cmd = [sys.executable, "-IB", str(kit/server), "--database", str(notes),
+           "--project", name, "--assist", "--source-root", str(root), "--code-index", str(db)]
+    with subprocess.Popen(cmd, stdin=subprocess.PIPE, stdout=subprocess.PIPE) as proc:
+        try:
+            rpc(proc, "initialize", dict(protocolVersion="2025-06-18", capabilities={},
+                                         clientInfo=dict(name="test", version="1")))
+            rpc(proc, "notifications/initialized", {}, None)
+
+            def ask(error=False):
+                reply = rpc(proc, "tools/call", dict(name="star_context", arguments=dict(query="price_total")))
+                assert reply["isError"] == error
+                if not error:
+                    return json.loads(reply["content"][0]["text"])
+
+            assert "* 3" in ask()["evidence"][0]["excerpt"]
+            (root/"items.py").write_text("def price_total(n): return n * 7\n")
+            assert ask()["reason"] == "stale"
+            ws.refresh(*project, ["items.py"])
+            assert "* 7" in ask()["evidence"][0]["excerpt"]
+            (kit/"modules/marm/workspace.py").write_text("raise RuntimeError\n")
+            ask(error=True)
+            assert proc.poll() is None
+        finally:
+            proc.stdin.close()

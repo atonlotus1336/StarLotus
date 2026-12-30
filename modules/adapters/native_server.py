@@ -37,7 +37,8 @@ class KnowledgeServer(Server):
     def context(self, query):
         if self.code and not query.lstrip().lower().startswith(("[symbol:", "[behavior]")):
             from workspace import lookup
-            return lookup(self.code[0], self.index.project, self.code[1], query)
+            with closing(self.index.open()):
+                return lookup(self.code[0], self.index.project, self.code[1], query)
         from catalog import decision
         return decision(self.index, query)
 
