@@ -4,6 +4,14 @@
 
 The [100 questions](../modules/benchmarks/document_queries.json) cover 20 project guides. Each question has one intended guide. Some answers also appear elsewhere. The development team wrote the questions after designing the changes. This measures retrieval on familiar documentation. It cannot establish performance on unseen projects or how often an assistant completes a repair.
 
+[Either] Run `python -I -B -S modules/benchmarks/document_queries.py --details` from the checkout. With the updated coding guide, the intended guide ranked first **86/100** times with revised search and **71/100** with earlier search. Top three counts were 93 and 89. Mean reciprocal ranks through ten were 0.9072 and 0.8127. Both arms used the same updated files. The removal question still reached first place.
+
+Twenty-one questions gained first place. Six lost it, covering memory retention, Pi context, ordinary sessions, invalid answers, the Qwen3 trial and procedure selection. Of 499 passages, 378 exceeded 800 characters. Compact search preserved all 100 top-five lists. Combined input SHA-256 was `e92cb089bcd084c5bc9ca9e4c129b520a9f4c7e8a86d8a2dd9a21d11f6ee0ae8`.
+
+### Historical guide corpus
+
+The following table and passage measurements use the earlier guide text. The coding guide itself is part of the corpus, so changing instructions can affect both rankings.
+
 | Measure | Earlier search | Revised search |
 | --- | ---: | ---: |
 | Intended guide at rank one | 75/100 | 87/100 |

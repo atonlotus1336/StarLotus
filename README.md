@@ -10,33 +10,11 @@ StarLotus gives coding assistants a shared set of project rules, local search wi
 
 The trial indexes a sample, checks a citation, follows two links, rejects a missing result and restores temporary settings. It needs no model or account. Start with [Essentials](docs/LOCAL-INTEGRATIONS.md). It includes cited search, an advisory list of known destructive command patterns and local setup. A host hook must enforce any denial. Hermes enforcement is unsupported. The patterns can be bypassed. An unflagged command can still be destructive. Native host registration is opt-in.
 
-**Can it find the right guide?** On [100 development questions](docs/SEARCH-REVIEW.md), the intended guide ranked first 87 times, up from 75. Five first-place hits were lost. Build a fresh snapshot from the original documents to use the new passage boundaries. The [host checks](docs/SEARCH-REVIEW.md#host-evidence) distinguish scripted calls, discovery and missing editor evidence.
+**For a coding task**, [index a few Python files](docs/REPAIR-WORKFLOW.md#find-code-before-an-edit), inspect the cited definition and possible callers, then run the relevant tests. Refresh changed files explicitly. Automatic context and [local session measurement](docs/REPAIR-WORKFLOW.md#measure-ordinary-work) are opt-in.
 
-**How much can I read?** Search returns whole indexed file passages up to 2,000 characters. In the [guide benchmark](docs/SEARCH-REVIEW.md#complete-passages), 376 of 499 results exceeded the old 800-character limit. Automatic context keeps a 4,096-byte evidence budget. [Managed MCP connections](docs/SEARCH-REVIEW.md#reader-updates) can pick up subsequent reader upgrades on the next call.
+**Does search help?** On [100 guide questions](docs/SEARCH-REVIEW.md) the intended guide ranked first 86 times with revised search and 71 with earlier search. In [30 new Python issues across 11 repositories](docs/DECISION-RESULTS.md), two models chose an upstream file 47 of 60 times with Essentials, 45 with keyword and 39 with stock literal search. Only six issues had usable tests. Each condition passed **1 of 12** attempts. Essentials caused three observed regressions versus one each for the others. A repair advantage remains unproven.
 
-**Does it find relevant files?** On [120 additional changes](docs/BLIND-REPAIRS.md#extension-with-120-additional-changes), indexed search found a changed file in the top three 107 times, keyword 91 and weighted search 95. Most of the gain came from pytest.
-
-**Does it help with repairs?** In a [rerun on 100 historical Python issues](docs/REPAIR-RESULTS.md), three models each tried every issue. Original Essentials solved 37 of 300 attempts, revised Essentials solved 28, and keyword search solved 19. The revised policy withheld more patches and reduced observed regressions from 50 to 3. Its estimated gain over keyword was 3 percentage points, with a 95% interval from −1.67 to +8.00.
-
-A [conditional retry](docs/REPAIR-RESULTS.md#conditional-retry-follow-up) passed **36 of 300 attempts across 19 distinct issues**. Nine passes came from a correction. Four of 164 graded patches caused regressions. This exploratory follow-up reused earlier first responses. [Recompute the scores offline](docs/REPAIR-RESULTS.md#check-the-numbers-offline).
-
-**Do better excerpts lead to fixes?** In a [30-change repository pilot](docs/REPOSITORY-STUDY.md), indexed search showed a changed file in 26 cases and keyword search in 18. Essentials changed the selected patch in 7 of 60 paired comparisons against keyword. **None of the 420 condition outcomes solved the task.** The two local models produced 50 edits that passed the parent checks but failed hidden grading. The [paired measurements](docs/repository-pilot.json) include rejections and matched retries.
-
-The [prospective multilingual study](docs/PROSPECTIVE-RETRY.md) targets 300 distinct issues across five languages. As of 28 December 2026, **0 of 300 issues were enrolled**. Performance on unseen issues remains unmeasured.
-
-**How does a host control workers?** The [execution provider pack](modules/execution-providers/README.md#optional-owner-controls) supports revocable grants without scheduled expiry, shared restrictions, sandbox checks and verified reviewer instructions. Hosts opt in and still approve each job. [Read the limits of the provider trials](docs/REPAIR-RESULTS.md#provider-timing-checks).
-
-Earlier results were mixed. In a [30-issue comparison](docs/PAIRED-ISSUES.md#thirty-upstream-issues) with GPT-OSS 120B, keyword search passed 18 of 90 attempts and Essentials passed 16. Both solved seven distinct issues. [Matched controls](docs/PAIRED-ISSUES.md#guard-only-regression-audit) also show a regression warning for guard guidance.
-
-In a separate [32-task local study](docs/UNSEEN-REPAIRS.md), indexed search retrieved the changed file 22 times and keyword search 16 times. Each method solved the same one task.
-
-For a coding task, [attach a project snapshot](docs/REPAIR-WORKFLOW.md), look up an exact symbol or related tests, and check the proposed edit against the project. Daily counters are opt-in and local.
-
-Use Essentials when you need [citations, relationship paths](docs/EVIDENCE.md#when-provenance-changes-the-answer) or reversible setup. Keep regression tests in the loop.
-
-[Test feedback and one retry](docs/REPAIR-LOOP.md) · [Five multi-file reference fixes](docs/PAIRED-ISSUES.md#five-multi-file-reference-fixes) · [API selection](docs/API-REPAIRS.md) · [Two-file trials](docs/PROJECT-TRIALS.md) · [Six upstream bugs](docs/REPAIR-DECISIONS.md#six-upstream-bugs) · [Bounded repairs](docs/BLIND-REPAIRS.md#bounded-repair-trial) · [Earlier Click pilots](docs/PAIRED-ISSUES.md#earlier-click-pilot)
-
-[Automatic context](docs/AUTOMATIC-CONTEXT.md) · [DeepSeek Harness](tools/dsh/README.md) · [Integration checks](docs/CRITIQUE-REVIEW.md) · [Local setup comparison](docs/LEVEL-TRIALS.md)
+[Verify the decisions](docs/DECISION-RESULTS.md#verify-the-evidence) · [Earlier repair trials](docs/REPAIR-RESULTS.md) · [Repository pilot](docs/REPOSITORY-STUDY.md) · [Multilingual study status](docs/PROSPECTIVE-RETRY.md) · [Host evidence](docs/SEARCH-REVIEW.md#host-evidence)
 
 [**Install StarLotus**](#install-starlotus) · [Experimental presets](#experimental-presets) · [Module catalogue](#module-catalogue) · [Configuration and removal](#configuration-and-removal) · [Advanced documentation](#advanced-documentation)
 

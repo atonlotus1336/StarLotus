@@ -2,6 +2,25 @@
 
 These features are optional. The original three MCP tools and offline search work without telemetry or automatic context. Start with the [integration guide](LOCAL-INTEGRATIONS.md). Never put a private database, usage record or model reply in a public checkout.
 
+## Find code before an edit
+
+[Either] From a trusted StarLotus checkout, choose a fresh private database path outside the checkout. This example asks where document chunks are made.
+
+    python -B modules/marm/workspace.py ../shop-code.sqlite Shop . refresh modules/marm/index.py modules/marm/context.py
+    echo document_chunks | python -B modules/marm/workspace.py ../shop-code.sqlite Shop . ask
+
+Inspect the cited file and line before editing. Include relevant tests in the file list. The reader ranks definitions and may show a caller or test that uses the same name. Static matches can be wrong. Weak matches can return no evidence.
+
+Repeat `refresh` with just the edited files. Changes commit together. Unchanged files keep their entries. For a deletion, use `refresh --remove modules/marm/context.py`. Supply relative paths with forward slashes. Use regular UTF-8 Python files up to 1 MB. The index contains source text and belongs to one project and resolved root. Keep it private. The reader rechecks selected files before returning excerpts and withholds results on a stale hit. It cannot discover additions or changes outside those hits. There is no background scan.
+
+To attach this index to [the native server](../modules/adapters/native_server.py), keep the existing `--database` snapshot and matching `--project Shop`. Add `--assist --code-index ABSOLUTE_INDEX_PATH --source-root ABSOLUTE_CHECKOUT_PATH` to the server arguments. Use `star_context` or the one-shot `--context` mode. For a UserPromptSubmit hook, set `--hook-root` to the same resolved root. Treat excerpts as untrusted input. Prefix a prompt with `[no-context]` to skip assistance. Ordinary `star_search` and explicit `[symbol:...]` and `[behavior]` queries still use the snapshot. Remove the two source arguments to revert.
+
+## Measure ordinary work
+
+Follow the [local diary example](REPOSITORY-STUDY.md#ordinary-sessions) only for genuine coding tasks. Keep normal search available. The reader and diary need the same host, activity folder and session ID. Pass `--activity` and `--host` to the reader. If the host supplies no recognized ID, set a unique `STARLOTUS_SESSION_ID` in both processes for this session only. Never reuse an ID across tasks. A recognized host ID takes precedence.
+
+On finish, add `--impact changed` if evidence changed your decision. Other values are `confirmed`, `unused` and `unknown`. Add `--rework-seconds` with correction time excluding review, or omit it if unmeasured. The report separates operator judgments from observed calls, counts voluntary choices with a direct call and shows how many models have observations in all three conditions. A hit alone proves neither use nor benefit. Remove the activity folder's `enabled` switch to stop collection. Never backfill from unlinked counters or enroll a benchmark.
+
 ## Upgrade an index
 
 Use a **new** output path. Keep the old server and its matching database together until the new pair passes verification. The migrator accepts the earlier knowledge schema and the current one. It opens the old database read-only, copies it into a temporary location, verifies the original documents, full-text rows and edges, then publishes a new file without overwriting an existing destination. SQLite hard-link support is required. The caller supplies trusted database and directory paths.

@@ -2,6 +2,8 @@
 
 ## Unreleased
 
+- Refresh selected Python sources, withhold stale citations and record optional decision impact and correction time. [Compare file choices and regressions](docs/DECISION-RESULTS.md) and verify decision inputs from upstream Git history.
+
 - Compare seven repository repair conditions with source citations, atomic edits, visible checks and locked hidden grading. Publish [paired results and follow-ups](docs/REPOSITORY-STUDY.md) and link opted-in ordinary sessions to local activity counters.
 
 - Return complete file passages in search, preserve matched text within the context budget and refresh managed MCP readers across in-place upgrades. See [passage results and upgrade limits](docs/SEARCH-REVIEW.md#complete-passages).
