@@ -14,7 +14,7 @@ The **52 parts** are grouped by what they do. Browse the nine categories in any 
 
 [Run a local demonstration](../DEMONSTRATIONS.md) to see what you can verify offline and which parts require a manual review or a separate host.
 
-For a [Custom install](../UNIVERSAL-INSTALL.md#custom), choose the parts you need across any categories. For example, **Level 1** combines Constitution from Foundation, ICM Workspace from Context management and Caveman from Adaptive communication. You can also select just one of them.
+For a [Custom install](../UNIVERSAL-INSTALL.md#custom), choose the parts you need across any categories. For example, you can combine Constitution, ICM Workspace and Caveman or select just one. The [five task levels](../LOCAL-MODELS.md) guide individual requests and leave installed packs unchanged.
 
 Select a name or **Understand** to learn how a part helps. **Install** explains what ships with it. **Configure** shows which settings you can change.
 
