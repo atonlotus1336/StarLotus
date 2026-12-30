@@ -13,8 +13,13 @@ sys.path.insert(0, str(ROOT))
 from installer.lib import assistance as a
 
 
-@pytest.mark.parametrize("number,task", enumerate((
-    "describe this", "edit the parser", "find callers", "debug a regression", "coordinate across files"), 1))
+@pytest.mark.parametrize("number,task", [
+    (1, "describe this"),
+    (2, "edit the parser"),
+    (3, "find callers"),
+    (4, "debug a regression"),
+    (5, "coordinate across files"),
+])
 def test_adapt(number, task):
     result = a.select(task)
     assert result["level"] == number
@@ -94,3 +99,8 @@ def test_small_distribution(tmp_path):
     answer = subprocess.check_output([sys.executable, "-IBS", "installer/lib/assistance.py"],
                                      cwd=tmp_path/"StarLotus", input=b"find callers")
     assert json.loads(answer)["level"] == 3
+    event = dict(hook_event_name="UserPromptSubmit", cwd=str(tmp_path), prompt="review a regression")
+    hook = subprocess.check_output([sys.executable, "-IBS", "installer/lib/assistance.py",
+                                    "--hook-root", str(tmp_path)], cwd=tmp_path/"StarLotus",
+                                   input=json.dumps(event).encode())
+    assert json.loads(hook)["hookSpecificOutput"]["additionalContext"] == a.CARDS[3]
