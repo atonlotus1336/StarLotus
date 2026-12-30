@@ -18,11 +18,11 @@ TOOLS = {"execution-efficiency": "efficiency", "verified-execution": "verify",
 
 def test_understand_precedes_examples():
     catalog = parts.catalog()
-    home = (ROOT / "README.md").read_text(encoding="utf-8")
+    index = (ROOT / "docs/parts/README.md").read_text(encoding="utf-8")
     assert set(catalog["profiles"]["performance"]) == set(TOOLS)
     definitions, benefits = set(), set()
     for row in catalog["parts"]:
-        assert parts.guide_links(row["card"]) in home
+        assert parts.guide_links(row["card"].removeprefix("docs/parts/")) in index
         card = (ROOT / row["card"]).read_text(encoding="utf-8")
         content = card.split('<a name="understand"></a>')[1].strip().split("\n## ")[0]
         what, why = content.split("**What it is**")[1].split("**How it upgrades your harness**")

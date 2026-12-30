@@ -2,7 +2,7 @@
 
 # Module catalogue
 
-[Choose an installation](../UNIVERSAL-INSTALL.md) · [Experimental presets](../LOCAL-MODELS.md) · [Configure packs](../PACK-CONTROLS.md) · [Compatibility](../../COMPATIBILITY.md) · [Inventory](parts.json) · [Attribution](../../ATTRIBUTION.md)
+[Choose an installation](../UNIVERSAL-INSTALL.md) · [Local task levels](../LOCAL-MODELS.md) · [Configure packs](../PACK-CONTROLS.md) · [Compatibility](../../COMPATIBILITY.md) · [Inventory](parts.json) · [Attribution](../../ATTRIBUTION.md)
 
 The 52 entries include 27 exports with code, 10 guidance or example exports, 12 full-kit components and 3 external or design entries. The 27 include Prime/OMP contract utilities and n8n templates. A script in an export does not imply a working host connection.
 
@@ -32,6 +32,15 @@ Select a name or **Understand** to learn how a part helps. **Install** explains 
 | Connect a client across categories | [Shared harness tools](#harness-interoperability) |
 
 ## How to choose
+
+| Maturity | What it covers | How to use it |
+|---|---|---|
+| Supported | Essentials and Advanced starter packs, project preview, verification and rollback | Use the documented local path. Host enforcement and third-party services require separate qualification. |
+| Preview | Adaptive task guidance and optional packs beyond those seven, including memory, personal style and worker integrations | Choose explicitly, check compatibility and evaluate on your own project. |
+| Research | Benchmark runners, replay data and experimental repair policies | Use a separate checkout for evaluation. No setup runs benchmarks or enables repair experiments. |
+
+These labels describe support scope. Passing a local check cannot establish better coding outcomes. Delivery labels below explain which files ship. A design or an external service entry supplies no local implementation.
+
 
 The guides cover different decisions. Follow [a draft through an n8n workflow](n8n/README.md#understand), [trace a missing source in MARM](marm/README.md#understand) or [compare three versions of one status update](caveman/README.md#understand). If a name is unfamiliar, see [the glossary](../ARCHITECTURE.md#terms-you-will-see).
 

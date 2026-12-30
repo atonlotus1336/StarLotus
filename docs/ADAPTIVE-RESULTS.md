@@ -38,3 +38,9 @@ Each condition used one seed (211), temperature zero, 4,096 context tokens and a
     python -I -S -B modules/benchmarks/adaptive_levels.py --verify ../run.jsonl
 
 The verifier checks task order, guidance choice, prompt digests, scores and the published file digest. Calibration outcomes, token counts and timings are reported observations. Replay cannot authenticate model execution. Benchmark runs never count toward the [ordinary session target](REPOSITORY-STUDY.md#ordinary-sessions).
+
+## Measure a real session
+
+Follow the [private diary setup](REPOSITORY-STUDY.md#ordinary-sessions) with normal search available. On the start command add `--setup essentials` or `--setup advanced`. Add `--level auto` or a number only if guidance is actually in use. The existing comparison arm (stock, keyword or essentials) describes the search condition separately. For example, a session using Advanced tools can still have keyword as its search condition.
+
+Record [decision impact and correction time](REPAIR-WORKFLOW.md#measure-ordinary-work) at finish. The local report groups outcomes under each host, arm and `by_setup` entry. The level records the chosen mode for the whole session. Omit setup and level if unknown. Earlier sessions without these fields stay in the overall totals. No collection starts when you select a setup.

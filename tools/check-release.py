@@ -62,6 +62,10 @@ def check(pages, data, about=None):
             if (f"**{n} parts**" not in text or f"{packs} selections" not in text
                     or any(int(x) != packs for x in re.findall(r"\b[Aa]ll (\d+) packs", text))):
                 errors.append(f"{page}: stale count")
+        if page == "README.md" and ("(docs/parts/README.md)" not in text or
+                                   not all(f"[**{mode}**]" in text for mode in ("Essentials", "Advanced"))):
+            errors.append("README needs both modes and the catalogue link")
+        if page == "docs/parts/README.md":
             for part in parts:
                 if sum(line.startswith("| [" + part["name"] + "](") for line in text.splitlines()) != 1:
                     errors.append(f"{page}: missing or duplicate {part['id']}")
@@ -77,6 +81,8 @@ def check(pages, data, about=None):
 def selftest(pages, data):
     for key, modified, reason in (
         ("README.md", pages["README.md"].replace(" parts**", " components**"), "stale count"),
+        ("README.md", pages["README.md"].replace("[**Advanced**]", "advanced"), "both modes"),
+        ("docs/parts/README.md", pages["docs/parts/README.md"].replace("| [", "| "), "missing or duplicate"),
         ("README.md", pages["README.md"] + "\n[broken](absent-example.md)", "missing absent"),
         ("README.md", pages["README.md"] + "\n[broken](#absent-example)", "missing anchor"),
         ("THIRD-PARTY-NOTICES.md", "system-snapshot/absent", "private restore"),

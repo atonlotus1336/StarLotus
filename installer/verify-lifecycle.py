@@ -166,7 +166,7 @@ def verify() -> list[str]:
     source_hashes = json.loads((ROOT / "installer/coverage/source-hashes.json").read_bytes())
     required = TOKEN_COMPUTE_SOURCE_PATHS | {
         "installer/lib/native.py", "installer/lib/native_demo.py", "installer/integrate.py",
-        "installer/lib/trial.py", "docs/INDEPENDENT-TRIAL.md",
+        "installer/lib/trial.py", "installer/lib/assistance.py", "docs/INDEPENDENT-TRIAL.md",
         "tools/dsh/launch.mjs", "tools/dsh/verify.py", "tools/dsh/README.md",
         "modules/adapters/native_server.py", "modules/adapters/native_pi.ts",
         "modules/orchestration-core/source-hashes.json", "modules/marm/index.py",

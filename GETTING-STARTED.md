@@ -2,7 +2,7 @@
 
 # Try an example or export a portable ZIP
 
-**Installing into a project?** Choose [Recommended, Custom or Full](docs/UNIVERSAL-INSTALL.md). This page is for trying examples and making standalone archives. Exporting a ZIP leaves your project unchanged.
+**Installing into a project?** Choose [Essentials or Advanced](docs/UNIVERSAL-INSTALL.md). This page is for trying examples and making standalone archives. Exporting a ZIP leaves your project unchanged.
 
 StarLotus is licensed under GNU GPL version 3. Read the [license](LICENSE) and [third-party notices](THIRD-PARTY-NOTICES.md). The [catalog](docs/parts/README.md) shows which capabilities are available as files and which require a host.
 

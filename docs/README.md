@@ -1,10 +1,10 @@
 # StarLotus documentation
 
-Start with [Install StarLotus](UNIVERSAL-INSTALL.md). Choose **Recommended** for a local model, **Custom** for selected features or **Full** for every selectable pack and the core. Use the same installer for all three.
+Start with [Install StarLotus](UNIVERSAL-INSTALL.md). Choose **Essentials** for everyday coding or **Advanced** for extra checks and customization.
 
 | I want to… | Open |
 |---|---|
-| Choose a preset by task | [Experimental presets](LOCAL-MODELS.md) |
+| Choose local guidance by task | [Five adaptive levels](LOCAL-MODELS.md) |
 | Understand a feature before installing it | [Module catalogue](parts/README.md) |
 | Change a pack's mode or remove it | [Project controls](UNIVERSAL-INSTALL.md#change-your-mind) · [Pack settings](PACK-CONTROLS.md) |
 | Tell a coding agent exactly what to install | [Copy the setup request](UNIVERSAL-INSTALL.md#give-this-to-a-coding-agent) |
