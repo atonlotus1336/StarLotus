@@ -1,0 +1,203 @@
+"""Choose one task card. Optional calibration sends only fixed exercises to local Ollama."""
+import argparse
+import http.client
+import json
+from pathlib import Path
+import re
+import sys
+import time
+
+NAMES = ("Focus", "Validation", "Retrieval", "Review", "Coordination")
+CARDS = (
+    "Follow the brief. Make the smallest relevant change and give a concise answer.",
+    "Check the requested behavior and one boundary case. Use an available test. Report anything untested.",
+    "Find the relevant definition or decision. Check the cited source against the current file. "
+    "If the evidence is weak, use ordinary search or say what is missing.",
+    "Inspect the change and its callers. Check the failure and a passing control. "
+    "Look for a regression and report which checks actually ran.",
+    "Map dependencies and order the changes. Compare alternatives, preserve public contracts, "
+    "verify affected components together and identify a rollback point. Respect existing permissions.",
+)
+# Conservative space reservations for task work, in addition to the requested reply.
+RESERVE = (96, 256, 512, 1024, 2048)
+CUES = (
+    r"\b(multi[- ]?(file|module|step)|across|coordinate|migration|dependencies|architecture)\b",
+    r"\b(review|regressions?|debug|traceback|investigate|refactor|diagnose|failure)\b",
+    r"\b(find|locate|source|search|retrieve|citation|callers?|references?|lookup|where|index)\b",
+    r"\b(check|test|verify|validate|fix|repair|implement|edit|patch|change|update)\b",
+)
+EXERCISES = (
+    ("Return only the word fern in lowercase.", "fern"),
+    ("A value must be from 1 through 8 inclusive. Which of 0, 1, 8, 9 pass? Return comma-separated digits.", "1,8"),
+    ("Notes: D1 assigns blue to Pat. D2 assigns red to Lee. Return only the ID assigning red.", "D2"),
+    ("A valid size includes 10. The new rule accepts size < 10. Which of 7, 9, 10 now fails? Return the digit string.", "10"),
+    ("B depends on A. C depends on B. D depends on C. Return the build order as four letters, without separators.", "ABCD"),
+)
+OPTIONS = dict(num_ctx=2048, num_predict=64, temperature=0, seed=107)
+
+
+def select(task, level="auto", *, window=4096, used=0, reply=512, ceiling=5):
+    """A recommendation only. Never grants access or dispatches tools."""
+    if level not in ("auto", "1", "2", "3", "4", "5") or not task.strip() or len(task.encode()) > 16384:
+        raise ValueError("Supply a task up to 16 KiB and level auto or 1 through 5.")
+    if (any(type(n) is not int for n in (window, used, reply, ceiling))
+            or min(window, reply) < 1 or used < 0 or not 1 <= ceiling <= 5):
+        raise ValueError("Invalid context, usage, reply or assessment.")
+    room = window - used - reply
+    capacity = sum(room >= cost for cost in RESERVE)
+    if not capacity:
+        raise ValueError("Insufficient room. Trim input or reserve a smaller reply.")
+    auto = level == "auto"
+    requested = (next((5-i for i, pattern in enumerate(CUES) if re.search(pattern, task, re.I)), 1)
+                 if auto else int(level))
+    chosen = min(requested, capacity, ceiling if auto else 5)
+    return dict(level=chosen, name=NAMES[chosen-1], requested=requested, automatic=auto,
+                budget_ceiling=capacity, model_ceiling=ceiling if auto else None,
+                remaining_tokens=room, guidance=CARDS[chosen-1])
+
+
+def local(route, body=None):
+    connection = http.client.HTTPConnection("127.0.0.1", 11434, timeout=120)
+    try:
+        connection.request("GET" if body is None else "POST", "/api/"+route,
+                           None if body is None else json.dumps(body), {"Content-Type": "application/json"})
+        response = connection.getresponse()
+        if response.status != 200:
+            raise ValueError(f"Ollama returned {response.status}")
+        return json.loads(response.read(1000000))
+    finally:
+        connection.close()
+
+
+def identity(model):
+    if not re.fullmatch(r"[\w./:-]{1,160}", model) or "cloud" in model.casefold():
+        raise ValueError("Use an installed local model tag.")
+    for item in local("tags")["models"]:
+        if (item["name"] == model and not item.get("remote_host") and not item.get("remote_model")
+                and re.fullmatch("[0-9a-f]{64}", item["digest"])):
+            return item["digest"]
+    raise ValueError("Exact local model tag required. No model will be downloaded.")
+
+
+def generate(model, messages, schema, options):
+    start = time.monotonic()
+    payload = dict(model=model, messages=messages, stream=False, format=schema, options=options)
+    if model.startswith(("qwen3:", "deepseek-r1:")):
+        payload["think"] = False
+    data = local("chat", payload)
+    if not data["done"] or data["model"] != model or data.get("remote_host"):
+        raise ValueError("Incomplete or unexpected model reply.")
+    return data, round(1000 * (time.monotonic()-start))
+
+
+def ceiling(results):
+    if len(results) != len(EXERCISES) or any(type(x) is not bool for x in results):
+        raise ValueError("Expected five scored checks.")
+    return max(1, next((i for i, ok in enumerate(results) if not ok), 5))
+
+
+def assess(model):
+    digest = identity(model)
+    schema = dict(type="object", properties={"answer": {"type": "string"}},
+                  required=["answer"], additionalProperties=False)
+    passed, latency, capped = [], [], []
+    for question, answer in EXERCISES:
+        data, ms = generate(model, [dict(role="user", content=question)], schema, OPTIONS)
+        latency.append(ms)
+        capped.append(data.get("done_reason") != "stop")
+        try:
+            value = json.loads(data["message"]["content"])
+        except ValueError:
+            value = None
+        passed.append(not capped[-1] and value == {"answer": answer})
+    if identity(model) != digest:
+        raise ValueError("Local model changed during assessment.")
+    return dict(schema=1, model=model, digest=digest, checks=passed, ceiling=ceiling(passed),
+                elapsed_ms=latency, truncated=capped)
+
+
+def limit(path, model):
+    if path is None:
+        if model:
+            raise ValueError("Use --model with --assessment or --probe.")
+        return 5
+    with path.open(encoding="utf-8-sig") as src:
+        raw = src.read(8193)
+        if len(raw) > 8192:
+            raise ValueError("Assessment too large.")
+        report = json.loads(raw)
+    if (not model or report["schema"] != 1 or report["model"] != model
+            or report["digest"] != identity(model) or report["ceiling"] != ceiling(report["checks"])):
+        raise ValueError("Assessment does not match the installed model. Re-run --probe.")
+    return report["ceiling"]
+
+
+def task_options(parser):
+    parser.add_argument("--level", choices=("auto", "1", "2", "3", "4", "5"))
+    parser.add_argument("--window", type=int, default=4096, help="Context capacity in tokens")
+    parser.add_argument("--used", type=int, default=0, help="Tokens already occupied, including the task")
+    parser.add_argument("--reply", type=int, default=512, help="Tokens to reserve for output")
+    parser.add_argument("--model", help="Exact installed Ollama tag for the optional assessment")
+    parser.add_argument("--assessment", type=Path)
+
+
+def read_task(args, default="auto"):
+    return select(sys.stdin.buffer.read(16385).decode(), args.level or default, window=args.window,
+                  used=args.used, reply=args.reply, ceiling=limit(args.assessment, args.model))
+
+
+def hook(args):
+    """Emit only a static card for a matching project. Never forward the event to a provider."""
+    try:
+        raw = sys.stdin.buffer.read(65537)
+        if len(raw) > 65536:
+            return {}
+        event = json.loads(raw)
+        root = args.hook_root
+        cwd = Path(event["cwd"])
+        if (event.get("hook_event_name") != "UserPromptSubmit" or not root.is_absolute()
+                or not cwd.is_absolute() or not cwd.is_dir() or not root.is_dir()
+                or not cwd.resolve(strict=True).is_relative_to(root.resolve(strict=True))
+                or not isinstance(event["prompt"], str)
+                or event["prompt"].lstrip().casefold().startswith("[no-context]")):
+            return {}
+        result = select(event["prompt"], args.level or "auto", window=args.window,
+                        used=args.used, reply=args.reply, ceiling=limit(args.assessment, args.model))
+        return {"hookSpecificOutput": {"hookEventName": "UserPromptSubmit",
+                                      "additionalContext": result["guidance"]}}
+    except (ValueError, TypeError, KeyError, AttributeError, OSError, RuntimeError, http.client.HTTPException):
+        return {}
+
+
+def main():
+    parser = argparse.ArgumentParser(description=__doc__)
+    task_options(parser)
+    parser.add_argument("--hook-root", type=Path, help="Opt in to a scoped UserPromptSubmit event on stdin")
+    parser.add_argument("--probe", action="store_true", help="Run five local exercises")
+    parser.add_argument("--save", type=Path, help="Write a new assessment file without overwriting")
+    args = parser.parse_args()
+    try:
+        if args.hook_root is not None:
+            if args.probe or args.save:
+                parser.error("Hook mode is read-only")
+            result = hook(args)
+        elif args.probe:
+            if not args.model or args.assessment or args.level:
+                parser.error("Use --probe --model TAG [--save FILE]")
+            if args.save and args.save.exists():
+                parser.error("Choose a new assessment file")
+            result = assess(args.model)
+            if args.save:
+                with args.save.open("x", encoding="utf8") as handle:
+                    json.dump(result, handle)
+        else:
+            if args.save:
+                parser.error("--save requires --probe")
+            result = read_task(args)
+        print(json.dumps(result, indent=None if args.hook_root else 2))
+    except (ValueError, OSError, KeyError, TypeError, AttributeError, http.client.HTTPException) as exc:
+        parser.error(str(exc))
+
+
+if __name__ == "__main__":
+    main()

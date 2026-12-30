@@ -4,6 +4,7 @@ from __future__ import annotations
 import argparse
 import base64
 import hashlib
+import http.client
 import json
 import os
 from pathlib import Path
@@ -19,6 +20,11 @@ import uuid
 ROOT = Path(__file__).resolve().parents[1]
 sys.path.insert(0, str(ROOT))
 from installer import parts
+from installer.lib import assistance
+
+BASE = ("constitution", "guards", "marm")
+SETUPS = {"essentials": BASE,
+          "advanced": (*BASE, "verified-execution", "execution-efficiency", "change-preview", "project-review")}
 from starlotus_adapter.packs import MODES, PackControls
 
 # Detection is advisory. Never run discovered applications or read their secrets.
@@ -92,11 +98,18 @@ def replace(path, before, after):
 
 
 def detect(project):
+    def available(path, *, file=False):
+        # Unreadable optional markers say nothing about a different requested host.
+        try:
+            return path.is_file() if file else path.is_dir()
+        except OSError:
+            return False
+
     found = sorted(name for name, (cmd, marker) in HOSTS.items()
-                  if shutil.which(cmd) or (Path.home() / marker).is_dir()
-                  or (project / marker).is_dir() or (project / ("." + cmd)).is_dir()
-                  or (name == "claude-code" and (project / "CLAUDE.md").is_file()))
-    return found or (["agents"] if (project / "AGENTS.md").is_file() else [])
+                   if shutil.which(cmd) or available(Path.home() / marker)
+                   or available(project / marker) or available(project / ("." + cmd))
+                   or (name == "claude-code" and available(project / "CLAUDE.md", file=True)))
+    return found or (["agents"] if available(project / "AGENTS.md", file=True) else [])
 
 
 def destinations(hosts, project):
@@ -114,7 +127,7 @@ def destinations(hosts, project):
     return targets
 
 
-def block(rows, hosts, modes):
+def block(rows, hosts, modes, level=None):
     """One shared project file cannot express conflicting settings. Honor the quietest choice."""
     prefs = [PackControls(h) for h in hosts]
     levels = ("off", "watch", "auto", "on")
@@ -141,6 +154,10 @@ def block(rows, hosts, modes):
     for key, mode in effective.items():
         if mode != "off":
             lines.append(f"- {key} [{mode}] {parts.pack_rule(key)}")
+    if level == "auto":
+        lines.append("Use the lightest task guidance available. If a task card is supplied, apply it within project rules.")
+    elif level:
+        lines.append("Default when no task card is supplied. " + assistance.CARDS[int(level)-1])
     code = digest(encoded(effective))[:12]
     lines.append(f"If asked for the StarLotus guidance check, report {code} and the active rule IDs.")
     return "\n".join([*lines, END]), effective
@@ -223,7 +240,9 @@ def empty():
 
 
 def validate(state):
-    require(set(state) == set(empty()) and set(state["targets"]) <= TARGETS and
+    require(state.get("setup") in (None, *SETUPS) and
+            state.get("level") in (None, "auto", "1", "2", "3", "4", "5") and
+            set(state) - {"setup", "level"} == set(empty()) and set(state["targets"]) <= TARGETS and
             set(state["hosts"]) <= set(HOSTS) | {"generic", "agents"} and
             set(state["modes"].values()) <= set(MODES) and
             (not state["files"] or state["pack_id"] == digest(encoded(state["files"]))),
@@ -238,6 +257,8 @@ def plan(args, catalog, previous, detected, project):
     if args.detach:
         return empty(), {}
     requested = list(args.part)
+    if args.setup:
+        requested.extend(SETUPS[args.setup])
     for profile in args.profile:
         require(profile in catalog["profiles"], f"Unknown profile: {profile}")
         requested.extend(catalog["profiles"][profile])
@@ -266,14 +287,21 @@ def plan(args, catalog, previous, detected, project):
     hosts = sorted(set(args.harness or previous["hosts"] or detected or ["generic"]))
     files = parts.assemble(ROOT, catalog, rows) if rows else {}
     hashes = {name: digest(data) for name, data in files.items()}
+    level = None if args.no_level else args.level or previous.get("level")
     targets = {}
     if rows:
         for name, group in destinations(hosts, project).items():
-            text, effective = block(rows, group, modes)
+            text, effective = block(rows, group, modes, level)
             targets[name] = dict(text=text, modes=effective)
-    return dict(roots=sorted(roots), hosts=hosts, modes={k: v for k, v in modes.items()
+    # Preserve the original receipt shape for legacy projects until they opt in.
+    state = dict(roots=sorted(roots), hosts=hosts, modes={k: v for k, v in modes.items()
                 if any(p["id"] == k for p in rows)}, targets=targets, core=core, files=hashes,
-                pack_id=digest(encoded(hashes)) if hashes else ""), files
+                pack_id=digest(encoded(hashes)) if hashes else "")
+    if args.setup or previous.get("setup"):
+        state["setup"] = ("essentials" if roots == set(BASE) and not core else "advanced")
+    if level:
+        state["level"] = level
+    return state, files
 
 
 def apply_changes(project, store, receipt, before, after, changes):
@@ -410,6 +438,12 @@ def execute(args, project, store):
                   changed_files=[name for name, (a, b) in changes.items() if a != b],
                   guidance_check={k: digest(encoded(v["modes"]))[:12] for k, v in state["targets"].items()},
                   live_host="unverified")
+    if state.get("setup"):
+        report["setup"] = state["setup"]
+        report["additional_packs"] = sorted(keys - set(SETUPS[state["setup"]]))
+        report["preview_packs"] = sorted(keys - set(SETUPS["advanced"]))
+    if state.get("level"):
+        report["level"] = state["level"]
     if args.verify:
         observations = {}
         for item in args.observed:
@@ -442,7 +476,11 @@ def main(argv=None):
     parser.add_argument("--harness", action="append", choices=[*HOSTS, "generic", "agents"])
     parser.add_argument("--part", action="append", default=[], help="One file pack ID, repeat as needed")
     parser.add_argument("--profile", action="append", default=[], help="One profile, repeat as needed")
+    parser.add_argument("--setup", choices=SETUPS, help="Select a supported starting set. Preview before applying.")
+    assistance.task_options(parser)
+    parser.add_argument("--no-level", action="store_true", help="Clear the optional project level")
     action = parser.add_mutually_exclusive_group()
+    action.add_argument("--assist", action="store_true", help="Read one task on stdin and return guidance only")
     for name in ("all", "status", "verify", "remove", "detach", "rollback", "refresh", "only"):
         action.add_argument("--" + name, action="store_true")
     parser.add_argument("--observed", action="append", default=[], metavar="HOST=CODE",
@@ -454,13 +492,27 @@ def main(argv=None):
     try:
         require(sys.version_info >= (3, 11), "Python 3.11 or later required.")
         require(not args.observed or args.verify, "Observed codes require --verify")
+        require(not args.no_level or (args.setup and not args.level), "Use --no-level with a setup only.")
+        if args.assist:
+            require(not (args.setup or args.part or args.profile or args.harness or args.apply or args.yes),
+                    "Task guidance is read-only. Do not mix it with installation.")
+        else:
+            require(not (args.assessment or args.model) and (args.window, args.used, args.reply) == (4096, 0, 512),
+                    "Use context and model options with --assist.")
+            require(not args.level or args.setup, "Select --setup to save an optional level.")
+            require(not args.setup or not (args.status or args.verify or args.remove or args.mode
+                    or args.detach or args.rollback or args.all or args.refresh),
+                    "Do not combine --setup with another action.")
+            require(args.setup != "essentials" or not (args.part or args.profile),
+                    "Use Advanced for optional packs.")
         only = args.status or args.verify or args.detach or args.rollback
         require(args.apply == args.yes and not (args.apply and (args.verify or args.status)),
                 "Use both --apply and --yes for writes. Status and verify are read-only.")
         require(not (only and args.harness), "Do not mix harness selection with this action.")
-        choice = args.part or args.profile
+        choice = args.part or args.profile or args.setup
         require(not (choice and (only or args.all or args.refresh)), "Choose one installation scope.")
-        require(only or choice or args.all or args.refresh, "Select --all, --profile NAME or --part ID.")
+        require(only or choice or args.all or args.refresh or args.assist,
+                "Select --setup essentials or --setup advanced, or a specific pack.")
         project = checked(args.project.expanduser().absolute()).resolve(strict=True)
         require(project.is_dir() and project.parent != project and project != Path.home().resolve() and
                 not project.is_relative_to(ROOT) and not ROOT.is_relative_to(project),
@@ -469,6 +521,16 @@ def main(argv=None):
         store = checked(Path.home() / ".starlotus" / "projects" / key)
         require(not store.is_relative_to(project) and not project.is_relative_to(store),
                 "Keep the private installation outside the project.")
+        if args.assist:
+            raw = contents(store / "project.json")
+            require(raw is not None, "Preview and install a setup first.")
+            state = validate(json.loads(raw)["current"])
+            require(state["targets"], "No active project guidance.")
+            for name, target in state["targets"].items():
+                render(contents(project / name), target, None)
+            result = assistance.read_task(args, state.get("level", "auto"))
+            print(json.dumps(dict(result, setup=state.get("setup", "custom")), indent=2))
+            return 0
         if args.apply:
             store.mkdir(mode=0o700, parents=True, exist_ok=True)
             lock = store / "install.lock"
@@ -481,7 +543,7 @@ def main(argv=None):
             result = execute(args, project, store)
         print(json.dumps(result, indent=2))
         return 0
-    except (ValueError, OSError, RuntimeError, KeyError, TypeError, AttributeError,
+    except (ValueError, OSError, RuntimeError, KeyError, TypeError, AttributeError, http.client.HTTPException,
             IndexError, subprocess.SubprocessError) as exc:
         print(json.dumps({"status": "BLOCKED", "next_step": str(exc)}))
         return 2
