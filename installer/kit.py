@@ -412,7 +412,7 @@ def command_connect(args) -> int:
             for relative in ("modules/adapters/native_server.py", "modules/adapters/native_pi.ts",
                              "modules/marm/index.py", "modules/marm/context.py", "modules/marm/marm.py",
                              "modules/marm/catalog.py", "modules/marm/migrate.py", "modules/marm/activity.py",
-                             "modules/worker-transport/worker_port/mcp.py"):
+                             "modules/marm/workspace.py", "modules/worker-transport/worker_port/mcp.py"):
                 path = target / relative
                 if (relative not in manifest.get("sha256", {}) or path.resolve() != path
                         or path.read_bytes() != (ROOT / relative).read_bytes()):
@@ -735,6 +735,7 @@ def command_bundle(args) -> int:
                     "modules/adapters/native_pi.ts", "modules/marm/index.py", "modules/marm/marm.py",
                     "modules/marm/context.py",
                     "modules/marm/catalog.py", "modules/marm/migrate.py", "modules/marm/activity.py",
+                    "modules/marm/workspace.py",
                     "modules/guards/dry-run-gate.py", "modules/guards/destructive-patterns.json",
                     "modules/guards/test-dry-run-gate.py",
                     "modules/marm/example.json", "modules/worker-transport/worker_port/mcp.py",
