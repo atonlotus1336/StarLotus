@@ -24,6 +24,21 @@ def private(monkeypatch):
             yield db, folder
 
 
+def test_optional_setup_reporting(private):
+    db, folder = private
+    with pytest.raises(ValueError):
+        field.start(db, folder, "codex", "bad", "essentials", "m", level="3")
+    for name, attrs in [("legacy", {}), ("base", dict(setup="essentials")),
+                        ("pilot", dict(setup="advanced", level="auto"))]:
+        field.start(db, folder, "codex", name, "essentials", "m", **attrs)
+        field.finish(db, folder, "codex", name, "passed", "requested", 0, "unchecked", rework=0)
+    row = field.report(db)["codex"]["arms"]["essentials"]
+    assert row["sessions"] == 3
+    assert row["by_setup"]["essentials"]["none"]["sessions"] == 1
+    assert row["by_setup"]["advanced"]["auto"]["measured"] == 1
+    assert "legacy" not in str(row)
+
+
 @pytest.mark.parametrize("host", field.HOSTS)
 def test_each_enrolled_host(private, host):
     db, folder = private

@@ -46,7 +46,11 @@ def snapshot(folder, host, session, first):
     return hashlib.sha256(key).hexdigest(), counts
 
 
-def start(db, folder, host, session, arm, model):
+def start(db, folder, host, session, arm, model, *, setup=None, level=None):
+    if setup not in (None, "essentials", "advanced") or level not in (None, "auto", "1", "2", "3", "4", "5"):
+        raise ValueError("Unknown setup or task level")
+    if level and not setup:
+        raise ValueError("Record the installed setup with the level")
     first = datetime.now(timezone.utc).date()
     switch, counts = snapshot(folder, host, session, first)
     key = diary.alias(db, host, session)
@@ -57,6 +61,9 @@ def start(db, folder, host, session, arm, model):
         diary.start(db, session, host, arm, "ordinary", model, True, joined=True)
         db.execute("INSERT INTO observations VALUES(?,?,?,?,NULL,NULL,NULL)",
                    (key, first.isoformat(), switch, json.dumps(counts)))
+        if setup:
+            db.execute("CREATE TABLE IF NOT EXISTS guidance(id TEXT PRIMARY KEY, setup TEXT, level TEXT)")
+            db.execute("INSERT INTO guidance VALUES(?,?,?)", (key, setup, level or "none"))
 
 
 def finish(db, folder, host, session, outcome, choice, seconds, citation, *,
@@ -95,6 +102,9 @@ def report(db):
     measures = {}
     if db.execute("SELECT 1 FROM sqlite_master WHERE type='table' AND name='impact'").fetchone():
         measures = {key:(decision,rework) for key,decision,rework in db.execute("SELECT * FROM impact")}
+    guidance = {}
+    if db.execute("SELECT 1 FROM sqlite_master WHERE type='table' AND name='guidance'").fetchone():
+        guidance = {key:(setup,level) for key,setup,level in db.execute("SELECT * FROM guidance")}
     models = {host:{} for host in HOSTS}
     for key, model, host, arm, calls, hits, auto, outcome, choice, elapsed, review, correct in db.execute(
             """SELECT id,model,host,arm,calls,hits,automatic,outcome,choice,elapsed,review,correct
@@ -107,6 +117,14 @@ def report(db):
         bucket = group["arms"].setdefault(arm, {})
         decision, rework = measures.get(key, ("unknown", None))
         models[host].setdefault(model, set()).add(arm)
+        # Keep grouped totals within the original comparison arm. Never infer a missing setup.
+        if key in guidance:
+            setup, level = guidance[key]
+            detail = bucket.setdefault("by_setup", {}).setdefault(setup, {}).setdefault(level, {})
+            for name, count in dict(sessions=1, passed=int(outcome=="passed"), changed=int(decision=="changed"),
+                                    direct_calls=calls-auto, review_seconds=review, seconds=elapsed,
+                                    correction_seconds=rework or 0, measured=int(rework is not None)).items():
+                detail[name] = detail.get(name, 0) + count
         for key,value in dict(sessions=1, calls=calls, hits=hits, automatic_calls=auto,
                               available=int(choice != "unavailable"),
                               voluntary_with_direct_call=int(choice == "voluntary" and calls > auto),
@@ -141,6 +159,8 @@ def main():
                          help="attest ordinary coding with normal search available")
     begin.add_argument("arm", choices=diary.ARMS)
     begin.add_argument("model")
+    begin.add_argument("--setup", choices=("essentials", "advanced"))
+    begin.add_argument("--level", choices=("auto", "1", "2", "3", "4", "5"))
     close.add_argument("outcome", choices=diary.OUTCOMES)
     close.add_argument("choice", choices=diary.CHOICES)
     close.add_argument("review_seconds", type=int)
@@ -154,7 +174,8 @@ def main():
             return
         session = activity.session_id(args.host, os.environ)
         if args.command == "start":
-            start(db, args.folder, args.host, session, args.arm, args.model)
+            start(db, args.folder, args.host, session, args.arm, args.model,
+                  setup=args.setup, level=args.level)
         else:
             finish(db, args.folder, args.host, session, args.outcome, args.choice,
                    args.review_seconds, args.citation, impact=args.impact, rework=args.rework_seconds)
