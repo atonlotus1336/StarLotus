@@ -45,14 +45,36 @@ def metrics(values):
             "mrr10": round(sum(1/v for v in values if v) / len(values), 4)}
 
 
-def evaluate():
+def questions():
     labels = json.loads(LABELS.read_bytes())
-    files = [ROOT / "docs" / key for key in sorted(labels)]
     cases = [(key, q) for key, queries in labels.items() for q in queries]
     if len(cases) < 100 or len({" ".join(q.casefold().split()) for _, q in cases}) != len(cases):
         raise ValueError("expected at least 100 unique questions")
     if any(not re.fullmatch(r"[A-Z0-9-]+\.md", name) for name in labels):
         raise ValueError("expected a local guide name")
+    return labels, cases
+
+
+def snapshot_scores(database, project):
+    """Return only public question labels and ranks. Never export private hits."""
+    labels, cases = questions()
+    index = Index(database, project)
+    with closing(index.open()) as db:
+        present = {row[0] for row in db.execute("SELECT DISTINCT origin FROM docs")}
+        if not set(labels) <= present:
+            raise ValueError("snapshot lacks one or more benchmark guides")
+    scores = []
+    for expected, q in cases:
+        hits = index.search(q, 10)
+        current = rank([hit["input"] for hit in hits], expected)
+        scores.append(dict(question=q, expected=expected, current=current))
+    return dict(questions=len(cases), guides=len(labels), current=metrics([s["current"] for s in scores]),
+                scores=scores)
+
+
+def evaluate():
+    labels, cases = questions()
+    files = [ROOT / "docs" / key for key in sorted(labels)]
     scores = []
     sources = {p.name: p.read_bytes() for p in files}
     texts = {k: v.decode("utf-8-sig") for k, v in sources.items()}
@@ -102,7 +124,12 @@ def evaluate():
 if __name__ == "__main__":
     parser = argparse.ArgumentParser(description=__doc__)
     parser.add_argument("--details", action="store_true")
-    result = evaluate()
-    if not parser.parse_args().details:
+    parser.add_argument("--snapshot", type=Path, help="Score an existing mixed index read-only")
+    parser.add_argument("--project", help="Expected project of the supplied snapshot")
+    args = parser.parse_args()
+    if bool(args.snapshot) != bool(args.project):
+        parser.error("supply --snapshot and --project together")
+    result = snapshot_scores(args.snapshot, args.project) if args.snapshot else evaluate()
+    if not args.details:
         del result["scores"]
     print(json.dumps(result, indent=2))

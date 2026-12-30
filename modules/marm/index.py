@@ -170,9 +170,36 @@ def query_terms(words):
 def passage_score(text, title, primary, related, phrase, rank):
     tokens = set(re.findall(r"\w+", text.casefold()))
     labels = set(re.findall(r"\w+", title.casefold()))
+    # A regular English plural can support an exact match in a Markdown heading.
+    # Keep filenames, identifiers and single-term searches literal.
+    heading = set(re.findall(r"\w+", title.partition(" #")[2].casefold()))
+    if primary & heading:
+        labels.update(word for word in primary - labels if len(word) >= 4
+                      and word.isascii() and word.isalpha() and not word.endswith("s")
+                      and word + "s" in heading)
     return (4 * len(primary & tokens) + 2 * len(related & tokens)
             + 3 * len(primary & labels) + 2 * len(related & labels)
             + 4 * bool(phrase and phrase in text.casefold()) + 2 / (rank + 1))
+
+
+def diverse_guides(ordered):
+    """Keep the best passage. Prefer another guide over a comparable repeat."""
+    seen = set()
+    for slot in range(min(3, len(ordered))):
+        cost, _, _, _, _, guide = ordered[slot]
+        if not guide:
+            continue
+        if guide in seen:
+            for pos in range(slot + 1, len(ordered)):
+                candidate = ordered[pos]
+                # Four points are the weight of one primary term.
+                if candidate[0] > cost + 4:
+                    break
+                if candidate[-1] and candidate[-1] not in seen:
+                    ordered.insert(slot, ordered.pop(pos))
+                    guide = candidate[-1]
+                    break
+        seen.add(guide)
 
 
 class Index:
@@ -249,9 +276,14 @@ class Index:
                 score = passage_score(text, title[0] if title else "", primary, related,
                                       phrase if " " in phrase else "", rank)
                 matched = (primary | related).intersection(re.findall(r"\w+", text.casefold()))
-                scored.append((-score, rank, key, matched, bool(title)))
+                source = key.rpartition("#")[0] if title else ""
+                guide = source if source.endswith(".md") else ""
+                scored.append((-score, rank, key, matched, bool(title), guide))
+            scored.sort()
+            if len(primary) > 1:
+                diverse_guides(scored)
             return [(self.evidence(db, key, primary if passage else (), whole=whole and passage), matched)
-                    for _, _, key, matched, passage in sorted(scored)[:limit]]
+                    for _, _, key, matched, passage, _ in scored[:limit]]
 
     def path_to(self, start, predicates):
         if (not isinstance(start, str) or not start.strip() or len(start) > 512

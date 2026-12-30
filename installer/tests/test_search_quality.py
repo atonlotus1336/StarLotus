@@ -129,3 +129,44 @@ def test_mixed_collection_keeps_record_preview(tmp_path):
     index = Index(db, "Fruit")
     assert len(index.search("nectarine")[0]["excerpt"]) == 800
     assert len(index.search("apricot")[0]["excerpt"]) == 1799
+
+
+def test_plural_heading_needs_an_exact_anchor():
+    from index import passage_score
+
+    def score(title, *words):
+        return passage_score("orchard basket", title, set(words), set(), "", 0)
+
+    assert score("notes ## Orchard baskets", "orchard", "basket") > score(
+        "notes ## Orchard", "orchard", "basket")
+    assert score("notes ## Baskets", "orchard", "basket") == score("notes", "orchard", "basket")
+    assert score("baskets ## Orchard", "orchard", "basket") == score("notes ## Orchard", "orchard", "basket")
+    assert score("notes ## Orchard add_users", "orchard", "add_user") == score(
+        "notes ## Orchard", "orchard", "add_user")
+
+
+def test_diverse_guides_keep_scores_and_prefixes(tmp_path):
+    orchard, seasonal, weak = [tmp_path / name for name in ("orchard.md", "seasonal.md", "weak.md")]
+    orchard.write_text("# Spring\npeach ripe fruit\n# Summer\npeach ripe fruit", encoding="utf8")
+    seasonal.write_text("# Harvest\npeach ripe fruit and more details", encoding="utf8")
+    weak.write_text("# Other\npeach", encoding="utf8")
+    db = tmp_path / "guides.db"
+    build(db, "Fruit", [orchard, seasonal, weak])
+    index = Index(db, "Fruit")
+    q = "peach fruit ripe"
+    hits = index.search(q, 4)
+    assert [h["source"] for h in hits] == [orchard.name, seasonal.name, orchard.name, weak.name]
+    assert len({h["id"] for h in hits}) == 4
+    for limit in range(1, 5):
+        assert index.search(q, limit) == hits[:limit]
+        assert [h["id"] for h, _ in index.ranked(q, limit)] == [h["id"] for h in hits[:limit]]
+    assert [h["source"] for h in index.search("peach", 2)] == [weak.name, orchard.name]
+
+
+def test_strong_repeat_beats_weak_alternative(tmp_path):
+    guide, aside = tmp_path / "guide.md", tmp_path / "aside.md"
+    guide.write_text("# Pear fruit\nStorage\n# Pear fruit\nPicking", encoding="utf8")
+    aside.write_text("Just pear.", encoding="utf8")
+    db = tmp_path / "strong.db"
+    build(db, "Fruit", [guide, aside])
+    assert [h["source"] for h in Index(db, "Fruit").search("pear fruit", 2)] == [guide.name] * 2

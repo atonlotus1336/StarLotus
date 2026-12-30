@@ -72,3 +72,24 @@ def test_guide_benchmark():
     assert scores["current"]["top3"] >= scores["previous"]["top3"]
     assert scores["current"]["mrr10"] > scores["previous"]["mrr10"]
     assert scores["gained"] - scores["lost"] == scores["current"]["top1"] - scores["previous"]["top1"]
+
+
+def test_snapshot_scores_do_not_disclose_private_hits(tmp_path):
+    from document_queries import build, questions, snapshot_scores
+    labels, cases = questions()
+    files = [ROOT / "docs" / key for key in labels]
+    secret = tmp_path / "private-notes.md"
+    secret.write_text("# Private fixture\n" + cases[0][1], encoding="utf8")
+    source = tmp_path / "mixed.db"
+    build(source, "Private fixture", files + [secret])
+    before = source.read_bytes()
+    result = snapshot_scores(source, "Private fixture")
+    assert result["questions"] == len(cases)
+    assert secret.name not in json.dumps(result) and "Private fixture" not in json.dumps(result)
+    assert source.read_bytes() == before
+    with pytest.raises(ValueError):
+        snapshot_scores(source, "Wrong")
+    other = tmp_path / "incomplete.db"
+    build(other, "Test", [secret])
+    with pytest.raises(ValueError, match="lacks"):
+        snapshot_scores(other, "Test")
