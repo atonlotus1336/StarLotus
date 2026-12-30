@@ -1863,7 +1863,7 @@
     "modules/live-operations/README.md": "8bc33cfcec88cd2fa2e600727834aa68f22d70292c60fc5750c0e86d54aba026",
     "modules/live-operations/monitor.py": "5a93e1c826cc7051282ab1529eba27e786321a506bc3ad8b34517efe08e11c28",
     "modules/marm/README.md": "3d604a214fb859f35502cbce416e61114fcd748c494c70e44d0870f6a1612f82",
-    "modules/marm/activity.py": "790a7026caf162360b67bc038a7f2e8163e5971ea47b3439f70383497794e971",
+    "modules/marm/activity.py": "fd83edef90220fd04f1e3b78dc2ed7eaae858c9e25bd065b524656bfe1bd3cd2",
     "modules/marm/workspace.py": "d0aa5c018131093088bc77314b47bdff5ceee795a7c202fd42389fd9d3d40db7",
     "modules/marm/catalog.py": "393bd30ad19a888dafa7d2f94aafb43cb61c2d68d1a026679b6d53f0a3956f17",
     "modules/marm/connect.py": "986d19d62ded218c65d5b7eff687d857b4f825f8e970b9aac0cfe6d69d53925a",

@@ -14,7 +14,8 @@ sys.path.insert(0, str(Path(__file__).resolve().parents[1] / "marm"))
 import activity
 import field_sessions as diary
 
-HOSTS = ("codex", "hermes", "claude-code")
+HOSTS = diary.HOSTS
+IMPACT = ("changed", "confirmed", "unused", "unknown")
 
 
 def snapshot(folder, host, session, first):
@@ -53,13 +54,16 @@ def start(db, folder, host, session, arm, model):
         db.execute("""CREATE TABLE IF NOT EXISTS observations(
             id TEXT PRIMARY KEY, day TEXT, switch TEXT, baseline TEXT,
             calls INTEGER, hits INTEGER, automatic INTEGER)""")
-    diary.start(db, session, host, arm, "ordinary", model, True)
-    with db:
+        diary.start(db, session, host, arm, "ordinary", model, True, joined=True)
         db.execute("INSERT INTO observations VALUES(?,?,?,?,NULL,NULL,NULL)",
                    (key, first.isoformat(), switch, json.dumps(counts)))
 
 
-def finish(db, folder, host, session, outcome, choice, seconds, citation):
+def finish(db, folder, host, session, outcome, choice, seconds, citation, *,
+           impact="unknown", rework=None):
+    if (impact not in IMPACT or rework is not None and (type(rework) is not int or rework < 0)
+            or choice in ("unused", "unavailable") and impact in ("changed", "confirmed")):
+        raise ValueError("inconsistent decision or correction time")
     key = diary.alias(db, host, session)
     baseline = db.execute("SELECT day,switch,baseline FROM observations WHERE id=? AND calls IS NULL",
                           (key,)).fetchone()
@@ -75,7 +79,12 @@ def finish(db, folder, host, session, outcome, choice, seconds, citation):
                                 WHERE id=? AND calls IS NULL""", (calls, hits, automatic, key))
         if written.rowcount != 1:
             raise ValueError("concurrent close")
-        diary.finish(db, session, host, outcome, choice, seconds, citation)
+        diary.finish(db, session, host, outcome, choice, seconds, citation, joined=True)
+        elapsed, = db.execute("SELECT elapsed FROM sessions WHERE id=?", (key,)).fetchone()
+        if rework is not None and seconds + rework > elapsed:
+            raise ValueError("review and correction exceed elapsed time")
+        db.execute("CREATE TABLE IF NOT EXISTS impact(id TEXT PRIMARY KEY, decision TEXT, rework INTEGER)")
+        db.execute("INSERT INTO impact VALUES(?,?,?)", (key, impact, rework))
 
 
 def report(db):
@@ -83,8 +92,12 @@ def report(db):
                       arms={}) for h in HOSTS}
     if not db.execute("SELECT 1 FROM sqlite_master WHERE type='table' AND name='observations'").fetchone():
         return groups
-    for host, arm, calls, hits, auto, outcome, choice, elapsed, review, correct in db.execute(
-            """SELECT host,arm,calls,hits,automatic,outcome,choice,elapsed,review,correct
+    measures = {}
+    if db.execute("SELECT 1 FROM sqlite_master WHERE type='table' AND name='impact'").fetchone():
+        measures = {key:(decision,rework) for key,decision,rework in db.execute("SELECT * FROM impact")}
+    models = {host:{} for host in HOSTS}
+    for key, model, host, arm, calls, hits, auto, outcome, choice, elapsed, review, correct in db.execute(
+            """SELECT id,model,host,arm,calls,hits,automatic,outcome,choice,elapsed,review,correct
                FROM sessions JOIN observations USING(id) WHERE kind='ordinary' AND normal_search=1
                AND elapsed IS NOT NULL AND calls IS NOT NULL"""):
         group = groups[host]
@@ -92,12 +105,25 @@ def report(db):
         group["remaining"] = max(0, diary.TARGET-group["closed"])
         group["linked" if calls else "without_linked_calls"] += 1
         bucket = group["arms"].setdefault(arm, {})
+        decision, rework = measures.get(key, ("unknown", None))
+        models[host].setdefault(model, set()).add(arm)
         for key,value in dict(sessions=1, calls=calls, hits=hits, automatic_calls=auto,
+                              available=int(choice != "unavailable"),
+                              voluntary_with_direct_call=int(choice == "voluntary" and calls > auto),
+                              changed=int(decision == "changed"), confirmed=int(decision == "confirmed"),
+                              changed_with_hit=int(decision == "changed" and hits > 0),
+                              assessed=int(decision != "unknown"), corrections_measured=int(rework is not None),
+                              correction_seconds=rework or 0,
                               passed=int(outcome=="passed"), unverified=int(outcome=="unverified"),
                               abandoned=int(outcome=="abandoned"), failed=int(outcome=="failed"),
                               voluntary=int(choice=="voluntary"), seconds=elapsed, review=review,
                               checked=int(correct is not None), correct=correct or 0).items():
             bucket[key] = bucket.get(key, 0) + value
+    for host, group in groups.items():
+        group["models_with_all_arms"] = sum(arms == set(diary.ARMS) for arms in models[host].values())
+        for bucket in group["arms"].values():
+            bucket["voluntary_rate"] = (bucket["voluntary"] / bucket["available"]
+                                        if bucket["available"] else None)
     return groups
 
 
@@ -119,17 +145,19 @@ def main():
     close.add_argument("choice", choices=diary.CHOICES)
     close.add_argument("review_seconds", type=int)
     close.add_argument("citation", choices=("correct", "wrong", "unchecked"))
+    close.add_argument("--impact", choices=IMPACT, default="unknown")
+    close.add_argument("--rework-seconds", type=int, help="correction time excluding review")
     args = cli.parse_args()
     with closing(diary.connect(args.database)) as db:
         if args.command == "report":
             print(json.dumps(report(db), indent=2))
             return
-        session = os.environ.get(activity.IDS[args.host])
+        session = activity.session_id(args.host, os.environ)
         if args.command == "start":
             start(db, args.folder, args.host, session, args.arm, args.model)
         else:
             finish(db, args.folder, args.host, session, args.outcome, args.choice,
-                   args.review_seconds, args.citation)
+                   args.review_seconds, args.citation, impact=args.impact, rework=args.rework_seconds)
 
 
 if __name__ == "__main__":

@@ -16,6 +16,11 @@ IDS = {"codex": "CODEX_THREAD_ID", "claude-code": "CLAUDE_CODE_SESSION_ID",
 TOOLS = ("star_search", "star_path", "star_context", "auto_context")
 
 
+def session_id(host, env):
+    """A host adapter may explicitly pass its own stable, per-session identifier."""
+    return env.get(IDS.get(host, ""), "") or env.get("STARLOTUS_SESSION_ID", "")
+
+
 def enable(folder):
     """Owner action. A missing switch always disables collection."""
     folder = Path(folder)
@@ -40,7 +45,7 @@ def record(folder, host, tool, matched, *, environ=None):
         if len(key) != 32:
             return False
         day = datetime.now(timezone.utc).date().isoformat()
-        raw = env.get(IDS.get(host, ""), "")
+        raw = session_id(host, env)
         tag = hmac.new(key, (host + "\0" + day + "\0" + raw).encode(), hashlib.sha256).hexdigest() if raw else ""
         with closing(sqlite3.connect(path, timeout=0.25)) as db, db:
             db.execute("""CREATE TABLE IF NOT EXISTS counts(

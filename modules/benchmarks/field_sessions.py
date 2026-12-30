@@ -9,7 +9,7 @@ import secrets
 import sqlite3
 import sys
 import time
-from contextlib import closing
+from contextlib import closing, nullcontext
 
 HOSTS = ("codex", "claude-code", "hermes", "moa", "pi", "opencode", "antigravity", "cursor",
          "deepseek-harness")
@@ -47,23 +47,23 @@ def alias(db, category, value):
     return hmac.new(key, (category + "\0" + value.strip()).encode(), hashlib.sha256).hexdigest()
 
 
-def start(db, session, host, arm, kind, model, normal_search):
+def start(db, session, host, arm, kind, model, normal_search, *, joined=False):
     if (host not in HOSTS or arm not in ARMS or kind not in KINDS or type(normal_search) is not bool):
         raise ValueError("invalid session conditions")
     key = alias(db, host, session)
-    with db:
+    with (nullcontext() if joined else db):
         db.execute("INSERT INTO sessions VALUES (?,?,?,?,?,?,?,NULL,NULL,NULL,NULL,NULL)",
                    (key, host, arm, kind, alias(db, "model", model), normal_search, int(time.time())))
 
 
-def finish(db, session, host, outcome, choice, review_seconds, citation):
+def finish(db, session, host, outcome, choice, review_seconds, citation, *, joined=False):
     if (host not in HOSTS or outcome not in OUTCOMES or choice not in CHOICES
             or type(review_seconds) is not int or review_seconds < 0
             or citation not in ("correct", "wrong", "unchecked")
             or (choice in ("unused", "unavailable") and citation != "unchecked")):
         raise ValueError("invalid outcome")
     key = alias(db, host, session)
-    with db:
+    with (nullcontext() if joined else db):
         row = db.execute("SELECT started FROM sessions WHERE id=? AND elapsed IS NULL", (key,)).fetchone()
         if row is None:
             raise ValueError("unknown or already closed session")
