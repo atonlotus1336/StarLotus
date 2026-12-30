@@ -55,7 +55,7 @@ Review the proposed files and clients. Follow [apply, verify and undo](docs/UNIV
 ## What the evidence shows
 
 - **Local guidance is optional.** Across four runs of eight short tasks, search alone passed 10/32 cases, Auto passed 9/32 and Level 3 passed 10/32. [Results and replay](docs/ADAPTIVE-RESULTS.md)
-- **Guide search improved.** On [100 development questions](docs/SEARCH-REVIEW.md), revised search ranked the intended guide first 86 times versus 73 with earlier search.
+- **Guide search improved.** On [100 development questions](docs/SEARCH-REVIEW.md), revised search ranked the intended guide first 87 times versus 73 with earlier search. It ranked in the top three 97 times versus 91.
 - **Coding gains remain unproven.** In [30 Python issues](docs/DECISION-RESULTS.md), models chose an upstream file 47/60 times with Essentials, 45 with keyword and 39 with stock search. Each condition passed 1/12 gradable attempts. Essentials had three regressions versus one each for the others.
 
 <a name="upgrade-catalog"></a>

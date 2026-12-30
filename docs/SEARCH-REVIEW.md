@@ -4,11 +4,37 @@
 
 The [100 questions](../modules/benchmarks/document_queries.json) cover 20 project guides. Each question has one intended guide. Some answers also appear elsewhere. The development team wrote the questions after designing the changes. This measures retrieval on familiar documentation. It cannot establish performance on unseen projects or how often an assistant completes a repair.
 
-[Either] Run `python -I -B -S modules/benchmarks/document_queries.py --details` from the checkout. With the two-mode installation guide and new task levels, the intended guide ranked first **86/100** times with revised search and **73/100** with earlier search. Top three counts were 94 and 91. Mean reciprocal ranks through ten were 0.9086 and 0.8237. Both arms used the same updated files. The removal question still reached first place.
+[Either] Run `python -I -B -S modules/benchmarks/document_queries.py --details` from the checkout. On the 20 guides, the intended guide ranked first **87/100** times with revised search and **73/100** with earlier search. Top three counts were 97 and 91. Mean reciprocal ranks through ten were 0.9228 and 0.8237. Both arms used the same updated files. The removal question still reached first place.
 
-Twenty questions gained first place. Seven lost it, covering memory retention, Pi context, ordinary sessions, invalid answers, the Qwen3 trial, review selection and procedure selection. Of 499 passages, 370 exceeded 800 characters. Compact search preserved all 100 top-five lists. Combined input SHA-256 was `40a273e8f5113f642f1fc853cb961ccaa11fda7c77670e7c38a68cc08b2dbe07`.
+Twenty questions gained first place. Six lost it, covering memory retention, Pi context, ordinary sessions, invalid answers, the Qwen3 trial and procedure selection. Of 499 passages, 370 exceeded 800 characters. Compact search preserved all 100 top-five lists. Combined input SHA-256 was `40a273e8f5113f642f1fc853cb961ccaa11fda7c77670e7c38a68cc08b2dbe07`.
 
 The earlier corpus at commit `dc94dea` gave 86 versus 71. We used the familiar questions to spot missing migration guidance while editing these documents. This is a development check.
+
+### More sources in the same index
+
+The mixed index adds code, links and other documents. We held the 100 questions and their expected guides fixed. The first two rows isolate the change in indexed material using the same reader. The last row changes only the reader.
+
+| Snapshot | Reader | First | Top three | MRR at 10 |
+| --- | --- | ---: | ---: | ---: |
+| 399 records | 50ff9a5 | 86 | 92 | 0.9045 |
+| 482 records | 50ff9a5 | 86 | 90 | 0.9001 |
+| Same 482 records | Revised | 87 | 95 | 0.9119 |
+
+The ordinary-session guide fell from first to fifth behind newer instructions and code. A second passage from the same workflow displaced the graded-patch guide from third to fourth. Both now rank third. An expected guide is only one possible answer. We examined these questions during development, so this is a regression check on familiar data.
+
+When a heading matches one query term exactly, another term can match a simple English ending such as “session” in “sessions”. The reader also checks for repeated Markdown sources in the first three hits. A different guide can move ahead of a repeat if it scores within the weight of one primary term. Stronger repeats remain in place. No passage is removed. Single-term lookups and JSON-only indexes keep their previous ordering.
+
+[Either] To check a private snapshot containing the 20 labeled guides, use its exact project name. The output contains aggregate scores. Add `--details` for public questions, expected guides and ranks. This command opens the existing database read-only. The mixed snapshots are local and the public guide-only run uses different inputs.
+
+    python -I -B -S modules/benchmarks/document_queries.py --snapshot "../knowledge.sqlite" --project "StarLotus"
+
+### Ordinary coding evidence
+
+[Either] Point the [audit](../modules/benchmarks/session_evidence.py) at the existing diary and the corresponding reader counter directory. Follow the [opt-in procedure](REPOSITORY-STUDY.md#ordinary-sessions) for real work.
+
+    python -I -B -S modules/benchmarks/session_evidence.py "../sessions.db" audit "../usage"
+
+Each host has separate counts for enrolled and closed ordinary sessions with normal search available. Linked sessions have a measured call between enrollment and completion. A hit and a reported change in the same session cannot establish causation. Raw and unlinked calls appear separately. Never count anonymous activity, test runs or benchmark responses as ordinary sessions.
 
 ### Historical guide corpus
 
@@ -44,7 +70,7 @@ Automatic context first selects focused matches and related citations. It then e
 
 Each query contributed up to five search hits. The order check compares full passages with the same ranker's focused previews. The earlier 75-to-87 gain came from the search changes described above. Returning more text did not improve rank. These results do not measure repair success.
 
-[PowerShell or bash] Reproduce the public column and compare the earlier ranker with the current one
+[PowerShell or bash] Run the same checks on the current public corpus. The table above records the historical corpus.
 
     python -B modules/benchmarks/document_queries.py --details
     python -B -m pytest -q installer/tests/test_search_quality.py installer/tests/test_reader_refresh.py
