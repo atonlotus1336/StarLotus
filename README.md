@@ -69,7 +69,7 @@ Use `--reply` for a different allowance or `--reply-style off` to skip writing g
 
 In a [small repeated pilot](docs/LEVEL-PROFILES.md), the defaults used 12.7% fewer total tokens than the shared policy. Coding results varied by model and level.
 
-For repeated prompts, a host can [reuse one local worker](docs/TASK-RUNTIME.md). Across nine client configurations, median guidance time after startup fell from 211?214 ms to about 1 ms on two systems. The first prompt still pays startup. Model accuracy varied.
+For repeated prompts, a host can [reuse one local worker](docs/TASK-RUNTIME.md). Across nine client configurations on two systems, median guidance time was 211 to 214 ms with a fresh process and about 1 ms with a warm worker. The first prompt still pays startup. Model accuracy varied.
 
 <a name="see-one-change-without-installing-anything"></a>
 
