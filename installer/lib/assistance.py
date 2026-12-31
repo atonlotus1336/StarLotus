@@ -42,7 +42,8 @@ REPORT_REQUEST = re.compile(
 WORK_REQUEST = re.compile(
     r"\b(?:apply|change|check out|commit|create|debug|delete|deploy|design|edit|execute|explain|fix|implement|"
     r"install|investigate|modify|patch|plan|push|refactor|remove|repair|review|run|update|validate|verify|write|"
-    r"analy[sz]e|compare|detailed|exhaustive|paragraphs?|sections?|table|multiline|markdown|json|yaml|xml|csv)\b",
+    r"analy[sz]e|compare|detailed|exhaustive|paragraphs?|sections?(?!\s+\d)|table|multi[- ]?line|"
+    r"lines|bullets?|markdown|json|yaml|xml|csv)\b",
     re.I)
 CUES = (
     r"\b(multi[- ]?(file|module|step)|across|coordinate|migration|dependencies|architecture)\b",

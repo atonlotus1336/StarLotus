@@ -21,7 +21,7 @@
   "installer/contracts/version-policy.json": "d878761cfab9fa355d14592d89cf65e09941a0a8c06ce9362ac7c53180937e2a",
   "installer/integrate.py": "147448f1b1d73f9d88d5c2d94ff996c3f7abc3e65fc0b9dfff76a227f5b0ea95",
   "installer/kit.py": "b5eae29fe79cc4ae3d593d57b70d21c4e9dfdce7df8d14e0eb1c9c97669248a3",
-  "installer/lib/assistance.py": "b0887547c42ade8fba5ad127931ee995d86921af22524e03ad06e14f7488d0e5",
+  "installer/lib/assistance.py": "4e466bfe2c82527c34edf4e4fd4a6f325cd50dd64183f3b3afac983cbeac0263",
   "installer/lib/level_runtime.py": "fb877d1d54665b126349cd9bdf726952e4667a0c96c74f298ce2264a75978573",
   "installer/lib/native.py": "95954b3f8c7d0cffce8c5893e3a8c7c9f0ad37c819be257e8e1a29792d1365d3",
   "installer/lib/native_demo.py": "2784e528ea4b29cfb2de13fa8202278fc4deed5d2df83563d419096954cd69fe",
