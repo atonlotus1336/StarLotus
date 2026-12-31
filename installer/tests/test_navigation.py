@@ -113,6 +113,26 @@ def test_home_links_to_one_complete_catalogue():
     assert sorted(names) == sorted(row["name"] for row in parts.catalog()["parts"])
 
 
+def test_home_module_groups_match_the_catalogue():
+    home = (ROOT / "README.md").read_text(encoding="utf-8")
+    catalogue = home.split("## Module catalogue\n", 1)[1].split("\n## ", 1)[0]
+    sections = re.findall(r"<details>(.*?)</details>", catalogue, re.S)
+    index = (ROOT / "docs/parts/README.md").read_text(encoding="utf-8")
+    groups = re.split(r"^## ", index, flags=re.M)[2:]  # Skip the intro and selection guide.
+    for section, group in zip(sections, groups, strict=True):
+        heading, _, table = group.partition("\n")
+        assert heading in section.split("</summary>", 1)[0]
+        rows = re.findall(r"^\| \[([^]]+)\]\(([^)]+)\) \| [^|]+ \| ([^|]+) \|", table, re.M)
+        assert rows and section.count("<picture>") == 1
+        assert any(f'src="docs/parts/figures/{path.split("/")[0]}.webp"' in section
+                   for _, path, _ in rows)
+        for name, path, delivery in rows:
+            label = f"[{name}](docs/parts/{path}#understand)"
+            assert catalogue.count(label) == 1
+            entry, = [line for line in section.splitlines() if label in line]
+            assert entry.split("|")[2].strip() and entry.endswith(f"| {delivery} |")
+
+
 def test_two_setups_and_five_levels_preserve_historical_recipes():
     home = (ROOT / "README.md").read_text(encoding="utf-8")
     guide = (ROOT / "docs/UNIVERSAL-INSTALL.md").read_text(encoding="utf-8")

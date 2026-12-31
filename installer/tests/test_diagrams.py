@@ -57,9 +57,26 @@ def test_technical_readmes_and_overviews():
                 continue
             check_diagram(path.relative_to(root).as_posix(), path.read_text(encoding="utf-8"),
                           lambda p: (root / p).read_bytes())
-    for name in ("README.md", "docs/ARCHITECTURE.md"):
-        check_diagram(name, (root / name).read_text(encoding="utf-8"),
-                      lambda p: (root / p).read_bytes())
+    name = "docs/ARCHITECTURE.md"
+    check_diagram(name, (root / name).read_text(encoding="utf-8"), lambda p: (root / p).read_bytes())
+
+
+def test_home_overviews_and_module_illustrations():
+    text = (root / "README.md").read_text(encoding="utf-8")
+    visible = re.sub(r"<details>.*?</details>", "", text, flags=re.S)
+    for stem in ("assets/starlotus-map", "assets/task-example"):
+        assert f'<img src="{stem}.webp"' in visible
+
+    blocks = re.findall(r'<a href="[^"]+">\s*<picture>.*?</picture>\s*</a>', text, re.S)
+    assert len(blocks) == text.count("<picture>")
+    images = {check_diagram("README.md", block, lambda p: (root / p).read_bytes())
+              for block in blocks}
+    assert len(images) == len(blocks)
+
+    # The original hierarchy predates the mobile variants.
+    original = "assets/harness-fusion-hierarchy.webp"
+    assert f'href="{original}"' in text and f'src="{original}"' in text
+    assert (root / original).read_bytes()[8:12] == b"WEBP"
 
 
 def test_every_export_contains_its_own_images():
