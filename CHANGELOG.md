@@ -2,6 +2,8 @@
 
 ## Unreleased
 
+- [Reuse local guidance](docs/TASK-RUNTIME.md) over a private pipe, recheck indexed sources before reusing excerpts and schedule independent requests within a host budget. See the separate guidance, model and language measurements. Blood and Rust remain optional benchmark tools.
+
 - [Auto and all five levels](docs/LOCAL-MODELS.md) now include reply budgets and writing guidance by default. Existing commands still work. The [revised pilot](docs/LEVEL-PROFILES.md) used 12.7% fewer total tokens. Validation lost two coding cases and Coordination gained four against the shared policy.
 
 - Use [optional integrations](docs/LOCAL-MODELS.md#opt-in-skills) with either setup. Hosts can check pinned drafts together and request one correction. [Replay twelve conditions](docs/LEVEL-COMPONENTS.md) across three local model families. The combined setting did not improve the overall score.
