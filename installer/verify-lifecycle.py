@@ -167,7 +167,8 @@ def verify() -> list[str]:
     required = TOKEN_COMPUTE_SOURCE_PATHS | {
         "installer/lib/native.py", "installer/lib/native_demo.py", "installer/integrate.py",
         "installer/lib/trial.py", "installer/lib/assistance.py", "docs/INDEPENDENT-TRIAL.md",
-        "installer/lib/level_runtime.py", "modules/adaptive-communication/communication.py",
+        "installer/lib/level_runtime.py", "installer/lib/task_session.py", "installer/lib/local_batch.py",
+        "modules/adaptive-communication/communication.py",
         "modules/adapter-sdk/starlotus_adapter/packs.py",
         "modules/change-tools/contract.py", "modules/change-tools/validators.py",
         "tools/dsh/launch.mjs", "tools/dsh/verify.py", "tools/dsh/README.md",

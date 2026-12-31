@@ -69,11 +69,13 @@ def refresh(database, project, root, paths, remove=()):
         data = source(root, name)
         changed[name] = (sha256(data).hexdigest(), data)
     fresh = not dbpath.exists()
+    initial = {}
     if fresh:
         if remove:
             raise ValueError("unknown source")
-        for data in changed.values():
-            ast.parse(data[1].decode("utf-8-sig"))
+        # Verify all input before creating a database. Keep the extracted rows for insertion.
+        for name, (_, data) in changed.items():
+            initial[name] = list(sections(data, name))
         os.close(os.open(dbpath, os.O_CREAT | os.O_EXCL | os.O_WRONLY, 0o600))
     updated = 0
     with closing(sqlite3.connect(dbpath.as_uri()+"?mode=rw", uri=True)) as db, db:
@@ -93,14 +95,15 @@ def refresh(database, project, root, paths, remove=()):
             if db.execute("SELECT digest FROM files WHERE path=?", (name,)).fetchone() == (digest,):
                 continue
             db.execute("DELETE FROM code WHERE path=?", (name,))
-            db.executemany("INSERT INTO code VALUES(?,?,?,?,?,?,?)", sections(data, name))
+            db.executemany("INSERT INTO code VALUES(?,?,?,?,?,?,?)",
+                           initial.pop(name) if fresh else sections(data, name))
             db.execute("INSERT OR REPLACE INTO files VALUES(?,?)", (name, digest))
             updated += 1
         count, = db.execute("SELECT count(*) FROM files").fetchone()
     return dict(files=count, updated=updated, removed=len(set(remove)))
 
 
-def lookup(database, project, root, prompt, limit=3, budget=MAX_BYTES):
+def lookup(database, project, root, prompt, limit=3, budget=MAX_BYTES, *, excerpts=None):
     validate_request(prompt, limit, budget)
     root = Path(root).resolve(strict=True)
     path = Path(database)
@@ -155,11 +158,16 @@ def lookup(database, project, root, prompt, limit=3, budget=MAX_BYTES):
             digest = sha256(raw).hexdigest()
             if db.execute("SELECT digest FROM files WHERE path=?", (name,)).fetchone() != (digest,):
                 return dict(reason="stale", **empty)
-            lines = raw.decode("utf-8-sig").splitlines()
-            focus = max(range(first, last+1),
-                        key=lambda i: len(wanted.intersection(words(lines[i-1]))), default=first)
-            begin = max(first, focus-4)
-            excerpt = "\n".join(lines[begin-1:min(last, begin+17)])[:950]
+            # Rank and verify on every request. Reuse only the expensive line scoring.
+            def extract():
+                lines = raw.decode("utf-8-sig").splitlines()
+                focus = max(range(first, last+1),
+                            key=lambda i: len(wanted.intersection(words(lines[i-1]))), default=first)
+                begin = max(first, focus-4)
+                return begin, "\n".join(lines[begin-1:min(last, begin+17)])[:950]
+
+            key = (digest, first, last, frozenset(wanted))
+            begin, excerpt = extract() if excerpts is None else excerpts(key, extract)
             hit = dict(source=name, symbol=symbol, line=begin, sha256=digest,
                        relation=relation, excerpt=excerpt)
             if len(encoded(results+[hit])) <= budget:

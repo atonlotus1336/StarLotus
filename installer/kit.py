@@ -34,7 +34,7 @@ SECRET_PATTERNS = {
     "home_path": re.compile(r"(?i)(?:[A-Z]:[\\/](?:Users|Documents and Settings)[\\/][^\\/\s]+|/(?:home|Users)/[^/\s]+)"),
     "email": re.compile(r"[A-Za-z0-9._%+-]+@[A-Za-z0-9.-]+\.[A-Za-z]{2,}"),
 }
-TEXT_SUFFIXES = {".py", ".ps1", ".sh", ".md", ".json", ".yaml", ".yml", ".txt", ".toml", ".js", ".mjs", ".cmd", ".bat"}
+TEXT_SUFFIXES = {".rs", ".blood", ".py", ".ps1", ".sh", ".md", ".json", ".yaml", ".yml", ".txt", ".toml", ".js", ".mjs", ".cmd", ".bat"}
 GENERATED_DIRS = {"__pycache__", "node_modules", ".pytest_cache", ".mypy_cache", ".ruff_cache"}
 GENERATED_SUFFIXES = {".pyc", ".pyo"}
 HARNESS_ALIASES = {
@@ -730,7 +730,9 @@ def command_bundle(args) -> int:
             package = "modules/orchestration-core/starlotus_core"
             keep = {"LICENSE", "PRIVATE-DISTRIBUTION.md", "THIRD-PARTY-NOTICES.md",
                     "installer/lib/trial.py", "installer/lib/assistance.py", "docs/INDEPENDENT-TRIAL.md",
-                    "installer/lib/level_runtime.py", "modules/adaptive-communication/communication.py",
+                    "installer/lib/level_runtime.py", "installer/lib/task_session.py",
+                    "installer/lib/local_batch.py",
+                    "modules/adaptive-communication/communication.py",
                     "modules/adapter-sdk/starlotus_adapter/packs.py",
                     "modules/change-tools/contract.py", "modules/change-tools/validators.py",
                     "docs/LOCAL-INTEGRATIONS.md", "docs/AUTOMATIC-CONTEXT.md", "installer/lib/native.py",

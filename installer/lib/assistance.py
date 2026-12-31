@@ -226,7 +226,7 @@ def read_task(args, default="auto"):
     return prepare(sys.stdin.buffer.read(16385).decode(), args, default)
 
 
-def prepare(task, args, default="auto", *, count=None, passages=()):
+def prepare(task, args, default="auto", *, count=None, passages=(), session=None):
     index = tuple(getattr(args, key, None) for key in ("code_index", "index_project", "source_root"))
     skills = getattr(args, "skills", False)
     style = getattr(args, "reply_style", "auto")
@@ -248,7 +248,7 @@ def prepare(task, args, default="auto", *, count=None, passages=()):
     used = max(args.used, measured)
     choice = select(task, args.level or default, window=args.window, used=used, reply=args.reply,
                     level_profile=level_profile, ceiling=report["ceiling"] if report and not skills else 5)
-    engine = runtime()
+    engine = session.engine(runtime) if session is not None else runtime()
     capabilities = (dict(zip(engine.CAPABILITIES, report["checks"], strict=True))
                     if skills and report else None)
     hosts = getattr(args, "active_clients", None) or ["generic"]
@@ -257,9 +257,12 @@ def prepare(task, args, default="auto", *, count=None, passages=()):
     prefs = engine.preferences(task, choice["level"], [client] if client else hosts,
                                getattr(args, "project_modes", ()), style, guides,
                                level_profile=level_profile)
-    return engine.compose(task, choice, window=args.window, used=used, reply=choice["reply_tokens"],
-                          index=index if all(index) else None, capabilities=capabilities, mode=style,
-                          count=count, passages=passages, preferences=prefs)
+    options = dict(window=args.window, used=used, reply=choice["reply_tokens"],
+                   index=index if all(index) else None, capabilities=capabilities, mode=style,
+                   count=count, passages=passages, preferences=prefs)
+    if session is not None:
+        return session.compose(engine, task, choice, options)
+    return engine.compose(task, choice, **options)
 
 
 def assist_and_review(task, args, policies, propose, controls=None, *, count=None, passages=()):
@@ -305,11 +308,21 @@ def main():
     parser = argparse.ArgumentParser(description=__doc__)
     task_options(parser)
     parser.add_argument("--hook-root", type=Path, help="Opt in to a scoped UserPromptSubmit event on stdin")
+    parser.add_argument("--stream", action="store_true", help="Read up to 128 task objects on a private JSON-lines pipe")
     parser.add_argument("--inventory", action="store_true", help="List available skills and policies")
     parser.add_argument("--probe", action="store_true", help="Run five local exercises")
     parser.add_argument("--save", type=Path, help="Write a new assessment file without overwriting")
     args = parser.parse_args()
     try:
+        if args.stream:
+            if args.inventory or args.probe or args.save or args.hook_root or args.model or args.assessment:
+                parser.error("Use a separate process for inventory, calibration and event hooks")
+            from importlib.util import module_from_spec, spec_from_file_location
+            spec = spec_from_file_location("task_session", Path(__file__).with_name("task_session.py"))
+            worker = module_from_spec(spec)
+            spec.loader.exec_module(worker)
+            worker.serve(args, prepare, sys.stdin.buffer, sys.stdout)
+            return
         if args.inventory:
             if len(sys.argv) != 2:
                 parser.error("Use --inventory alone")
