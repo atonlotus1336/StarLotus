@@ -84,9 +84,9 @@ def selected_files(source: Path, contract: dict) -> list[Path]:
     for group in contract["default_groups"]:
         for pattern in contract["groups"][group]:
             for candidate in source.glob(pattern):
-                paths = candidate.rglob("*") if candidate.is_dir() and not candidate.is_symlink() else (candidate,)
+                paths = candidate.rglob("*") if not candidate.is_symlink() and candidate.is_dir() else (candidate,)
                 for path in paths:
-                    if not path.is_file() or path.is_symlink():
+                    if path.is_symlink() or not path.is_file():
                         continue
                     rel = path.relative_to(source)
                     if (

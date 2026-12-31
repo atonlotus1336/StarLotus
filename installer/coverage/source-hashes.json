@@ -20,7 +20,7 @@
   "installer/contracts/public-payload.json": "25f680d2b6b20d12e4b4a7d603aa18597afbfae15ba09c7a686667289d92e457",
   "installer/contracts/version-policy.json": "d878761cfab9fa355d14592d89cf65e09941a0a8c06ce9362ac7c53180937e2a",
   "installer/integrate.py": "6c5e400291a1edf1c4a415f3ec0eeb8f39d1af629c2f947d37ccaa2fe3da4437",
-  "installer/kit.py": "4feda78e0468c340d2009f93e9d0c0860b73e8afcfb9de9cfe6aa4cbdeffafb3",
+  "installer/kit.py": "dac49fca5a86e40f93b86710f774c7f694d69d3962e4e15fdf5a43b8576cf71a",
   "installer/lib/assistance.py": "773e676de4ea416e0efedc3fd88b42226f78fe1e1d0c9941f0e6ed39ddc30605",
   "installer/lib/level_runtime.py": "ecd7725363635186b201e99d161f80aeb28a17f8e2bd3a95de22103f44bd405a",
   "installer/lib/local_batch.py": "248129bf9213f80efb00d52051ab83b8863da5e97e2b0272ed88bee07a592490",
