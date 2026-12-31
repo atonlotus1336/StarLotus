@@ -1,0 +1,20 @@
+namespace terms
+
+fn level(line: str) -> str {
+    if line.contains(" coordinate ") || line.contains(" migration ") { return "5" }
+    if line.contains(" debug ") || line.contains(" review ") { return "4" }
+    if line.contains(" find ") || line.contains(" search ") { return "3" }
+    if line.contains(" validate ") || line.contains(" test ") { return "2" }
+    "1"
+}
+
+pub fn main() fails { std.sys.IoError, std.Malformed } {
+    provide { std.sys.Host } {
+        let text = std.sys.Stdio.read_all_bytes(16777216)?.to_str()?
+        let result = std.bytes.Bytes.new()
+        for line in text.lines() {
+            result.push_str(level(line))
+        }
+        std.sys.Stdio.write_out(result.view_of())?
+    }
+}
