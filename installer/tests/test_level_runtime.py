@@ -231,3 +231,24 @@ def test_measured_host_budget_and_deferred_lookup(tmp_path):
     assert measured["cost"] + measured["remaining_tokens"] == measured["available"]
     with pytest.raises(ValueError):
         a.prepare("find price", opts, passages=["bad"]*65)
+
+
+
+def test_published_component_replay(tmp_path):
+    command = [sys.executable, "-IBS", "modules/benchmarks/level_components.py"]
+    runs = json.loads(subprocess.check_output(command, cwd=ROOT, timeout=120))
+    assert len(runs) == 4
+    assert all(len(run["totals"]) == 12 for run in runs)
+    assert all(sum(row.get(k, 0) for k in ("pass","withheld","wrong","invalid")) == 10
+               for run in runs for row in run["totals"].values())
+    assert sum(run["gate"]["accepted_wrong"] for run in runs) == 6
+    assert sum(run["totals"]["indexed"].get("pass", 0) for run in runs) == 19
+    assert sum(run["totals"]["combined"].get("pass", 0) for run in runs) == 17
+    rows = (ROOT/"docs/LEVEL-COMPONENTS.jsonl").read_text(encoding="utf8").splitlines()
+    row = json.loads(rows[1])
+    row["outcome"] = "pass" if row["outcome"] != "pass" else "wrong"
+    rows[1] = json.dumps(row)
+    path = tmp_path/"edited.jsonl"
+    path.write_text("\n".join(rows), encoding="utf8")
+    proc = subprocess.run(command+["--verify", str(path)], cwd=ROOT, timeout=30, capture_output=True)
+    assert proc.returncode and b"Inconsistent schedule or score" in proc.stderr
