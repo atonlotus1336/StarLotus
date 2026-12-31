@@ -22,6 +22,15 @@ CARDS = (
 )
 # Conservative space reservations for task work, in addition to the requested reply.
 RESERVE = (96, 256, 512, 1024, 2048)
+# Default reply reserve, maximum supplement, and fallback auto communication.
+# Explicit formats, saved registers and task-specific modes take precedence.
+PROFILES = (
+    (128, 512, "Lead with the answer. Use one short sentence when enough."),
+    (256, 768, "Give the result, the boundary checked and any untested case."),
+    (384, 1280, "Lead with the finding. Cite the source and state any evidence gap."),
+    (640, 1792, "Lead with the regression risk. Give the failing case and passing control."),
+    (896, 2560, "Order changes by dependency. Include integration checks and a rollback point."),
+)
 CUES = (
     r"\b(multi[- ]?(file|module|step)|across|coordinate|migration|dependencies|architecture)\b",
     r"\b(review|regressions?|debug|traceback|investigate|refactor|diagnose|failure)\b",
@@ -38,24 +47,36 @@ EXERCISES = (
 OPTIONS = dict(num_ctx=2048, num_predict=64, temperature=0, seed=107)
 
 
-def select(task, level="auto", *, window=4096, used=0, reply=512, ceiling=5):
+def select(task, level="auto", *, window=4096, used=0, reply=None, ceiling=5, level_profile=False):
     """A recommendation only. Never grants access or dispatches tools."""
     if level not in ("auto", "1", "2", "3", "4", "5") or not task.strip() or len(task.encode()) > 16384:
         raise ValueError("Supply a task up to 16 KiB and level auto or 1 through 5.")
+    explicit = reply is not None
+    if not explicit:
+        reply = 512
     if (any(type(n) is not int for n in (window, used, reply, ceiling))
             or min(window, reply) < 1 or used < 0 or not 1 <= ceiling <= 5):
         raise ValueError("Invalid context, usage, reply or assessment.")
-    room = window - used - reply
-    capacity = sum(room >= cost for cost in RESERVE)
+
+    def reserve(i):
+        return PROFILES[i-1][0] if level_profile and not explicit else reply
+
+    capacity = sum(window - used >= cost + reserve(i) for i, cost in enumerate(RESERVE, 1))
     if not capacity:
         raise ValueError("Insufficient room. Trim input or reserve a smaller reply.")
     auto = level == "auto"
     requested = (next((5-i for i, pattern in enumerate(CUES) if re.search(pattern, task, re.I)), 1)
                  if auto else int(level))
     chosen = min(requested, capacity, ceiling if auto else 5)
-    return dict(level=chosen, name=NAMES[chosen-1], requested=requested, automatic=auto,
-                budget_ceiling=capacity, model_ceiling=ceiling if auto else None,
-                remaining_tokens=room, guidance=CARDS[chosen-1])
+    room = window - used - reserve(chosen)
+    result = dict(level=chosen, name=NAMES[chosen-1], requested=requested, automatic=auto,
+                  budget_ceiling=capacity, model_ceiling=ceiling if auto else None,
+                  remaining_tokens=room, guidance=CARDS[chosen-1])
+    if level_profile:
+        _, limit, hint = PROFILES[chosen-1]
+        result.update(level_profile=True, guidance_limit=limit, auto_hint=hint)
+    result["reply_tokens"] = reserve(chosen)
+    return result
 
 
 def local(route, body=None):
@@ -157,10 +178,12 @@ def task_options(parser):
     parser.add_argument("--level", choices=("auto", "1", "2", "3", "4", "5"))
     parser.add_argument("--window", type=int, default=4096, help="Context capacity in tokens")
     parser.add_argument("--used", type=int, default=0, help="Tokens already occupied, including the task")
-    parser.add_argument("--reply", type=int, default=512, help="Tokens to reserve for output")
+    parser.add_argument("--reply", type=int, help="Reserve output tokens (default 512 or level default)")
     parser.add_argument("--model", help="Exact installed Ollama tag for the optional assessment")
     parser.add_argument("--assessment", type=Path)
     parser.add_argument("--skills", action="store_true", help="Compose bounded assistance for this task")
+    parser.add_argument("--level-profile", action="store_true",
+                        help="Use the selected level's reply reserve, guidance limit and auto style with --skills")
     parser.add_argument("--client", help="Honor the named client's saved rules (default generic)")
     parser.add_argument("--guides", action="store_true", help="Add relevant built-in pack instructions")
     parser.add_argument("--code-index", type=Path)
@@ -186,6 +209,9 @@ def prepare(task, args, default="auto", *, count=None, passages=()):
             raise ValueError("Index root is outside the selected project")
     client = getattr(args, "client", None)
     guides = getattr(args, "guides", False)
+    level_profile = getattr(args, "level_profile", False)
+    if level_profile and not skills:
+        raise ValueError("Use --level-profile with --skills")
     if not skills and (style != "auto" or client or guides):
         raise ValueError("Use --reply-style, --guides and --client with --skills")
     report = profile(args.assessment, args.model)
@@ -196,7 +222,7 @@ def prepare(task, args, default="auto", *, count=None, passages=()):
             raise ValueError("Invalid token count")
         used = max(used, measured)
     choice = select(task, args.level or default, window=args.window, used=used, reply=args.reply,
-                    ceiling=report["ceiling"] if report and not skills else 5)
+                    level_profile=level_profile, ceiling=report["ceiling"] if report and not skills else 5)
     if not skills:
         return choice
     engine = runtime()
@@ -205,8 +231,9 @@ def prepare(task, args, default="auto", *, count=None, passages=()):
     if client and getattr(args, "active_clients", None) and client not in hosts:
         raise ValueError("Choose an installed client")
     prefs = engine.preferences(task, choice["level"], [client] if client else hosts,
-                               getattr(args, "project_modes", ()), style, guides)
-    return engine.compose(task, choice, window=args.window, used=used, reply=args.reply,
+                               getattr(args, "project_modes", ()), style, guides,
+                               level_profile=level_profile)
+    return engine.compose(task, choice, window=args.window, used=used, reply=choice["reply_tokens"],
                           index=index if all(index) else None, capabilities=capabilities, mode=style,
                           count=count, passages=passages, preferences=prefs)
 
@@ -262,10 +289,15 @@ def main():
         if args.inventory:
             if len(sys.argv) != 2:
                 parser.error("Use --inventory alone")
-            print(json.dumps(runtime().registry(), indent=2))
+            inventory = runtime().registry()
+            inventory["level_profiles"] = [
+                dict(level=i, name=NAMES[i-1], reply_tokens=reply, guidance_limit=limit, auto_hint=hint)
+                for i, (reply, limit, hint) in enumerate(PROFILES, 1)
+            ]
+            print(json.dumps(inventory, indent=2))
             return
-        if args.probe and (args.skills or args.guides or args.client or args.code_index or args.index_project or args.source_root
-                           or args.reply_style != "auto"):
+        if args.probe and (args.level_profile or args.skills or args.guides or args.client
+                           or args.code_index or args.index_project or args.source_root or args.reply_style != "auto"):
             parser.error("Assessment is separate from task guidance")
         if args.hook_root is not None:
             if args.probe or args.save:

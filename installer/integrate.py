@@ -497,9 +497,9 @@ def main(argv=None):
             require(not (args.setup or args.part or args.profile or args.harness or args.apply or args.yes),
                     "Task guidance is read-only. Do not mix it with installation.")
         else:
-            require(not (args.assessment or args.model or args.skills or args.code_index or args.index_project
+            require(not (args.assessment or args.model or args.level_profile or args.skills or args.code_index or args.index_project
                          or args.source_root or args.client or args.guides or args.reply_style != "auto")
-                    and (args.window, args.used, args.reply) == (4096, 0, 512),
+                    and (args.window, args.used, args.reply) == (4096, 0, None),
                     "Use context and model options with --assist.")
             require(not args.level or args.setup, "Select --setup to save an optional level.")
             require(not args.setup or not (args.status or args.verify or args.remove or args.mode

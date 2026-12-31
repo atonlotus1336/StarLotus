@@ -37,8 +37,8 @@ GUIDES = {"constitution": 1, "guards": 1, "methodology": 2, "master-index": 3,
           "reasoning-shapes": 4, "icm": 5}
 
 
-def preferences(task, level, clients, project_modes, mode, guides):
-    """Read host decisions once. A project can restrict, never expand them."""
+def preferences(task, level, clients, project_modes, mode, guides, *, level_profile=False):
+    """Respect host decisions. A project can restrict, never expand them."""
     packs = _module(PACKS)
     comm = _module(POLICIES["communication"][1])
     hosts = [packs.PackControls(comm.harness_id(c)) for c in clients]
@@ -56,6 +56,16 @@ def preferences(task, level, clients, project_modes, mode, guides):
             chosen = choices.pop() if mode == "auto" else comm.mode_id(mode)
             if chosen not in packs.STYLE or allowed(packs.STYLE[chosen]):
                 register = chosen
+    # Only the ordinary Auto fallback can be specialized. A saved tight mode
+    # is an explicit preference even though its register matches that fallback.
+    auto_style = False
+    if (level_profile and mode == "auto" and register == "tight"
+            and not re.match(r"^/(register|caveman)\b", task.strip(), re.I)):
+        try:
+            saved = comm.read_state()
+            auto_style = all(saved.get(h.host, "auto") == "auto" for h in hosts)
+        except (ValueError, OSError, RuntimeError):
+            register = "off"
     rules = {}
     if guides:
         for key, minimum in GUIDES.items():
@@ -65,7 +75,7 @@ def preferences(task, level, clients, project_modes, mode, guides):
                 continue
             if all(host.guidance({key}, task) for host in hosts):
                 rules[key] = packs.RULES[key]
-    return dict(mode=register, rules=rules, lookup=allowed("marm"),
+    return dict(mode=register, auto_style=auto_style, rules=rules, lookup=allowed("marm"),
                 checks=allowed("verified-execution") and allowed("change-preview")
                 and (level < 4 or allowed("project-review")))
 
@@ -123,6 +133,17 @@ def compose(task, choice, *, window, used, reply, index=None, capabilities=None,
     capacity = window - max(used, planner.count(meter(task))) - reply
     if capacity < 0:
         raise ValueError("Task and reply do not fit")
+    choice = dict(choice)
+    auto_hint = choice.pop("auto_hint", None)
+    from_profile = choice.get("level_profile", False)
+    if from_profile:
+        if reply != choice["reply_tokens"]:
+            raise ValueError("Use the selected reply reserve")
+        limit = choice["guidance_limit"]
+    else:
+        choice["reply_tokens"] = reply
+        limit = capacity
+    budget = min(capacity, limit)
     blocks, items, omitted = {}, [], {}
     if task.lstrip().casefold().startswith("[no-context]"):
         return dict(choice, guidance="", selected=[], omitted={}, register=None,
@@ -162,7 +183,11 @@ def compose(task, choice, *, window, used, reply, index=None, capabilities=None,
         register = comm.choose(task) if mode == "auto" else comm.mode_id(mode)
         if register not in comm.HINTS:
             raise ValueError("Unknown reply mode")
-        add("style", comm.HINTS[register] + " " + comm.GUARD, 15)
+        hint = comm.HINTS[register]
+        if (from_profile and register == "tight"
+                and (preferences["auto_style"] if preferences else mode == "auto")):
+            hint = auto_hint
+        add("style", hint + " " + comm.GUARD, 15)
     status = "unused"
     if preferences and not preferences["lookup"]:
         status = "disabled"
@@ -183,7 +208,7 @@ def compose(task, choice, *, window, used, reply, index=None, capabilities=None,
     if "budget" not in components:
         for row in items:
             row["priority"] = 0
-    plan = planner.plan(dict(window=capacity+reply, reply=reply, items=items))
+    plan = planner.plan(dict(window=budget+reply, reply=reply, items=items))
     omitted.update(dict.fromkeys(plan["defer"], "budget"))
     selected = plan["include"]
     if status == "matched" and "source-0" not in selected:
@@ -194,7 +219,7 @@ def compose(task, choice, *, window, used, reply, index=None, capabilities=None,
                 omitted[key] = "primary omitted"
     text = "\n".join(blocks[k] for k in selected)
     actual = planner.count(meter(text)) if text else 0
-    if actual > capacity:
+    if actual > budget:
         raise ValueError("Assembled guidance exceeds available context")
     if status == "matched" and not any(k.startswith("source-") for k in selected):
         status = "budget"

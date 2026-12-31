@@ -181,7 +181,11 @@ def test_packaged_hook(tmp_path):
         archive.extractall(tmp_path)
     cli = [sys.executable, "-IBS", "installer/lib/assistance.py"]
     root = tmp_path/"StarLotus"
-    assert len(json.loads(subprocess.check_output(cli+["--inventory"], cwd=root))["skills"]) == 5
+    inventory = json.loads(subprocess.check_output(cli+["--inventory"], cwd=root))
+    assert len(inventory["skills"]) == len(inventory["level_profiles"]) == 5
+    demo = json.loads(subprocess.check_output(cli+["--skills", "--level-profile"],
+                                             input=b"fix a limit", cwd=root))
+    assert demo["reply_tokens"] == 256 and "boundary checked" in demo["guidance"]
     cmd = cli+["--hook-root", str(opts.source_root), "--skills", "--guides", "--code-index", str(opts.code_index),
                "--index-project", "Demo", "--source-root", str(opts.source_root)]
     for task, cwd, expect in (("find price", opts.source_root, True),
@@ -216,6 +220,9 @@ def test_installed_assistance(tmp_path, monkeypatch, capsys, setup):
     run(*flags, "--source-root", str(tmp_path), code=2)
     result = run(*flags, "--source-root", str(opts.source_root))
     assert result["lookup"] == "matched" and result["setup"] == setup
+    profiled = run(*flags, "--level-profile", "--source-root", str(opts.source_root))
+    assert profiled["level"] == 3 and profiled["reply_tokens"] == 384
+    assert profiled["lookup"] == "matched" and "evidence gap" in profiled["guidance"]
     run("--detach", "--apply", "--yes")
     assert not (opts.source_root/"STARLOTUS.md").exists()
 
@@ -315,3 +322,81 @@ def test_host_preferences_win(tmp_path, monkeypatch):
     prefs.write_text("broken")
     with pytest.raises(ValueError):
         a.prepare("find price", opts)
+
+
+@pytest.mark.parametrize("level,reply,limit,phrase", [
+    (1, 128, 512, "one short sentence"),
+    (2, 256, 768, "boundary checked"),
+    (3, 384, 1280, "evidence gap"),
+    (4, 640, 1792, "passing control"),
+    (5, 896, 2560, "rollback point"),
+])
+def test_profile_limits_and_format(tmp_path, level, reply, limit, phrase):
+    opts = args(tmp_path)
+    opts.code_index = opts.source_root = opts.index_project = None
+    opts.level, opts.reply = str(level), None
+    shared = a.prepare("summary", opts)
+    assert shared["reply_tokens"] == 512 and "Caveman Lite" in shared["guidance"]
+    opts.level_profile = True
+    plan = a.prepare("summary", opts)
+    assert plan["reply_tokens"] == reply and plan["guidance_limit"] == limit
+    assert phrase in plan["guidance"] and "warnings" in plan["guidance"]
+    assert plan["register"] == "tight" and "Caveman Lite" not in plan["guidance"]
+    assert plan["cost"] + plan["remaining_tokens"] + len("summary") + reply == opts.window
+    # The cap only bounds additions. Unallocated context stays available to the host.
+    measured = a.prepare("summary", opts, count=len, passages=["x"*limit])
+    assert measured["omitted"]["note-0"] == "budget" and measured["cost"] <= limit
+    assert measured["units"] == "host tokens"
+    opts.reply = 117
+    assert a.prepare("summary", opts)["reply_tokens"] == 117
+    opts.reply = 0
+    with pytest.raises(ValueError):
+        a.prepare("summary", opts)
+
+
+@pytest.mark.parametrize("level", range(1, 6))
+def test_profile_boundaries(level):
+    window = a.RESERVE[level-1] + a.PROFILES[level-1][0]
+    full = a.select("coordinate", window=window, level_profile=True)
+    assert full["level"] == level and full["requested"] == 5
+    if level == 1:
+        with pytest.raises(ValueError, match="Insufficient"):
+            a.select("coordinate", window=window-1, level_profile=True)
+    else:
+        lower = a.select("coordinate", window=window-1, level_profile=True)
+        assert lower["level"] == level-1
+        assert lower["reply_tokens"] == a.PROFILES[level-2][0]
+    with pytest.raises(ValueError, match="reserve"):
+        rt.compose("coordinate", full, window=4096, used=20, reply=512)
+
+
+def test_profile_respects_controls_and_formats(tmp_path):
+    opts = args(tmp_path)
+    opts.code_index = opts.source_root = opts.index_project = None
+    opts.level_profile, opts.level, opts.client = True, "3", "codex"
+    assert a.prepare("write a guide", opts)["register"] == "document"
+    assert a.prepare("how to load", opts)["register"] == "procedure"
+    assert "Caveman Lite" in a.prepare("/register tight load", opts)["guidance"]
+    opts.reply_style = "tight"
+    assert "Caveman Lite" in a.prepare("load", opts)["guidance"]
+    opts.reply_style = "off"
+    assert "style" not in a.prepare("load", opts)["selected"]
+    opts.reply_style = "auto"
+    for mode in ("tight", "watch", "off"):
+        (tmp_path/"reply.json").write_text(json.dumps({"version": 1, "modes": {"codex": mode}}))
+        result = a.prepare("load", opts)
+        assert "evidence gap" not in result["guidance"]
+        assert ("style" in result["selected"]) == (mode != "off")
+    assert a.prepare("[no-context] load", opts)["guidance"] == ""
+    opts.skills = False
+    with pytest.raises(ValueError, match="skills"):
+        a.prepare("load", opts)
+
+
+def test_profile_downgrade_cannot_bypass_review(tmp_path):
+    opts = project(tmp_path)
+    opts.reply, opts.level, opts.level_profile, opts.window = None, "5", True, 2800
+    preview = a.prepare("coordinate price", opts)
+    assert preview["level"] == 4 and preview["reply_tokens"] == 640
+    with pytest.raises(ValueError, match="review level"):
+        a.assist_and_review("coordinate price", opts, [], lambda *_: pytest.fail("proposal requested"))

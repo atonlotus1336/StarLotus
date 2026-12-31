@@ -759,6 +759,7 @@ def command_bundle(args) -> int:
                 "# StarLotus Essentials\n\nStart with the [offline trial](docs/INDEPENDENT-TRIAL.md).\n\n"
                 "[Either] Preview one optional task card without changing any host.\n\n"
                 "    echo find callers | python -B installer/lib/assistance.py --skills --level auto\n\n"
+                "Add --level-profile to preview a level-specific reply allowance and writing style. "
                 "Pass the guidance to your client if useful. Use --help for budgets and local calibration. "
                 "The full checkout also includes Advanced setup and project installation.\n\n"
                 "Check the optional command guard with `python -B modules/guards/test-dry-run-gate.py`. "
