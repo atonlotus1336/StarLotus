@@ -67,6 +67,8 @@ Review the proposed files and clients. Follow [apply, verify and undo](docs/UNIV
 
 [Opt into task skills](docs/LOCAL-MODELS.md#opt-in-skills) to budget context, choose a reply style and retrieve cited Python definitions. A connected host can also check draft changes. On ten short exercises repeated across four runs, [indexed notes passed 19/40 and the combination passed 17/40](docs/LEVEL-COMPONENTS.md). Skills remain optional.
 
+[Compare five reply and context profiles](docs/LEVEL-PROFILES.md). Both policies passed 67 of 200 repeated coding attempts. The profiles used more output tokens overall, so the shared policy remains the default.
+
 [Use a level or assess a local model](docs/LOCAL-MODELS.md) · [Index selected Python files](docs/REPAIR-WORKFLOW.md#find-code-before-an-edit) · [Measure ordinary work](docs/REPAIR-WORKFLOW.md#measure-ordinary-work)
 
 <a name="see-one-change-without-installing-anything"></a>

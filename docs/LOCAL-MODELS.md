@@ -42,6 +42,29 @@ The result includes selected and omitted items, individual costs, the final supp
 
 The communication router selects a reply style for this turn. Use `--reply-style off` for machine-only replies or choose a style such as `procedure` or `explain`. The style never rewrites retrieved text, patches, checks or warnings.
 
+### Optional level profiles
+
+Add `--level-profile` to `--skills` to try different budgets and writing guidance for this turn. Both setups keep the shared policy by default. [See the paired comparison](LEVEL-PROFILES.md) before choosing.
+
+[Either] Compare the same request with and without the profile.
+
+    echo review a regression | python -IBS installer/lib/assistance.py --skills
+    echo review a regression | python -IBS installer/lib/assistance.py --skills --level-profile
+
+| Level | Reply reserve | Maximum added guidance | Ordinary Auto reply |
+| --- | ---: | ---: | --- |
+| 1 Focus | 128 | 512 | Answer first, one short sentence when enough |
+| 2 Validation | 256 | 768 | Result, boundary checked and untested cases |
+| 3 Retrieval | 384 | 1,280 | Finding, source and gaps |
+| 4 Review | 640 | 1,792 | Risk, failing case and passing control |
+| 5 Coordination | 896 | 2,560 | Dependency order, integration checks and rollback |
+
+These are starting values. With the shared policy the reply reserve is 512 and guidance can use all available space. With profiles, the selector checks each level's minimum working room plus its reply reserve. For example, Coordination needs at least 2,944 free tokens before reserving a reply. If space is tight, the preview can step down and use the lower level's settings. Draft review refuses a downgrade. A positive `--reply` overrides the reserve at every level.
+
+The guidance limit counts host tokens when a counter is supplied and otherwise uses the conservative byte estimate. The planner can omit the style hint to keep evidence. Check `selected`, `omitted` and `register` for what actually fit. The profile customizes the ordinary `tight` Auto hint. Explicit styles, saved registers, requests for procedures or explanations and disabled controls still apply. Use `--inventory` to see the five profiles.
+
+Hosts should pass `reply_tokens` to their generation limit and check the final prompt size. A preview reserves room only. A prompt hook supplies guidance and cannot set a provider's output limit. Installed clients can use the same flags with `--assist`.
+
 ### Existing pack guidance
 
 Add `--guides` to select relevant short instructions from the [existing pack registry](../modules/adapter-sdk/starlotus_adapter/packs.py). The first eligible level depends on the guide.

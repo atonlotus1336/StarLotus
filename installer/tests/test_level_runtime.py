@@ -400,3 +400,23 @@ def test_profile_downgrade_cannot_bypass_review(tmp_path):
     assert preview["level"] == 4 and preview["reply_tokens"] == 640
     with pytest.raises(ValueError, match="review level"):
         a.assist_and_review("coordinate price", opts, [], lambda *_: pytest.fail("proposal requested"))
+
+
+def test_profile_capture_and_report(tmp_path):
+    cmd = [sys.executable, "-IBS", "modules/benchmarks/level_profiles.py"]
+    result = json.loads(subprocess.check_output(cmd, cwd=ROOT, timeout=150))
+    assert [run["header"]["reverse"] for run in result["runs"]] == [False, True, False, True]
+    report = (ROOT/"docs/LEVEL-PROFILES.md").read_text(encoding="utf8")
+    fields = ("code", "format", "inputs", "outputs", "capped")
+    for i, name in enumerate(a.NAMES, 1):
+        pair = result["totals"][str(i)]
+        assert pair["shared"]["calls"] == pair["level"]["calls"] == 48
+        cells = [f"{pair['shared'][key]:,} \u2192 {pair['level'][key]:,}" for key in fields]
+        assert f"| {i} {name} | " + " | ".join(cells) + " |" in report
+    rows = (ROOT/"docs/LEVEL-PROFILES.jsonl").read_text(encoding="utf8").splitlines()
+    row = json.loads(rows[1])
+    row["reserve"] += 1
+    edited = tmp_path/"edited.jsonl"
+    edited.write_text(rows[0]+"\n"+json.dumps(row)+"\n", encoding="utf8")
+    proc = subprocess.run(cmd+["--verify", str(edited)], cwd=ROOT, timeout=120, capture_output=True)
+    assert proc.returncode and b"Invalid schedule" in proc.stderr
