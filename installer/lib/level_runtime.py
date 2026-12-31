@@ -18,6 +18,13 @@ SKILLS = (
     ("review", 4, "regression", 70, "Trace one failing input and one previously passing input through the change."),
     ("coordination", 5, "ordering", 65, "Order producers before callers. Preserve shared interfaces and plan a rollback."),
 )
+REPORT_HINTS = (
+    "Return just the requested value.",
+    "Keep the given statuses on one line.",
+    "Give the source and identifier in one short line.",
+    "Give the finding and control in one short line.",
+    "List the supplied steps in order on one line.",
+)
 COMPONENTS = frozenset(("skills", "budget", "communication", "retrieval", "calibration"))
 # Minimum level, trusted implementation, prerequisites. No project paths are executable.
 POLICIES = {
@@ -157,7 +164,24 @@ def compose(task, choice, *, window, used, reply, index=None, capabilities=None,
         items.append(dict(id=key, tokens=planner.count(meter(text + "\n")), priority=rank, required=required))
 
     level = choice["level"]
-    if "skills" in components:
+    if preferences:
+        mode = preferences["mode"]
+    register = None
+    if "communication" in components and mode != "off":
+        comm = _module(POLICIES["communication"][1])
+        register = comm.choose(task) if mode == "auto" else comm.mode_id(mode)
+        if register not in comm.HINTS:
+            raise ValueError("Unknown reply mode")
+    automatic = preferences.get("auto_style", False) if preferences else mode == "auto"
+    specialize = from_profile and register == "tight" and automatic
+    report = specialize and choice.get("compact_report", False)
+    if from_profile:
+        choice["compact_report"] = report
+    if "skills" in components and report:
+        # This only changes the wording sent to a model. Keep trusted host checks,
+        # evidence, constraints and explicit guides independent of the response.
+        add("brief", "Use only the given facts. Keep exact names.", 100, True)
+    elif "skills" in components:
         add("brief", choice["guidance"], 100, True)
         for key, minimum, probe, priority, instruction in SKILLS:
             if minimum > level:
@@ -174,20 +198,14 @@ def compose(task, choice, *, window, used, reply, index=None, capabilities=None,
             else:
                 add(key, instruction, priority)
     if preferences:
-        mode = preferences["mode"]
         for key, rule in preferences["rules"].items():
             add("guide-"+key, rule, 85 if key in ("guards", "constitution") else 35)
-    register = None
-    if "communication" in components and mode != "off":
-        comm = _module(POLICIES["communication"][1])
-        register = comm.choose(task) if mode == "auto" else comm.mode_id(mode)
-        if register not in comm.HINTS:
-            raise ValueError("Unknown reply mode")
-        hint = comm.HINTS[register]
-        if (from_profile and register == "tight"
-                and (preferences["auto_style"] if preferences else mode == "auto")):
-            hint = auto_hint
-        add("style", hint + " " + comm.GUARD, 15)
+    if register is not None:
+        if report:
+            add("style", comm.GUARD + " " + REPORT_HINTS[level-1], 15)
+        else:
+            hint = auto_hint if specialize else comm.HINTS[register]
+            add("style", hint + " " + comm.GUARD, 15)
     status = "unused"
     if preferences and not preferences["lookup"]:
         status = "disabled"

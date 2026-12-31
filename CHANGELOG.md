@@ -2,7 +2,7 @@
 
 ## Unreleased
 
-- Try [level-specific reply reserves, context limits and writing guidance](docs/LOCAL-MODELS.md#optional-level-profiles) with `--skills --level-profile`. The [paired pilot](docs/LEVEL-PROFILES.md) tied on coding and favored the shared default on formatting.
+- Try [level-specific reply reserves, context limits and writing guidance](docs/LOCAL-MODELS.md#optional-level-profiles) with `--skills --level-profile`. The [revised pilot](docs/LEVEL-PROFILES.md) reduced total token use by 12.7%. Short reports get fewer instructions. Validation lost two coding cases and Coordination gained four against shared.
 
 - Preview [task skills](docs/LOCAL-MODELS.md#opt-in-skills) with either setup. Hosts can check pinned drafts together and request one correction. [Replay twelve conditions](docs/LEVEL-COMPONENTS.md) across three local model families. The combined setting did not improve the overall score.
 

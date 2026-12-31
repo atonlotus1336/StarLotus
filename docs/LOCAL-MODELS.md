@@ -53,13 +53,21 @@ Add `--level-profile` to `--skills` to try different budgets and writing guidanc
 
 | Level | Reply reserve | Maximum added guidance | Ordinary Auto reply |
 | --- | ---: | ---: | --- |
-| 1 Focus | 128 | 512 | Answer first, one short sentence when enough |
-| 2 Validation | 256 | 768 | Result, boundary checked and untested cases |
-| 3 Retrieval | 384 | 1,280 | Finding, source and gaps |
-| 4 Review | 640 | 1,792 | Risk, failing case and passing control |
-| 5 Coordination | 896 | 2,560 | Dependency order, integration checks and rollback |
+| 1 Focus | 96 | 512 | Direct answer |
+| 2 Validation | 160 | 768 | Requested result and known test status |
+| 3 Retrieval | 224 | 1,280 | Brief source citation and evidence gaps |
+| 4 Review | 320 | 1,792 | Supported findings in risk order |
+| 5 Coordination | 448 | 2,560 | Requested sequence once |
 
-These are starting values. With the shared policy the reply reserve is 512 and guidance can use all available space. With profiles, the selector checks each level's minimum working room plus its reply reserve. For example, Coordination needs at least 2,944 free tokens before reserving a reply. If space is tight, the preview can step down and use the lower level's settings. Draft review refuses a downgrade. A positive `--reply` overrides the reserve at every level.
+These are starting values. With the shared policy the reply reserve is 512 and guidance can use all available space. With profiles, the selector checks each level's minimum working room plus its reply reserve. For example, Coordination needs at least 2,496 free tokens before reserving a reply. If space is tight, the preview can step down and use the lower level's settings. Draft review refuses a downgrade. A positive `--reply` overrides the reserve at every level.
+
+Profiles shorten the task card and ordinary Auto reply. For coding requests, Validation still asks for boundary checks and Coordination asks for dependency order, integration and rollback. Supply extra output room for a long patch or a detailed plan.
+
+For a short English request to report supplied facts, Auto can replace optional coding instructions with a brief reporting prompt. For example, try "Summarize the test results in one line. Unit passed. Integration pending." Check `compact_report` in the preview. This wording rule looks for a reporting verb and a constraint such as brevity, identifiers or order. It can misclassify a mixed request. An explicit `--reply-style` such as `tight` keeps the ordinary procedure. Source lookup, explicit guides and host verification controls remain independent.
+
+[Either] Reserve a longer reply while retaining Coordination guidance.
+
+    echo coordinate a migration | python -IBS installer/lib/assistance.py --skills --level-profile --reply 1024
 
 The guidance limit counts host tokens when a counter is supplied and otherwise uses the conservative byte estimate. The planner can omit the style hint to keep evidence. Check `selected`, `omitted` and `register` for what actually fit. The profile customizes the ordinary `tight` Auto hint. Explicit styles, saved registers, requests for procedures or explanations and disabled controls still apply. Use `--inventory` to see the five profiles.
 

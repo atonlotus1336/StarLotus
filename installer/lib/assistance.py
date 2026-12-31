@@ -22,15 +22,28 @@ CARDS = (
 )
 # Conservative space reservations for task work, in addition to the requested reply.
 RESERVE = (96, 256, 512, 1024, 2048)
-# Default reply reserve, maximum supplement, and fallback auto communication.
+# Default reply reserve, maximum supplement, fallback Auto hint and task card.
 # Explicit formats, saved registers and task-specific modes take precedence.
 PROFILES = (
-    (128, 512, "Lead with the answer. Use one short sentence when enough."),
-    (256, 768, "Give the result, the boundary checked and any untested case."),
-    (384, 1280, "Lead with the finding. Cite the source and state any evidence gap."),
-    (640, 1792, "Lead with the regression risk. Give the failing case and passing control."),
-    (896, 2560, "Order changes by dependency. Include integration checks and a rollback point."),
+    (96, 512, "Answer directly. Omit the preamble.", "Keep the change minimal."),
+    (160, 768, "Give only the requested result and known test status.",
+     "Check every condition against the contract. Use available tests. Flag unverified claims."),
+    (224, 1280, "Cite the source briefly. Flag any evidence gap.",
+     "Verify the current definition. Search again if needed."),
+    (320, 1792, "Report only supported findings, highest risk first.",
+     "Check callers and regressions. Distinguish actual checks from predictions."),
+    (448, 2560, "Give the requested sequence once. Skip extra sections.",
+     "Respect permissions. Check dependencies and verify changes together."),
 )
+# Requests to restate supplied facts can use a short reporting card. Mixed
+# requests for new work keep the full procedure and normal output allowance.
+REPORT_REQUEST = re.compile(
+    r"^\s*(?:please\s+)?(?:reply|respond|summari[sz]e|report|state|cite|list|name|give|return|print|output)\b", re.I)
+WORK_REQUEST = re.compile(
+    r"\b(?:apply|change|check out|commit|create|debug|delete|deploy|design|edit|execute|explain|fix|implement|"
+    r"install|investigate|modify|patch|plan|push|refactor|remove|repair|review|run|update|validate|verify|write|"
+    r"analy[sz]e|compare|detailed|exhaustive|paragraphs?|sections?|table|multiline|markdown|json|yaml|xml|csv)\b",
+    re.I)
 CUES = (
     r"\b(multi[- ]?(file|module|step)|across|coordinate|migration|dependencies|architecture)\b",
     r"\b(review|regressions?|debug|traceback|investigate|refactor|diagnose|failure)\b",
@@ -73,8 +86,21 @@ def select(task, level="auto", *, window=4096, used=0, reply=None, ceiling=5, le
                   budget_ceiling=capacity, model_ceiling=ceiling if auto else None,
                   remaining_tokens=room, guidance=CARDS[chosen-1])
     if level_profile:
-        _, limit, hint = PROFILES[chosen-1]
-        result.update(level_profile=True, guidance_limit=limit, auto_hint=hint)
+        _, limit, hint, brief = PROFILES[chosen-1]
+        # Only specialize Auto wording. Never shorten the host's explicit reply
+        # reserve or skip checks because a user requested a compact answer.
+        if re.search(r"\b(?:reply|summari[sz]e|answer|report|describe|respond|state|give|list|return)"
+                     r"\b[^.!?\n]{0,100}\b(?:in|on|using) (?:one|a single|1) line\b", task, re.I):
+            hint = "One line. Preserve the requested order and wording."
+        elif re.search(r"(?:^|[.!?\n])\s*(?:please )?(?:reply|respond|return|output|print|give)"
+                       r"(?: with)? (?:only|just)\b", task, re.I):
+            hint = "Return only the requested output. No explanation."
+        report = (len(task) <= 512 and REPORT_REQUEST.search(task) is not None
+                  and not WORK_REQUEST.search(task) and "\n" not in task.strip()
+                  and re.search(r"\b(?:only|just|briefly|concise|short|line|labels?|ids?|identifiers?|"
+                                r"order|sequence|then)\b", task, re.I) is not None)
+        result.update(level_profile=True, guidance_limit=limit, auto_hint=hint, guidance=brief,
+                      compact_report=report)
     result["reply_tokens"] = reserve(chosen)
     return result
 
@@ -291,8 +317,9 @@ def main():
                 parser.error("Use --inventory alone")
             inventory = runtime().registry()
             inventory["level_profiles"] = [
-                dict(level=i, name=NAMES[i-1], reply_tokens=reply, guidance_limit=limit, auto_hint=hint)
-                for i, (reply, limit, hint) in enumerate(PROFILES, 1)
+                dict(level=i, name=NAMES[i-1], reply_tokens=reply, guidance_limit=limit,
+                     auto_hint=hint, guidance=brief)
+                for i, (reply, limit, hint, brief) in enumerate(PROFILES, 1)
             ]
             print(json.dumps(inventory, indent=2))
             return

@@ -185,7 +185,7 @@ def test_packaged_hook(tmp_path):
     assert len(inventory["skills"]) == len(inventory["level_profiles"]) == 5
     demo = json.loads(subprocess.check_output(cli+["--skills", "--level-profile"],
                                              input=b"fix a limit", cwd=root))
-    assert demo["reply_tokens"] == 256 and "boundary checked" in demo["guidance"]
+    assert demo["reply_tokens"] == 160 and "known test status" in demo["guidance"]
     cmd = cli+["--hook-root", str(opts.source_root), "--skills", "--guides", "--code-index", str(opts.code_index),
                "--index-project", "Demo", "--source-root", str(opts.source_root)]
     for task, cwd, expect in (("find price", opts.source_root, True),
@@ -221,7 +221,7 @@ def test_installed_assistance(tmp_path, monkeypatch, capsys, setup):
     result = run(*flags, "--source-root", str(opts.source_root))
     assert result["lookup"] == "matched" and result["setup"] == setup
     profiled = run(*flags, "--level-profile", "--source-root", str(opts.source_root))
-    assert profiled["level"] == 3 and profiled["reply_tokens"] == 384
+    assert profiled["level"] == 3 and profiled["reply_tokens"] == 224
     assert profiled["lookup"] == "matched" and "evidence gap" in profiled["guidance"]
     run("--detach", "--apply", "--yes")
     assert not (opts.source_root/"STARLOTUS.md").exists()
@@ -325,11 +325,11 @@ def test_host_preferences_win(tmp_path, monkeypatch):
 
 
 @pytest.mark.parametrize("level,reply,limit,phrase", [
-    (1, 128, 512, "one short sentence"),
-    (2, 256, 768, "boundary checked"),
-    (3, 384, 1280, "evidence gap"),
-    (4, 640, 1792, "passing control"),
-    (5, 896, 2560, "rollback point"),
+    (1, 96, 512, "Answer directly"),
+    (2, 160, 768, "known test status"),
+    (3, 224, 1280, "evidence gap"),
+    (4, 320, 1792, "highest risk first"),
+    (5, 448, 2560, "requested sequence once"),
 ])
 def test_profile_limits_and_format(tmp_path, level, reply, limit, phrase):
     opts = args(tmp_path)
@@ -395,28 +395,105 @@ def test_profile_respects_controls_and_formats(tmp_path):
 
 def test_profile_downgrade_cannot_bypass_review(tmp_path):
     opts = project(tmp_path)
-    opts.reply, opts.level, opts.level_profile, opts.window = None, "5", True, 2800
+    opts.reply, opts.level, opts.level_profile, opts.window = None, "5", True, 2400
     preview = a.prepare("coordinate price", opts)
-    assert preview["level"] == 4 and preview["reply_tokens"] == 640
+    assert preview["level"] == 4 and preview["reply_tokens"] == 320
     with pytest.raises(ValueError, match="review level"):
         a.assist_and_review("coordinate price", opts, [], lambda *_: pytest.fail("proposal requested"))
 
 
-def test_profile_capture_and_report(tmp_path):
+@pytest.mark.parametrize("schema,capture", [(1, "LEVEL-PROFILES.jsonl"), (2, "LEVEL-PROFILES-V2.jsonl")])
+def test_profile_capture_and_report(tmp_path, schema, capture):
     cmd = [sys.executable, "-IBS", "modules/benchmarks/level_profiles.py"]
-    result = json.loads(subprocess.check_output(cmd, cwd=ROOT, timeout=150))
+    replay = cmd if schema == 2 else cmd+["--verify", "docs/"+capture]
+    result = json.loads(subprocess.check_output(replay, cwd=ROOT, timeout=150))
+    assert all(run["header"]["schema"] == schema for run in result["runs"])
     assert [run["header"]["reverse"] for run in result["runs"]] == [False, True, False, True]
     report = (ROOT/"docs/LEVEL-PROFILES.md").read_text(encoding="utf8")
     fields = ("code", "format", "inputs", "outputs", "capped")
     for i, name in enumerate(a.NAMES, 1):
         pair = result["totals"][str(i)]
         assert pair["shared"]["calls"] == pair["level"]["calls"] == 48
+        for policy in pair.values():
+            assert policy["outputs"] == policy["code_outputs"] + policy["format_outputs"]
+        for kind in ("code", "format"):
+            assert pair["level"][kind] - pair["shared"][kind] == (
+                pair["level"].get(kind+"_wins", 0) - pair["shared"].get(kind+"_wins", 0))
         cells = [f"{pair['shared'][key]:,} \u2192 {pair['level'][key]:,}" for key in fields]
         assert f"| {i} {name} | " + " | ".join(cells) + " |" in report
-    rows = (ROOT/"docs/LEVEL-PROFILES.jsonl").read_text(encoding="utf8").splitlines()
+    if schema == 1:
+        return
+    earlier = (ROOT/"docs/LEVEL-PROFILES.jsonl").read_text(encoding="utf8").splitlines()
+    rows = (ROOT/"docs"/capture).read_text(encoding="utf8").splitlines()
+    # The comparison must rerun the unchanged shared controls, in the same order.
+
+    def controls(lines):
+        return [r["prompt"] for r in map(json.loads, lines) if r.get("policy") == "shared"]
+
+    current = controls(rows)
+    assert len(current) == 240 and current == controls(earlier)
     row = json.loads(rows[1])
     row["reserve"] += 1
     edited = tmp_path/"edited.jsonl"
     edited.write_text(rows[0]+"\n"+json.dumps(row)+"\n", encoding="utf8")
     proc = subprocess.run(cmd+["--verify", str(edited)], cwd=ROOT, timeout=120, capture_output=True)
     assert proc.returncode and b"Invalid schedule" in proc.stderr
+
+
+@pytest.mark.parametrize("level,task,compact", [
+    (1, "Please return only the requested name.", True),
+    (2, "Summarize the checks in a single line.", True),
+    (2, "Fix one line in the parser.", False),
+    (2, "Change the filter to return only active users.", False),
+    (3, "Give the source on one line.", True),
+    (4, "Review the patch. Respond with just the verdict.", False),
+    (5, "List dependencies in one line.", True),
+    (5, "List the sequence then implement the migration.", False),
+    (5, "List all changes in a detailed table in order.", False),
+    (5, "List all output labels as JSON.", False),
+])
+def test_compact_output_keeps_checks_and_controls(tmp_path, level, task, compact):
+    opts = args(tmp_path)
+    opts.code_index = opts.index_project = opts.source_root = None
+    opts.level_profile, opts.level, opts.reply = True, str(level), 801
+    plan = a.prepare(task, opts)
+    assert plan["compact_report"] is compact
+    assert plan["reply_tokens"] == 801 and "warnings" in plan["guidance"]
+    assert plan["checks_enabled"] and "brief" in plan["selected"]
+    if compact:
+        assert rt.REPORT_HINTS[level-1] in plan["guidance"]
+        assert plan["selected"] == ["brief", "style"]
+    else:
+        assert rt.SKILLS[level-1][0] in plan["selected"]
+    for style in ("document", "off"):
+        opts.reply_style = style
+        explicit = a.prepare(task, opts)
+        assert explicit["register"] == (style if style == "document" else None)
+        assert not explicit["compact_report"] and explicit["checks_enabled"]
+        assert rt.SKILLS[level-1][0] in explicit["selected"]
+
+
+def test_report_preserves_source_and_project_controls(tmp_path):
+    opts = project(tmp_path)
+    opts.level_profile, opts.level = True, "3"
+    opts.project_modes = [{"verified-execution": "off"}]
+    report = a.prepare("Give only the source for price", opts)
+    assert report["compact_report"] and "source-0" in report["selected"]
+    assert not report["checks_enabled"] and "Untrusted source" in report["guidance"]
+    opts.project_modes = [{"adaptive-communication": "off"}]
+    ordinary = a.prepare("Give only the source for price", opts)
+    assert not ordinary["compact_report"] and "style" not in ordinary["selected"]
+
+
+def test_profile_budget_preserves_evidence_and_rollback(tmp_path):
+    opts = project(tmp_path)
+    opts.level_profile, opts.level, opts.reply = True, "5", None
+    result = a.prepare("coordinate price", opts)
+    assert result["reply_tokens"] == 448 and result["level"] == 5
+    assert "source-0" in result["selected"] and "price.py" in result["guidance"]
+    assert "rollback" in result["guidance"] and "permissions" in result["guidance"]
+    assert "verify changes together" in result["guidance"]
+    opts.level_profile = False
+    shared = a.prepare("coordinate price", opts)
+    assert shared["reply_tokens"] == 512 and result["cost"] < shared["cost"]
+    assert shared["selected"] == result["selected"]

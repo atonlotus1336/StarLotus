@@ -12,7 +12,17 @@ HERE = Path(__file__).resolve().parent
 sys.path.insert(0, str(HERE))
 from level_components import a, bench, corpus, engine, score
 
-DEFAULT = bench.ROOT / "docs/LEVEL-PROFILES.jsonl"
+ORIGINAL = bench.ROOT / "docs/LEVEL-PROFILES.jsonl"
+DEFAULT = bench.ROOT / "docs/LEVEL-PROFILES-V2.jsonl"
+# Keep historical prompts reproducible without exposing legacy settings to hosts.
+V1_PROFILES = (
+    (128, 512, "Lead with the answer. Use one short sentence when enough."),
+    (256, 768, "Give the result, the boundary checked and any untested case."),
+    (384, 1280, "Lead with the finding. Cite the source and state any evidence gap."),
+    (640, 1792, "Lead with the regression risk. Give the failing case and passing control."),
+    (896, 2560, "Order changes by dependency. Include integration checks and a rollback point."),
+)
+
 OPTIONS = dict(num_ctx=4096, temperature=0, seed=317)
 # Short, open text without schema enforcement. Check only requested markers and order.
 REPORTS = (
@@ -37,7 +47,7 @@ REPORTS = (
 )
 
 
-def schedule(folder, reverse):
+def schedule(folder, reverse, schema=2):
     rows, _, reader, index = corpus(folder)
     cases = []
     for key, query, args, broken, reference, axes, _, _ in rows:
@@ -50,7 +60,12 @@ def schedule(folder, reverse):
         reports = [(f"text{i}", REPORTS[i][0], None, []) for i in (2*level-2, 2*level-1)]
         for j, (key, query, task, notes) in enumerate(cases + reports):
             for profiled in ((True, False) if (j + level + reverse) % 2 else (False, True)):
-                choice = a.select(query, str(level), used=768, level_profile=profiled)
+                if profiled and schema == 1:
+                    reply, cap, hint = V1_PROFILES[level-1]
+                    choice = a.select(query, str(level), used=768, reply=reply)
+                    choice.update(level_profile=True, guidance_limit=cap, auto_hint=hint)
+                else:
+                    choice = a.select(query, str(level), used=768, level_profile=profiled)
                 limit = choice["reply_tokens"]
                 plan = engine.compose(query, choice, window=OPTIONS["num_ctx"], used=768, reply=limit,
                                       index=index if task else None, passages=notes)
@@ -81,7 +96,7 @@ def correct(key, task, raw, capped):
 
 def record(path, model, reverse):
     digest = a.identity(model)
-    header = dict(schema=1, model=model, digest=digest, runtime=a.local("version")["version"],
+    header = dict(schema=2, model=model, digest=digest, runtime=a.local("version")["version"],
                   reverse=reverse)
     with TemporaryDirectory() as temp, path.open("x", encoding="utf8", newline="\n") as file:
         print(json.dumps(header), file=file, flush=True)
@@ -97,23 +112,32 @@ def record(path, model, reverse):
 
 def verify(path):
     raw = path.read_bytes()
-    if path.resolve() == DEFAULT.resolve() and bench.digest(raw) != "eefa337a1da0be9d893f092071acebd7fa76ad2c3bcbd8d976145199a899b581":
+    pins = {ORIGINAL.resolve(): "eefa337a1da0be9d893f092071acebd7fa76ad2c3bcbd8d976145199a899b581",
+            DEFAULT.resolve(): "fbd2c7737dc449b7ab788db19c75b88f815b1fccb724dce62604a380d1068062"}
+    if path.resolve() in pins and bench.digest(raw) != pins[path.resolve()]:
         raise ValueError("Published profile capture changed")
     lines = iter(raw.decode().splitlines())
     # Both orders use identical per-case prompts. Rebuild once, then swap adjacent pairs.
-    with TemporaryDirectory() as temp:
-        expected = list(schedule(Path(temp), False))
+    expected = None
     results = []
     for line in lines:
         header = json.loads(line)
-        if (set(header) != {"schema", "model", "digest", "runtime", "reverse"}
+        if (type(header) is not dict or set(header) != {"schema", "model", "digest", "runtime", "reverse"}
                 or type(header["model"]) is not str or type(header["runtime"]) is not str
-                or header["schema"] != 1 or type(header["reverse"]) is not bool
-                or not re.fullmatch(r"[a-f0-9]{64}", header["digest"])):
+                or type(header["schema"]) is not int or header["schema"] not in (1, 2)
+                or type(header["reverse"]) is not bool
+                or type(header["digest"]) is not str or not re.fullmatch(r"[a-f0-9]{64}", header["digest"])):
             raise ValueError("Invalid run header")
+        if expected is None:
+            schema = header["schema"]
+            with TemporaryDirectory() as temp:
+                expected = list(schedule(Path(temp), False, schema))
+        elif header["schema"] != schema:
+            raise ValueError("Keep profile revisions in separate captures")
         totals = {i: {k: Counter() for k in ("shared", "level")} for i in range(1, 6)}
         for offset in range(0, len(expected), 2):
             pair = expected[offset:offset+2]
+            passed = {}
             for meta, task, _, options in reversed(pair) if header["reverse"] else pair:
                 row = json.loads(next(lines, "null"))
                 if (type(row) is not dict or set(row) != set(meta) | {"answer", "capped", "inputs", "outputs", "ms"}
@@ -126,9 +150,15 @@ def verify(path):
                     raise ValueError(f"Invalid schedule or usage for {meta['case']}")
                 counts = totals[row["level"]][row["policy"]]
                 ok = correct(row["case"], task, row["answer"], row["capped"])
-                counts["code" if task else "format"] += int(ok)
+                kind = "code" if task else "format"
+                passed[row["policy"]] = ok
+                counts[kind] += int(ok)
+                counts[kind + "_outputs"] += row["outputs"]
                 counts.update(inputs=row["inputs"], outputs=row["outputs"], capped=int(row["capped"]),
                               calls=1, styled=int(row["style"]))
+            if passed["level"] != passed["shared"]:
+                winner = "level" if passed["level"] else "shared"
+                totals[meta["level"]][winner][kind + "_wins"] += 1
         if json.loads(next(lines, "null")) != {"complete": True}:
             raise ValueError("Incomplete trial")
         results.append(dict(header=header, totals=totals))
