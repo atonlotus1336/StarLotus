@@ -2,6 +2,10 @@
 
 ## Unreleased
 
+- [Experimental MemoryWeaver vector search](docs/LOCAL-INTEGRATIONS.md#optional-vector-snapshots) adds local CPU Flat and IVF snapshots with explicit k-means or e-means training. All setups keep vectors off by default.
+
+- MemoryWeaver now treats punctuation and SQLite search operators in everyday questions as plain text. Searches can still use BM25 when a question includes a path, flag or question mark.
+
 - [Reuse local guidance](docs/TASK-RUNTIME.md) over a private pipe, recheck indexed sources before reusing excerpts and schedule independent requests within a host budget. See the separate guidance, model and language measurements. Blood and Rust remain optional benchmark tools.
 
 - [Auto and all five levels](docs/LOCAL-MODELS.md) now include reply budgets and writing guidance by default. Existing commands still work. The [revised pilot](docs/LEVEL-PROFILES.md) used 12.7% fewer total tokens. Validation lost two coding cases and Coordination gained four against the shared policy.

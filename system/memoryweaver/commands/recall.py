@@ -9,7 +9,7 @@ Usage (Claude Code slash command):
   /memory-recall <query> --include-inferred
   /memory-recall <query> --top-k 20
   /memory-recall <query> --search lexical       (word overlap)
-  /memory-recall <query> --search semantic      (local LSA, requires NumPy)
+  /memory-recall <query> --search semantic      (optional vectors or local LSA)
   /memory-recall <query> --search hybrid        (BM25 with the configured ranker)
 
 Defaults to explicit_memories only (fixes E-002).
@@ -19,6 +19,7 @@ Default search mode: hybrid with lexical ranking.
 from __future__ import annotations
 
 import argparse
+import os
 import sys
 from pathlib import Path
 from typing import Optional
@@ -40,7 +41,7 @@ def run(argv: list[str]) -> str:
         "--search",
         choices=["hybrid", "semantic", "lexical"],
         default="hybrid",
-        help="Hybrid combines BM25 and the configured ranker. Semantic requires local LSA.",
+        help="Hybrid combines BM25 and the configured ranker. Semantic uses configured vectors or local LSA.",
     )
 
     try:
@@ -50,6 +51,8 @@ def run(argv: list[str]) -> str:
 
     query = " ".join(args.query)
     engine = {"semantic": "lsa", "lexical": "lexical"}.get(args.search)
+    if args.search == "semantic" and os.environ.get("STARLOTUS_VECTOR_INDEX", "off") != "off":
+        engine = None
     store = SQLiteMemoryStore(embedding=engine)
     if store.embedding == "lsa":
         try:

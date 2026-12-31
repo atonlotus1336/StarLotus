@@ -42,3 +42,11 @@ Project setup activates the retrieval rule for a host that reads the chosen inst
     result = retrieve(data, "Fern", question, mode=mode, rank=rank_memories)
 
 For command-line use, pass `--mode watch` or `--mode off` to suppress reading the data file. A manual command defaults to auto. It cannot see settings in another app. Host integrations must pass their resolved mode and invoke the utility only for authorized queries. No service, scheduler, credentials or model download is required.
+
+### Optional MemoryWeaver ranker
+
+A trusted Python host with a configured [vector snapshot](../../docs/LOCAL-INTEGRATIONS.md#optional-vector-snapshots)
+can pass `rank=marm_ranker(store, project)` to `retrieve` on the semantic route.
+Import `marm_ranker` from `memoryweaver.store.vector_index` only when explicitly enabled.
+Mirror active memory IDs, text and source URIs exactly. The callback checks all three
+and the project. The native BM25 search server continues to use its own index.

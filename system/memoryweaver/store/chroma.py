@@ -78,10 +78,13 @@ class SQLiteMemoryStore:
     """Persistent MemoryRecord store with the established adapter contract."""
 
     def __init__(self, persist_dir: Optional[Path | str] = None, *, embedding=None) -> None:
-        self.embedding = embedding or os.environ.get("STARLOTUS_EMBEDDING", "lexical")
+        mode = os.environ.get("STARLOTUS_VECTOR_INDEX", "off")
+        if mode not in ("off", "faiss-flat", "faiss-ivf"):
+            raise ValueError("invalid STARLOTUS_VECTOR_INDEX")
+        self.embedding = embedding or (mode if mode != "off" else os.environ.get("STARLOTUS_EMBEDDING", "lexical"))
         self.last_search = None
-        if self.embedding not in ("lexical", "lsa"):
-            raise ValueError("choose lexical or lsa")
+        if self.embedding not in ("lexical", "lsa", "faiss-flat", "faiss-ivf"):
+            raise ValueError("choose lexical, lsa, faiss-flat or faiss-ivf")
         root = Path(persist_dir) if persist_dir else MW_DATA_DIR / "chroma"
         root.mkdir(parents=True, exist_ok=True)
         self.db_path = root / "memoryweaver.sqlite3"
@@ -174,6 +177,9 @@ class SQLiteMemoryStore:
                        include_inferred: bool = False):
         """Historical entry point for the configured ranker. See last_search for its method."""
         self.last_search = self.embedding
+        if self.embedding.startswith("faiss-"):
+            from .vector_index import search_store
+            return search_store(self, text, top_k, project, thread, include_inferred)
         records = self.query_browse(
             confidence="all" if include_inferred else "explicit", project=project, thread=thread
         )
@@ -211,6 +217,7 @@ class SQLiteMemoryStore:
                 if hit["id"] not in full:
                     record = self.fetch_by_id(hit["id"])
                     if (record and not record.revoked and not record.superseded
+                            and (not self.embedding.startswith("faiss-") or record.provenance_status == "valid")
                             and (not project or record.project == project)
                             and (not thread or record.thread == thread)
                             and (include_inferred or record.confidence == "explicit")):

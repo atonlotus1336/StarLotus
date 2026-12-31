@@ -85,6 +85,12 @@ Optional project setting — `watch` asks the assistant to report a match withou
 
 Write a fictional decision in a test store and retrieve it by its unique name in another session.
 
+## Research option
+
+[Local vector snapshots](../../LOCAL-INTEGRATIONS.md#optional-vector-snapshots)
+support exact search and IVF with optional e-means training. The default is off.
+Selecting MemoryWeaver alone leaves the optional dependencies and index unconfigured.
+
 ## Remove it
 
 Disconnect the store. Keep user records outside the package.

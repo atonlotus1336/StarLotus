@@ -222,7 +222,7 @@ the vocabulary first and set STARLOTUS_TEST_TOKENIZER to 1.
 
 ## Choose a memory backend
 
-In the full kit, install NumPy 1.26 or newer and select
+In the full kit, install `numpy>=1.26,<3` and select
 `STARLOTUS_EMBEDDING=lsa` in the memory process environment. MemoryWeaver
 fits a small latent semantic analysis model to the visible documents for each
 query. That creates local dense embeddings using truncated SVD. It works best
@@ -231,6 +231,111 @@ and has limits of 1,024 records, four million characters and 4,096 vocabulary
 terms per filtered search. Benchmark on your own records. The default remains
 lexical overlap with optional FTS5 ranking. The project index above is a
 separate lexical and graph tool.
+
+## Free-text search
+
+MemoryWeaver quotes each word before sending a question to SQLite FTS5.
+Punctuation separates words. For example, a question containing `src/parser.py:42`
+can match `parser` without triggering a column filter. There is no index migration.
+
+A local comparison used the [BEIR test sets](https://github.com/beir-cellar/beir#beir-datasets)
+for FiQA and three CQADupStack communities. Each collection had its own index.
+The comparison used the first 512 characters of each document and the same
+4,191 questions and relevance labels for every ranking. A hit means a labeled
+document appeared in the first ten results.
+
+| Collection | Questions | Previous default | Revised default |
+|---|---:|---:|---:|
+| FiQA | 648 | 21.9% | 34.6% |
+| Programmers | 876 | 29.3% | 38.4% |
+| Unix | 1,072 | 29.6% | 36.6% |
+| Gaming | 1,595 | 36.6% | 56.5% |
+
+The default combines lexical overlap with BM25. SQLite errors fell from
+3,303 to zero. The combined ranking found a hit on 1,853 questions, up
+from 1,299. BM25 alone found 2,037 hits. Combining BM25 with the experimental
+LSA vector ranking found 1,818 hits with either k-means or e-means.
+These offline results measure retrieval. They do not establish a coding
+accuracy gain or predict results on a private collection.
+
+## Optional vector snapshots
+
+Research feature. Leave `STARLOTUS_VECTOR_INDEX` unset or set it to `off` for normal retrieval.
+The optional CPU backend fits a local TF-IDF and LSA projection once on visible records.
+It saves vocabulary, weights, projection, normalized vectors and any IVF centroids together.
+It needs no model download or remote service. E-means is a training option for IVF.
+It does not generate embeddings or train at query time.
+
+### Build a private snapshot
+
+Use a separate test environment and a disposable store first. Work from the folder
+containing the MemoryWeaver package. Set `MEMORYWEAVER_DATA_DIR` to the intended private
+store before starting Python. Use an **existing private directory** on a filesystem
+with hard links, outside the checkout. Treat the snapshot as sensitive as the memories.
+Never accept snapshots from untrusted parties. The filename checksum detects accidental
+changes and provides no authentication.
+
+[Either] Preview the exact index. Add `--apply` to write a new snapshot.
+
+    python -B -m memoryweaver.store.vector_index --directory ../private-index --project Demo
+
+Choose one build. Omit trainer and cluster settings for exact Flat search. For IVF
+append `--trainer kmeans --clusters 16 --probes 4` or explicitly select
+`--trainer emeans --clusters 16 --probes 4`. Use at least four records per cluster.
+More probes can improve recall at higher query cost. The printed absolute path names
+the immutable output. An identical file is never overwritten.
+
+### Select a snapshot for one process
+
+[PowerShell] Example for the e-means build only. Replace the path with the printed value.
+
+    $env:STARLOTUS_VECTOR_PATH = 'C:\private-index\<digest>.npz'
+    $env:STARLOTUS_VECTOR_INDEX = 'faiss-ivf'
+    $env:STARLOTUS_CLUSTER_TRAINER = 'emeans'
+
+Flat uses `faiss-flat` and ignores the trainer. IVF defaults to `kmeans`. Setting a
+trainer alone never enables vectors. Configure only the intended memory process.
+Each snapshot covers exactly one query scope. Match `--project`, `--thread` and
+`--include-inferred` to the caller. An omitted project or thread means all visible
+records across that dimension. Build only from authorized inputs.
+
+The reader checks the visible records on each query and caches at most two in-memory
+Faiss indexes. A missing, corrupt, stale or mismatched snapshot raises an error.
+Rebuild after any visible content or membership change. The snapshot stores whole
+records and supports at most 100,000 records, 32 million characters, 1,024 terms and
+64 latent dimensions. Out-of-vocabulary queries can have no vector hits.
+The visibility scan takes time proportional to the corpus. Measure end-to-end latency
+before considering use on larger stores.
+
+To stop using vectors, unset the three variables and restart the test process.
+To roll back, point to an earlier snapshot with matching scope, records and trainer.
+Remove obsolete private snapshots according to your retention policy, especially
+after revocations. Neither operation modifies the source records.
+
+[Either] From the full checkout install the extra in an isolated environment with
+`python -m pip install "./system[vectors]"`. From the system directory use
+`python -m pip install ".[vectors]"`. After selecting the Demo snapshot, run
+`python -B -m memoryweaver recall "sample question" --project Demo --search semantic`.
+Hybrid uses the vector results alongside BM25. Explicit lexical requests bypass vectors.
+Project `star_search`, task guidance, starter setups and the default installation stay unchanged.
+
+### Compare index trainers
+
+[Either] From the full checkout run
+`python -B modules/benchmarks/vector_index.py --include-emeans`.
+Omit the flag for Flat and regular k-means alone. Three runs on a single CPU thread
+with Faiss 1.16.1 gave these local medians on 4,000 synthetic vectors and 100 perturbed
+queries. The test fits one shared projection, excludes query vectors from the index,
+and probes eight of 32 groups. Recall measures overlap with the exact top ten.
+
+| Index | Train (ms) | Add (ms) | Search batch (ms) | Recall@10 |
+|---|---:|---:|---:|---:|
+| Flat | ? | 0.23 | 2.39 | 100% |
+| IVF with k-means | 16.91 | 1.66 | 1.44 | 65.3% |
+| IVF with e-means | 27.49 | 1.57 | 1.03 | 62.5% |
+
+The timings exclude fitting, loading, scope checks and record lookup. The test measures
+index behavior only. It establishes no gain in document relevance or coding accuracy.
 
 ## Configuration references
 

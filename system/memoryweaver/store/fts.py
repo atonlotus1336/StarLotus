@@ -3,6 +3,7 @@
 from __future__ import annotations
 
 import os
+import re
 import sqlite3
 from contextlib import closing
 from pathlib import Path
@@ -35,13 +36,15 @@ class FTS5Adapter:
         return {"indexed": len(records), "status": "PASS"}
 
     def search(self, text: str, top_k: int = 10) -> list[dict]:
-        terms = " OR ".join(part for part in text.replace('"', " ").split() if part)
+        # MATCH parses its own query language even with a bound SQL parameter.
+        # Quote each Unicode word so operators and column filters stay literal.
+        terms = " OR ".join(f'"{word}"' for word in re.findall(r"[^\W_]+", text))
         if not terms:
             return []
         with closing(self._connect()) as db:
             rows = db.execute(
                 "SELECT identity_key, bm25(memories_fts) AS rank FROM memories_fts "
-                "WHERE memories_fts MATCH ? ORDER BY rank LIMIT ?", (terms, int(top_k))
+                "WHERE memories_fts MATCH ? ORDER BY rank, identity_key LIMIT ?", (terms, int(top_k))
             ).fetchall()
         return [{"id": row[0], "score": 1.0 / (1.0 + abs(float(row[1])))} for row in rows]
 

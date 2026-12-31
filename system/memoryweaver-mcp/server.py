@@ -103,7 +103,7 @@ async def list_tools():
                     "top_k": {"type": "integer", "default": 10, "description": "Max results"},
                     "include_inferred": {"type": "boolean", "default": False, "description": "Include inferred memories"},
                     "search": {"type": "string", "enum": ["hybrid", "lexical", "semantic"], "default": "hybrid",
-                               "description": "Semantic requests local LSA and requires NumPy."},
+                               "description": "Semantic uses the configured vector snapshot or local LSA."},
                 },
                 "required": ["query"],
             },
