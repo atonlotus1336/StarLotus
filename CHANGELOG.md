@@ -2,9 +2,9 @@
 
 ## Unreleased
 
-- Try [level-specific reply reserves, context limits and writing guidance](docs/LOCAL-MODELS.md#optional-level-profiles) with `--skills --level-profile`. The [revised pilot](docs/LEVEL-PROFILES.md) reduced total token use by 12.7%. Short reports get fewer instructions. Validation lost two coding cases and Coordination gained four against shared.
+- [Auto and all five levels](docs/LOCAL-MODELS.md) now include reply budgets and writing guidance by default. Existing commands still work. The [revised pilot](docs/LEVEL-PROFILES.md) used 12.7% fewer total tokens. Validation lost two coding cases and Coordination gained four against the shared policy.
 
-- Preview [task skills](docs/LOCAL-MODELS.md#opt-in-skills) with either setup. Hosts can check pinned drafts together and request one correction. [Replay twelve conditions](docs/LEVEL-COMPONENTS.md) across three local model families. The combined setting did not improve the overall score.
+- Use [optional integrations](docs/LOCAL-MODELS.md#opt-in-skills) with either setup. Hosts can check pinned drafts together and request one correction. [Replay twelve conditions](docs/LEVEL-COMPONENTS.md) across three local model families. The combined setting did not improve the overall score.
 
 - [Guide search](docs/SEARCH-REVIEW.md) recognizes simple word endings in headings and gives closely ranked sources more room in the first three hits. The [session audit](docs/REPOSITORY-STUDY.md#ordinary-sessions) separates reported outcomes from anonymous calls and covers the workspace reader.
 

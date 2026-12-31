@@ -30,7 +30,7 @@ The shared core recommends **who should do the work** and **which checks it need
 | Setup | Choose it for | Included in a fresh project |
 |---|---|---|
 | [**Essentials**](docs/UNIVERSAL-INSTALL.md#essentials) | Everyday coding | Project rules, local search and command review |
-| [**Advanced**](docs/UNIVERSAL-INSTALL.md#advanced) | Checking proposed edits | Essentials plus context budgeting, draft validation, change previews and project review |
+| [**Advanced**](docs/UNIVERSAL-INSTALL.md#advanced) | Checking proposed edits | Essentials plus execution efficiency tools, draft validation, change previews and project review |
 
 [Either] Preview Essentials from the full checkout. Replace the path with an existing project outside StarLotus. Use `advanced` for the second setup.
 
@@ -51,25 +51,23 @@ Review the proposed files and clients. Follow [apply, verify and undo](docs/UNIV
 
 ## Five local LLM levels
 
-**Choose by task.** Both setups work without a level. Preview one short instruction at a time, or let Auto choose from the task and available context. Levels never grant permissions.
+**Start with Auto.** It picks a level, reply budget and writing style in either setup. Prefer a fixed level? Choose by task with `--level 1` through `--level 5`.
 
-| Level | Use it to |
-|---|---|
-| [1 · Focus](docs/LOCAL-MODELS.md#level-1) | Follow a short brief |
-| [2 · Validation](docs/LOCAL-MODELS.md#level-2) | Check an edit and a boundary case |
-| [3 · Retrieval](docs/LOCAL-MODELS.md#level-3) | Find and verify source evidence |
-| [4 · Review](docs/LOCAL-MODELS.md#level-4) | Investigate regressions and affected callers |
-| [5 · Coordination](docs/LOCAL-MODELS.md#level-5) | Plan related changes and verify them together |
+[Either] Preview a task without a model or file changes.
 
-[Either] This preview uses no model and writes no files.
+    echo find callers | python -B installer/lib/assistance.py
 
-    echo find callers | python -B installer/lib/assistance.py --level auto
+| Level | Task | Reply tokens |
+|---|---|---:|
+| [1 · Focus](docs/LOCAL-MODELS.md#level-1) | Answer a short question | 96 |
+| [2 · Validation](docs/LOCAL-MODELS.md#level-2) | Check an edit and its boundaries | 160 |
+| [3 · Retrieval](docs/LOCAL-MODELS.md#level-3) | Verify a source or caller | 224 |
+| [4 · Review](docs/LOCAL-MODELS.md#level-4) | Investigate a regression | 320 |
+| [5 · Coordination](docs/LOCAL-MODELS.md#level-5) | Verify related changes together | 448 |
 
-[Opt into task skills](docs/LOCAL-MODELS.md#opt-in-skills) to budget context, choose a reply style and retrieve cited Python definitions. A connected host can also check draft changes. On ten short exercises repeated across four runs, [indexed notes passed 19/40 and the combination passed 17/40](docs/LEVEL-COMPONENTS.md). Skills remain optional.
+Use `--reply` for a different allowance or `--reply-style off` to skip writing guidance. Levels never grant permissions. [Use Auto in a project](docs/LOCAL-MODELS.md#use-guidance-in-a-project) · [Index Python files](docs/REPAIR-WORKFLOW.md#find-code-before-an-edit) · [Measure ordinary work](docs/REPOSITORY-STUDY.md#ordinary-sessions)
 
-[Compare five reply and context profiles](docs/LEVEL-PROFILES.md). The revised profiles used 12.7% fewer total tokens and passed 73/200 repeated coding attempts versus 68/200 for shared. Results varied by model and level. Profiles remain optional.
-
-[Use a level or assess a local model](docs/LOCAL-MODELS.md) · [Index selected Python files](docs/REPAIR-WORKFLOW.md#find-code-before-an-edit) · [Measure ordinary work](docs/REPAIR-WORKFLOW.md#measure-ordinary-work)
+In a [small repeated pilot](docs/LEVEL-PROFILES.md), the defaults used 12.7% fewer total tokens than the shared policy. Coding results varied by model and level.
 
 <a name="see-one-change-without-installing-anything"></a>
 

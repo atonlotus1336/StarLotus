@@ -1,10 +1,10 @@
 # How did the shorter profiles perform?
 
-**The shorter profiles used 12.7% fewer total tokens on these exercises.** They passed 73 of 200 coding attempts and 30 of 40 formatting checks. Shared passed 68 and 24 respectively. Keep shared as the default. Both Qwen runs improved on code, while Gemma and Mistral lost ground.
+**The shorter profiles used 12.7% fewer total tokens on these exercises.** They passed 73 of 200 coding attempts and 30 of 40 formatting checks. Shared passed 68 and 24 respectively. The revised profiles are now the default for task requests. The shared policy remains the benchmark control. Both Qwen runs improved on code, while Gemma and Mistral lost ground.
 
 ## Current comparison
 
-Each cell shows the shared policy first and the [revised profiles](LOCAL-MODELS.md#optional-level-profiles) second. Code scores are out of 40 per level and format scores are out of eight. Usage includes both kinds of task. Capped replies count as failures.
+Each cell shows the shared policy first and the [revised profiles](LOCAL-MODELS.md#compare-the-five-levels) second. Code scores are out of 40 per level and format scores are out of eight. Usage includes both kinds of task. Capped replies count as failures.
 
 | Level | Code | Format | Input tokens | Output tokens | Capped |
 | --- | ---: | ---: | ---: | ---: | ---: |

@@ -7,7 +7,7 @@ Start with [Essentials](LOCAL-INTEGRATIONS.md) for standalone search and advisor
 | [**Essentials**](#essentials) | Constitution, Command Guards and MARM |
 | [**Advanced**](#advanced) | Essentials plus Execution Efficiency, Verified Execution, Change Preview and Project Review |
 
-**Choose by task.** Both modes support [five optional levels](LOCAL-MODELS.md). Choosing a level changes the instruction for a task. It never adds packs. Start without a level if you do not need extra instructions.
+**Choose by task.** Both setups support [Auto and five task levels](LOCAL-MODELS.md). Select `--level auto` to adapt guidance to each task or choose a number from 1 to 5. Each level includes a reply budget and writing style. Leave out `--level` to keep your existing project settings.
 
 ## Give this to a coding agent
 
@@ -34,7 +34,7 @@ Replace Essentials with Advanced if desired.
 
 ### Advanced
 
-[Either] Preview the expanded tools. This example explicitly opts into automatic guidance.
+[Either] Preview the expanded tools. This example saves Auto for task requests.
 
     python -B installer/integrate.py --project "../my-project" --setup advanced --level auto
 
