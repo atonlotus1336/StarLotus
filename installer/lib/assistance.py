@@ -1,10 +1,12 @@
-"""Choose one task card. Optional calibration sends only fixed exercises to local Ollama."""
+"""Preview a task card or opt into skills. Calibration uses fixed local Ollama exercises."""
 import argparse
 import http.client
 import json
 from pathlib import Path
 import re
 import sys
+import subprocess
+from functools import lru_cache
 import time
 
 NAMES = ("Focus", "Validation", "Retrieval", "Review", "Coordination")
@@ -116,11 +118,11 @@ def assess(model):
                 elapsed_ms=latency, truncated=capped)
 
 
-def limit(path, model):
+def profile(path, model):
     if path is None:
         if model:
             raise ValueError("Use --model with --assessment or --probe.")
-        return 5
+        return None
     with path.open(encoding="utf-8-sig") as src:
         raw = src.read(8193)
         if len(raw) > 8192:
@@ -129,7 +131,26 @@ def limit(path, model):
     if (not model or report["schema"] != 1 or report["model"] != model
             or report["digest"] != identity(model) or report["ceiling"] != ceiling(report["checks"])):
         raise ValueError("Assessment does not match the installed model. Re-run --probe.")
-    return report["ceiling"]
+    if (len(report["truncated"]) != len(EXERCISES)
+            or any(type(t) is not bool or (t and ok)
+                   for t, ok in zip(report["truncated"], report["checks"]))):
+        raise ValueError("Invalid assessment")
+    return report
+
+
+def limit(path, model):
+    report = profile(path, model)
+    return report["ceiling"] if report else 5
+
+
+@lru_cache(maxsize=1)
+def runtime():
+    # Isolated Python (-I -S) also supports an extracted Essentials archive.
+    from importlib.util import module_from_spec, spec_from_file_location
+    spec = spec_from_file_location("level_runtime", Path(__file__).with_name("level_runtime.py"))
+    module = module_from_spec(spec)
+    spec.loader.exec_module(module)
+    return module
 
 
 def task_options(parser):
@@ -139,15 +160,65 @@ def task_options(parser):
     parser.add_argument("--reply", type=int, default=512, help="Tokens to reserve for output")
     parser.add_argument("--model", help="Exact installed Ollama tag for the optional assessment")
     parser.add_argument("--assessment", type=Path)
+    parser.add_argument("--skills", action="store_true", help="Compose bounded assistance for this task")
+    parser.add_argument("--code-index", type=Path)
+    parser.add_argument("--source-root", type=Path)
+    parser.add_argument("--index-project")
+    parser.add_argument("--reply-style", default="auto", choices=(
+        "auto", "off", "tight", "terse", "ultra", "explain", "procedure", "document", "humanize"))
 
 
 def read_task(args, default="auto"):
-    return select(sys.stdin.buffer.read(16385).decode(), args.level or default, window=args.window,
-                  used=args.used, reply=args.reply, ceiling=limit(args.assessment, args.model))
+    return prepare(sys.stdin.buffer.read(16385).decode(), args, default)
+
+
+def prepare(task, args, default="auto", *, count=None, passages=()):
+    index = tuple(getattr(args, key, None) for key in ("code_index", "index_project", "source_root"))
+    skills = getattr(args, "skills", False)
+    style = getattr(args, "reply_style", "auto")
+    if any(index):
+        if not skills or not all(index) or not index[0].is_absolute() or not index[2].is_absolute():
+            raise ValueError("Use --skills with absolute index and source paths and an index project")
+        scope = getattr(args, "hook_root", None) or getattr(args, "project", None)
+        if scope and Path(scope).resolve(strict=True) != index[2].resolve(strict=True):
+            raise ValueError("Index root is outside the selected project")
+    if not skills and style != "auto":
+        raise ValueError("Use --reply-style with --skills")
+    report = profile(args.assessment, args.model)
+    used = args.used
+    if skills:
+        measured = count(task) if count else len(task.encode())
+        if type(measured) is not int or measured < 0 or type(used) is not int or used < 0:
+            raise ValueError("Invalid token count")
+        used = max(used, measured)
+    choice = select(task, args.level or default, window=args.window, used=used, reply=args.reply,
+                    ceiling=report["ceiling"] if report and not skills else 5)
+    if not skills:
+        return choice
+    engine = runtime()
+    capabilities = dict(zip(engine.CAPABILITIES, report["checks"], strict=True)) if report else None
+    return engine.compose(task, choice, window=args.window, used=used, reply=args.reply,
+                          index=index if all(index) else None, capabilities=capabilities, mode=style,
+                          count=count, passages=passages)
+
+
+def assist_and_review(task, args, policies, propose, controls=None, *, count=None, passages=()):
+    """Host entry point. A constrained context must never silently weaken requested checks."""
+    if not args.skills or task.lstrip().casefold().startswith("[no-context]"):
+        raise ValueError("Enable assistance for the task")
+    plan = prepare(task, args, count=count, passages=passages)
+    if plan["level"] != plan["requested"]:
+        raise ValueError("Insufficient room for the requested review level")
+    if not args.source_root or plan["lookup"] == "stale":
+        raise ValueError("Supply current indexed sources for review")
+    verdict = runtime().review(args.source_root, policies,
+                               lambda reason: propose(dict(plan), reason),
+                               level=plan["level"], controls=controls)
+    return dict(plan=plan, review=verdict)
 
 
 def hook(args):
-    """Emit only a static card for a matching project. Never forward the event to a provider."""
+    """Emit guidance only for a matching project. Never forward the event to a provider."""
     try:
         raw = sys.stdin.buffer.read(65537)
         if len(raw) > 65536:
@@ -161,11 +232,10 @@ def hook(args):
                 or not isinstance(event["prompt"], str)
                 or event["prompt"].lstrip().casefold().startswith("[no-context]")):
             return {}
-        result = select(event["prompt"], args.level or "auto", window=args.window,
-                        used=args.used, reply=args.reply, ceiling=limit(args.assessment, args.model))
+        result = prepare(event["prompt"], args)
         return {"hookSpecificOutput": {"hookEventName": "UserPromptSubmit",
                                       "additionalContext": result["guidance"]}}
-    except (ValueError, TypeError, KeyError, AttributeError, OSError, RuntimeError, http.client.HTTPException):
+    except (ValueError, TypeError, KeyError, AttributeError, OSError, RuntimeError, subprocess.TimeoutExpired, http.client.HTTPException):
         return {}
 
 
@@ -173,10 +243,19 @@ def main():
     parser = argparse.ArgumentParser(description=__doc__)
     task_options(parser)
     parser.add_argument("--hook-root", type=Path, help="Opt in to a scoped UserPromptSubmit event on stdin")
+    parser.add_argument("--inventory", action="store_true", help="List available skills and policies")
     parser.add_argument("--probe", action="store_true", help="Run five local exercises")
     parser.add_argument("--save", type=Path, help="Write a new assessment file without overwriting")
     args = parser.parse_args()
     try:
+        if args.inventory:
+            if len(sys.argv) != 2:
+                parser.error("Use --inventory alone")
+            print(json.dumps(runtime().registry(), indent=2))
+            return
+        if args.probe and (args.skills or args.code_index or args.index_project or args.source_root
+                           or args.reply_style != "auto"):
+            parser.error("Assessment is separate from task guidance")
         if args.hook_root is not None:
             if args.probe or args.save:
                 parser.error("Hook mode is read-only")
@@ -195,7 +274,7 @@ def main():
                 parser.error("--save requires --probe")
             result = read_task(args)
         print(json.dumps(result, indent=None if args.hook_root else 2))
-    except (ValueError, OSError, KeyError, TypeError, AttributeError, http.client.HTTPException) as exc:
+    except (ValueError, OSError, KeyError, TypeError, AttributeError, subprocess.TimeoutExpired, http.client.HTTPException) as exc:
         parser.error(str(exc))
 
 

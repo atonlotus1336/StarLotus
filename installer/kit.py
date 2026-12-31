@@ -730,6 +730,8 @@ def command_bundle(args) -> int:
             package = "modules/orchestration-core/starlotus_core"
             keep = {"LICENSE", "PRIVATE-DISTRIBUTION.md", "THIRD-PARTY-NOTICES.md",
                     "installer/lib/trial.py", "installer/lib/assistance.py", "docs/INDEPENDENT-TRIAL.md",
+                    "installer/lib/level_runtime.py", "modules/adaptive-communication/communication.py",
+                    "modules/change-tools/contract.py", "modules/change-tools/validators.py",
                     "docs/LOCAL-INTEGRATIONS.md", "docs/AUTOMATIC-CONTEXT.md", "installer/lib/native.py",
                     f"{package}/stdio.py", f"{package}/errors.py", "modules/adapters/native_server.py",
                     "modules/adapters/native_pi.ts", "modules/marm/index.py", "modules/marm/marm.py",
@@ -755,7 +757,7 @@ def command_bundle(args) -> int:
             (stage / "README.md").write_text(
                 "# StarLotus Essentials\n\nStart with the [offline trial](docs/INDEPENDENT-TRIAL.md).\n\n"
                 "[Either] Preview one optional task card without changing any host.\n\n"
-                "    echo find callers | python -B installer/lib/assistance.py --level auto\n\n"
+                "    echo find callers | python -B installer/lib/assistance.py --skills --level auto\n\n"
                 "Pass the guidance to your client if useful. Use --help for budgets and local calibration. "
                 "The full checkout also includes Advanced setup and project installation.\n\n"
                 "Check the optional command guard with `python -B modules/guards/test-dry-run-gate.py`. "
