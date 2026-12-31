@@ -2,7 +2,7 @@
 
 # Local LLM task levels
 
-[Essentials](LOCAL-INTEGRATIONS.md) and [Advanced](UNIVERSAL-INSTALL.md#advanced) support the same five optional levels. **Choose by task.** A level selects one instruction. It cannot install a pack, start a worker, run a test or grant permission. Keep your usual tool and host controls.
+[Essentials](LOCAL-INTEGRATIONS.md) and [Advanced](UNIVERSAL-INSTALL.md#advanced) support the same five optional levels. **Choose by task.** By default a level selects one instruction. [Opt-in skills](#opt-in-skills) add task-specific help. Selecting a level cannot install a pack, start a worker or grant permission. Keep your usual tool and host controls.
 
 <a name="pick-a-starting-point"></a>
 
@@ -26,6 +26,69 @@ These are conservative heuristics. Each threshold reserves working room after th
 
 Auto scans English task cues from the most complex to the simplest and falls back to Focus. The second example requests Coordination and returns Retrieval because 984 tokens remain. Supply the actual context size, tokens already used (including the task) and desired reply reserve. Defaults are 4,096, 0 and 512. The selector does not inspect your host's live token use or free RAM. It refuses a task when even Focus will not fit.
 
+## Opt-in skills
+
+Start with ordinary search. The [component pilot](LEVEL-COMPONENTS.md) found 19 correct answers with indexed notes and 17 with the combination across 40 repeated exercises. Try one policy at a time. Neither installation mode turns this on automatically.
+
+[Either] From the checkout or the extracted Essentials tools, inspect the registry and preview the exact context.
+
+    python -IBS installer/lib/assistance.py --inventory
+    echo review a regression | python -IBS installer/lib/assistance.py --skills
+    echo find price | python -IBS installer/lib/assistance.py --skills --guides --client codex
+    echo describe this | python -IBS installer/lib/assistance.py --skills --reply-style off
+    echo check a limit | python -IBS installer/lib/assistance.py --skills --level 2 --window 4096 --used 512 --reply 256
+
+The result includes selected and omitted items, individual costs, the final supplement and the remaining allowance. A host should supply measured occupied tokens including the task, system prompts and message framing. By default the tool estimates new text conservatively using one unit per UTF-8 byte. Verify the final prompt against the actual provider limit. The Python interface accepts a trusted token counter. The existing context planner reserves the reply, keeps the task card, drops exact duplicate notes and fits optional items by priority. A whole citation can be deferred. The reader will not supply a caller by itself if its matching definition is too large.
+
+The communication router selects a reply style for this turn. Use `--reply-style off` for machine-only replies or choose a style such as `procedure` or `explain`. The style never rewrites retrieved text, patches, checks or warnings.
+
+### Existing pack guidance
+
+Add `--guides` to select relevant short instructions from the [existing pack registry](../modules/adapter-sdk/starlotus_adapter/packs.py). The first eligible level depends on the guide.
+
+| Level | Additional guides available on matching tasks |
+|---|---|
+| Focus | Constitution and command review |
+| Validation | Methodology |
+| Retrieval | Master index, MARM and retrieval playbook |
+| Review | Reasoning effort and reasoning shapes |
+| Coordination | Staged context (ICM) |
+
+The standalone tool defaults to the generic client. Set `--client` to the actual harness for client-specific preferences. Installed assistance consults the active clients and managed project settings. An off or watch pack cannot inject a guide, and a disabled MARM pack prevents a code lookup. The communication policy also respects saved reply and style switches. A guide never enables the service it describes.
+
+The model pilot evaluates the five core task skills. The extra pack guidance has separate routing checks for each of nine triggers, irrelevant prompts, disabled modes and level limits. Its effect on coding accuracy remains unmeasured.
+
+### Source context
+
+[Either] First [index selected Python files](REPAIR-WORKFLOW.md#find-code-before-an-edit). Replace both absolute paths and the project ID with your own. Keep the index outside the source tree. Quote paths containing spaces.
+
+    echo find price | python -IBS installer/lib/assistance.py --skills --code-index "/absolute/private/source.db" --source-root "/absolute/project" --index-project Shop
+
+Levels 3?5 can attach untrusted source excerpts with line numbers and hashes. The reader checks selected files against their current contents. If `lookup` is `stale`, refresh the changed files before continuing. Include newly added files explicitly. Access to a source index can expose project code to the receiving client. Enable it only in a trusted client with an approved project. A matching hook or installed project must have the same root. A prompt starting with `[no-context]` suppresses the supplement.
+
+Use the same flags with `installer/integrate.py --project "/absolute/project" --assist` after installation, or with a scoped `--hook-root` on the standalone tool. Keep normal host permissions, command checks and opt-out settings. Remove `--skills` and its extra flags to return to the original card.
+
+### Validation and correction in a host
+
+The CLI and prompt hook prepare context only. For draft review, the trusted host calls [assist_and_review](../installer/lib/assistance.py) with the same parsed options and a project-bound source index. The host chooses the policy and callbacks independently of the model. Explicitly disabled verification or preview prevents the request. It supplies one policy per file and returns one [change proposal](../modules/change-tools/contract.py) per policy. Each proposal needs the current SHA-256. The host must independently decide whether to apply any change.
+
+```python
+from installer.lib import assistance
+
+# args contains the selected level, skills and scoped source settings.
+policies = [{"file": "price.py", "validators": {"functions": {"price": ["cost"]}}}]
+report = assistance.assist_and_review(
+    task, args, policies, propose, controls, count=token_count, passages=notes
+)
+```
+
+- `propose(plan, reason)` returns a list of draft dictionaries. Its first reason is `None`. Only the host can call a model. Keep each request within its own budget.
+- `controls(drafts)` checks a mapping of filenames to proposed bytes. Return exactly `True` or a short, non-sensitive failure description. The host owns isolation and test execution. Never execute model output in a trusted environment.
+- Levels 2?3 check one proposal against structured validators. Review requires host controls, and Coordination can check up to eight files together in one directory. Levels 4?5 allow at most one correction. A missing control or reduced review level stops the operation. A failed group yields no proposal.
+- `checked` means the stated checks passed. Inspect `scope`, the source hashes and any failures. A structural check cannot establish behavior. The runtime never writes a patch, grants permissions or launches a worker.
+
+See [the executable examples](../installer/tests/test_level_runtime.py) for both setups, failed controls, source drift and coordinated checks.
+
 ## Optional local assessment
 
 [Either] Use an exact installed Ollama tag. Choose a new private file outside the project. No model downloads or paid endpoints are required.
@@ -35,7 +98,13 @@ Auto scans English task cues from the most complex to the simplest and falls bac
 
 The probe sends five fixed JSON exercises to the local Ollama service. They check following a brief, inclusive bounds, choosing a cited ID, recognizing a broken boundary and ordering dependencies. The report contains pass flags, latency, truncation and model identity. It does not test real tool calls, repository edits or sustained reliability. If you share results, review the model tag first.
 
-The first failed or truncated check limits Auto to the preceding level, with a minimum of 1. Supplying an assessment checks the live local tag and digest. Reassess after changing weights or runtime. A manual level overrides the model recommendation. The context limit always applies. Without an assessment there is no model ceiling.
+In card mode the first failed or truncated check limits Auto to the preceding level, with a minimum of 1. Supplying an assessment checks the live local tag and digest. Reassess after changing weights or runtime. A manual level overrides the model recommendation. The context limit always applies. Without an assessment there is no model ceiling.
+
+In skills mode these same five checks apply independently to output format, boundaries, lookup, regression detection and ordering. The selector skips an optional procedure when its probe failed or was truncated. Other skills remain eligible. This cannot disable a host check. Look at `capabilities` and `omitted` to see the result. A single exercise per capability provides a weak signal.
+
+[Either] Use an existing assessment with the same installed model.
+
+    echo review a failure | python -B installer/lib/assistance.py --skills --model qwen3:1.7b --assessment ../assessment.json
 
 <a name="use-one-recipe"></a>
 <a name="download-once-and-preview-your-level"></a>
@@ -50,7 +119,7 @@ The first failed or truncated check limits Auto to the preceding level, with a m
 
 A fixed level adds its default instruction to managed guidance. Auto needs a per-task request or an optional hook. Pass the returned `guidance` to your client. Use `--assist --level 4` for a single override. The same context and assessment flags work with `--assist`. To remove a saved level, preview your setup with `--no-level` and review changes before applying. Existing clients and selected packs are retained unless explicitly replaced.
 
-For a host supporting UserPromptSubmit, optionally configure the absolute path to `installer/lib/assistance.py` with `--hook-root` set to your absolute project directory. The hook consumes the event on stdin and emits only the selected instruction for that directory or its descendants. Prefix a prompt with `[no-context]` to skip it. No host settings are modified by this tool. Remove that hook to disconnect it.
+For a host supporting UserPromptSubmit, optionally configure the absolute path to `installer/lib/assistance.py` with `--hook-root` set to your absolute project directory. The hook consumes the event on stdin and emits the selected card or skill supplement for that directory or its descendants. Prefix a prompt with `[no-context]` to skip it. No host settings are modified by this tool. Remove that hook to disconnect it.
 
 <a name="size-3b"></a>
 <a name="level-1"></a>

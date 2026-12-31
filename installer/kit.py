@@ -731,6 +731,7 @@ def command_bundle(args) -> int:
             keep = {"LICENSE", "PRIVATE-DISTRIBUTION.md", "THIRD-PARTY-NOTICES.md",
                     "installer/lib/trial.py", "installer/lib/assistance.py", "docs/INDEPENDENT-TRIAL.md",
                     "installer/lib/level_runtime.py", "modules/adaptive-communication/communication.py",
+                    "modules/adapter-sdk/starlotus_adapter/packs.py",
                     "modules/change-tools/contract.py", "modules/change-tools/validators.py",
                     "docs/LOCAL-INTEGRATIONS.md", "docs/AUTOMATIC-CONTEXT.md", "installer/lib/native.py",
                     f"{package}/stdio.py", f"{package}/errors.py", "modules/adapters/native_server.py",

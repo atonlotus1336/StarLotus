@@ -498,7 +498,7 @@ def main(argv=None):
                     "Task guidance is read-only. Do not mix it with installation.")
         else:
             require(not (args.assessment or args.model or args.skills or args.code_index or args.index_project
-                         or args.source_root or args.reply_style != "auto")
+                         or args.source_root or args.client or args.guides or args.reply_style != "auto")
                     and (args.window, args.used, args.reply) == (4096, 0, 512),
                     "Use context and model options with --assist.")
             require(not args.level or args.setup, "Select --setup to save an optional level.")
@@ -530,6 +530,8 @@ def main(argv=None):
             require(state["targets"], "No active project guidance.")
             for name, target in state["targets"].items():
                 render(contents(project / name), target, None)
+            args.active_clients = ["generic" if h == "agents" else h for h in state["hosts"]]
+            args.project_modes = [t["modes"] for t in state["targets"].values()]
             result = assistance.read_task(args, state.get("level", "auto"))
             print(json.dumps(dict(result, setup=state.get("setup", "custom")), indent=2))
             return 0

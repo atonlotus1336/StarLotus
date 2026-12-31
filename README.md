@@ -65,6 +65,8 @@ Review the proposed files and clients. Follow [apply, verify and undo](docs/UNIV
 
     echo find callers | python -B installer/lib/assistance.py --level auto
 
+[Opt into task skills](docs/LOCAL-MODELS.md#opt-in-skills) to budget context, choose a reply style and retrieve cited Python definitions. A connected host can also check draft changes. On ten short exercises repeated across four runs, [indexed notes passed 19/40 and the combination passed 17/40](docs/LEVEL-COMPONENTS.md). Skills remain optional.
+
 [Use a level or assess a local model](docs/LOCAL-MODELS.md) · [Index selected Python files](docs/REPAIR-WORKFLOW.md#find-code-before-an-edit) · [Measure ordinary work](docs/REPAIR-WORKFLOW.md#measure-ordinary-work)
 
 <a name="see-one-change-without-installing-anything"></a>

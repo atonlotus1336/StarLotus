@@ -161,6 +161,8 @@ def task_options(parser):
     parser.add_argument("--model", help="Exact installed Ollama tag for the optional assessment")
     parser.add_argument("--assessment", type=Path)
     parser.add_argument("--skills", action="store_true", help="Compose bounded assistance for this task")
+    parser.add_argument("--client", help="Honor the named client's saved rules (default generic)")
+    parser.add_argument("--guides", action="store_true", help="Add relevant built-in pack instructions")
     parser.add_argument("--code-index", type=Path)
     parser.add_argument("--source-root", type=Path)
     parser.add_argument("--index-project")
@@ -182,8 +184,10 @@ def prepare(task, args, default="auto", *, count=None, passages=()):
         scope = getattr(args, "hook_root", None) or getattr(args, "project", None)
         if scope and Path(scope).resolve(strict=True) != index[2].resolve(strict=True):
             raise ValueError("Index root is outside the selected project")
-    if not skills and style != "auto":
-        raise ValueError("Use --reply-style with --skills")
+    client = getattr(args, "client", None)
+    guides = getattr(args, "guides", False)
+    if not skills and (style != "auto" or client or guides):
+        raise ValueError("Use --reply-style, --guides and --client with --skills")
     report = profile(args.assessment, args.model)
     used = args.used
     if skills:
@@ -197,9 +201,14 @@ def prepare(task, args, default="auto", *, count=None, passages=()):
         return choice
     engine = runtime()
     capabilities = dict(zip(engine.CAPABILITIES, report["checks"], strict=True)) if report else None
+    hosts = getattr(args, "active_clients", None) or ["generic"]
+    if client and getattr(args, "active_clients", None) and client not in hosts:
+        raise ValueError("Choose an installed client")
+    prefs = engine.preferences(task, choice["level"], [client] if client else hosts,
+                               getattr(args, "project_modes", ()), style, guides)
     return engine.compose(task, choice, window=args.window, used=used, reply=args.reply,
                           index=index if all(index) else None, capabilities=capabilities, mode=style,
-                          count=count, passages=passages)
+                          count=count, passages=passages, preferences=prefs)
 
 
 def assist_and_review(task, args, policies, propose, controls=None, *, count=None, passages=()):
@@ -209,7 +218,9 @@ def assist_and_review(task, args, policies, propose, controls=None, *, count=Non
     plan = prepare(task, args, count=count, passages=passages)
     if plan["level"] != plan["requested"]:
         raise ValueError("Insufficient room for the requested review level")
-    if not args.source_root or plan["lookup"] == "stale":
+    if not plan["checks_enabled"]:
+        raise ValueError("Draft checks are disabled for this client")
+    if not args.source_root or plan["lookup"] in ("stale", "disabled"):
         raise ValueError("Supply current indexed sources for review")
     verdict = runtime().review(args.source_root, policies,
                                lambda reason: propose(dict(plan), reason),
@@ -253,7 +264,7 @@ def main():
                 parser.error("Use --inventory alone")
             print(json.dumps(runtime().registry(), indent=2))
             return
-        if args.probe and (args.skills or args.code_index or args.index_project or args.source_root
+        if args.probe and (args.skills or args.guides or args.client or args.code_index or args.index_project or args.source_root
                            or args.reply_style != "auto"):
             parser.error("Assessment is separate from task guidance")
         if args.hook_root is not None:

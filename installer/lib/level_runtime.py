@@ -30,9 +30,52 @@ POLICIES = {
 }
 
 
+PACKS = "adapter-sdk/starlotus_adapter/packs"
+# Only instruction-only guides supported in the small standalone ZIP.
+GUIDES = {"constitution": 1, "guards": 1, "methodology": 2, "master-index": 3,
+          "marm": 3, "retrieval-playbook": 3, "reasoning-effort": 4,
+          "reasoning-shapes": 4, "icm": 5}
+
+
+def preferences(task, level, clients, project_modes, mode, guides):
+    """Read host decisions once. A project can restrict, never expand them."""
+    packs = _module(PACKS)
+    comm = _module(POLICIES["communication"][1])
+    hosts = [packs.PackControls(comm.harness_id(c)) for c in clients]
+    if not hosts:
+        raise ValueError("Choose a host for pack controls")
+
+    def allowed(key):
+        return (all(values.get(key) not in ("off", "watch") for values in project_modes)
+                and all(host.allows(key) for host in hosts))
+
+    register = "off"
+    if mode != "off" and allowed("adaptive-communication") and allowed("reply-register"):
+        choices = {comm.route(task, h.host, controls=h)["register"] for h in hosts}
+        if None not in choices and len(choices) == 1:
+            chosen = choices.pop() if mode == "auto" else comm.mode_id(mode)
+            if chosen not in packs.STYLE or allowed(packs.STYLE[chosen]):
+                register = chosen
+    rules = {}
+    if guides:
+        for key, minimum in GUIDES.items():
+            if level < minimum or not allowed(key):
+                continue
+            if key == "retrieval-playbook" and not allowed("marm"):
+                continue
+            if all(host.guidance({key}, task) for host in hosts):
+                rules[key] = packs.RULES[key]
+    return dict(mode=register, rules=rules, lookup=allowed("marm"),
+                checks=allowed("verified-execution") and allowed("change-preview")
+                and (level < 4 or allowed("project-review")))
+
+
 def registry():
     """Describe trusted procedures and their cost before choosing a task."""
-    return dict(skills=[dict(id=key, level=first, probe=probe, priority=priority,
+    rules = _module(PACKS).RULES
+    packs = {k: dict(level=v, source=PACKS, bytes=len((rules[k]+"\n").encode()))
+             for k, v in GUIDES.items()}
+    return dict(guides=packs, skills=[dict(id=key, level=first, probe=probe, priority=priority,
                              instruction=text, bytes=len((text+"\n").encode()))
                         for key, first, probe, priority, text in SKILLS],
                 policies={key: dict(level=level, module=module, requires=requires)
@@ -59,7 +102,7 @@ def evidence(index, task):
 
 
 def compose(task, choice, *, window, used, reply, index=None, capabilities=None,
-            count=None, components=COMPONENTS, mode="auto", passages=()):
+            count=None, components=COMPONENTS, mode="auto", passages=(), preferences=None):
     """Return a bounded supplement. used includes the task. No writes or model calls."""
     if not isinstance(task, str) or not task.strip() or len(task.encode()) > 16384:
         raise ValueError("Supply a task up to 16 KiB")
@@ -109,6 +152,10 @@ def compose(task, choice, *, window, used, reply, index=None, capabilities=None,
                 omitted[key] = "probe"
             else:
                 add(key, instruction, priority)
+    if preferences:
+        mode = preferences["mode"]
+        for key, rule in preferences["rules"].items():
+            add("guide-"+key, rule, 85 if key in ("guards", "constitution") else 35)
     register = None
     if "communication" in components and mode != "off":
         comm = _module(POLICIES["communication"][1])
@@ -117,7 +164,9 @@ def compose(task, choice, *, window, used, reply, index=None, capabilities=None,
             raise ValueError("Unknown reply mode")
         add("style", comm.HINTS[register] + " " + comm.GUARD, 15)
     status = "unused"
-    if level >= POLICIES["retrieval"][0] and index and "retrieval" in components:
+    if preferences and not preferences["lookup"]:
+        status = "disabled"
+    elif level >= POLICIES["retrieval"][0] and index and "retrieval" in components:
         found = evidence(index, task)
         status = found["reason"]
         for i, hit in enumerate(found["evidence"]):
@@ -154,7 +203,7 @@ def compose(task, choice, *, window, used, reply, index=None, capabilities=None,
                 units="host tokens" if count else "UTF-8 byte estimate",
                 available=capacity, cost=actual, remaining_tokens=capacity-actual,
                 item_costs={row["id"]: row["tokens"] for row in items},
-                capabilities=capabilities)
+                checks_enabled=preferences["checks"] if preferences else True, capabilities=capabilities)
 
 
 def attempt(propose, validate, *, retry=False):

@@ -14,6 +14,12 @@ sys.path.insert(0, str(ROOT))
 from installer.lib import assistance as a, level_runtime as rt
 
 
+@pytest.fixture(autouse=True)
+def isolated_controls(tmp_path, monkeypatch):
+    monkeypatch.setenv("STARLOTUS_PACK_SETTINGS", str(tmp_path/"packs.json"))
+    monkeypatch.setenv("STARLOTUS_REPLY_REGISTRY", str(tmp_path/"reply.json"))
+
+
 def args(tmp_path):
     return SimpleNamespace(skills=True, used=0, reply=512, window=4096, model=None,
                            level=None, assessment=None, code_index=tmp_path/"code.db",
@@ -176,7 +182,7 @@ def test_packaged_hook(tmp_path):
     cli = [sys.executable, "-IBS", "installer/lib/assistance.py"]
     root = tmp_path/"StarLotus"
     assert len(json.loads(subprocess.check_output(cli+["--inventory"], cwd=root))["skills"]) == 5
-    cmd = cli+["--hook-root", str(opts.source_root), "--skills", "--code-index", str(opts.code_index),
+    cmd = cli+["--hook-root", str(opts.source_root), "--skills", "--guides", "--code-index", str(opts.code_index),
                "--index-project", "Demo", "--source-root", str(opts.source_root)]
     for task, cwd, expect in (("find price", opts.source_root, True),
                               ("[no-context] find price", opts.source_root, False),
@@ -184,6 +190,7 @@ def test_packaged_hook(tmp_path):
         event = dict(cwd=str(cwd), hook_event_name="UserPromptSubmit", prompt=task)
         response = json.loads(subprocess.check_output(cmd, input=json.dumps(event).encode(), cwd=root))
         assert ("price.py" in str(response)) == expect
+        assert ("configured index" in str(response)) == expect
 
 
 
@@ -252,3 +259,59 @@ def test_published_component_replay(tmp_path):
     path.write_text("\n".join(rows), encoding="utf8")
     proc = subprocess.run(command+["--verify", str(path)], cwd=ROOT, timeout=30, capture_output=True)
     assert proc.returncode and b"Inconsistent schedule or score" in proc.stderr
+
+
+@pytest.mark.parametrize("guide,level,trigger", [
+    ("constitution", 1, "check permission"),
+    ("guards", 1, "remove files"),
+    ("methodology", 2, "fix bug"),
+    ("master-index", 3, "find price"),
+    ("marm", 3, "sources for price"),
+    ("retrieval-playbook", 3, "search price"),
+    ("reasoning-effort", 4, "debug price"),
+    ("reasoning-shapes", 4, "compare alternatives"),
+    ("icm", 5, "plan the pipeline"),
+])
+def test_pack_routing(tmp_path, monkeypatch, guide, level, trigger):
+    opts = args(tmp_path)
+    opts.code_index = opts.source_root = opts.index_project = None
+    opts.level, opts.guides, opts.client = str(level), True, "codex"
+    name = "guide-"+guide
+    prefs = tmp_path/"prefs.json"
+    monkeypatch.setenv("STARLOTUS_PACK_SETTINGS", str(prefs))
+    monkeypatch.setenv("STARLOTUS_REPLY_REGISTRY", str(tmp_path/"style.json"))
+    assert name in a.prepare(trigger, opts)["selected"]
+    assert name not in a.prepare("unrelated", opts)["selected"]
+    if level > 1:
+        opts.level = str(level-1)
+        assert name not in a.prepare(trigger, opts)["selected"]
+        opts.level = str(level)
+    for mode in ("off", "watch"):
+        prefs.write_text(json.dumps({"version":1, "modes":{"codex":{guide:mode}}}))
+        assert name not in a.prepare(trigger, opts)["selected"]
+
+
+def test_host_preferences_win(tmp_path, monkeypatch):
+    opts = project(tmp_path)
+    opts.client = "codex"
+    prefs, style = tmp_path/"prefs.json", tmp_path/"style.json"
+    monkeypatch.setenv("STARLOTUS_PACK_SETTINGS", str(prefs))
+    monkeypatch.setenv("STARLOTUS_REPLY_REGISTRY", str(style))
+    style.write_text(json.dumps({"version":1, "modes":{"codex":"document"}}))
+    assert a.prepare("price", opts)["register"] == "document"
+    style.write_text(json.dumps({"version":1, "modes":{"codex":"off"}}))
+    opts.reply_style = "tight"
+    assert a.prepare("price", opts)["register"] is None
+    style.write_text("broken")
+    assert a.prepare("price", opts)["register"] is None
+    style.unlink()
+    prefs.write_text(json.dumps({"version":1, "modes":{"codex":{"caveman":"off", "marm":"watch"}}}))
+    opts.code_index = tmp_path/"must-not-open.db"
+    res = a.prepare("find price", opts)
+    assert res["lookup"] == "disabled" and res["register"] is None
+    opts.project_modes = [{"verified-execution":"off"}]
+    with pytest.raises(ValueError, match="disabled"):
+        a.assist_and_review("debug price", opts, [], lambda *_: pytest.fail("proposal requested"))
+    prefs.write_text("broken")
+    with pytest.raises(ValueError):
+        a.prepare("find price", opts)
