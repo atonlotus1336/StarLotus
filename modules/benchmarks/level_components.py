@@ -60,7 +60,7 @@ def schedule(folder, checks):
                 or tuple(example) not in task[-1] or len(task[-1]) < 2):
             raise ValueError("Invalid test controls")
         request = bench.messages(task, [], "repair")
-        choice = a.select(query, reply=OPTIONS["num_predict"])
+        choice = a.select(query, reply=OPTIONS["num_predict"], level_profile=False)
         if choice["level"] != 1+i//2:
             raise ValueError(f"Unexpected level for {key}")
         hits = [hit["excerpt"] for hit in reader.search(query, 2)]

@@ -1,4 +1,4 @@
-"""Preview a task card or opt into skills. Calibration uses fixed local Ollama exercises."""
+"""Read a task from stdin. Auto chooses guidance, a reply budget and a writing style."""
 import argparse
 import http.client
 import json
@@ -61,7 +61,7 @@ EXERCISES = (
 OPTIONS = dict(num_ctx=2048, num_predict=64, temperature=0, seed=107)
 
 
-def select(task, level="auto", *, window=4096, used=0, reply=None, ceiling=5, level_profile=False):
+def select(task, level="auto", *, window=4096, used=0, reply=None, ceiling=5, level_profile=True):
     """A recommendation only. Never grants access or dispatches tools."""
     if level not in ("auto", "1", "2", "3", "4", "5") or not task.strip() or len(task.encode()) > 16384:
         raise ValueError("Supply a task up to 16 KiB and level auto or 1 through 5.")
@@ -202,15 +202,17 @@ def runtime():
 
 
 def task_options(parser):
-    parser.add_argument("--level", choices=("auto", "1", "2", "3", "4", "5"))
+    parser.add_argument("--level", choices=("auto", "1", "2", "3", "4", "5"),
+                        help="Choose Auto by task or a fixed level from 1 (Focus) to 5 (Coordination)")
     parser.add_argument("--window", type=int, default=4096, help="Context capacity in tokens")
     parser.add_argument("--used", type=int, default=0, help="Tokens already occupied, including the task")
-    parser.add_argument("--reply", type=int, help="Reserve output tokens (default 512 or level default)")
+    parser.add_argument("--reply", type=int, help="Set a different reply reserve in tokens")
     parser.add_argument("--model", help="Exact installed Ollama tag for the optional assessment")
     parser.add_argument("--assessment", type=Path)
-    parser.add_argument("--skills", action="store_true", help="Compose bounded assistance for this task")
-    parser.add_argument("--level-profile", action="store_true",
-                        help="Use the selected level's reply reserve, guidance limit and auto style with --skills")
+    parser.add_argument("--skills", action="store_true",
+                        help="Use with optional pack guides, a source index or per-skill assessment")
+    # Accept existing hook configurations. Only internal callers select the shared control.
+    parser.add_argument("--level-profile", action="store_true", default=None, help=argparse.SUPPRESS)
     parser.add_argument("--client", help="Honor the named client's saved rules (default generic)")
     parser.add_argument("--guides", action="store_true", help="Add relevant built-in pack instructions")
     parser.add_argument("--code-index", type=Path)
@@ -236,24 +238,19 @@ def prepare(task, args, default="auto", *, count=None, passages=()):
             raise ValueError("Index root is outside the selected project")
     client = getattr(args, "client", None)
     guides = getattr(args, "guides", False)
-    level_profile = getattr(args, "level_profile", False)
-    if level_profile and not skills:
-        raise ValueError("Use --level-profile with --skills")
-    if not skills and (style != "auto" or client or guides):
-        raise ValueError("Use --reply-style, --guides and --client with --skills")
+    level_profile = getattr(args, "level_profile", None) is not False
+    if guides and not skills:
+        raise ValueError("Use --guides with --skills")
     report = profile(args.assessment, args.model)
-    used = args.used
-    if skills:
-        measured = count(task) if count else len(task.encode())
-        if type(measured) is not int or measured < 0 or type(used) is not int or used < 0:
-            raise ValueError("Invalid token count")
-        used = max(used, measured)
+    measured = count(task) if count else len(task.encode())
+    if type(measured) is not int or measured < 0 or type(args.used) is not int or args.used < 0:
+        raise ValueError("Invalid token count")
+    used = max(args.used, measured)
     choice = select(task, args.level or default, window=args.window, used=used, reply=args.reply,
                     level_profile=level_profile, ceiling=report["ceiling"] if report and not skills else 5)
-    if not skills:
-        return choice
     engine = runtime()
-    capabilities = dict(zip(engine.CAPABILITIES, report["checks"], strict=True)) if report else None
+    capabilities = (dict(zip(engine.CAPABILITIES, report["checks"], strict=True))
+                    if skills and report else None)
     hosts = getattr(args, "active_clients", None) or ["generic"]
     if client and getattr(args, "active_clients", None) and client not in hosts:
         raise ValueError("Choose an installed client")

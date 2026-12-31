@@ -23,13 +23,15 @@ from installer.lib import assistance as a
 def test_adapt(number, task):
     result = a.select(task)
     assert result["level"] == number
-    assert result["guidance"] == a.CARDS[number-1]
+    assert result["level_profile"] and result["guidance"] == a.PROFILES[number-1][3]
+    assert result["reply_tokens"] == a.PROFILES[number-1][0]
+    assert a.select(task, level_profile=False)["guidance"] == a.CARDS[number-1]
     assert a.select(task, "5", window=1024, used=200, reply=512)["level"] == 2
     assert a.select(task, "4", ceiling=1)["level"] == 4
     assert a.select(task, ceiling=1)["level"] == 1
 
 
-@pytest.mark.parametrize("opts", [dict(level="0"), dict(window=550), dict(used=-1), dict(reply=0)])
+@pytest.mark.parametrize("opts", [dict(level="0"), dict(window=191), dict(used=-1), dict(reply=0)])
 def test_budget(opts):
     with pytest.raises(ValueError):
         a.select("test", **opts)
@@ -68,6 +70,12 @@ def test_remote_refusal(monkeypatch):
             a.assess(name)
 
 
+@pytest.fixture(autouse=True)
+def isolated_host(tmp_path, monkeypatch):
+    monkeypatch.setenv("STARLOTUS_PACK_SETTINGS", str(tmp_path/"packs.json"))
+    monkeypatch.setenv("STARLOTUS_REPLY_REGISTRY", str(tmp_path/"reply.json"))
+
+
 def test_scoped_event(tmp_path, monkeypatch):
     root = tmp_path/"project"
     root.mkdir()
@@ -80,7 +88,7 @@ def test_scoped_event(tmp_path, monkeypatch):
         return a.hook(args)
 
     result = invoke("review sensitive example")
-    assert result["hookSpecificOutput"]["additionalContext"] == a.CARDS[3]
+    assert a.PROFILES[3][2] in result["hookSpecificOutput"]["additionalContext"]
     assert "sensitive" not in str(result)
     assert invoke("[no-context] review") == invoke("review", tmp_path) == {}
     args.used = 4096
@@ -98,9 +106,35 @@ def test_small_distribution(tmp_path):
         archive.extractall(tmp_path)
     answer = subprocess.check_output([sys.executable, "-IBS", "installer/lib/assistance.py"],
                                      cwd=tmp_path/"StarLotus", input=b"find callers")
-    assert json.loads(answer)["level"] == 3
+    plan = json.loads(answer)
+    assert plan["level"] == 3 and plan["reply_tokens"] == 224
+    assert a.PROFILES[2][2] in plan["guidance"]
     event = dict(hook_event_name="UserPromptSubmit", cwd=str(tmp_path), prompt="review a regression")
     hook = subprocess.check_output([sys.executable, "-IBS", "installer/lib/assistance.py",
                                     "--hook-root", str(tmp_path)], cwd=tmp_path/"StarLotus",
                                    input=json.dumps(event).encode())
-    assert json.loads(hook)["hookSpecificOutput"]["additionalContext"] == a.CARDS[3]
+    assert a.PROFILES[3][2] in json.loads(hook)["hookSpecificOutput"]["additionalContext"]
+
+
+def test_cli_defaults_and_overrides():
+    cli = [sys.executable, "-IBS", str(ROOT/"installer/lib/assistance.py")]
+    assert b"--level-profile" not in subprocess.check_output(cli+["--help"])
+
+    def preview(*flags):
+        return json.loads(subprocess.check_output(cli+list(flags), input=b"coordinate changes"))
+
+    default = preview()
+    assert default == preview("--level", "auto") == preview("--skills", "--level-profile")
+    assert default == preview("--level-profile")
+    assert default["reply_tokens"] == 448 and default["automatic"]
+    override = preview("--level", "5", "--reply", "700", "--reply-style", "off")
+    assert override["reply_tokens"] == 700 and override["register"] is None
+    reduced = preview("--window", "2495", "--used", "32")
+    assert reduced["level"] == 4 and reduced["reply_tokens"] == 320
+    assert reduced["guidance_limit"] == 1792 and a.PROFILES[3][2] in reduced["guidance"]
+    assert preview("--client", "codex", "--reply-style", "document")["register"] == "document"
+    assert preview("--level", "2")["reply_tokens"] == 160
+    assert preview("--level", "1")["reply_tokens"] == 96
+    for flags in (["--guides"], ["--probe", "--level-profile"], ["--code-index", "relative"]):
+        result = subprocess.run(cli+flags, input=b"demo", capture_output=True)
+        assert result.returncode == 2

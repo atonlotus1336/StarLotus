@@ -26,7 +26,7 @@ def trials(limit):
                 level = 0
                 if arm != "search":
                     choice = assistance.select(task[1], arm, ceiling=limit, window=OPTIONS["num_ctx"],
-                                               used=512, reply=OPTIONS["num_predict"])
+                                               used=512, reply=OPTIONS["num_predict"], level_profile=False)
                     level = choice["level"]
                     messages[0]["content"] = choice["guidance"] + "\n\n" + messages[0]["content"]
                 fingerprint = bench.digest(json.dumps(messages, sort_keys=True).encode())

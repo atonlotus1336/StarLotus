@@ -54,16 +54,16 @@ def test_inventory_and_levels(num, task, tmp_path):
 def test_context_budget():
     task = "explain"
     opts = dict(window=700, used=100, reply=256, passages=["same", "same", "x"*700])
-    res = rt.compose(task, a.select(task), **opts)
+    res = rt.compose(task, a.select(task, reply=256), **opts)
     assert res["omitted"]["note-1"] == "duplicate"
     assert res["omitted"]["note-2"] == "budget"
     assert res["cost"] == len(res["guidance"].encode()) <= 344
-    res = rt.compose(task, a.select(task), **opts, count=lambda s: len(s.split()))
+    res = rt.compose(task, a.select(task, reply=256), **opts, count=lambda s: len(s.split()))
     assert res["units"] == "host tokens" and res["cost"] == len(res["guidance"].split())
     with pytest.raises(ValueError):
-        rt.compose(task, a.select(task), window=258, used=0, reply=256)
+        rt.compose(task, a.select(task, reply=256), window=258, used=0, reply=256)
     with pytest.raises(ValueError):
-        rt.compose(task, a.select(task), **opts, count=lambda s: -1)
+        rt.compose(task, a.select(task, reply=256), **opts, count=lambda s: -1)
 
 
 def test_communication_and_controls(tmp_path):
@@ -84,6 +84,11 @@ def test_non_monotonic_profile(tmp_path, monkeypatch):
                    truncated=[False]*5, ceiling=1)
     opts.assessment.write_text(json.dumps(profile))
     monkeypatch.setattr(a, "identity", lambda m: "a"*64)
+    basic = SimpleNamespace(**vars(opts))
+    basic.skills, basic.reply = False, None
+    basic.source_root = basic.code_index = basic.index_project = None
+    limited = a.prepare("review price regression", basic)
+    assert limited["level"] == 1 and limited["reply_tokens"] == 96
     plan = a.prepare("review price regression", opts)
     assert plan["level"] == 4 and "review" in plan["selected"]
     assert plan["omitted"]["validation"] == "probe"
@@ -221,6 +226,7 @@ def test_installed_assistance(tmp_path, monkeypatch, capsys, setup):
     result = run(*flags, "--source-root", str(opts.source_root))
     assert result["lookup"] == "matched" and result["setup"] == setup
     profiled = run(*flags, "--level-profile", "--source-root", str(opts.source_root))
+    assert result == profiled
     assert profiled["level"] == 3 and profiled["reply_tokens"] == 224
     assert profiled["lookup"] == "matched" and "evidence gap" in profiled["guidance"]
     run("--detach", "--apply", "--yes")
@@ -335,9 +341,10 @@ def test_profile_limits_and_format(tmp_path, level, reply, limit, phrase):
     opts = args(tmp_path)
     opts.code_index = opts.source_root = opts.index_project = None
     opts.level, opts.reply = str(level), None
+    opts.level_profile = False
     shared = a.prepare("summary", opts)
     assert shared["reply_tokens"] == 512 and "Caveman Lite" in shared["guidance"]
-    opts.level_profile = True
+    del opts.level_profile
     plan = a.prepare("summary", opts)
     assert plan["reply_tokens"] == reply and plan["guidance_limit"] == limit
     assert phrase in plan["guidance"] and "warnings" in plan["guidance"]
@@ -389,6 +396,8 @@ def test_profile_respects_controls_and_formats(tmp_path):
         assert ("style" in result["selected"]) == (mode != "off")
     assert a.prepare("[no-context] load", opts)["guidance"] == ""
     opts.skills = False
+    assert a.prepare("load", opts)["register"] is None
+    opts.guides = True
     with pytest.raises(ValueError, match="skills"):
         a.prepare("load", opts)
 

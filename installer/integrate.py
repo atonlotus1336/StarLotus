@@ -155,9 +155,17 @@ def block(rows, hosts, modes, level=None):
         if mode != "off":
             lines.append(f"- {key} [{mode}] {parts.pack_rule(key)}")
     if level == "auto":
-        lines.append("Use the lightest task guidance available. If a task card is supplied, apply it within project rules.")
+        lines.append("Use Auto task guidance when supplied. Follow its reply budget and style within project rules.")
     elif level:
-        lines.append("Default when no task card is supplied. " + assistance.CARDS[int(level)-1])
+        i = int(level) - 1
+        reply, _, hint, brief = assistance.PROFILES[i]
+        lines.append(f"Without task guidance, default to {assistance.NAMES[i]}. "
+                     f"{brief} Allow {reply} reply tokens unless overridden.")
+        clients = ["generic" if host == "agents" else host for host in hosts]
+        policy = assistance.runtime().preferences(brief, i + 1, clients, [effective], "auto", False,
+                                                  level_profile=True)
+        if policy["auto_style"]:
+            lines.append("Only for automatic replies without other style instructions. " + hint)
     code = digest(encoded(effective))[:12]
     lines.append(f"If asked for the StarLotus guidance check, report {code} and the active rule IDs.")
     return "\n".join([*lines, END]), effective
@@ -480,7 +488,7 @@ def main(argv=None):
     assistance.task_options(parser)
     parser.add_argument("--no-level", action="store_true", help="Clear the optional project level")
     action = parser.add_mutually_exclusive_group()
-    action.add_argument("--assist", action="store_true", help="Read one task on stdin and return guidance only")
+    action.add_argument("--assist", action="store_true", help="Preview guidance and reply budget for a task on stdin (saved level or Auto)")
     for name in ("all", "status", "verify", "remove", "detach", "rollback", "refresh", "only"):
         action.add_argument("--" + name, action="store_true")
     parser.add_argument("--observed", action="append", default=[], metavar="HOST=CODE",

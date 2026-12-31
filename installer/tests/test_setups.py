@@ -19,6 +19,7 @@ def project(tmp_path, monkeypatch, capsys):
     folder.mkdir()
     monkeypatch.setattr(Path, "home", classmethod(lambda cls: home))
     monkeypatch.setattr(app.shutil, "which", lambda name: None)
+    monkeypatch.setenv("STARLOTUS_REPLY_REGISTRY", str(home/"reply.json"))
     monkeypatch.setenv("STARLOTUS_PACK_SETTINGS", str(home/"prefs.json"))
 
     def run(*args, apply=False, blocked=False):
@@ -95,3 +96,48 @@ def test_advisory_marker_error_does_not_bypass_target_checks(project, monkeypatc
     (folder/"STARLOTUS.md").write_bytes(b"modified")
     run("--verify", blocked=True)
     run("--assist", blocked=True)
+
+
+@pytest.mark.parametrize("setup", ["essentials", "advanced"])
+def test_default_profiles_for_installed_levels(project, monkeypatch, setup):
+    folder, run = project
+    doc = folder/"STARLOTUS.md"
+    plain = run("--setup", setup, apply=True)
+    original = doc.read_bytes()
+    assert "level" not in plain
+
+    def ask(task, *flags):
+        monkeypatch.setattr(sys, "stdin", io.TextIOWrapper(io.BytesIO(task.encode())))
+        return run("--assist", *flags)
+
+    for level, task in enumerate(("describe this", "validate input", "find price",
+                                  "debug this", "coordinate changes"), 1):
+        reply, cap, hint, brief = app.assistance.PROFILES[level-1]
+        fixed = run("--setup", setup, "--level", str(level), apply=True)
+        assert fixed["selected"] == plain["selected"]
+        text = doc.read_text(encoding="utf8")
+        assert brief in text and f"{reply} reply tokens" in text and hint in text
+        plan = ask(task)
+        assert plan["level"] == level and not plan["automatic"]
+        assert (plan["reply_tokens"], plan["guidance_limit"]) == (reply, cap)
+        assert hint in plan["guidance"]
+        assert plan == ask(task, "--skills", "--level-profile")
+        auto = ask(task, "--level", "auto")
+        assert auto["automatic"] and auto["guidance"] == plan["guidance"]
+        assert auto["reply_tokens"] == reply
+    run("--setup", setup, "--level", "auto", apply=True)
+    assert ask("find price")["reply_tokens"] == 224
+    assert ask("review code", "--reply-style", "off")["register"] is None
+    run("--setup", setup, "--no-level", apply=True)
+    assert doc.read_bytes() == original
+    run("--setup", setup, "--level-profile", blocked=True)
+    assert run("--rollback", apply=True)["level"] == "auto"
+
+
+@pytest.mark.parametrize("mode", ["off", "watch", "document"])
+def test_fixed_level_honors_saved_style(project, mode):
+    folder, run = project
+    (Path.home()/"reply.json").write_text(json.dumps({"version": 1, "modes": {"generic": mode}}))
+    run("--setup", "essentials", "--level", "2", apply=True)
+    text = (folder/"STARLOTUS.md").read_text(encoding="utf8")
+    assert "160 reply tokens" in text and app.assistance.PROFILES[1][2] not in text

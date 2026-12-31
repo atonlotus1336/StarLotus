@@ -62,7 +62,7 @@ def schedule(folder, reverse, schema=2):
             for profiled in ((True, False) if (j + level + reverse) % 2 else (False, True)):
                 if profiled and schema == 1:
                     reply, cap, hint = V1_PROFILES[level-1]
-                    choice = a.select(query, str(level), used=768, reply=reply)
+                    choice = a.select(query, str(level), used=768, reply=reply, level_profile=False)
                     choice.update(level_profile=True, guidance_limit=cap, auto_hint=hint)
                 else:
                     choice = a.select(query, str(level), used=768, level_profile=profiled)
