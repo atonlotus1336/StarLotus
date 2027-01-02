@@ -18,6 +18,9 @@ SKILLS = (
     ("review", 4, "regression", 70, "Trace one failing input and one previously passing input through the change."),
     ("coordination", 5, "ordering", 65, "Order producers before callers. Preserve shared interfaces and plan a rollback."),
 )
+LEAN_BRIEF = "Keep the change minimal."
+LEAN_HINT = "Answer directly. Omit the preamble."
+PROGRESSIVE_STAGES = ("direct", "repair", "escalate", "best_of_n", "decompose")
 REPORT_HINTS = (
     "Return just the requested value.",
     "Keep the given statuses on one line.",
@@ -119,7 +122,8 @@ def evidence(index, task):
 
 
 def compose(task, choice, *, window, used, reply, index=None, capabilities=None,
-            count=None, components=COMPONENTS, mode="auto", passages=(), preferences=None, reader=None):
+            count=None, components=COMPONENTS, mode="auto", passages=(), preferences=None, reader=None,
+            progressive=False):
     """Return a bounded supplement. used includes the task. No writes or model calls."""
     if not isinstance(task, str) or not task.strip() or len(task.encode()) > 16384:
         raise ValueError("Supply a task up to 16 KiB")
@@ -181,6 +185,12 @@ def compose(task, choice, *, window, used, reply, index=None, capabilities=None,
         # This only changes the wording sent to a model. Keep trusted host checks,
         # evidence, constraints and explicit guides independent of the response.
         add("brief", "Use only the given facts. Keep exact names.", 100, True)
+    elif "skills" in components and progressive:
+        # Progressive mode freezes the prompt to the lean L1 brief + format guard
+        # so higher levels scale harness verification instead of prompt bloat.
+        add("brief", LEAN_BRIEF, 100, True)
+        if not ("calibration" in components and capabilities and not capabilities["format"]):
+            add("focus", SKILLS[0][4], SKILLS[0][3])
     elif "skills" in components:
         add("brief", choice["guidance"], 100, True)
         for key, minimum, probe, priority, instruction in SKILLS:
@@ -203,6 +213,8 @@ def compose(task, choice, *, window, used, reply, index=None, capabilities=None,
     if register is not None:
         if report:
             add("style", comm.GUARD + " " + REPORT_HINTS[level-1], 15)
+        elif progressive and specialize:
+            add("style", LEAN_HINT + " " + comm.GUARD, 15)
         else:
             hint = auto_hint if specialize else comm.HINTS[register]
             add("style", hint + " " + comm.GUARD, 15)
@@ -241,12 +253,129 @@ def compose(task, choice, *, window, used, reply, index=None, capabilities=None,
         raise ValueError("Assembled guidance exceeds available context")
     if status == "matched" and not any(k.startswith("source-") for k in selected):
         status = "budget"
-    return dict(choice, guidance=text, selected=selected, omitted=omitted,
-                register=register if "style" in selected else None, lookup=status,
-                units="host tokens" if count else "UTF-8 byte estimate",
-                available=capacity, cost=actual, remaining_tokens=capacity-actual,
-                item_costs={row["id"]: row["tokens"] for row in items},
-                checks_enabled=preferences["checks"] if preferences else True, capabilities=capabilities)
+    result = dict(choice, guidance=text, selected=selected, omitted=omitted,
+                  register=register if "style" in selected else None, lookup=status,
+                  units="host tokens" if count else "UTF-8 byte estimate",
+                  available=capacity, cost=actual, remaining_tokens=capacity-actual,
+                  item_costs={row["id"]: row["tokens"] for row in items},
+                  checks_enabled=preferences["checks"] if preferences else True, capabilities=capabilities)
+    if progressive:
+        result["progressive"] = True
+        result["stages"] = list(PROGRESSIVE_STAGES[:level])
+    return result
+
+
+def progressive_run(level, propose, validate, *, score=None, escalate=None, decompose=None,
+                    samples=4, strict_format=None):
+    """Strictly progressive harness execution with early-exit and monotonic acceptance gate.
+
+    Stages scale deterministic harness work while keeping prompts lean:
+      L1 (direct)    -> single grounded attempt
+      L2 (repair)    -> deterministic check + 1 targeted retry on failure
+      L3 (escalate)  -> surgical context expansion + 1 targeted retry on failure
+      L4 (best_of_n) -> verifier-guided Best-of-N sampling (up to `samples`)
+      L5 (decompose) -> isolated per-target decomposition under strict format contract
+    """
+    if type(level) is not int or level not in range(1, 6):
+        raise ValueError("Select level 1 through 5")
+    if type(samples) is not int or not 1 <= samples <= 16:
+        raise ValueError("Supply samples between 1 and 16")
+
+    failures = []
+    trace = []
+    calls = 0
+    best_ok = False
+    best_proposal = None
+    best_score = None
+    best_stage = None
+    best_failure = None
+
+    def evaluate(stage, sample, proposal):
+        nonlocal best_ok, best_proposal, best_score, best_stage, best_failure
+        reason = validate(proposal)
+        ok = reason is True
+        if not ok and (not isinstance(reason, str) or not reason.strip()):
+            raise ValueError("Expected True or a diagnostic from the host")
+        cand_score = score(proposal) if callable(score) else (1 if ok else 0)
+        diag = None if ok else reason[:512]
+        if diag is not None:
+            failures.append(diag)
+        trace.append(dict(stage=stage, sample=sample, ok=ok, score=cand_score, failure=diag))
+        # Strict monotonic gate: never overwrite a passing or higher-scoring candidate.
+        improved = (
+            best_stage is None
+            or (ok and not best_ok)
+            or (not best_ok and cand_score > best_score)
+        )
+        if improved:
+            best_ok = ok
+            best_proposal = proposal
+            best_score = cand_score
+            best_stage = stage
+            best_failure = diag
+        return ok
+
+    # L1: Grounded Direct
+    calls += 1
+    cand = propose(dict(stage="direct", level=level, attempt=calls, sample=0,
+                        failure=None, previous=None, context=None, strict_format=strict_format))
+    if evaluate("direct", 0, cand) or level < 2:
+        return dict(status="checked" if best_ok else "withheld",
+                    proposal=best_proposal if best_ok else None,
+                    best_proposal=best_proposal, best_score=best_score,
+                    stage=best_stage, calls=calls, failures=failures, trace=trace)
+
+    # L2: Deterministic Check + Targeted Repair
+    calls += 1
+    cand = propose(dict(stage="repair", level=level, attempt=calls, sample=0,
+                        failure=best_failure, previous=best_proposal, context=None,
+                        strict_format=strict_format))
+    if evaluate("repair", 0, cand) or level < 3:
+        return dict(status="checked" if best_ok else "withheld",
+                    proposal=best_proposal if best_ok else None,
+                    best_proposal=best_proposal, best_score=best_score,
+                    stage=best_stage, calls=calls, failures=failures, trace=trace)
+
+    # L3: Surgical Context Escalation
+    extra_ctx = None
+    if callable(escalate):
+        extra_ctx = escalate(best_failure, best_proposal)
+        calls += 1
+        cand = propose(dict(stage="escalate", level=level, attempt=calls, sample=0,
+                            failure=best_failure, previous=best_proposal, context=extra_ctx,
+                            strict_format=strict_format))
+        if evaluate("escalate", 0, cand):
+            return dict(status="checked", proposal=best_proposal,
+                        best_proposal=best_proposal, best_score=best_score,
+                        stage=best_stage, calls=calls, failures=failures, trace=trace)
+    if level < 4:
+        return dict(status="withheld", proposal=None,
+                    best_proposal=best_proposal, best_score=best_score,
+                    stage=best_stage, calls=calls, failures=failures, trace=trace)
+
+    # L4: Verifier-Guided Best-of-N
+    for sample in range(1, samples + 1):
+        calls += 1
+        cand = propose(dict(stage="best_of_n", level=level, attempt=calls, sample=sample,
+                            failure=best_failure, previous=best_proposal, context=extra_ctx,
+                            strict_format=strict_format))
+        if evaluate("best_of_n", sample, cand):
+            return dict(status="checked", proposal=best_proposal,
+                        best_proposal=best_proposal, best_score=best_score,
+                        stage=best_stage, calls=calls, failures=failures, trace=trace)
+    if level < 5 or not callable(decompose):
+        return dict(status="withheld", proposal=None,
+                    best_proposal=best_proposal, best_score=best_score,
+                    stage=best_stage, calls=calls, failures=failures, trace=trace)
+
+    # L5: Harness-Driven Decomposition (strict format contract + monotonic gate)
+    calls += 1
+    cand = decompose(best_failure, best_proposal, extra_ctx, strict_format)
+    evaluate("decompose", 0, cand)
+    return dict(status="checked" if best_ok else "withheld",
+                proposal=best_proposal if best_ok else None,
+                best_proposal=best_proposal, best_score=best_score,
+                stage=best_stage, calls=calls, failures=failures, trace=trace)
 
 
 def attempt(propose, validate, *, retry=False):
@@ -263,7 +392,8 @@ def attempt(propose, validate, *, retry=False):
     return dict(status="withheld", proposal=None, failures=failures)
 
 
-def review(root, policies, propose, *, level, controls=None):
+def review(root, policies, propose, *, level, controls=None, progressive=False,
+           escalate=None, samples=4):
     """Validate one draft or a coordinated set. Return a proposal, never write it."""
     if type(level) is not int or level not in range(2, 6):
         raise ValueError("Select level 2 through 5 for review")
@@ -328,6 +458,74 @@ def review(root, policies, propose, *, level, controls=None):
                 raise ValueError("Source changed during review")
         return True
 
-    result = attempt(propose, check, retry=level >= 4)
+    if not progressive:
+        result = attempt(propose, check, retry=level >= 4)
+        return dict(result, scope="host controls" if controls is not None else "structural",
+                    baseline=baseline)
+
+    def check_single(name, change):
+        if type(change) is not dict or change.get("file") != name or change.get("sha256") != baseline[name]:
+            return f"{name}: Proposal does not match the pinned target and source."
+        policy = trusted[name]
+        try:
+            _, _, data, _ = contract.preview(root, change)
+            checks = policy["validators"]
+            if validated.get(name) != data:
+                validators.validate(data, checks)
+                if set(checks) <= pure:
+                    validated[name] = data
+            text = data.decode()
+            if not all(x in text for x in policy.get("required", ())):
+                return f"{name}: required text missing."
+            if any(x in text for x in policy.get("forbidden", ())):
+                return f"{name}: forbidden text remains."
+            return True
+        except (TypeError, ValueError, RecursionError, OverflowError) as exc:
+            return f"{name}: {exc}"
+
+    def score_batch(changes):
+        if type(changes) is not list:
+            return -1
+        passed = 0
+        seen = set()
+        for ch in changes:
+            if type(ch) is dict and ch.get("file") in trusted and ch["file"] not in seen:
+                seen.add(ch["file"])
+                if check_single(ch["file"], ch) is True:
+                    passed += 1
+        return passed
+
+    def decompose_batch(failure, previous, extra_ctx, strict_format):
+        assembled = []
+        for name in trusted:
+            sub = progressive_run(
+                min(4, level),
+                lambda sreq, target=name: propose(dict(
+                    sreq, target_file=target, targets=[target],
+                    batch_failure=failure, batch_context=extra_ctx,
+                )),
+                lambda chs, target=name: (
+                    check_single(target, chs[0])
+                    if type(chs) is list and len(chs) == 1
+                    else f"Return exactly one change for {target}."
+                ),
+                samples=samples,
+                strict_format=strict_format,
+            )
+            if sub["status"] != "checked" or not sub["proposal"]:
+                return previous
+            assembled.append(sub["proposal"][0])
+        return assembled
+
+    result = progressive_run(
+        level,
+        lambda req: propose(dict(req, target_file=None, targets=list(trusted))),
+        check,
+        score=score_batch,
+        escalate=escalate,
+        decompose=decompose_batch if len(trusted) > 1 else None,
+        samples=samples,
+        strict_format="pinned_change_list",
+    )
     return dict(result, scope="host controls" if controls is not None else "structural",
                 baseline=baseline)

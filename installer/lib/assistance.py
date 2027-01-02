@@ -211,6 +211,8 @@ def task_options(parser):
     parser.add_argument("--assessment", type=Path)
     parser.add_argument("--skills", action="store_true",
                         help="Use with optional pack guides, a source index or per-skill assessment")
+    parser.add_argument("--progressive", action="store_true",
+                        help="Keep L1 lean prompt fixed across levels and enable progressive verification stages")
     # Accept existing hook configurations. Only internal callers select the shared control.
     parser.add_argument("--level-profile", action="store_true", default=None, help=argparse.SUPPRESS)
     parser.add_argument("--client", help="Honor the named client's saved rules (default generic)")
@@ -260,15 +262,19 @@ def prepare(task, args, default="auto", *, count=None, passages=(), session=None
     options = dict(window=args.window, used=used, reply=choice["reply_tokens"],
                    index=index if all(index) else None, capabilities=capabilities, mode=style,
                    count=count, passages=passages, preferences=prefs)
+    if getattr(args, "progressive", False):
+        options["progressive"] = True
     if session is not None:
         return session.compose(engine, task, choice, options)
     return engine.compose(task, choice, **options)
 
 
-def assist_and_review(task, args, policies, propose, controls=None, *, count=None, passages=()):
+def assist_and_review(task, args, policies, propose, controls=None, *, count=None, passages=(),
+                      progressive=None, escalate=None, samples=4):
     """Host entry point. A constrained context must never silently weaken requested checks."""
     if not args.skills or task.lstrip().casefold().startswith("[no-context]"):
         raise ValueError("Enable assistance for the task")
+    use_progressive = getattr(args, "progressive", False) if progressive is None else bool(progressive)
     plan = prepare(task, args, count=count, passages=passages)
     if plan["level"] != plan["requested"]:
         raise ValueError("Insufficient room for the requested review level")
@@ -277,8 +283,9 @@ def assist_and_review(task, args, policies, propose, controls=None, *, count=Non
     if not args.source_root or plan["lookup"] in ("stale", "disabled"):
         raise ValueError("Supply current indexed sources for review")
     verdict = runtime().review(args.source_root, policies,
-                               lambda reason: propose(dict(plan), reason),
-                               level=plan["level"], controls=controls)
+                               lambda req: propose(dict(plan), req),
+                               level=plan["level"], controls=controls,
+                               progressive=use_progressive, escalate=escalate, samples=samples)
     return dict(plan=plan, review=verdict)
 
 
