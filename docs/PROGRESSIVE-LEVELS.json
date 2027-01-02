@@ -1,0 +1,698 @@
+{
+  "qwen3:1.7b": {
+    "suite_d_legacy": {
+      "1": {
+        "total": 12,
+        "dev_pass": 0,
+        "pass": 0,
+        "invalid": 4,
+        "regs": 0,
+        "inputs": 3363,
+        "outputs": 422,
+        "calls": 12,
+        "ms": 3144
+      },
+      "2": {
+        "total": 12,
+        "dev_pass": 0,
+        "pass": 0,
+        "invalid": 5,
+        "regs": 0,
+        "inputs": 3529,
+        "outputs": 372,
+        "calls": 12,
+        "ms": 2121
+      },
+      "3": {
+        "total": 12,
+        "dev_pass": 0,
+        "pass": 0,
+        "invalid": 4,
+        "regs": 1,
+        "inputs": 3517,
+        "outputs": 380,
+        "calls": 12,
+        "ms": 2305
+      },
+      "4": {
+        "total": 12,
+        "dev_pass": 0,
+        "pass": 0,
+        "invalid": 3,
+        "regs": 1,
+        "inputs": 3517,
+        "outputs": 377,
+        "calls": 12,
+        "ms": 2264
+      },
+      "5": {
+        "total": 12,
+        "dev_pass": 0,
+        "pass": 0,
+        "invalid": 4,
+        "regs": 0,
+        "inputs": 3661,
+        "outputs": 803,
+        "calls": 12,
+        "ms": 3930
+      }
+    },
+    "suite_d_progressive": {
+      "1": {
+        "total": 12,
+        "dev_pass": 0,
+        "pass": 0,
+        "invalid": 3,
+        "regs": 0,
+        "inputs": 2634,
+        "outputs": 372,
+        "calls": 12,
+        "ms": 1853
+      },
+      "2": {
+        "total": 12,
+        "dev_pass": 1,
+        "pass": 1,
+        "invalid": 3,
+        "regs": 0,
+        "inputs": 5904,
+        "outputs": 742,
+        "calls": 24,
+        "ms": 3660
+      },
+      "3": {
+        "total": 12,
+        "dev_pass": 1,
+        "pass": 1,
+        "invalid": 2,
+        "regs": 0,
+        "inputs": 9077,
+        "outputs": 1075,
+        "calls": 35,
+        "ms": 5488
+      },
+      "4": {
+        "total": 12,
+        "dev_pass": 1,
+        "pass": 1,
+        "invalid": 1,
+        "regs": 0,
+        "inputs": 20623,
+        "outputs": 2435,
+        "calls": 79,
+        "ms": 12323
+      },
+      "5": {
+        "total": 12,
+        "dev_pass": 1,
+        "pass": 1,
+        "invalid": 0,
+        "regs": 0,
+        "inputs": 26252,
+        "outputs": 3415,
+        "calls": 112,
+        "ms": 18285
+      }
+    },
+    "suite_e_progressive": {
+      "1": {
+        "total": 8,
+        "dev_pass": 0,
+        "pass": 0,
+        "invalid": 5,
+        "regs": 0,
+        "inputs": 1861,
+        "outputs": 627,
+        "calls": 8,
+        "ms": 3243
+      },
+      "2": {
+        "total": 8,
+        "dev_pass": 0,
+        "pass": 0,
+        "invalid": 5,
+        "regs": 0,
+        "inputs": 4444,
+        "outputs": 1396,
+        "calls": 16,
+        "ms": 6237
+      },
+      "3": {
+        "total": 8,
+        "dev_pass": 0,
+        "pass": 0,
+        "invalid": 4,
+        "regs": 0,
+        "inputs": 6510,
+        "outputs": 2066,
+        "calls": 24,
+        "ms": 9066
+      },
+      "4": {
+        "total": 8,
+        "dev_pass": 0,
+        "pass": 0,
+        "invalid": 4,
+        "regs": 0,
+        "inputs": 14834,
+        "outputs": 4575,
+        "calls": 56,
+        "ms": 19174
+      },
+      "5": {
+        "total": 8,
+        "dev_pass": 0,
+        "pass": 0,
+        "invalid": 0,
+        "regs": 0,
+        "inputs": 25971,
+        "outputs": 6458,
+        "calls": 120,
+        "ms": 31658
+      }
+    },
+    "elapsed_s": 68.3
+  },
+  "gemma3:4b": {
+    "suite_d_legacy": {
+      "1": {
+        "total": 12,
+        "dev_pass": 3,
+        "pass": 3,
+        "invalid": 2,
+        "regs": 0,
+        "inputs": 3466,
+        "outputs": 344,
+        "calls": 12,
+        "ms": 4934
+      },
+      "2": {
+        "total": 12,
+        "dev_pass": 2,
+        "pass": 2,
+        "invalid": 3,
+        "regs": 0,
+        "inputs": 3633,
+        "outputs": 327,
+        "calls": 12,
+        "ms": 4352
+      },
+      "3": {
+        "total": 12,
+        "dev_pass": 1,
+        "pass": 1,
+        "invalid": 3,
+        "regs": 1,
+        "inputs": 3609,
+        "outputs": 330,
+        "calls": 12,
+        "ms": 5002
+      },
+      "4": {
+        "total": 12,
+        "dev_pass": 2,
+        "pass": 2,
+        "invalid": 2,
+        "regs": 0,
+        "inputs": 3609,
+        "outputs": 337,
+        "calls": 12,
+        "ms": 5188
+      },
+      "5": {
+        "total": 12,
+        "dev_pass": 2,
+        "pass": 2,
+        "invalid": 4,
+        "regs": 1,
+        "inputs": 3765,
+        "outputs": 336,
+        "calls": 12,
+        "ms": 4972
+      }
+    },
+    "suite_d_progressive": {
+      "1": {
+        "total": 12,
+        "dev_pass": 2,
+        "pass": 2,
+        "invalid": 1,
+        "regs": 0,
+        "inputs": 2704,
+        "outputs": 323,
+        "calls": 12,
+        "ms": 4451
+      },
+      "2": {
+        "total": 12,
+        "dev_pass": 4,
+        "pass": 4,
+        "invalid": 1,
+        "regs": 0,
+        "inputs": 5485,
+        "outputs": 605,
+        "calls": 22,
+        "ms": 8097
+      },
+      "3": {
+        "total": 12,
+        "dev_pass": 4,
+        "pass": 4,
+        "invalid": 0,
+        "regs": 0,
+        "inputs": 7846,
+        "outputs": 824,
+        "calls": 30,
+        "ms": 10944
+      },
+      "4": {
+        "total": 12,
+        "dev_pass": 4,
+        "pass": 4,
+        "invalid": 0,
+        "regs": 0,
+        "inputs": 16538,
+        "outputs": 1690,
+        "calls": 62,
+        "ms": 22312
+      },
+      "5": {
+        "total": 12,
+        "dev_pass": 7,
+        "pass": 7,
+        "invalid": 0,
+        "regs": 0,
+        "inputs": 19607,
+        "outputs": 2187,
+        "calls": 80,
+        "ms": 29238
+      }
+    },
+    "suite_e_progressive": {
+      "1": {
+        "total": 8,
+        "dev_pass": 0,
+        "pass": 0,
+        "invalid": 3,
+        "regs": 1,
+        "inputs": 1905,
+        "outputs": 463,
+        "calls": 8,
+        "ms": 4794
+      },
+      "2": {
+        "total": 8,
+        "dev_pass": 0,
+        "pass": 0,
+        "invalid": 3,
+        "regs": 1,
+        "inputs": 4433,
+        "outputs": 1027,
+        "calls": 16,
+        "ms": 10093
+      },
+      "3": {
+        "total": 8,
+        "dev_pass": 0,
+        "pass": 0,
+        "invalid": 3,
+        "regs": 0,
+        "inputs": 6574,
+        "outputs": 1442,
+        "calls": 24,
+        "ms": 14386
+      },
+      "4": {
+        "total": 8,
+        "dev_pass": 0,
+        "pass": 0,
+        "invalid": 2,
+        "regs": 0,
+        "inputs": 15179,
+        "outputs": 3379,
+        "calls": 56,
+        "ms": 32766
+      },
+      "5": {
+        "total": 8,
+        "dev_pass": 3,
+        "pass": 3,
+        "invalid": 0,
+        "regs": 0,
+        "inputs": 21284,
+        "outputs": 4382,
+        "calls": 92,
+        "ms": 45484
+      }
+    },
+    "elapsed_s": 103.9
+  },
+  "mistral:7b-instruct": {
+    "suite_d_legacy": {
+      "1": {
+        "total": 12,
+        "dev_pass": 4,
+        "pass": 4,
+        "invalid": 5,
+        "regs": 0,
+        "inputs": 3702,
+        "outputs": 377,
+        "calls": 12,
+        "ms": 4561
+      },
+      "2": {
+        "total": 12,
+        "dev_pass": 3,
+        "pass": 3,
+        "invalid": 5,
+        "regs": 0,
+        "inputs": 3835,
+        "outputs": 358,
+        "calls": 12,
+        "ms": 4101
+      },
+      "3": {
+        "total": 12,
+        "dev_pass": 3,
+        "pass": 3,
+        "invalid": 5,
+        "regs": 1,
+        "inputs": 3811,
+        "outputs": 447,
+        "calls": 12,
+        "ms": 4600
+      },
+      "4": {
+        "total": 12,
+        "dev_pass": 5,
+        "pass": 5,
+        "invalid": 4,
+        "regs": 1,
+        "inputs": 3835,
+        "outputs": 503,
+        "calls": 12,
+        "ms": 5177
+      },
+      "5": {
+        "total": 12,
+        "dev_pass": 6,
+        "pass": 6,
+        "invalid": 3,
+        "regs": 2,
+        "inputs": 4015,
+        "outputs": 462,
+        "calls": 12,
+        "ms": 4874
+      }
+    },
+    "suite_d_progressive": {
+      "1": {
+        "total": 12,
+        "dev_pass": 2,
+        "pass": 2,
+        "invalid": 4,
+        "regs": 2,
+        "inputs": 2821,
+        "outputs": 406,
+        "calls": 12,
+        "ms": 4126
+      },
+      "2": {
+        "total": 12,
+        "dev_pass": 2,
+        "pass": 2,
+        "invalid": 4,
+        "regs": 2,
+        "inputs": 5703,
+        "outputs": 748,
+        "calls": 22,
+        "ms": 7725
+      },
+      "3": {
+        "total": 12,
+        "dev_pass": 3,
+        "pass": 3,
+        "invalid": 4,
+        "regs": 1,
+        "inputs": 8791,
+        "outputs": 1074,
+        "calls": 32,
+        "ms": 12001
+      },
+      "4": {
+        "total": 12,
+        "dev_pass": 7,
+        "pass": 7,
+        "invalid": 1,
+        "regs": 1,
+        "inputs": 16129,
+        "outputs": 1864,
+        "calls": 58,
+        "ms": 27953
+      },
+      "5": {
+        "total": 12,
+        "dev_pass": 8,
+        "pass": 8,
+        "invalid": 1,
+        "regs": 1,
+        "inputs": 18503,
+        "outputs": 2321,
+        "calls": 71,
+        "ms": 32825
+      }
+    },
+    "suite_e_progressive": {
+      "1": {
+        "total": 8,
+        "dev_pass": 0,
+        "pass": 0,
+        "invalid": 6,
+        "regs": 1,
+        "inputs": 2054,
+        "outputs": 983,
+        "calls": 8,
+        "ms": 25002
+      },
+      "2": {
+        "total": 8,
+        "dev_pass": 0,
+        "pass": 0,
+        "invalid": 7,
+        "regs": 0,
+        "inputs": 5113,
+        "outputs": 2029,
+        "calls": 16,
+        "ms": 52100
+      },
+      "3": {
+        "total": 8,
+        "dev_pass": 0,
+        "pass": 0,
+        "invalid": 7,
+        "regs": 0,
+        "inputs": 7378,
+        "outputs": 2965,
+        "calls": 24,
+        "ms": 72635
+      },
+      "4": {
+        "total": 8,
+        "dev_pass": 0,
+        "pass": 0,
+        "invalid": 7,
+        "regs": 0,
+        "inputs": 16470,
+        "outputs": 6416,
+        "calls": 56,
+        "ms": 120406
+      },
+      "5": {
+        "total": 8,
+        "dev_pass": 6,
+        "pass": 6,
+        "invalid": 0,
+        "regs": 0,
+        "inputs": 22102,
+        "outputs": 7415,
+        "calls": 87,
+        "ms": 146498
+      }
+    },
+    "elapsed_s": 205.5
+  },
+  "cogito:8b": {
+    "suite_d_legacy": {
+      "1": {
+        "total": 12,
+        "dev_pass": 6,
+        "pass": 6,
+        "invalid": 0,
+        "regs": 2,
+        "inputs": 3170,
+        "outputs": 306,
+        "calls": 12,
+        "ms": 16395
+      },
+      "2": {
+        "total": 12,
+        "dev_pass": 5,
+        "pass": 5,
+        "invalid": 2,
+        "regs": 2,
+        "inputs": 3336,
+        "outputs": 322,
+        "calls": 12,
+        "ms": 4032
+      },
+      "3": {
+        "total": 12,
+        "dev_pass": 6,
+        "pass": 6,
+        "invalid": 0,
+        "regs": 2,
+        "inputs": 3324,
+        "outputs": 337,
+        "calls": 12,
+        "ms": 4311
+      },
+      "4": {
+        "total": 12,
+        "dev_pass": 6,
+        "pass": 6,
+        "invalid": 0,
+        "regs": 3,
+        "inputs": 3324,
+        "outputs": 332,
+        "calls": 12,
+        "ms": 4229
+      },
+      "5": {
+        "total": 12,
+        "dev_pass": 6,
+        "pass": 6,
+        "invalid": 0,
+        "regs": 2,
+        "inputs": 3468,
+        "outputs": 322,
+        "calls": 12,
+        "ms": 4174
+      }
+    },
+    "suite_d_progressive": {
+      "1": {
+        "total": 12,
+        "dev_pass": 5,
+        "pass": 5,
+        "invalid": 1,
+        "regs": 2,
+        "inputs": 2455,
+        "outputs": 333,
+        "calls": 12,
+        "ms": 3815
+      },
+      "2": {
+        "total": 12,
+        "dev_pass": 6,
+        "pass": 6,
+        "invalid": 1,
+        "regs": 0,
+        "inputs": 4228,
+        "outputs": 526,
+        "calls": 19,
+        "ms": 5906
+      },
+      "3": {
+        "total": 12,
+        "dev_pass": 6,
+        "pass": 6,
+        "invalid": 1,
+        "regs": 0,
+        "inputs": 5871,
+        "outputs": 698,
+        "calls": 25,
+        "ms": 7846
+      },
+      "4": {
+        "total": 12,
+        "dev_pass": 8,
+        "pass": 8,
+        "invalid": 0,
+        "regs": 0,
+        "inputs": 11421,
+        "outputs": 1327,
+        "calls": 47,
+        "ms": 14446
+      },
+      "5": {
+        "total": 12,
+        "dev_pass": 10,
+        "pass": 10,
+        "invalid": 0,
+        "regs": 0,
+        "inputs": 12886,
+        "outputs": 1577,
+        "calls": 56,
+        "ms": 17309
+      }
+    },
+    "suite_e_progressive": {
+      "1": {
+        "total": 8,
+        "dev_pass": 0,
+        "pass": 0,
+        "invalid": 3,
+        "regs": 0,
+        "inputs": 1736,
+        "outputs": 666,
+        "calls": 8,
+        "ms": 8193
+      },
+      "2": {
+        "total": 8,
+        "dev_pass": 0,
+        "pass": 0,
+        "invalid": 3,
+        "regs": 0,
+        "inputs": 4167,
+        "outputs": 1174,
+        "calls": 16,
+        "ms": 14309
+      },
+      "3": {
+        "total": 8,
+        "dev_pass": 0,
+        "pass": 0,
+        "invalid": 2,
+        "regs": 0,
+        "inputs": 6118,
+        "outputs": 1613,
+        "calls": 24,
+        "ms": 19320
+      },
+      "4": {
+        "total": 8,
+        "dev_pass": 0,
+        "pass": 0,
+        "invalid": 1,
+        "regs": 0,
+        "inputs": 14000,
+        "outputs": 3689,
+        "calls": 56,
+        "ms": 42508
+      },
+      "5": {
+        "total": 8,
+        "dev_pass": 2,
+        "pass": 2,
+        "invalid": 0,
+        "regs": 0,
+        "inputs": 20115,
+        "outputs": 4646,
+        "calls": 93,
+        "ms": 54561
+      }
+    },
+    "elapsed_s": 226.2
+  }
+}

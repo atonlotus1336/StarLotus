@@ -2,6 +2,8 @@
 
 ## Unreleased
 
+- Add opt-in `--progressive` verification in `assistance.py` and `level_runtime.py` (`progressive_run`, fixed lean L1 prompts across L1–L5, early-exit, monotonic acceptance gate and L5 per-file decomposition in `review`). Across four local models on [20 unseen multi-file tasks](docs/PROGRESSIVE-LEVELS.md), held-out single-bug passes scaled from 9/48 (L1) to 26/48 (L5) versus 14/48 for legacy L5, and L5 decomposition solved 11/32 two-bug tasks versus 0/32 at L1–L4.
+
 - [Experimental MemoryWeaver vector search](docs/LOCAL-INTEGRATIONS.md#optional-vector-snapshots) adds local CPU Flat and IVF snapshots with explicit k-means or e-means training. All setups keep vectors off by default.
 
 - MemoryWeaver now treats punctuation and SQLite search operators in everyday questions as plain text. Searches can still use BM25 when a question includes a path, flag or question mark.

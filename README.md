@@ -65,7 +65,7 @@ Review the proposed files and clients. Follow [apply, verify and undo](docs/UNIV
 | [4 · Review](docs/LOCAL-MODELS.md#level-4) | Investigate a regression | 320 |
 | [5 · Coordination](docs/LOCAL-MODELS.md#level-5) | Verify related changes together | 448 |
 
-Use `--reply` for a different allowance or `--reply-style off` to skip writing guidance. Levels never grant permissions. [Use Auto in a project](docs/LOCAL-MODELS.md#use-guidance-in-a-project) · [Index Python files](docs/REPAIR-WORKFLOW.md#find-code-before-an-edit) · [Measure ordinary work](docs/REPOSITORY-STUDY.md#ordinary-sessions)
+Use `--reply` for a different allowance, `--reply-style off` to skip writing guidance or `--progressive` to keep L1 prompts fixed and scale deterministic verification across levels. Levels never grant permissions. [Use Auto in a project](docs/LOCAL-MODELS.md#use-guidance-in-a-project) · [Index Python files](docs/REPAIR-WORKFLOW.md#find-code-before-an-edit) · [Measure ordinary work](docs/REPOSITORY-STUDY.md#ordinary-sessions)
 
 In a [small repeated pilot](docs/LEVEL-PROFILES.md), the defaults used 12.7% fewer total tokens than the shared policy. Coding results varied by model and level.
 
@@ -92,7 +92,8 @@ The assistant tests a CSV file and it loads. **One check is still missing.** The
 
 ## What the evidence shows
 
-- **Local guidance is optional.** Across four runs of eight short tasks, search alone passed 10/32 cases, Auto passed 9/32 and Level 3 passed 10/32. [Results and replay](docs/ADAPTIVE-RESULTS.md)
+- **Local guidance is optional.** Across four runs of eight short tasks, prompt-only search alone passed 10/32 cases, Auto passed 9/32 and Level 3 passed 10/32. [Results and replay](docs/ADAPTIVE-RESULTS.md)
+- **Opt-in progressive verification.** With `--progressive` across four local models on [20 unseen multi-file tasks](docs/PROGRESSIVE-LEVELS.md), single-bug held-out passes scaled monotonically from 9/48 (L1) to 26/48 (L5) versus 14/48 for legacy L5, and L5 decomposition solved 11/32 two-bug tasks versus 0/32 at L1–L4.
 - **MemoryWeaver search.** On 4,191 public questions, the [free-text fix](docs/LOCAL-INTEGRATIONS.md#free-text-search) raised the share with a relevant result in the top ten from 31.0% to 44.2%. Optional vector search, including e-means, stays off by default.
 - **Guide search improved.** On [100 development questions](docs/SEARCH-REVIEW.md), revised search ranked the intended guide first 87 times versus 73 with earlier search. It ranked in the top three 97 times versus 91.
 - **Coding gains remain unproven.** In [30 Python issues](docs/DECISION-RESULTS.md), models chose an upstream file 47/60 times with Essentials, 45 with keyword and 39 with stock search. Each condition passed 1/12 gradable attempts. Essentials had three regressions versus one each for the others.
